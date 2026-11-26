@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ship It! / Raus damit!</title>
+<link rel="stylesheet" href="style.css">
+<script src="i18n.js"></script>
+</head>
+<body>
+
+<section id="setup">
+  <div class="setupbox">
+    <div class="langsw" role="group" aria-label="Language / Sprache">
+      <button data-lang="en" title="English">EN</button><button data-lang="de" title="Deutsch">DE</button>
+    </div>
+    <h1 class="l-en">Ship It! <span>/ Raus damit!</span></h1>
+    <h1 class="l-de">Raus damit!</h1>
+    <p class="tag l-en">A satirical card game about FIRM, its software BIS, and the eternal fight between product and customizing. Rules v<span class="ver"></span>.</p>
+    <p class="tag l-de">Ein satirisches Kartenspiel über FIRMA, ihre Software BIS und den ewigen Kampf zwischen Produkt und Customizing. Regeln v<span class="ver"></span>.</p>
+    <label><span class="l-en">Your name</span><span class="l-de">Dein Name</span> <input id="pname" maxlength="20"></label>
+    <fieldset class="expopts">
+      <legend><span class="l-en">Expansion “Change Request” (optional)</span><span class="l-de">Erweiterung „Change Request“ (optional)</span></legend>
+      <label class="ck"><input type="checkbox" id="opt-exp"> <span><b class="l-en">New cards</b><b class="l-de">Neue Karten</b>
+        <small class="l-en">4 roles, 10 customers, 11 events, 7 awards. Everyone gets 2 roles and keeps 1. Allows 5 players.</small>
+        <small class="l-de">4 Rollen, 10 Kunden, 11 Ereignisse, 7 Auszeichnungen. Alle bekommen 2 Rollen und behalten 1. Erlaubt 5 Personen.</small></span></label>
+      <label class="ck"><input type="checkbox" id="opt-obj"> <span><b class="l-en">Target agreements</b><b class="l-de">Zielvereinbarungen</b>
+        <small class="l-en">13 secret goals. Keep 1 of 2; met at game end = 3–4★.</small>
+        <small class="l-de">13 geheime Ziele. Behalte 1 von 2; bei Spielende erfüllt = 3–4★.</small></span></label>
+      <label class="ck sel"><span><b class="l-en">Year motto</b><b class="l-de">Jahresmotto</b>
+        <small class="l-en">7 mottos. One rule change for the whole game.</small><small class="l-de">7 Mottos. Eine Regeländerung für die ganze Partie.</small></span>
+        <select id="opt-motto"></select></label>
+    </fieldset>
+    <p class="l-en">How many players? Empty seats are taken by AI colleagues.</p>
+    <p class="l-de">Wie viele Personen? Freie Plätze übernehmen KI-Kolleginnen und -Kollegen.</p>
+    <div class="pcs">
+      <button class="pc" data-n="2"><span class="l-en">2 players<small>you + 1 AI</small></span><span class="l-de">2 Personen<small>du + 1 KI</small></span></button>
+      <button class="pc" data-n="3"><span class="l-en">3 players<small>you + 2 AIs</small></span><span class="l-de">3 Personen<small>du + 2 KIs</small></span></button>
+      <button class="pc" data-n="4"><span class="l-en">4 players<small>you + 3 AIs</small></span><span class="l-de">4 Personen<small>du + 3 KIs</small></span></button>
+      <button class="pc" data-n="5" id="pc5"><span class="l-en">5 players<small>you + 4 AIs · New cards only</small></span><span class="l-de">5 Personen<small>du + 4 KIs · nur mit Neuen Karten</small></span></button>
+    </div>
+    <details class="l-en">
+      <summary>How to play (60 seconds)</summary>
+      <ul>
+        <li>One fiscal year = 4 quarters. Each quarter everyone takes 3 actions (4 in a 2-player game), one at a time.</li>
+        <li><b>Cards in hand are money.</b> Each card is an employee (top), a feature or module (bottom), or 1 money.</li>
+        <li><b>Hire</b> employees, <b>ship</b> features into the shared BIS product with a Standard Dev, and <b>sell</b> contracts whose icons the product covers.</li>
+        <li>Missing tech icons? Consultants cover extra copies of icons BIS already has, Project Devs cover anything with a 🔧 customization (more money now).</li>
+        <li>Every quarterly release makes you pay for each 🔧 (a card or a 🎫 ticket). 🧬 data-model changes double it.</li>
+        <li>Most ★ after Q4 wins: contracts, shipped features (only full ★ if a contract on the table needs them), ★ tokens, awards — minus 🎫.</li>
+      </ul>
+    </details>
+    <details class="l-de">
+      <summary>So wird gespielt (60 Sekunden)</summary>
+      <ul>
+        <li>Ein Geschäftsjahr = 4 Quartale. In jedem Quartal macht reihum jede Person 3 Aktionen (zu zweit: 4), immer eine nach der anderen.</li>
+        <li><b>Handkarten sind Geld.</b> Jede Karte ist ein Mitarbeiter (oben), ein Feature oder Modul (unten) oder 1 Geld.</li>
+        <li><b>Stelle</b> Mitarbeiter <b>ein</b>, <b>entwickle</b> mit einem Standardentwickler Features für das gemeinsame Produkt BIS und <b>verkaufe</b> Verträge, deren Symbole das Produkt abdeckt.</li>
+        <li>Fehlen Technik-Symbole? Berater decken weitere Exemplare von Symbolen ab, die BIS schon hat, Projektentwickler alles mit einem 🔧 Customizing (sofort mehr Geld).</li>
+        <li>Jedes Quartals-Release kostet dich pro 🔧 eine Karte oder ein 🎫 Ticket. 🧬 Datenmodelländerungen verdoppeln das.</li>
+        <li>Die meisten ★ nach Q4 gewinnen: Verträge, entwickelte Features (volle ★ nur, wenn ein Vertrag am Tisch sie braucht), ★-Marker, Auszeichnungen — minus 🎫.</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<section id="game" class="hidden">
+  <header>
+    <div class="title"><span class="l-en">Ship It! <span>/ Raus damit!</span></span><span class="l-de">Raus damit!</span></div>
+    <div id="status"></div>
+    <div class="tools"><span class="l-en">Speed</span><span class="l-de">Tempo</span> <select id="speed"></select><button id="rulesbtn" class="ghost"><span class="l-en">Rules</span><span class="l-de">Regeln</span></button></div>
+  </header>
+  <div id="banner"></div>
+  <div class="layout">
+    <main>
+      <div id="opponents"></div>
+      <div class="marketwrap">
+        <div class="sechead"><span class="l-en">Customer market</span><span class="l-de">Kundenmarkt</span></div>
+        <div id="yearinfo"></div>
+        <div id="product"></div>
+        <div id="market"></div>
+      </div>
+      <div id="me"></div>
+      <div class="handwrap">
+        <div class="sechead"><span class="l-en">Your hand</span><span class="l-de">Deine Hand</span> <span id="handcount"></span></div>
+        <div id="hand"></div>
+      </div>
+    </main>
+    <aside>
+      <div id="actions"></div>
+      <div class="sechead">Log</div>
+      <div id="log"></div>
+    </aside>
+  </div>
+</section>
+
+<div id="modal"></div>
+<div id="rulesov"></div>
+
+<template id="rulestpl">
+  <div class="l-en">
+  <h2>Quick rules</h2>
+  <p class="small"><b>Setup:</b> the opening market always has at least 2 contracts that BIS Core (⚡ 💧) can serve.</p>
+  <h4>Each quarter</h4>
+  <ol>
+    <li><b>Standup:</b> quarter rule + one event.</li>
+    <li><b>Sprint:</b> 3 actions each (2 players: 4), one at a time. 4+ 🎫 at the review: one action fewer next quarter.</li>
+    <li><b>Review:</b> pending features are released. Migration: each 🔧 costs 1 card or 1 🎫 (national customers double; 🧬 in the release doubles again and gives everyone with contracts 1 🎫; Q4: tickets only). Then maintenance income, hand limit 7, market refill. The player with the fewest ★ on the table starts next quarter.</li>
+  </ol>
+  <h4>Actions</h4>
+  <ul>
+    <li><b>Hire:</b> play a hand card as an employee, pay its cost (max 5 employees + role card).</li>
+    <li><b>Ship:</b> exhaust a Standard Dev with a matching skill (modules: any) and pay the ship cost. It is released at the review.</li>
+    <li><b>Sell:</b> all contract sectors must be in BIS. Missing tech icons: Consultants cover them without 🔧 (not 🔌, and only icons BIS already has at least once), Project Devs with 🔧. Project Development role: its Project Devs may also cover a missing sector (2 🔧 each). You get the license fee (+ project payout per 🔧).</li>
+    <li><b>Book hours:</b> draw 1 (2 if you exhaust a Project Dev or Consultant).</li>
+    <li><b>Close tickets</b> (Support), <b>Standardize</b> (remove a 🔧, +1★), employee abilities, or pass.</li>
+  </ul>
+  <h4>Scoring</h4>
+  <p>Contracts ★ + repository ★ (duplicate modules 1★) + ★ tokens + awards (3★, ties 1★) + 1★ per 3 cards in hand + role bonus − 🎫. Sideways presales: −3★.</p>
+  <p><b>Used features:</b> per tech icon, take the active contract on the table that needs it most often, minus BIS Core (🗺 📊 once each) = slots. Of your features with that icon, that many score fully (most ★ first). A feature without a slot for any of its icons scores 1★. Standard Development's features always score fully.</p>
+  <h4>Expansion “Change Request” (if switched on)</h4>
+  <ul>
+    <li><b>New cards:</b> new roles count as an existing employee type (QA = Support, Technical Project Lead = Project Dev, Administration = Project Manager, Product Management = Standard Dev) and have their own ability. Customers without sectors can be sold as soon as the tech icons are covered. With the new cards you can also play with 5 (market of 7 contracts, 3 actions).</li>
+    <li><b>Target agreements:</b> your secret goal is shown above the market; met at game end = its ★.</li>
+    <li><b>Year motto:</b> one rule change for the whole game, shown above the market.</li>
+  </ul>
+  <p class="small">Full rules: rules_v0.8.pdf and rules_change-request_E0.2_de.pdf in the project folder.</p>
+  </div>
+  <div class="l-de">
+  <h2>Kurzregeln</h2>
+  <p class="small"><b>Aufbau:</b> Im Startmarkt liegen immer mindestens 2 Verträge, die der BIS-Kern (⚡ 💧) bedienen kann.</p>
+  <h4>Jedes Quartal</h4>
+  <ol>
+    <li><b>Standup:</b> Quartalsregel + ein Ereignis.</li>
+    <li><b>Sprint:</b> reihum je 3 Aktionen (zu zweit: 4), immer eine nach der anderen. 4+ 🎫 im Review: im nächsten Quartal eine Aktion weniger.</li>
+    <li><b>Review:</b> Ausstehende Features werden veröffentlicht. Migration: Jedes 🔧 kostet 1 Karte oder 1 🎫 (bundesweite Kunden doppelt; 🧬 im Release verdoppelt nochmals und gibt allen mit Verträgen 1 🎫; Q4: nur Tickets). Dann Wartungseinnahmen, Handlimit 7, Markt auffüllen. Wer die wenigsten ★ auf dem Tisch hat, beginnt das nächste Quartal.</li>
+  </ol>
+  <h4>Aktionen</h4>
+  <ul>
+    <li><b>Einstellen:</b> Handkarte als Mitarbeiter auslegen, Einstellungskosten zahlen (max. 5 Mitarbeiter + Rollenkarte).</li>
+    <li><b>Entwickeln:</b> Standardentwickler mit passender Fähigkeit erschöpfen (Module: beliebig) und Entwicklungskosten zahlen. Veröffentlicht wird im Review.</li>
+    <li><b>Verkaufen:</b> Alle Sparten des Vertrags müssen in BIS sein. Fehlende Technik-Symbole: Berater decken sie ohne 🔧 ab (nicht 🔌 und nur Symbole, die BIS schon mindestens einmal hat), Projektentwickler mit 🔧. Rolle Projektentwicklung: Ihre Projektentwickler dürfen auch eine fehlende Sparte abdecken (je 2 🔧). Du bekommst die Lizenzgebühr (+ Projekterlös je 🔧).</li>
+    <li><b>Stunden buchen:</b> 1 Karte ziehen (2, wenn du einen Projektentwickler oder Berater erschöpfst).</li>
+    <li><b>Tickets schließen</b> (Support), <b>Standardisieren</b> (1 🔧 entfernen, +1★), Fähigkeiten einsetzen oder passen.</li>
+  </ul>
+  <h4>Wertung</h4>
+  <p>Verträge ★ + Repository ★ (doppelte Module 1★) + ★-Marker + Auszeichnungen (3★, Gleichstand 1★) + 1★ je 3 Handkarten + Rollenbonus − 🎫. Presales, die noch quer liegen: −3★.</p>
+  <p><b>Genutzte Features:</b> Je Technik-Symbol zählt der aktive Vertrag am Tisch, der es am häufigsten verlangt, minus BIS-Kern (🗺 📊 je 1) = Plätze. So viele deiner Features mit diesem Symbol zählen voll (die mit den meisten ★). Ein Feature ohne Platz für eines seiner Symbole zählt 1★. Die Features der Standardentwicklung zählen immer voll.</p>
+  <h4>Erweiterung „Change Request“ (wenn eingeschaltet)</h4>
+  <ul>
+    <li><b>Neue Karten:</b> Die neuen Rollen zählen als bestehender Mitarbeitertyp (QS = Support, Technische Projektleitung = Projektentwickler, Verwaltung = Projektleiter, Produktmanagement = Standardentwickler) und haben eine eigene Fähigkeit. Kunden ohne Sparte sind verkaufbar, sobald die Technik-Symbole abgedeckt sind. Mit den neuen Karten könnt ihr auch zu fünft spielen (Markt mit 7 Verträgen, 3 Aktionen).</li>
+    <li><b>Zielvereinbarungen:</b> Dein geheimes Ziel steht über dem Markt; bei Spielende erfüllt = seine ★.</li>
+    <li><b>Jahresmotto:</b> Eine Regeländerung für die ganze Partie, steht über dem Markt.</li>
+  </ul>
+  <p class="small">Vollständige Regeln: rules_v0.8_de.pdf und rules_change-request_E0.2_de.pdf im Projektordner.</p>
+  </div>
+</template>
+
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

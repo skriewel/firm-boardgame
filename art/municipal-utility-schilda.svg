@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 100" preserveAspectRatio="xMidYMid slice">
+  <rect width="190" height="100" fill="#dbeefa"/>
+  <circle cx="26" cy="20" r="9" fill="#f2c14e"/>
+  <g stroke="#f2c14e" stroke-width="2"><line x1="26" y1="5" x2="26" y2="8"/><line x1="11" y1="20" x2="14" y2="20"/><line x1="38" y1="20" x2="41" y2="20"/><line x1="16" y1="10" x2="18" y2="12"/><line x1="36" y1="10" x2="34" y2="12"/></g>
+  <path d="M0 70 Q40 52 90 64 Q140 50 190 62 L190 100 L0 100Z" fill="#9cc98a"/>
+  <path d="M0 84 Q60 74 190 82 L190 100 L0 100Z" fill="#7fb36d"/>
+  <!-- power pylon -->
+  <g stroke="#5b6470" stroke-width="1.5" fill="none">
+    <path d="M14 76 L20 34 L26 76 M16 60 L24 60 M18 46 L22 46 M12 40 L28 40"/>
+    <path d="M12 40 Q60 48 120 30 M28 40 Q80 50 120 34" stroke-width="0.8"/>
+  </g>
+  <!-- church -->
+  <rect x="40" y="46" width="12" height="26" fill="#f3efe6" stroke="#1d1d1d" stroke-width="1.2"/>
+  <path d="M38 47 L46 30 L54 47Z" fill="#5b6470" stroke="#1d1d1d" stroke-width="1.2"/>
+  <line x1="46" y1="24" x2="46" y2="31" stroke="#1d1d1d" stroke-width="1"/><line x1="43.5" y1="26.5" x2="48.5" y2="26.5" stroke="#1d1d1d" stroke-width="1"/>
+  <!-- houses -->
+  <g stroke="#1d1d1d" stroke-width="1.2">
+    <rect x="56" y="60" width="16" height="14" fill="#fff"/><path d="M54 61 L64 51 L74 61Z" fill="#c0562b"/>
+    <rect x="150" y="60" width="16" height="14" fill="#fff"/><path d="M148 61 L158 51 L168 61Z" fill="#c0562b"/>
+  </g>
+  <g fill="#8ab4f8"><rect x="59" y="63" width="4" height="4"/><rect x="65" y="63" width="4" height="4"/><rect x="153" y="63" width="4" height="4"/></g>
+  <!-- town hall without windows -->
+  <rect x="80" y="46" width="34" height="28" fill="#f0dcb4" stroke="#1d1d1d" stroke-width="1.4"/>
+  <path d="M78 47 L84 47 L84 41 L88 41 L88 35 L92 35 L92 29 L102 29 L102 35 L106 35 L106 41 L110 41 L110 47 L116 47Z" fill="#c0562b" stroke="#1d1d1d" stroke-width="1.4"/>
+  <path d="M92 74 L92 62 Q97 56 102 62 L102 74Z" fill="#6b3d1e" stroke="#1d1d1d" stroke-width="1.2"/>
+  <!-- citizens carrying sunlight in a sack -->
+  <g stroke="#1d1d1d" stroke-width="1.2">
+    <circle cx="124" cy="66" r="3" fill="#f1c8a5"/><line x1="124" y1="69" x2="124" y2="78"/><line x1="124" y1="78" x2="121" y2="84"/><line x1="124" y1="78" x2="127" y2="84"/>
+    <circle cx="142" cy="66" r="3" fill="#c68a5e"/><line x1="142" y1="69" x2="142" y2="78"/><line x1="142" y1="78" x2="139" y2="84"/><line x1="142" y1="78" x2="145" y2="84"/>
+    <path d="M124 72 L142 72" stroke-width="1.5"/>
+    <path d="M128 72 Q127 60 133 58 Q139 60 138 72Z" fill="#d9b27c"/>
+  </g>
+  <g stroke="#f2c14e" stroke-width="1.5"><line x1="133" y1="56" x2="133" y2="50"/><line x1="128" y1="58" x2="125" y2="53"/><line x1="138" y1="58" x2="141" y2="53"/></g>
+  <!-- water tower -->
+  <g stroke="#1d1d1d" stroke-width="1.2">
+    <line x1="174" y1="72" x2="177" y2="44"/><line x1="186" y1="72" x2="183" y2="44"/>
+    <rect x="171" y="30" width="18" height="15" rx="3" fill="#8ab4f8"/>
+    <path d="M171 31 Q180 24 189 31" fill="#5b6470"/>
+  </g>
+</svg>

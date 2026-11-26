@@ -1,0 +1,111 @@
+"""Exports the card data from build_cards.py to web/data.js for the browser game.
+
+python export_web_data.py
+"""
+import json
+import random
+import re
+import shutil
+from pathlib import Path
+
+import build_cards as B
+import expansion as X
+import i18n_de as T
+
+OUT = Path(__file__).parent / "web" / "data.js"
+ART_SRC = Path(__file__).parent / "art"
+ART_OUT = OUT.parent / "art"
+USED_ART = set()
+
+
+def art(en):
+    """Relative web path of the card illustration (art/<slug of the English name>.svg, same rule as make_pnp.py), or ''."""
+    slug = re.sub(r"[^a-z0-9]+", "-", en.lower()).strip("-")
+    if not (ART_SRC / f"{slug}.svg").exists():
+        return ""
+    USED_ART.add(slug)
+    return f"art/{slug}.svg"
+
+
+def copy_art():
+    """Mirror the used SVGs into web/art/ (plain <img> files, so the game still works from file://)."""
+    if ART_OUT.exists():
+        shutil.rmtree(ART_OUT)
+    ART_OUT.mkdir(parents=True)
+    for slug in sorted(USED_ART):
+        shutil.copy(ART_SRC / f"{slug}.svg", ART_OUT / f"{slug}.svg")
+
+
+def tde(text):
+    """German card text (from i18n_de.py, the same source as the German PnP/rules); fails loudly if missing."""
+    return T.TEXT[text] if text else text
+
+
+def kw_de(kw):
+    """Short German keyword list, e.g. "Committee; National" -> "Gremium; Bundesweit"."""
+    return "; ".join(T.KEYWORD_TEXT[k.strip()].split(":")[0].split(" Nimm")[0].rstrip(".") for k in kw.split(";") if k.strip())
+
+
+def export_expansion():
+    """Expansion 'Change Request' E0.2 (expansion.py): core pack + the two optional modules."""
+    ctype_de = T.CUSTOMER_TYPE | X.EXP_CUSTOMER_TYPES
+    import make_pnp  # English keyword texts of the base game (expansion customers may reuse base keywords)
+    kwt = lambda k: X.EXP_KEYWORDS.get(k) or (make_pnp.KEYWORD_TEXT[k], T.KEYWORD_TEXT[k])
+    kws = lambda kw, i: "; ".join((kwt(k.strip())[i].split(":")[0] if k.strip() in X.EXP_KEYWORDS else (k.strip() if i == 0 else kw_de(k)))
+                                  for k in kw.split(";") if k.strip())
+    kwfull = lambda kw, i: " ".join(kwt(k.strip())[i] for k in kw.split(";") if k.strip())
+    return dict(
+        roles=[dict(art=art(r[0]), name=r[0], nameDe=r[1], key=r[2], keyDe=T.ROLE_LABEL[r[2]], abil=r[3], ability=r[4], abilityDe=r[5],
+                    flavor=r[6], flavorDe=r[7], exp=True) for r in X.EXP_ROLES],
+        customers=[dict(id=f"X{i:02d}", art=art(c[0]), name=c[0], nameDe=c[1], type=c[2], sectors=c[3], tech=c[4], fee=c[5],
+                        payout=c[6], maint=c[7], stars=c[8], kw=c[9], typeDe=ctype_de[c[2]], kwDe=kws(c[9], 1),
+                        kwText=kwfull(c[9], 0), kwTextDe=kwfull(c[9], 1), exp=True) for i, c in enumerate(X.EXP_CUSTOMERS, 1)],
+        events=[dict(art=art(e[0]), name=e[0], nameDe=e[1], effect=e[2], effectDe=e[3], exp=True) for e in X.EXP_EVENTS],
+        awards=[dict(art=art(a[0]), name=a[0], nameDe=a[1], cond=a[2], condDe=a[3], exp=True) for a in X.EXP_AWARDS],
+        objectives=[dict(art=art(o[0]), name=o[0], nameDe=o[1], cond=o[2], condDe=o[3], stars=o[4], key=o[5]) for o in X.OBJECTIVES],
+        objectiveFlavor=X.OBJECTIVE_FLAVOR[0], objectiveFlavorDe=X.OBJECTIVE_FLAVOR[1],
+        mottos=[dict(art=art(m[0]), name=m[0], nameDe=m[1], rule=m[2], ruleDe=m[3], key=m[4]) for m in X.MOTTOS],
+    )
+
+
+def main():
+    tops = [(en, de, role, cost, s, ab) for en, de, role, cost, skills, ab in B.EMPLOYEES for s in skills]
+    bots = B.BOTTOMS[:]
+    random.Random(B.SEED).shuffle(bots)  # same pairing as spreadsheet, PnP and simulator
+    main_cards = []
+    for i, ((en, de, role, cost, skills, ab), b) in enumerate(zip(tops, bots), 1):
+        main_cards.append(dict(id=f"M{i:02d}", art=art(en), name=en, nameDe=de, role=role, cost=cost, skills=skills, ability=ab, abilityDe=tde(ab), roleDe=T.ROLE_LABEL[role],
+                               btype=b[0], bname=b[1], bnameDe=b[2], bicons=b[3], ship=b[4], stars=b[5], dm=b[6],
+                               flavor=b[7], flavorDe=tde(b[7])))
+    customers = [dict(id=f"C{i:02d}", art=art(c[0]), name=c[0], nameDe=c[1], type=c[2], sectors=c[3], tech=c[4], fee=c[5],
+                      payout=c[6], maint=c[7], stars=c[8], kw=c[9],
+                      typeDe=T.CUSTOMER_TYPE[c[2]], kwDe=kw_de(c[9])) for i, c in enumerate(B.CUSTOMERS, 1)]
+    data = dict(
+        version=B.VERSION,
+        main=main_cards,
+        customers=customers,
+        roles=[dict(art=art(r[0]), name=r[0], nameDe=r[1], key=r[2], keyDe=T.ROLE_LABEL[r[2]], ability=r[3], abilityDe=tde(r[3]),
+                    flavor=r[4], flavorDe=tde(r[4])) for r in B.ROLES],
+        events=[dict(art=art(e[0]), name=e[0], nameDe=e[1], effect=e[2], effectDe=tde(e[2])) for e in B.EVENTS],
+        awards=[dict(art=art(a[0]), name=a[0], nameDe=a[1], cond=a[2], condDe=tde(a[2])) for a in B.AWARDS],
+        quarters=[dict(art=art(q[0]), name=q[0], nameDe=q[1], rule=q[2], ruleDe=tde(q[2])) for q in B.QUARTERS],
+        core=dict(art=art(B.CORE[0]), name=B.CORE[0], nameDe=B.CORE[1], icons=B.CORE[2], text=B.CORE[3]),
+        roleLabelDe=T.ROLE_LABEL,
+        exp=export_expansion(),
+    )
+    OUT.parent.mkdir(exist_ok=True)
+    copy_art()
+    OUT.write_text("// Generated by export_web_data.py from build_cards.py — do not edit by hand.\n"
+                   "window.GAME_DATA = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
+    print(f"wrote {OUT} (v{B.VERSION}: {len(main_cards)} main, {len(customers)} customers, {len(USED_ART)} illustrations; expansion: "
+          f"{len(data['exp']['customers'])} customers, {len(data['exp']['objectives'])} objectives, {len(data['exp']['mottos'])} mottos)")
+    allart = {f.stem for f in ART_SRC.glob("*.svg")}
+    missing = [k for k, v in [("main", main_cards), ("customers", customers)] for c in v if not c["art"]]
+    if allart - USED_ART:
+        print("  art files not matching any card:", ", ".join(sorted(allart - USED_ART)))
+    if missing:
+        print("  cards without art:", len(missing))
+
+
+if __name__ == "__main__":
+    main()

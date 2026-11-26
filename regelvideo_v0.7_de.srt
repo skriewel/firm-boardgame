@@ -1,0 +1,199 @@
+1
+00:00:00,500 --> 00:00:08,827
+Willkommen bei Raus damit! Dem Kartenspiel über den ganz normalen Wahnsinn in einer Softwarefirma. In wenigen Minuten erklären wir dir die Regeln.
+
+2
+00:00:10,227 --> 00:00:17,886
+Ihr arbeitet alle bei FIRMA, dem Hersteller von BIS: einem Betriebsinformationssystem mit GIS und vielen Fachmodulen für Versorger und Netzbetreiber.
+
+3
+00:00:18,586 --> 00:00:25,394
+Ein Spiel dauert ein Geschäftsjahr, also vier Quartale. Wer danach die meisten Sterne hat, wird Mitarbeiter des Jahres.
+
+4
+00:00:26,094 --> 00:00:34,941
+Aber Vorsicht: Bei jedem Service Release gehen Customizings kaputt. Wer viele Customizings hat, sammelt Tickets. Und die kosten am Ende Punkte.
+
+5
+00:00:36,341 --> 00:00:42,330
+Das Herzstück ist die Mehrzweckkarte. Oben ist ein Mitarbeiter, unten ein Feature oder ein Fachmodul.
+
+6
+00:00:43,030 --> 00:00:47,980
+Oben siehst du die Einstellungskosten im Kreis, die Rolle und die Fähigkeiten des Mitarbeiters.
+
+7
+00:00:48,680 --> 00:00:53,008
+Unten stehen die Symbole des Features, seine Entwicklungskosten und seine Punkte.
+
+8
+00:00:53,708 --> 00:01:01,187
+Jede Karte nutzt du auf genau eine von drei Arten. Erstens: einstellen. Dann arbeitet sie als Mitarbeiter in deinem Team.
+
+9
+00:01:01,887 --> 00:01:05,944
+Zweitens: entwickeln. Dann kommt sie als Feature in dein Repo.
+
+10
+00:01:06,644 --> 00:01:14,460
+Drittens: bezahlen. Jede Handkarte ist ein Geld wert. Um etwas zu bezahlen, wirfst du entsprechend viele andere Karten ab.
+
+11
+00:01:15,860 --> 00:01:21,160
+Es gibt fünf Sparten: Strom, Gas, Wasser, Fernwärme und Telekommunikation.
+
+12
+00:01:21,860 --> 00:01:26,789
+Dazu vier Technikbereiche: GIS, Fachanwendung, Schnittstellen und Außendienst.
+
+13
+00:01:27,489 --> 00:01:32,458
+Außerdem: Datenmodelländerungen, Customizings, Tickets und natürlich Sterne.
+
+14
+00:01:33,858 --> 00:01:39,874
+Zum Aufbau legt ihr den BIS-Kern in die Mitte. Er liefert schon Strom, Wasser, GIS und Fachanwendung.
+
+15
+00:01:40,574 --> 00:01:51,294
+Jede Person bekommt eine Rollenkarte, also ihre Abteilung. Zu zweit oder zu dritt zieht ihr zwei und behaltet eine. Zu viert gibt es eine Rolle, und zwei liegen zum Tauschen offen aus.
+
+16
+00:01:51,994 --> 00:01:54,224
+Alle bekommen fünf Karten auf die Hand.
+
+17
+00:01:54,925 --> 00:02:10,542
+In die Mitte kommen so viele Kundenverträge, wie Personen mitspielen, plus zwei. Das ist der Markt. Mindestens zwei davon dürfen nur Strom oder Wasser verlangen, damit ihr schon im ersten Quartal verkaufen könnt. Deckt so lange Kunden auf, bis das passt, und mischt den Rest zurück.
+
+18
+00:02:11,242 --> 00:02:16,140
+Und drei Auszeichnungen zeigen, in welchen Kategorien es dieses Jahr Extrapunkte gibt.
+
+19
+00:02:17,540 --> 00:02:21,820
+Vor dir entstehen drei Reihen: dein Team, dein Repo und deine Kunden.
+
+20
+00:02:22,520 --> 00:02:34,350
+Wichtig: BIS gehört allen. Der Kern und alle veröffentlichten Features in allen Repos bilden zusammen das Produkt. Alle dürfen alles verkaufen. Die Sterne eines Features bekommt aber, wer es entwickelt hat.
+
+21
+00:02:35,750 --> 00:02:41,519
+Jedes Quartal hat drei Phasen. Im Standup deckt ihr die Quartalskarte und ein Ereignis auf.
+
+22
+00:02:42,218 --> 00:02:48,226
+Im Sprint macht ihr reihum je eine Aktion, bis alle drei Aktionen hatten. Zu zweit sind es vier.
+
+23
+00:02:48,926 --> 00:02:52,076
+Im Review wird veröffentlicht, migriert und kassiert.
+
+24
+00:02:52,776 --> 00:03:02,195
+Für die meisten Aktionen erschöpfst du einen Mitarbeiter: Du drehst ihn quer. Erst in der Retro wird er wieder bereit. Auch deine Rollenkarte zählt als Mitarbeiter.
+
+25
+00:03:03,596 --> 00:03:11,074
+Die Aktionen. Einstellen: Du legst eine Karte ins Team und zahlst ihre Kosten. Höchstens fünf Mitarbeiter.
+
+26
+00:03:11,774 --> 00:03:20,052
+Entwickeln: Ein Standardentwickler mit passender Fähigkeit baut das Feature. Du zahlst die Kosten, und die Karte liegt quer bis zum nächsten Release.
+
+27
+00:03:20,752 --> 00:03:25,881
+Verkaufen: Du nimmst einen Vertrag aus dem Markt. Dazu gleich ein Beispiel.
+
+28
+00:03:26,581 --> 00:03:35,141
+Stunden buchen: Du ziehst eine Karte. Setzt du dafür einen Projektentwickler oder Berater ein, sind es zwei, denn deren Stunden sind abrechenbar.
+
+29
+00:03:35,841 --> 00:03:39,281
+Tickets schließen: Ein Supportler entfernt deine Tickets.
+
+30
+00:03:39,981 --> 00:03:47,810
+Standardisieren: Ein Standardentwickler entfernt ein Customizing von irgendeinem Vertrag, gegen eine Karte. Das bringt einen Stern.
+
+31
+00:03:48,510 --> 00:03:52,980
+Außerdem kannst du eine Sonderfähigkeit mit dem Wort Aktion nutzen, oder passen.
+
+32
+00:03:54,380 --> 00:03:59,280
+Ein Beispiel: Der regionale Wasserversorger will Wasser, GIS und Außendienst.
+
+33
+00:03:59,980 --> 00:04:06,626
+Jede Sparte muss im Produkt sein. Wasser liefert der BIS-Kern, GIS auch. Aber Außendienst fehlt noch.
+
+34
+00:04:07,326 --> 00:04:14,514
+Fehlende Technik kann ein Berater abdecken. Das ist sauber, ohne Customizing. Nur Schnittstellen kann ein Berater nicht.
+
+35
+00:04:15,214 --> 00:04:23,852
+Oder ein Projektentwickler programmiert es. Dann kommt ein Customizing auf den Vertrag. Das bringt sofort Projekterlös, aber bei jedem Release Ärger.
+
+36
+00:04:24,552 --> 00:04:34,251
+Bezahlt wirst du in Karten: die Lizenzgebühr, plus den Projekterlös für jedes Customizing. Außerdem zahlt der Vertrag jedes Quartal Wartung und bringt am Ende seine Sterne.
+
+37
+00:04:35,650 --> 00:04:42,409
+Im Review passiert zuerst das Service Release. Alle quer liegenden Features werden aufgerichtet und sind ab jetzt Teil von BIS.
+
+38
+00:04:43,109 --> 00:04:48,778
+Dann kommt die Migration. Für jedes deiner Customizings zahlst du eine Karte oder nimmst ein Ticket.
+
+39
+00:04:49,478 --> 00:04:56,926
+War eine Datenmodelländerung im Release, wird es teuer: Jedes Customizing kostet doppelt, und alle, die Verträge haben, nehmen ein Ticket.
+
+40
+00:04:57,626 --> 00:05:05,025
+Danach zahlt jeder Vertrag seine Wartung. Wer vier oder mehr Tickets hat, eskaliert und hat im nächsten Quartal eine Aktion weniger.
+
+41
+00:05:05,725 --> 00:05:14,705
+In der Retro macht ihr alle Mitarbeiter bereit, werft auf sieben Handkarten ab und füllt den Markt auf. Wer die wenigsten Sterne auf dem Tisch hat, beginnt das nächste Quartal.
+
+42
+00:05:16,105 --> 00:05:24,793
+Jedes Quartal hat eine Sonderregel. Im ersten gibt es Budget: Alle ziehen zwei Karten. Im zweiten ist Messezeit: ein Vertrag mehr im Markt.
+
+43
+00:05:25,493 --> 00:05:38,442
+Im dritten Quartal ist Sommerurlaub: Ein Mitarbeiter fällt aus. Das vierte ist die Jahresendrallye: mehr Projekterlös und mehr Verträge. Aber jedes neue Customizing bringt ein Ticket, und migriert wird nur noch mit Tickets.
+
+44
+00:05:39,842 --> 00:05:47,222
+Nach dem vierten Quartal ist Jahresabschluss. Du zählst die Sterne deiner Verträge und deines Repos, dazu deine Sternmarker.
+
+45
+00:05:47,922 --> 00:05:57,290
+Jede gewonnene Auszeichnung bringt drei Sterne. Und für je drei Karten, die dir am Ende auf der Hand bleiben, gibt es einen Stern, als Ausgleich für unbezahlte Überstunden.
+
+46
+00:05:57,990 --> 00:06:05,555
+Jedes Ticket kostet einen Stern. Wer die meisten Sterne hat, ist Mitarbeiter des Jahres. Alle anderen bekommen eine Tasse.
+
+47
+00:06:06,956 --> 00:06:22,595
+Zum Schluss die Rollen. Jede Abteilung hat ihre eigene Stärke. Die Standardentwicklung entwickelt günstiger und sammelt Sterne. Die Projektentwicklung verdient an Customizings. Ihre Projektentwickler dürfen sogar eine fehlende Sparte hinprogrammieren, für zwei Customizings.
+
+48
+00:06:23,295 --> 00:06:29,575
+Der Vertrieb verkauft Fachmodule, die es noch gar nicht gibt. Die Beratung punktet mit sauberen Standardverträgen.
+
+49
+00:06:30,275 --> 00:06:38,284
+Die Projektleitung macht Mitarbeiter wieder bereit und ignoriert Customizings bei der Migration. Und der Support kassiert mehr Wartung und schließt Tickets.
+
+50
+00:06:39,684 --> 00:06:44,394
+Das war's. Mischt die Karten, verteilt die Rollen, und dann: Raus damit!

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 100" preserveAspectRatio="xMidYMid slice">
+  <rect width="260" height="100" fill="#efe7d6"/>
+  <!-- tangled relations -->
+  <g fill="none" stroke-width="1.4">
+    <path d="M44 18 C90 0 150 40 200 20" stroke="#b05050"/>
+    <path d="M30 26 C40 60 120 10 176 70" stroke="#5a7ab0"/>
+    <path d="M75 38 C100 90 200 0 230 54" stroke="#6a8a4a"/>
+    <path d="M33 64 C80 70 60 10 85 14" stroke="#b05050"/>
+    <path d="M215 20 C250 40 160 90 190 72" stroke="#5a7ab0"/>
+    <path d="M48 64 C120 100 140 0 236 62" stroke="#8a6aa0"/>
+    <path d="M90 22 C130 30 120 80 200 76" stroke="#6a8a4a" stroke-dasharray="3 2"/>
+  </g>
+  <!-- tables -->
+  <g font-family="Consolas, monospace" font-size="5" fill="#5a4a2a">
+    <g stroke="#8a7a5a" stroke-width="1.2" fill="#fffdf6">
+      <rect x="12" y="10" width="34" height="18"/><rect x="62" y="30" width="30" height="16"/>
+      <rect x="16" y="56" width="34" height="18"/><rect x="70" y="6" width="34" height="16"/>
+      <rect x="196" y="10" width="36" height="18"/><rect x="222" y="46" width="32" height="18"/>
+      <rect x="172" y="66" width="34" height="16"/>
+    </g>
+    <g stroke="#8a7a5a" stroke-width="1"><line x1="12" y1="16" x2="46" y2="16"/><line x1="62" y1="36" x2="92" y2="36"/>
+      <line x1="16" y1="62" x2="50" y2="62"/><line x1="70" y1="12" x2="104" y2="12"/><line x1="196" y1="16" x2="232" y2="16"/>
+      <line x1="222" y1="52" x2="254" y2="52"/><line x1="172" y1="72" x2="206" y2="72"/></g>
+    <text x="14" y="15">T_KD_ALT</text><text x="64" y="35">X_TMP2</text><text x="18" y="61">OBJ_1987</text>
+    <text x="72" y="11">NETZ_V3</text><text x="198" y="15">LTG_NEU_2</text><text x="224" y="51">DO_NOT</text>
+    <text x="174" y="71">ZZ_HILFE</text>
+  </g>
+  <!-- cobweb -->
+  <g stroke="#9a9a9a" stroke-width="0.8" fill="none">
+    <path d="M260 0 L232 0 M260 0 L238 14 M260 0 L248 24 M260 0 L260 28"/>
+    <path d="M240 0 Q246 8 241 11 Q250 14 251 18 Q257 18 260 20"/>
+    <path d="M250 0 Q252 4 249 6 Q254 8 254 11 Q258 11 260 12"/>
+  </g>
+  <!-- the colleague -->
+  <path d="M100 100 L104 74 Q130 60 156 74 L160 100Z" fill="#8a6a4a" stroke="#1d1d1d" stroke-width="2"/>
+  <path d="M122 68 L130 86 L138 68Z" fill="#f4f4f4" stroke="#1d1d1d" stroke-width="1.2"/>
+  <circle cx="113" cy="82" r="1.6" fill="#5a3b26"/><circle cx="147" cy="82" r="1.6" fill="#5a3b26"/>
+  <circle cx="130" cy="47" r="14" fill="#f0c9a8" stroke="#1d1d1d" stroke-width="2"/>
+  <path d="M117 48 q-3 -9 3 -14 M143 48 q3 -9 -3 -14" stroke="#c8c8c8" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M117 51 Q130 74 143 51 Q137 60 130 60 Q123 60 117 51Z" fill="#d6d6d6" stroke="#1d1d1d" stroke-width="1.5"/>
+  <g stroke="#1d1d1d" stroke-width="1.5" fill="#fff" fill-opacity=".55">
+    <circle cx="124.5" cy="45" r="4.5"/><circle cx="135.5" cy="45" r="4.5"/>
+  </g>
+  <line x1="129" y1="45" x2="131" y2="45" stroke="#1d1d1d" stroke-width="1.5"/>
+  <circle cx="124.5" cy="45.5" r="1.3" fill="#1d1d1d"/><circle cx="135.5" cy="45.5" r="1.3" fill="#1d1d1d"/>
+  <path d="M126 55 Q130 57 134 55" stroke="#1d1d1d" stroke-width="1.3" fill="none"/>
+  <!-- pointer to the diagram -->
+  <path d="M154 80 Q164 70 170 62" stroke="#8a6a4a" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <line x1="170" y1="62" x2="206" y2="26" stroke="#5a3b26" stroke-width="2"/>
+  <!-- floppy disk -->
+  <g transform="translate(86 76) rotate(-12)">
+    <rect width="18" height="18" rx="1.5" fill="#2c3e50" stroke="#1d1d1d" stroke-width="1.2"/>
+    <rect x="4" width="10" height="6" fill="#bfc6cc"/><rect x="3" y="10" width="12" height="8" fill="#f4f4f4"/>
+  </g>
+</svg>

@@ -1,0 +1,1152 @@
+"""Rules-v0.8 simulator for 'Ship It! / Raus damit!' with a simple greedy AI.
+
+python simulate.py --seed 7                 -> writes sim_game_seed7.md (full log)
+python simulate.py --batch 500              -> statistics over many games
+python simulate.py --batch 500 --exp        -> same with expansion E0.2 (roles, customers, events, awards)
+      [--objectives] [--motto random|none|<key>]   optional expansion modules
+"""
+import argparse
+import ast
+import random
+from collections import Counter
+
+import build_cards as B
+import expansion as X
+
+SECT, TECH = "⚡🔥💧♨📡", "🗺📊🔌📱"
+ALL_ICONS = SECT + TECH
+
+
+def icons(s):
+    return [c for c in (s or "").replace("️", "") if c in ALL_ICONS]
+
+
+class Obj:
+    def __init__(self, **kw):
+        self.__dict__.update(kw)
+
+
+# ------------------------------------------------------------------ card setup
+def build_main():
+    tops = [dict(name=en, role=role, cost=cost, skills=set(icons(s)), ability=ab)
+            for en, de, role, cost, skills, ab in B.EMPLOYEES for s in skills]
+    bots = B.BOTTOMS[:]
+    random.Random(B.SEED).shuffle(bots)  # same pairing as the spreadsheet
+    return [Obj(id=f"M{i:02d}", **t, btype=b[0], bname=b[1], bicons=icons(b[3]), ship=b[4], stars=b[5], dm=b[6])
+            for i, (t, b) in enumerate(zip(tops, bots), 1)]
+
+
+def build_customers(exp=False):
+    cs = list(B.CUSTOMERS) + (list(X.EXP_CUSTOMERS) if exp else [])
+    return [Obj(id=f"C{i:02d}", name=c[0], type=c[2], sectors=icons(c[3]), tech=icons(c[4]), fee=c[5],
+                payout=c[6], maint=c[7], stars=c[8], kw=c[9], appeared=None, avail_from=None)
+            for i, c in enumerate(cs, 1)]
+
+
+# Defaults = rules v0.4 (set below). v0.2: presale_limit=0, sales_role_bonus=2, q4_extra_market=0.
+# v0.3: immediate_refill=False, catchup_all=False, projdev_dm_single=False.
+VARIANT = dict(presale_limit=1, presale_fee_to_shipper=False, q4_catchup_start=False, sales_role_bonus=0, seat_cards=0, q4_extra_market=2,
+               start_bonus=None, role_pick_forward=False, immediate_refill=False, q4_reverse_order=False, projdev_ignore=0, projdev_dm_single=False,
+               catchup_all=False, projdev_payout_bonus=1,
+               stddev_ship_star={2: 0, 3: 0, 4: 0}, q4_extra_by_n=None, q4_payout_bonus=1, q4_refill_by_n=None, consult_role_cap={},
+               consult_review_card=0, consult_sale_star=0, consult_sale_card=0, consult_clean_star=0, consult_book_bonus=0)
+VARIANT.update(immediate_refill="q4", catchup_all=True, projdev_dm_single=True)  # v0.4
+VARIANT.update(immediate_refill=False, stddev_ship_star={2: 0.5, 3: 0.5, 4: 0.5, 5: 0.5})  # v0.5
+VARIANT.update(consult_clean_star=0.5)  # v0.6
+# Expansion E0.1 switches
+VARIANT.update(qa_mode="action_both", qa_dm_immune=False, pm_mode="count", pm_star=1)
+# Expansion E0.2 (for v0.8): QA may also test a contract with 🔧; Technical Project Lead's migration cap 4 (was 3)
+VARIANT.update(qa_tools=True, tpl_mig_cap=4)
+# Test switches (proposal after v0.6): Project Devs cover missing sectors for 2 🔧 each; opening market guarantees
+# at least 2 contracts that BIS Core's sectors can serve.
+VARIANT.update(projdev_sector=False, projdev_sector_tools=2, start_market_min=0,
+               sector_role_only=False,      # only the Project Development role may cover sectors
+               sector_no_payout=False,      # the sector 🔧 give no project payout (migration only)
+               sector_once_per_q=False)     # at most one sector-covered sale per player and quarter
+VARIANT.update(projdev_sector=True, sector_role_only=True, start_market_min=2)  # v0.7
+# v0.8: Consultants only cover tech icons BIS already has (extra copies); features score full ★ only if used
+# (per tech icon: as many features as the most demanding active contract needs beyond BIS Core, highest ★ first);
+# Standard Development's features always score full; Consulting: +1★ per 3 clean contracts.
+VARIANT.update(consult_depth=True, usage_scoring=True, std_full=True, consult_clean_star=1 / 3,
+               usage_mode="player",     # each player checks only their own features ("global": all features compete)
+               usage_ties="strict")     # exactly `slots` features per icon count fully ("all": ties at the cut-off count too)
+CORE_SECTORS = {"⚡", "💧"}
+CORE_TECH = Counter(c for c in B.CORE[2] if c in "🗺📊🔌📱")
+
+# role name -> employee type the role card counts as, and the key used for the role ability
+ROLE_TYPE = {r[0]: r[2] for r in B.ROLES} | {r[0]: r[2] for r in X.EXP_ROLES}
+ROLE_KEYS = {r[0]: r[2] for r in B.ROLES} | {r[0]: r[3] for r in X.EXP_ROLES}
+EXP_ROLE_TUPLES = [(r[0], r[1], r[2], r[4], r[6]) for r in X.EXP_ROLES]
+
+
+def emp_from_card(card):
+    return Obj(name=card.name, role=card.role, skills=card.skills, ability=card.ability, card=card,
+               is_role=False, exhausted=False, uses=2 if card.name == "After-Hours Hotfixer" else 1)
+
+
+def emp_from_role(role_name):
+    return Obj(name=f"{role_name} (role card)", role=ROLE_TYPE[role_name], skills=set(TECH), ability="ROLE",
+               card=None, is_role=True, exhausted=False, uses=1)
+
+
+# ------------------------------------------------------------------ game
+class Game:
+    def __init__(self, seed, n_players=2, verbose=True, exp=False, objectives=False, motto=None):
+        self.rng = random.Random(seed)
+        self.exp = exp
+        if motto == "random":
+            motto = self.rng.choice(X.MOTTOS)[4]
+        self.motto = motto
+        self.seed, self.verbose = seed, verbose
+        self.log_lines = []
+        self.n = n_players
+        self.actions_base = 4 if n_players == 2 else 3
+        self.deck = build_main()
+        self.rng.shuffle(self.deck)
+        self.discard = []
+        self.cdeck = build_customers(exp)
+        self.rng.shuffle(self.cdeck)
+        self.events = [Obj(name=e[0], effect=e[2]) for e in B.EVENTS + (X.EXP_EVENTS if exp else [])]
+        self.rng.shuffle(self.events)
+        awards = list(B.AWARDS) + ([a[:3] for a in X.EXP_AWARDS] if exp else [])
+        self.rng.shuffle(awards)
+        self.awards = awards[:4 if motto == "awards4" else 3]
+        self.market = []
+        self.q = 0
+        self.event = None
+        self.release_counter = 0
+        self.first_sale_done = False
+        self.stats = Counter()
+
+        roles = list(B.ROLES) + (EXP_ROLE_TUPLES if exp else [])
+        self.rng.shuffle(roles)
+        self.players = []
+        picks = []
+        if 2 * n_players <= len(roles):
+            for i in range(n_players):
+                offer = roles[2 * i:2 * i + 2]
+                picks.append((offer, self.rng.choice(offer)))
+        else:  # 4 players: deal 1 each, 2 face up; in reverse seat order each may swap with a face-up role
+            dealt, face_up = roles[:n_players], roles[n_players:]
+            for i in (range(n_players) if VARIANT["role_pick_forward"] else reversed(range(n_players))):
+                options = [dealt[i]] + face_up
+                choice = self.rng.choice(options)
+                if choice is not dealt[i]:
+                    face_up[face_up.index(choice)] = dealt[i]
+                picks.append(((dealt[i], choice), choice))
+            if not VARIANT["role_pick_forward"]:
+                picks.reverse()
+        for i, (offer, pick) in enumerate(picks):
+            p = Obj(name=f"P{i + 1}", role=pick[0], role_key=ROLE_KEYS[pick[0]], hand=[], team=[emp_from_role(pick[0])],
+                    repo=[], contracts=[], tickets=0, stars=0, actions=self.actions_base, shipped=False, hack_used=False,
+                    role_once=True, sold_q=Counter(), objective=None)
+            self.players.append(p)
+            self.log(f"- **{p.name}** is offered *{offer[0][0]}* / *{offer[1][0]}* and keeps **{pick[0]}**.")
+        for i, p in enumerate(self.players):
+            p.hand = self.draw((7 if motto == "start7" else 5) + i * VARIANT["seat_cards"]
+                               + (VARIANT["start_bonus"][i] if VARIANT["start_bonus"] else 0))
+        if objectives:
+            objs = list(X.OBJECTIVES)
+            self.rng.shuffle(objs)
+            for i, p in enumerate(self.players):
+                p.objective = self.rng.choice(objs[2 * i:2 * i + 2])
+                for o in objs[2 * i:2 * i + 2]:
+                    self.stats[f"obj_dealt_{o[5]}"] += 1
+                self.log(f"- {p.name} keeps objective *{p.objective[0]}* ({p.objective[2]})")
+        self.start = 0
+
+    # ---------------- utilities
+    def log(self, s=""):
+        if self.verbose:
+            self.log_lines.append(s)
+
+    def draw(self, k):
+        out = []
+        for _ in range(k):
+            if not self.deck:
+                if not self.discard:
+                    break
+                self.deck, self.discard = self.discard, []
+                self.rng.shuffle(self.deck)
+                self.log("  - *(main deck reshuffled)*")
+                self.stats["reshuffles"] += 1
+            out.append(self.deck.pop())
+        return out
+
+    def give(self, p, k, why):
+        if k <= 0:
+            return
+        cards = self.draw(k)
+        p.hand += cards
+        self.log(f"  - {p.name} draws {len(cards)} ({why}).")
+
+    def other(self, p):
+        return [o for o in self.players if o is not p]
+
+    def tools(self, p):
+        return sum(c.tools for c in p.contracts)
+
+    def mig_units(self, p):
+        return sum(c.tools * (2 if "National" in c.c.kw else 1) for c in p.contracts)
+
+    def released(self, name):
+        return any(r.card.bname == name and not r.pending and not r.facedown for p in self.players for r in p.repo)
+
+    def hand_limit(self, p):
+        return (5 if self.motto == "hand5" else 7) + (2 if p.role_key == "Admin" else 0)
+
+    def hire_cost(self, p, c):
+        cost = c.cost - (1 if p.role_key == "Admin" else 0)
+        return max(0, cost) + (1 if self.event and self.event.name == "Skills Shortage" else 0)
+
+    def product(self, with_pending=False):
+        cnt = Counter(icons(B.CORE[2]) + (["🔌"] if self.motto == "cloud" else []))  # BIS Core
+        for p in self.players:
+            for r in p.repo:
+                if r.facedown or (r.pending and not with_pending):
+                    continue
+                cnt.update(r.card.bicons)
+        if self.event and self.event.name == "Dead Zone" and not self.released("Offline Mode"):
+            cnt["📱"] = 0
+        return cnt
+
+    def card_desc(self, c):
+        dm = " 🧬" if c.dm else ""
+        return f"{c.name} [{c.role}, {''.join(sorted(c.skills)) or '–'}, cost {c.cost}] / {c.bname} [{''.join(c.bicons)}{dm}, ship {c.ship}, ★{c.stars}]"
+
+    def ready(self, p, role=None):
+        return [e for e in p.team if not e.exhausted and (role is None or e.role == role)]
+
+    def exhaust(self, p, e):
+        e.uses -= 1
+        if e.uses <= 0:
+            e.exhausted = True
+        if e.name == "Working Student":
+            p.team.remove(e)
+            self.discard.append(e.card)
+            self.log(f"  - Working Student leaves (semester ends).")
+
+    # ---------------- hand valuation & paying
+    def role_need(self, p, role):
+        cnt = Counter(e.role for e in p.team)
+        if role == "Standard Dev":
+            return [1.0, 0.6][cnt[role]] if cnt[role] < 2 else 0.2
+        if role in ("Project Dev", "Consultant"):
+            k = cnt["Project Dev"] + cnt["Consultant"]
+            return [0.9, 0.6, 0.35][k] if k < 3 else 0.1
+        if role == "Sales":
+            return 0.5 if cnt[role] == 0 else 0.15
+        if role == "Support":
+            return 0.6 if p.tickets >= 2 and cnt[role] == 0 else 0.2
+        return 0.3 if len(p.team) >= 3 else 0.1
+
+    def keep_value(self, p, c):
+        return c.stars + 0.3 * len(c.bicons) + (1.0 if self.role_need(p, c.role) >= 0.5 else 0) + self.rng.random() * 0.3
+
+    def pay(self, p, k, exclude=None, why="cost"):
+        if k <= 0:
+            return True
+        pool = [c for c in p.hand if c is not exclude]
+        if len(pool) < k:
+            return False
+        pool.sort(key=lambda c: self.keep_value(p, c))
+        for c in pool[:k]:
+            p.hand.remove(c)
+            self.discard.append(c)
+        self.log(f"  - {p.name} pays {k} card(s) for {why}: {', '.join(c.bname for c in pool[:k])}.")
+        return True
+
+    def take_tickets(self, p, k, why):
+        if k > 0:
+            p.tickets += k
+            self.stats["tickets"] += k
+            self.log(f"  - {p.name} takes {k} 🎫 ({why}) → {p.tickets} 🎫.")
+
+    # ---------------- selling
+    def plan_sale(self, p, con, sector_by_pd=False):
+        if self.q < (con.avail_from or 0):
+            return None
+        presales = [e for e in self.ready(p) if e.name == "Pre-Sales Demo Magician"]
+        prod = self.product(with_pending=bool(presales) or "Pilot customer" in con.kw)
+        req = list(con.tech) + (["📊"] if self.event and self.event.name == "New Regulation" else [])
+        missing = list((Counter(req) - prod).elements())
+        miss_sect = [s for s in set(con.sectors) if prod[s] == 0]
+        avail = self.ready(p)
+        used, tools, tix, presale = [], 0, 0, None
+        cap = {}
+        for e in avail:
+            if e.role == "Consultant":
+                cap[id(e)] = VARIANT["consult_role_cap"].get(self.n, 2) if e.is_role else 1
+            elif e.name == "Interface Specialist":
+                cap[id(e)] = 2
+            elif e.role == "Project Dev":
+                cap[id(e)] = e.uses
+            if p.role_key == "TPL" and e.role == "Project Dev":
+                cap[id(e)] += 1  # TPL: each Project Dev covers 1 extra icon without an extra 🔧
+
+        def mark(e):
+            if e not in used:
+                used.append(e)
+
+        sect_cov = 0
+        if miss_sect and sector_by_pd:  # variant: each missing sector = 1 Project Dev use + 2 🔧
+            if (VARIANT["sector_role_only"] and p.role_key != "Project Dev") or                     (VARIANT["sector_once_per_q"] and getattr(p, "sector_q", None) == self.q):
+                return None
+            for sct in miss_sect:
+                pds = sorted((e for e in avail if e.role == "Project Dev" and e.name != "Interface Specialist"
+                              and cap.get(id(e), 0) > 0), key=lambda e: e.name == "Script Wizard")
+                if not pds:
+                    return None
+                e = pds[0]
+                cap[id(e)] -= 1
+                mark(e)
+                tools += VARIANT["projdev_sector_tools"]
+                tix += e.name == "Script Wizard"
+                sect_cov += 1
+            miss_sect = []
+        elif sector_by_pd:
+            return None  # identical to the normal plan
+        if miss_sect:
+            if len(miss_sect) > 1:
+                return None
+            ie = [e for e in avail if e.name == "Industry Expert"]
+            if ie:
+                mark(ie[0])
+            elif p.role_key == "Sales" and (self.q <= 2 or any(miss_sect[0] in c.bicons for c in p.hand)) and                     (not VARIANT["presale_limit"] or sum(not c.active for c in p.contracts) < VARIANT["presale_limit"]):
+                presale = miss_sect[0]
+            else:
+                return None
+        if presales and any(r.pending for o in self.players for r in o.repo):
+            mark(presales[0])
+
+        def can(e, icon):
+            if cap.get(id(e), 0) <= 0:
+                return False
+            if e.role == "Consultant":  # v0.2: role card no longer covers 🔌; v0.8: only icons BIS already has
+                return icon != "🔌" and (e.is_role or icon in e.skills) and (not VARIANT["consult_depth"] or prod[icon] > 0)
+            if e.name == "Interface Specialist":
+                return icon == "🔌"
+            return e.is_role or icon in e.skills
+
+        missing.sort(key=lambda i: i != "🔌")  # hardest first
+        tpl_free = VARIANT.get("tpl_free_per_sale") or 99  # TPL: free extra icons per sale (99 = one per Project Dev)
+        for icon in missing:
+            cons = [e for e in avail if e.role == "Consultant" and can(e, icon)]
+            devs = sorted((e for e in avail if e.role == "Project Dev" and can(e, icon)),
+                          key=lambda e: e.name == "Script Wizard")
+            if cons:
+                e = cons[0]
+            elif devs:
+                e = devs[0]
+                if p.role_key == "TPL" and e in used and tpl_free > 0:
+                    tpl_free -= 1
+                else:
+                    tools += 1
+                    if e.name == "Script Wizard":
+                        tix += 1
+            else:
+                return None
+            cap[id(e)] -= 1
+            mark(e)
+        if "Like the old system" in con.kw and tools == 0:
+            pd = [e for e in avail if e.role == "Project Dev" and cap.get(id(e), 0) > 0]
+            if not pd:
+                return None
+            mark(pd[0])
+            tools += 1
+        return Obj(used=used, tools=tools, tix=tix, presale=presale, sect_cov=sect_cov)
+
+    def paid_tools(self, plan):
+        """🔧 that earn project payout (variant: sector 🔧 may earn none)."""
+        if VARIANT["sector_no_payout"]:
+            return plan.tools - getattr(plan, "sect_cov", 0) * VARIANT["projdev_sector_tools"]
+        return plan.tools
+
+    def payout_rate(self, con):
+        r = con.payout + (VARIANT["q4_payout_bonus"] if self.q == 4 else 0)
+        if self.event and self.event.name == "Funding Deadline" and "📡" in con.sectors:
+            r += 2
+        if self.event and self.event.name == "Municipal Heat Planning" and "♨" in con.sectors:
+            r += 2
+        return r
+
+    def sale_value(self, p, con, plan):
+        reviews_left = 5 - self.q
+        tender = self.n if "Public tender" in con.kw else 0
+        if len(p.hand) < tender:
+            return None
+        cards = con.fee + self.paid_tools(plan) * self.payout_rate(con) + (con.maint + (p.role_key == "Support")) * reviews_left
+        if p.role_key == "Project Dev":
+            cards += self.paid_tools(plan) * VARIANT["projdev_payout_bonus"]
+        sales_bonus = sum(2 if e.name == "Sales Rep" else VARIANT["sales_role_bonus"] if (e.is_role and e.role == "Sales") else 1 if e.name == "Key Account Manager" else 0
+                          for e in self.ready(p, "Sales"))
+        mig = plan.tools * (2 if "National" in con.kw else 1) * max(0, 4 - self.q) * 0.6
+        q4_tix = plan.tools if self.q == 4 else 0
+        extra_tool = 1 if "Can't you just quickly" in con.kw else 0
+        v = con.stars + 0.45 * (cards + sales_bonus) - 0.6 * mig - 0.35 * len(plan.used) - plan.tix - q4_tix \
+            - 0.45 * tender - 0.6 * extra_tool * max(0, 4 - self.q)
+        if p.role_key == "Consultant" and plan.tools == 0 and not plan.presale:
+            v += VARIANT["consult_clean_star"]
+        if p.role_key == "Consultant" and any(e.role == "Consultant" for e in plan.used):
+            v += VARIANT["consult_sale_star"] + 0.45 * (VARIANT["consult_sale_card"] + VARIANT["consult_review_card"] * reviews_left)
+        if "Partner" in con.kw:
+            v -= 0.8 * (reviews_left - 1)
+        if p.role_key == "TPL":
+            v += 0.6 * mig  # migration cost is capped
+        if plan.presale:
+            v = con.stars * 0.6 - 0.35 * len(plan.used)
+        return v
+
+    def do_sell(self, p, con, plan):
+        self.market.remove(con)
+        refill_mode = VARIANT["q4_refill_by_n"].get(self.n, VARIANT["immediate_refill"]) if VARIANT["q4_refill_by_n"] else VARIANT["immediate_refill"]
+        if refill_mode is True or (refill_mode == "q4" and self.q == 4):
+            self.refill(self.q)
+        active = plan.presale is None
+        consulted = any(e.role == "Consultant" for e in plan.used)
+        pioneer = not any(set(con.sectors) & {s for o in self.players for x in o.contracts for s in x.c.sectors}) and bool(con.sectors)
+        c = Obj(c=con, tools=plan.tools, active=active, missing=plan.presale, consulted=consulted, q_sold=self.q, pioneer=pioneer)
+        if p.role_key == "Consultant" and consulted:
+            if VARIANT["consult_sale_star"]:
+                p.stars += VARIANT["consult_sale_star"]
+                self.log(f"  - Consulting role: +{VARIANT['consult_sale_star']}★ (consulted sale).")
+            if VARIANT["consult_sale_card"]:
+                p.hand += self.draw(VARIANT["consult_sale_card"])
+                self.log(f"  - Consulting role: +{VARIANT['consult_sale_card']} card(s) (consulted sale).")
+        p.contracts.append(c)
+        p.sold_q[self.q] += 1
+        self.stats[f"sales_q{self.q}"] += 1
+        if plan.sect_cov:
+            p.sector_q = self.q
+            self.stats["sector_by_projdev"] += plan.sect_cov
+            self.log(f"  - Project Dev covers {plan.sect_cov} missing sector(s) for {plan.sect_cov * VARIANT['projdev_sector_tools']} 🔧.")
+        names = ", ".join(e.name for e in plan.used) or "product only"
+        kind = "presale (sideways)" if not active else ("custom deal" if plan.tools else "license deal")
+        self.log(f"- **{p.name} sells** {con.name} ({''.join(con.sectors)} + {''.join(con.tech)}, ★{con.stars}) as **{kind}**; uses: {names}.")
+        for e in plan.used:
+            self.exhaust(p, e)
+        if "Public tender" in con.kw:
+            self.pay(p, self.n, why="public tender")
+        if c.tools:
+            self.log(f"  - places {c.tools} 🔧.")
+        if active:
+            self.give(p, con.fee + self.paid_tools(plan) * self.payout_rate(con), "license fee + project payout")
+        if p.role_key == "Project Dev" and self.paid_tools(plan):
+            self.give(p, self.paid_tools(plan) * VARIANT["projdev_payout_bonus"], "Project Development role")
+        if "Can't you just quickly" in con.kw:
+            c.tools += 1
+            self.log("  - 'Can't you just quickly…?': +1 🔧 without payout.")
+        self.take_tickets(p, plan.tix, "Script Wizard")
+        if self.q == 4 and plan.tools:
+            self.take_tickets(p, plan.tools, "Q4 go-live on Dec 23")
+        for e in self.ready(p, "Sales"):
+            if e.name == "Sales Rep" or e.is_role:
+                self.exhaust(p, e); self.give(p, VARIANT["sales_role_bonus"] if e.is_role else 2, f"{e.name}")
+            elif e.name == "Key Account Manager":
+                self.exhaust(p, e); self.give(p, 1, "Key Account Manager")
+                if con.stars >= 4:
+                    p.stars += 1
+                    self.log("  - Key Account Manager: +1★.")
+        if self.event and self.event.name == "Update During the Customer Demo" and not self.first_sale_done:
+            self.take_tickets(p, 1, "update during the customer demo")
+        self.first_sale_done = True
+
+    # ---------------- shipping
+    def unmet_demand(self, bicons):
+        prod = self.product(with_pending=True)
+        v = 0
+        for icon in bicons:
+            need = 0
+            for con in self.market:
+                if icon in SECT and icon in con.sectors and prod[icon] == 0:
+                    need += 1
+                elif icon in TECH and con.tech.count(icon) > prod[icon]:
+                    need += 1
+            v += min(need, 3) * 0.5
+        return v
+
+    def ship_options(self, p):
+        opts = []
+        devs = self.ready(p, "Standard Dev")
+        any_pending = any(r.pending for o in self.players for r in o.repo)
+        dm_pending = any(r.pending and r.card.dm for o in self.players for r in o.repo)
+        for c in p.hand:
+            for e in devs:
+                if c.btype == "Feature" and not (set(c.bicons) & e.skills):
+                    continue
+                cost = c.ship
+                if p.role_key == "Standard Dev":
+                    cost -= 1
+                if e.name == "Data Model Architect" and c.dm:
+                    cost = 0
+                if e.name == "App Developer" and "📱" in c.bicons:
+                    cost -= 1
+                cost = max(0, cost)
+                if self.event and self.event.name == "Hackathon" and not p.hack_used:
+                    cost = 0
+                if len(p.hand) - 1 < cost:
+                    continue
+                opp_mig = sum(self.mig_units(o) for o in self.other(p))
+                my_mig = self.mig_units(p)
+                v = self.expected_stars(p, c) + self.unmet_demand(c.bicons) - 0.3 * cost - 0.4                    + (VARIANT["stddev_ship_star"].get(self.n, 0) if p.role_key == "Standard Dev" else 0)
+                if not any_pending:
+                    v += 0.4 * (opp_mig - my_mig)
+                if c.dm and not dm_pending:
+                    old = any(x.name.startswith("The Colleague Who Understands") for x in p.team)
+                    v += 0.6 * (opp_mig - my_mig) + 0.7 * sum(1 for o in self.other(p) if o.contracts) \
+                        - (0.7 if p.contracts and not old else 0)
+                if p.role_key == "ProdMgmt" and self.roadmap_hit(c):
+                    v += VARIANT["pm_star"] + 0.45 * VARIANT.get("pm_draw", 0)
+                opts.append((v, c, e, cost))
+        return opts
+
+    def expected_stars(self, p, c):
+        """AI estimate of a card's final ★ under v0.8 usage scoring."""
+        if not (VARIANT["usage_scoring"] and c.btype == "Feature" and c.stars > 1) \
+                or (VARIANT["std_full"] and p.role_key == "Standard Dev"):
+            return c.stars
+        if id(c) in self.used_features(extra=(p, c)):
+            return c.stars
+        # a market contract that needs more of the icon may still make it useful later
+        market_need = any(con.tech.count(i) - CORE_TECH[i] > 0 for con in self.market for i in c.bicons)
+        return 1 + (0.5 * (c.stars - 1) if market_need else 0)
+
+    def roadmap_hit(self, c):
+        """Product Management: card brings an icon that a market contract needs and the product lacks."""
+        prod = self.product()
+        if VARIANT["pm_mode"] == "count":  # a market contract needs more of the icon than the product has
+            return any(max([(con.sectors + con.tech).count(i) for con in self.market] or [0]) > prod[i] for i in c.bicons)
+        need = {i for con in self.market for i in con.sectors + con.tech}
+        return any(prod[i] == 0 and i in need for i in c.bicons)
+
+    def do_ship(self, p, c, e, cost):
+        if p.role_key == "ProdMgmt" and self.roadmap_hit(c):
+            p.stars += VARIANT["pm_star"]
+            if VARIANT.get("pm_draw"):
+                self.give(p, VARIANT["pm_draw"], "roadmap bonus")
+            self.stats["roadmap_hits"] += 1
+            self.log("  - Product Management: roadmap delivered, +1★.")
+        if self.event and self.event.name == "Hackathon" and not p.hack_used:
+            p.hack_used = True
+        p.hand.remove(c)
+        self.log(f"- **{p.name} ships** {c.bname} [{''.join(c.bicons)}{' 🧬' if c.dm else ''}, ★{c.stars}] with {e.name} (cost {cost}) → pending.")
+        self.exhaust(p, e)
+        self.pay(p, cost, why="shipping")
+        p.repo.append(Obj(card=c, pending=True, facedown=False, order=None))
+        p.shipped = True
+        self.stats["ships"] += 1
+        k = VARIANT["stddev_ship_star"].get(self.n, 0) if p.role_key == "Standard Dev" else 0
+        if k:
+            p.stars += k
+            self.log(f"  - Standard Development role: +{k}★.")
+
+    # ---------------- AI turn
+    def free_abilities(self, p):
+        tired = [e for e in p.team if e.exhausted and e.role in ("Standard Dev", "Project Dev", "Consultant")]
+        if not tired:
+            return
+        for e in self.ready(p, "Project Manager"):
+            if not tired:
+                break
+            if e.name == "Scrum Master" or e.name == "Project Manager" or e.is_role:
+                t = tired.pop(0)
+                self.exhaust(p, e)
+                t.exhausted, t.uses = False, (2 if t.name == "After-Hours Hotfixer" else 1)
+                self.log(f"- {p.name}: {e.name} readies {t.name} (free).")
+        if p.role_key == "Project Manager" and p.role_once and tired:
+            t = tired.pop(0)
+            p.role_once = False
+            t.exhausted = False
+            self.log(f"- {p.name}: Project Management role readies {t.name} (free, once per quarter).")
+
+    def take_action(self, p):
+        self.free_abilities(p)
+        opts = []
+        noise = lambda: self.rng.random() * 0.3
+        for con in self.market:
+            for plan in (self.plan_sale(p, con), self.plan_sale(p, con, True) if VARIANT["projdev_sector"] else None):
+                if plan:
+                    v = self.sale_value(p, con, plan)
+                    if v is not None:
+                        opts.append((v + noise(), "sell", (con, plan)))
+        for v, c, e, cost in self.ship_options(p):
+            opts.append((v + noise(), "ship", (c, e, cost)))
+        if len(p.team) < 6:
+            for c in p.hand:
+                hc = self.hire_cost(p, c)
+                if hc <= len(p.hand) - 1:
+                    v = self.role_need(p, c.role) * (5 - self.q) / 4 * 3 + 0.3 * len(c.skills) - 0.4 * hc - 0.3
+                    if c.name.startswith("The Colleague"):
+                        v += 0.5
+                    opts.append((v + noise(), "hire", c))
+        billable = [e for e in self.ready(p) if e.role in ("Project Dev", "Consultant")]
+        nb = (2 if billable else 1) + (VARIANT["consult_book_bonus"] if p.role_key == "Consultant" else 0)
+        opts.append(((0.6 if p.role_key == "Admin" else 0.45) * nb + max(0, 4 - len(p.hand)) * 0.25 + noise(), "book", billable[:1]))
+        sup = self.ready(p, "Support")
+        if p.tickets and sup:
+            e = max(sup, key=self.close_amount(p))
+            n = min(p.tickets, self.close_amount(p)(e))
+            opts.append(((1.9 if p.role_key == "Support" else 0.9) * n + noise(), "close", e))
+        devs = self.ready(p, "Standard Dev")
+        if devs and p.hand and self.tools(p):
+            opts.append((1 + max(0, 4 - self.q) * 0.6 - 0.45 + noise(), "standardize", devs[0]))
+        if devs and any(r.facedown for o in self.players for r in o.repo):
+            opts.append((1.5 + noise(), "fix", devs[0]))
+        if p.role_key == "QA" and VARIANT["qa_mode"] == "action_both":
+            rc = [e for e in self.ready(p) if e.is_role]
+            tgt = [o for o in self.other(p) if any(r.pending for r in o.repo)
+                   or (VARIANT.get("qa_tools") and self.tools(o))]  # QA may also test a customized contract
+            if rc and tgt:
+                opts.append((1.6 + noise(), "qa", (rc[0], max(tgt, key=lambda o: len(o.contracts)))))
+        for e in self.ready(p):
+            if e.name == "Trade Fair Booth Hero" and self.cdeck:
+                opts.append((0.6 + noise(), "tradefair", e))
+            if e.name == "The Person Who Still Has the Confluence Password":
+                opts.append((0.9 + noise(), "confluence", e))
+        v, kind, arg = max(opts, key=lambda o: o[0])
+        self.stats[f"act_{kind}"] += 1
+        getattr(self, f"act_{kind}")(p, arg)
+
+    def close_amount(self, p):
+        def f(e):
+            base = 2 if e.name == "2nd-Level Support" else 1
+            return base + (1 if p.role_key == "Support" else 0)
+        return f
+
+    def act_sell(self, p, arg):
+        self.do_sell(p, *arg)
+
+    def act_ship(self, p, arg):
+        self.do_ship(p, *arg)
+
+    def act_hire(self, p, c):
+        p.hand.remove(c)
+        self.log(f"- **{p.name} hires** {c.name} [{c.role}, {''.join(sorted(c.skills)) or '–'}] (cost {c.cost}).")
+        self.pay(p, self.hire_cost(p, c), why="hiring")
+        p.team.append(emp_from_card(c))
+        if len(p.team) > 6:  # role card + 5
+            worst = min((e for e in p.team if not e.is_role), key=lambda e: self.role_need(p, e.role))
+            p.team.remove(worst)
+            self.discard.append(worst.card)
+            self.log(f"  - team full: fires {worst.name}.")
+
+    def act_qa(self, p, arg):
+        e, t = arg
+        self.exhaust(p, e)
+        self.log(f"- **{p.name} tests** a pending card or customized contract of {t.name}: bug found.")
+        self.take_tickets(t, 1, f"bug found by {p.name} (QA)")
+        p.stars += 1
+        if VARIANT.get("qa_draw"):
+            self.give(p, VARIANT["qa_draw"], "QA test report")
+        self.stats["qa_bugs"] += 1
+
+    def act_book(self, p, billable):
+        self.log(f"- **{p.name} books hours**" + (f" (billable: {billable[0].name})." if billable else "."))
+        if billable:
+            self.exhaust(p, billable[0])
+        self.give(p, (2 if billable else 1) + (VARIANT["consult_book_bonus"] if p.role_key == "Consultant" else 0), "booked hours")
+
+    def act_close(self, p, e):
+        n = min(p.tickets, self.close_amount(p)(e))
+        self.exhaust(p, e)
+        p.tickets -= n
+        self.log(f"- **{p.name} closes** {n} 🎫 with {e.name} → {p.tickets} 🎫.")
+        if p.role_key == "Support":
+            p.stars += n
+            self.log(f"  - Support role: +{n}★.")
+
+    def act_standardize(self, p, e):
+        con = max((c for c in p.contracts if c.tools), key=lambda c: "National" in c.c.kw)
+        self.exhaust(p, e)
+        self.pay(p, 1, why="standardizing")
+        con.tools -= 1
+        p.stars += 1
+        self.log(f"- **{p.name} standardizes** 1 🔧 on {con.c.name} with {e.name}: +1★.")
+
+    def act_fix(self, p, e):
+        for o in self.players:
+            for r in o.repo:
+                if r.facedown:
+                    r.facedown = False
+                    self.exhaust(p, e)
+                    p.stars += 1
+                    self.log(f"- **{p.name} fixes the coordinate system** on {r.card.bname}: +1★.")
+                    return
+
+    def act_tradefair(self, p, e):
+        self.exhaust(p, e)
+        top = [self.cdeck.pop() for _ in range(min(3, len(self.cdeck)))]
+        best = max(top, key=lambda c: c.stars)
+        top.remove(best)
+        best.appeared, best.avail_from = self.q, self.q + (1 if "Committee" in best.kw else 0)
+        self.market.append(best)
+        self.cdeck = top + self.cdeck
+        self.log(f"- **{p.name}** uses Trade Fair Booth Hero: adds {best.name} to the market.")
+
+    def act_confluence(self, p, e):
+        self.exhaust(p, e)
+        top = self.draw(3)
+        best = max(top, key=lambda c: self.keep_value(p, c))
+        top.remove(best)
+        p.hand.append(best)
+        self.deck = top + self.deck
+        self.log(f"- **{p.name}** searches the wiki: takes {best.bname}.")
+
+    # ---------------- phases
+    def refill(self, appear_q):
+        while len(self.market) < self.n + 2 and self.cdeck:
+            c = self.cdeck.pop()
+            c.appeared, c.avail_from = appear_q, appear_q + (1 if "Committee" in c.kw else 0)
+            self.market.append(c)
+
+    def market_str(self):
+        return "; ".join(f"{c.name} ({''.join(c.sectors)}+{''.join(c.tech)}, ★{c.stars}"
+                         + (f", from Q{c.avail_from}" if c.avail_from and c.avail_from > self.q else "") + ")"
+                         for c in self.market)
+
+    def exhaust_least(self, p, why):
+        r = self.ready(p)
+        if not r:
+            return
+        order = {"Sales": 0, "Project Manager": 1, "Support": 2, "Consultant": 3, "Project Dev": 4, "Standard Dev": 5}
+        e = min(r, key=lambda e: (order[e.role], not e.is_role))
+        e.exhausted = True
+        self.log(f"  - {p.name} exhausts {e.name} ({why}).")
+
+    def standup(self):
+        qc = B.QUARTERS[self.q - 1]
+        self.log(f"\n## {qc[0]} / {qc[1]}\n")
+        self.log(f"*Quarter rule:* {qc[2]}")
+        self.event = self.events.pop()
+        self.log(f"*Event:* **{self.event.name}** — {self.event.effect}\n")
+        self.first_sale_done = False
+        if self.q == 1:
+            for p in self.players:
+                self.give(p, 2, "budget approval")
+        if self.event.name == "User Conference":
+            for _ in range(2):
+                if self.cdeck:
+                    c = self.cdeck.pop()
+                    c.appeared, c.avail_from = self.q, self.q + (1 if "Committee" in c.kw else 0)
+                    self.market.append(c)
+        if self.q == 2 and self.cdeck:
+            c = self.cdeck.pop()
+            c.appeared, c.avail_from = 2, 2 + (1 if "Committee" in c.kw else 0)
+            self.market.append(c)
+        if self.q == 3:
+            for p in self.players:
+                self.exhaust_least(p, "summer holidays")
+        if self.q == 4:
+            extra = VARIANT["q4_extra_by_n"].get(self.n, VARIANT["q4_extra_market"]) if VARIANT["q4_extra_by_n"] else VARIANT["q4_extra_market"]
+            for _ in range(extra):
+                if self.cdeck:
+                    c = self.cdeck.pop()
+                    c.appeared, c.avail_from = 4, 4 + (1 if "Committee" in c.kw else 0)
+                    self.market.append(c)
+        ev = self.event.name
+        for p in self.players:
+            if ev == "Meeting That Could Have Been an Email":
+                self.exhaust_least(p, "meeting")
+            elif ev == "Excavator Finds the Cable" and any("🗺" in c.c.tech for c in p.contracts):
+                if len(p.hand) >= 3:
+                    self.pay(p, 1, why="excavator")
+                else:
+                    self.take_tickets(p, 1, "excavator")
+            elif ev == "Wiki Reorganization":
+                self.pay(p, 1, why="wiki reorganization")
+            elif ev == "Ticket System Migration" and p.tickets >= 3:
+                p.tickets -= 1
+                self.log(f"  - {p.name}: 1 🎫 lost in migration → {p.tickets}.")
+            elif ev == "Month-End Close":
+                self.give(p, self.tools(p), "month-end close")
+            elif ev == "Penetration Test" and any("🔌" in c.c.tech for c in p.contracts) and not self.released("Single Sign-On"):
+                self.take_tickets(p, 1, "penetration test")
+            elif ev == "Christmas Party" and p.tickets:
+                p.tickets -= 1
+                self.log(f"  - {p.name}: Christmas party, 1 🎫 forgotten → {p.tickets}.")
+            elif ev == "Autumn Storm" and any(set(c.c.sectors) & {"⚡", "📡"} for c in p.contracts):
+                if any("Tree assessment" in c.c.kw for c in p.contracts):
+                    p.stars += 1
+                    self.log(f"  - {p.name}: tree assessment paid off, +1★.")
+                else:
+                    self.take_tickets(p, 1, "autumn storm")
+            elif ev == "New Org Chart":
+                self.pay(p, 1, why="org chart workshop")
+        if ev == "License Audit":
+            m = max(len(p.contracts) for p in self.players)
+            for p in self.players:
+                if m and len(p.contracts) == m:
+                    self.pay(p, min(2, len(p.hand)), why="license audit")
+        if ev == "Intern Deletes the Test Database":
+            rel = [r for o in self.players for r in o.repo if not r.pending and not r.facedown]
+            if rel:
+                r = max(rel, key=lambda r: r.order)
+                r.pending = True
+                self.log(f"  - {r.card.bname} is pending again.")
+        if ev == "Headhunter Calls":
+            m = max(len(p.team) for p in self.players)
+            for p in self.players:
+                if len(p.team) == m and m > 1:
+                    cand = [e for e in p.team if not e.is_role and not e.name.startswith("The Colleague")]
+                    if cand:
+                        e = min(cand, key=lambda e: self.role_need(p, e.role) + e.card.cost * 0.1)
+                        p.team.remove(e)
+                        self.discard.append(e.card)
+                        self.log(f"  - Headhunter: {p.name} loses {e.name}.")
+        if ev == "Wrong Coordinate System":
+            rel = [r for o in self.players for r in o.repo if not r.pending and not r.facedown and "🗺" in r.card.bicons]
+            if rel:
+                r = max(rel, key=lambda r: r.order)
+                r.facedown = True
+                self.log(f"  - {r.card.bname} is turned face down.")
+        self.log(f"\n*Market:* {self.market_str()}\n")
+
+    def sprint(self):
+        for p in self.players:
+            p.left = p.actions + (1 if self.motto == "q1action" and self.q == 1 else 0)
+            p.shipped = False
+            p.hack_used = False
+        order = self.players[self.start:] + self.players[:self.start]
+        if VARIANT["q4_reverse_order"] and self.q == 4:  # Q4 starts with the player who acted last in Q3
+            order = [self.players[(self.start - 2 - i) % self.n] for i in range(self.n)]
+        while any(p.left for p in order):
+            for p in order:
+                if p.left:
+                    self.take_action(p)
+                    p.left -= 1
+
+    def review(self):
+        self.log("\n**Review**")
+        pending = [(p, r) for p in self.players for r in p.repo if r.pending]
+        if pending and self.event.name == "Release Postponed":
+            self.log("- Release postponed: pending cards stay pending.")
+            pending = []
+        if pending:
+            dm = any(r.card.dm for _, r in pending)
+            for _, r in pending:
+                self.release_counter += 1
+                before = self.product()
+                r.dup = r.card.btype == "Module" and before[r.card.bicons[0]] > 0
+                r.pending, r.order = False, self.release_counter
+            self.log(f"- Service Release: {', '.join(r.card.bname for _, r in pending)}" + (" — **data-model upgrade!**" if dm else ""))
+            self.stats["releases"] += 1
+            self.stats["dm_releases"] += dm
+            for p in self.players:
+                units = self.mig_units(p) * (2 if dm and not (VARIANT["projdev_dm_single"] and p.role_key == "Project Dev") else 1)
+                ignore = 0
+                if any(e.name == "Gantt Artist" for e in p.team):
+                    ignore += 2
+                if p.role_key == "Project Manager":
+                    ignore += 2
+                if p.role_key == "Project Dev":
+                    ignore += VARIANT["projdev_ignore"]
+                units = max(0, units - ignore * (2 if dm else 1))
+                if p.role_key == "TPL":
+                    units = min(units, VARIANT.get("tpl_mig_cap", 3))
+                if units:
+                    pay_n = 0 if self.q == 4 else max(0, min(units, len(p.hand) - 3))  # v0.2: Q4 only tickets
+                    pay_n = min(pay_n, len(p.hand))
+                    self.log(f"  - {p.name} migration: {units} unit(s).")
+                    self.pay(p, pay_n, why="migration")
+                    self.take_tickets(p, units - pay_n, "migration")
+                    self.stats["migration_units"] += units
+                if dm and p.contracts and not any(e.name.startswith("The Colleague") for e in p.team) and not (p.role_key == "QA" and VARIANT["qa_dm_immune"]):
+                    self.take_tickets(p, 1, "data-model migration scripts")
+                self.take_tickets(p, sum("Partner" in c.c.kw for c in p.contracts if c.active), "partner's customers call anyway")
+            for qa in (p for p in self.players if p.role_key == "QA" and VARIANT["qa_mode"].startswith("review")):
+                targets = {o.name: o for o, _ in pending if o is not qa}
+                if targets:
+                    score = lambda o: sum(c.c.stars for c in o.contracts if c.active) + sum(r.card.stars for r in o.repo) - o.tickets
+                    t = max(targets.values(), key=score)
+                    if VARIANT["qa_mode"] in ("review_both", "review_ticket"):
+                        self.take_tickets(t, 1, f"bug found by {qa.name} (QA)")
+                    if VARIANT["qa_mode"] in ("review_both", "review_star"):
+                        qa.stars += 1
+                    self.stats["qa_bugs"] += 1
+            if self.event.name == "Merge Conflict":
+                shippers = [p for p in self.players if p.shipped]
+                if len(shippers) >= 2:
+                    for p in shippers:
+                        self.take_tickets(p, 1, "merge conflict")
+        else:
+            self.log("- No release this quarter.")
+        prod = self.product()
+        for p in self.players:
+            for c in p.contracts:
+                if not c.active and prod[c.missing] > 0:
+                    c.active = True
+                    self.log(f"  - {p.name}'s presold {c.c.name} goes live.")
+                    if VARIANT["presale_fee_to_shipper"]:
+                        shipper = next((o for o in self.players for r in o.repo
+                                        if c.missing in r.card.bicons and r.order == max(
+                                            (r2.order for o2 in self.players for r2 in o2.repo if c.missing in r2.card.bicons and r2.order), default=0)), p)
+                        self.give(shipper, c.c.fee, f"license fee for delivering {c.missing} to {p.name}'s presale")
+                        self.give(p, c.tools * c.c.payout, "presale activated (project payout)")
+                    else:
+                        self.give(p, c.c.fee + c.tools * c.c.payout, "presale activated")
+        for p in self.players:
+            inc = sum(c.c.maint + (1 if p.role_key == "Support" else 0)
+                      + (VARIANT["consult_review_card"] if p.role_key == "Consultant" and c.consulted else 0)
+                      for c in p.contracts if c.active)
+            if inc:
+                self.give(p, inc, "maintenance")
+        for p in self.players:
+            p.actions = self.actions_base - (1 if p.tickets >= 4 else 0)
+            if p.tickets >= 4:
+                self.log(f"  - **Escalation:** {p.name} has {p.tickets} 🎫 → only {p.actions} actions next quarter.")
+                self.stats["escalations"] += 1
+            for e in p.team:
+                e.exhausted = False
+                e.uses = 2 if e.name == "After-Hours Hotfixer" else 1
+            p.role_once = True
+            if len(p.hand) > self.hand_limit(p) and not (VARIANT.get("no_final_retro") and self.q == 4):
+                self.pay(p, len(p.hand) - self.hand_limit(p), why="hand limit")
+        for c in list(self.market):
+            if "Funding deadline" in c.kw and c.appeared == self.q:
+                self.market.remove(c)
+                self.log(f"  - {c.name} misses its funding deadline and leaves the market.")
+        self.refill(self.q + 1)
+        self.start = (self.start + 1) % self.n
+        if VARIANT["catchup_all"]:
+            score = lambda p: sum(c.c.stars for c in p.contracts if c.active) + sum(r.card.stars for r in p.repo)
+            self.start = self.players.index(min(reversed(self.players), key=score))
+        if VARIANT["q4_catchup_start"] and self.q == 3:
+            score = lambda p: sum(c.c.stars for c in p.contracts if c.active) + sum(r.card.stars for r in p.repo) - p.tickets
+            self.start = self.players.index(min(reversed(self.players), key=score))
+        self.event = None
+        for p in self.players:
+            self.log(f"- {self.summary(p)}")
+
+    def summary(self, p):
+        team = ", ".join(("*" if e.is_role else "") + e.name + ("*" if e.is_role else "") for e in p.team)
+        cons = ", ".join(f"{c.c.name}{' 🔧' * c.tools}{' (sideways)' if not c.active else ''}" for c in p.contracts) or "–"
+        repo = ", ".join(r.card.bname for r in p.repo) or "–"
+        return f"**{p.name}**: hand {len(p.hand)}, 🎫 {p.tickets}, ★tokens {p.stars} | team: {team} | repo: {repo} | contracts: {cons}"
+
+    # ---------------- scoring
+    def award_metric(self, name, p):
+        cs = p.contracts
+        return {
+            "Feature King": len(p.repo),
+            "Ticket Hero": -p.tickets,
+            "Customer Darling": len(cs),
+            "Municipal Whisperer": sum(c.c.type == "Small municipal utility" for c in cs),
+            "Interface Pope": sum(c.c.tech.count("🔌") for c in cs),
+            "Customizing Artist": self.tools(p),
+            "Pure Standard": sum(c.tools == 0 for c in cs),
+            "Full Coverage": len({s for c in cs for s in c.c.sectors}),
+            "Team Player": len(p.team) - 1,
+            "Release Hero": sum(r.card.ship >= 2 for r in p.repo),
+            "Module Collector": sum(r.card.btype == "Module" for r in p.repo),
+            "Field Service Pro": sum(c.c.tech.count("📱") for c in cs),
+            "Data Modeller": sum(r.card.dm for r in p.repo),
+            "Key Account Hero": sum(c.c.stars >= 6 for c in cs),
+            "License Champion": sum(c.c.fee for c in cs),
+            "Customer Variety": len({c.c.type for c in cs}),
+            "Maintenance Champion": sum(c.c.maint for c in cs if c.active),
+            "Lean Organisation": -(len(p.team) - 1) if cs else -99,
+            "Early Bird": sum(1 for c in cs if c.q_sold <= 2),
+            "Market Pioneer": sum(1 for c in cs if c.pioneer),
+        }[name]
+
+    def objective_met(self, key, p):
+        cs = [c for c in p.contracts if c.active]
+        return {
+            "muni2": sum(c.c.type == "Small municipal utility" for c in cs) >= 2,
+            "repo4": len(p.repo) >= 4,
+            "tix1": p.tickets <= 1,
+            "sect4": len({s for c in cs for s in c.c.sectors}) >= 4,
+            "dm2": sum(r.card.dm for r in p.repo) >= 2,
+            "team3": len(p.team) - 1 >= 3,
+            "big1": any(c.c.stars >= 7 for c in cs),
+            "if4": sum(c.c.tech.count("🔌") for c in cs) >= 4,
+            "mob3": sum(c.c.tech.count("📱") for c in cs) >= 3,
+            "mod2": sum(r.card.btype == "Module" for r in p.repo) >= 2,
+            "types4": len({c.c.type for c in cs}) >= 4,
+            "maint6": sum(c.c.maint for c in cs) >= 6,
+            "tools3": self.tools(p) >= 3,
+        }[key]
+
+    def used_features(self, extra=None):
+        """v0.8 usage scoring: ids of feature cards that score full ★ (extra = hypothetical (owner, card) for the AI)."""
+        demand = Counter()
+        for p in self.players:
+            for c in p.contracts:
+                if c.active:
+                    for i, k in Counter(c.c.tech).items():
+                        demand[i] = max(demand[i], k)
+        feats = [(p, r.card) for p in self.players for r in p.repo if r.card.btype == "Feature"]
+        if extra:
+            feats.append(extra)
+        used = set()
+        groups = [feats] if VARIANT.get("usage_mode", "player") == "global" else \
+            [[(o, c) for o, c in feats if o is p] for p in self.players]
+        for grp in groups:
+            for icon in TECH:
+                slots = demand[icon] - CORE_TECH[icon]
+                if slots <= 0:
+                    continue
+                ranked = sorted((c for _, c in grp if icon in c.bicons), key=lambda c: -c.stars)
+                if not ranked:
+                    continue
+                if VARIANT.get("usage_ties", "strict") == "all":
+                    cut = ranked[min(slots, len(ranked)) - 1].stars  # ties at the cut-off all score fully
+                    used |= {id(c) for c in ranked if c.stars >= cut}
+                else:  # the best `slots` features (owner's choice among equal ★)
+                    used |= {id(c) for c in ranked[:slots]}
+        return used
+
+    def repo_stars(self, p, r, used):
+        if getattr(r, "dup", False):
+            return 1
+        c = r.card
+        if (VARIANT["usage_scoring"] and c.btype == "Feature" and c.stars > 1 and id(c) not in used
+                and not (VARIANT["std_full"] and p.role_key == "Standard Dev")):
+            self.stats["unused_features"] += 1
+            return 1
+        return c.stars
+
+    def score(self):
+        self.log("\n## Year-end close / Jahresabschluss\n")
+        res = {}
+        used = self.used_features()
+        for p in self.players:
+            con = sum(c.c.stars for c in p.contracts if c.active) - 3 * sum(not c.active for c in p.contracts)
+            rep = sum(self.repo_stars(p, r, used) for r in p.repo)
+            if self.motto == "heat":
+                con += sum(1 for c in p.contracts if c.active and "♨" in c.c.sectors)
+            if p.role_key == "Consultant" and VARIANT["consult_clean_star"]:
+                p.stars += int(VARIANT["consult_clean_star"] * sum(1 for c in p.contracts if c.active and c.tools == 0))
+            obj = 0
+            if p.objective:
+                met = self.objective_met(p.objective[5], p)
+                obj = p.objective[4] if met else 0
+                self.stats[f"obj_kept_{p.objective[5]}"] += 1
+                self.stats[f"obj_met_{p.objective[5]}"] += met
+            res[p.name] = dict(contracts=con, repo=rep, tokens=p.stars, awards=0,
+                               tickets=-p.tickets * (2 if self.motto == "tix2" else 1),
+                               hand=len(p.hand) // (2 if p.role_key == "Admin" else 3), objective=obj)
+        for a in self.awards:
+            vals = {p.name: self.award_metric(a[0], p) for p in self.players}
+            best = max(vals.values())
+            ok = best > 0 or a[0] == "Ticket Hero" or (a[0] == "Lean Organisation" and best > -99)
+            win = [k for k, v in vals.items() if v == best] if ok else []
+            for k in win:
+                res[k]["awards"] += 3 if len(win) == 1 else 1
+            self.log(f"- Award **{a[0]}** ({a[2]}): {vals} → {', '.join(win) or 'nobody (value 0)'}")
+        self.log("\n| Player | Role | Contracts | Repo features | ★ tokens | Awards | 🎫 | Hand (1★ per 3 cards) | **Total** |")
+        self.log("|---|---|---|---|---|---|---|---|---|")
+        for p in self.players:
+            r = res[p.name]
+            r["total"] = sum(r.values())
+            self.log(f"| {p.name} | {p.role} | {r['contracts']} | {r['repo']} | {r['tokens']} | {r['awards']} | {r['tickets']} | {r['hand']} | **{r['total']}** |")
+        ranked = sorted(self.players, key=lambda p: (res[p.name]["total"], -p.tickets, len(p.hand)), reverse=True)
+        self.log(f"\n**Employee of the Year: {ranked[0].name} ({ranked[0].role})**")
+        return res, ranked[0]
+
+    def opening_market(self):
+        """Variant: reveal until >= start_market_min contracts need only BIS Core's sectors; extras go back, reshuffle."""
+        need = VARIANT["start_market_min"]
+        drawn = []
+        while self.cdeck and sum(set(c.sectors) <= CORE_SECTORS for c in drawn) < need:
+            drawn.append(self.cdeck.pop())
+        if len(drawn) <= self.n + 2:  # nothing drawn beyond the normal market
+            self.cdeck.extend(drawn[::-1])
+            return
+        ok = [c for c in drawn if set(c.sectors) <= CORE_SECTORS][:need]
+        rest = [c for c in drawn if c not in ok]
+        keep = ok + rest[:self.n + 2 - len(ok)]
+        self.cdeck.extend(c for c in drawn if c not in keep)
+        self.rng.shuffle(self.cdeck)
+        self.stats["opening_redraws"] += len(drawn) - (self.n + 2)
+        for c in keep[::-1]:
+            self.cdeck.append(c)  # refill pops from the end -> these come out first
+
+    def play(self):
+        if VARIANT["start_market_min"]:
+            self.opening_market()
+        self.refill(1)
+        self.log(f"- Awards this year: {', '.join(a[0] for a in self.awards)}")
+        for p in self.players:
+            self.log(f"- {p.name} starting hand: " + "; ".join(self.card_desc(c) for c in p.hand))
+        for q in range(1, 5):
+            self.q = q
+            self.standup()
+            self.sprint()
+            self.review()
+        return self.score()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--seed", type=int, default=7)
+    ap.add_argument("--batch", type=int, default=0)
+    ap.add_argument("--players", type=int, default=2)
+    ap.add_argument("--exp", action="store_true")
+    ap.add_argument("--objectives", action="store_true")
+    ap.add_argument("--motto", default=None)
+    ap.add_argument("--no-final-retro", action="store_true", help="no hand limit after the Q4 review (all hand cards score)")
+    ap.add_argument("--projdev-sector", action="store_true", help="test: Project Devs cover missing sectors for 2 🔧 each")
+    ap.add_argument("--set", nargs="*", default=[], help="override VARIANT keys: key=python_literal")
+    ap.add_argument("--start-market-min", type=int, default=None, help="test: opening market has >= N contracts with core sectors only")
+    args = ap.parse_args()
+    if args.projdev_sector:
+        VARIANT["projdev_sector"] = True
+    if args.start_market_min is not None:
+        VARIANT["start_market_min"] = args.start_market_min
+    for kv in args.set:  # e.g. --set sector_no_payout=True presale_limit=2
+        k, v = kv.split("=", 1)
+        assert k in VARIANT, k
+        VARIANT[k] = ast.literal_eval(v)
+    VARIANT["no_final_retro"] = args.no_final_retro
+    gkw = dict(exp=args.exp, objectives=args.objectives, motto=args.motto)
+    if args.batch:
+        tot, roles_win, roles_play, seat_win = Counter(), Counter(), Counter(), Counter()
+        scores, margins = [], []
+        for s in range(args.batch):
+            g = Game(s, n_players=args.players, verbose=False, **gkw)
+            if g.motto:
+                tot[f"motto_{g.motto}_games"] += 1
+            res, w = g.play()
+            tot.update(g.stats)
+            roles_win[w.role] += 1
+            seat_win[w.name] += 1
+            tot["cdeck_left_end"] += len(g.cdeck)
+            tot["market_left_end"] += len(g.market)
+            tot["cdeck_empty"] += (len(g.cdeck) == 0)
+            for p in g.players:
+                roles_play[p.role] += 1
+                scores.append(res[p.name]["total"])
+                for k, v in res[p.name].items():
+                    tot[f"score_{k}"] += v
+            t = sorted((r["total"] for r in res.values()), reverse=True)
+            margins.append(t[0] - t[1])
+        n = args.batch
+        print(f"{n} games, {args.players} players")
+        print("avg score per player:", round(sum(scores) / len(scores), 1), " min", min(scores), " max", max(scores))
+        print("avg winning margin:", round(sum(margins) / n, 1))
+        for k in ["contracts", "repo", "tokens", "awards", "tickets", "hand", "objective"]:
+            print(f"  avg {k}: {tot['score_' + k] / (args.players * n):.1f}")
+        for k in sorted(k for k in tot if not k.startswith(("score_", "obj_", "motto_"))):
+            print(f"  {k}: {tot[k] / n:.2f} per game")
+        print("win rate by seat (P1 starts Q1):", {k: f"{v / n:.0%}" for k, v in sorted(seat_win.items())})
+        print("win rate by role:")
+        for r in roles_play:
+            print(f"  {r}: {roles_win[r] / roles_play[r]:.0%} ({roles_play[r]} plays)")
+        if args.objectives:
+            print("objectives (kept / met):")
+            for o in X.OBJECTIVES:
+                kept, met = tot[f"obj_kept_{o[5]}"], tot[f"obj_met_{o[5]}"]
+                print(f"  {o[0]}: met {met / max(kept, 1):.0%} of {kept} kept")
+        return
+    g = Game(args.seed, n_players=args.players, **gkw)
+    g.log_lines.insert(0, f"# Simulated {args.players}-player game (seed {args.seed}, rules v{B.VERSION})\n\n## Setup\n")
+    g.play()
+    out = f"sim_game_v{B.VERSION}_{args.players}p_seed{args.seed}.md"
+    with open(out, "w", encoding="utf-8") as f:
+        f.write("\n".join(g.log_lines) + "\n")
+    print("wrote", out)
+
+
+if __name__ == "__main__":
+    main()

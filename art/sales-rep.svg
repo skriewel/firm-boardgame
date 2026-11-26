@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 100" preserveAspectRatio="xMidYMid slice">
+  <rect width="260" height="100" fill="#fbf1dc"/>
+  <!-- roadmap board -->
+  <line x1="160" y1="80" x2="152" y2="100" stroke="#5a3b26" stroke-width="3"/>
+  <line x1="236" y1="80" x2="244" y2="100" stroke="#5a3b26" stroke-width="3"/>
+  <rect x="138" y="8" width="114" height="74" rx="2" fill="#fff" stroke="#1d1d1d" stroke-width="2"/>
+  <line x1="146" y1="68" x2="242" y2="68" stroke="#1d1d1d" stroke-width="2"/>
+  <path d="M242 68 l-6 -4 v8z" fill="#1d1d1d"/>
+  <g font-family="Segoe UI, Arial" font-size="7" font-weight="700" fill="#555" text-anchor="middle">
+    <text x="156" y="78">Q1</text><text x="180" y="78">Q2</text><text x="206" y="78" fill="#c0392b">Q3</text><text x="230" y="78">Q4</text></g>
+  <g fill="#1d1d1d"><circle cx="156" cy="68" r="2"/><circle cx="180" cy="68" r="2"/><circle cx="230" cy="68" r="2"/></g>
+  <!-- everything is promised for Q3 -->
+  <g stroke="#1d1d1d" stroke-width="1">
+    <rect x="196" y="56" width="20" height="9" fill="#8ab4f8"/><rect x="194" y="47" width="22" height="9" fill="#7fc8a9"/>
+    <rect x="198" y="38" width="18" height="9" fill="#f2c14e"/><rect x="195" y="29" width="21" height="9" fill="#e57373"/>
+    <rect x="197" y="20" width="19" height="9" fill="#c9a0e8"/><rect x="199" y="11" width="16" height="9" fill="#8ab4f8"/>
+  </g>
+  <circle cx="206" cy="68" r="4" fill="#c0392b" stroke="#1d1d1d" stroke-width="1.2"/>
+  <rect x="160" y="56" width="10" height="9" fill="none" stroke="#bbb" stroke-dasharray="2 1.5"/>
+  <rect x="222" y="56" width="10" height="9" fill="none" stroke="#bbb" stroke-dasharray="2 1.5"/>
+  <!-- sales rep -->
+  <path d="M40 100 L46 70 Q70 56 94 70 L100 100Z" fill="#26324a" stroke="#1d1d1d" stroke-width="2"/>
+  <path d="M62 64 L70 84 L78 64Z" fill="#fff" stroke="#1d1d1d" stroke-width="1.2"/>
+  <path d="M68 66 L72 66 L74 82 L70 88 L66 82Z" fill="#c0392b" stroke="#1d1d1d" stroke-width="1"/>
+  <circle cx="70" cy="44" r="14" fill="#f1c8a5" stroke="#1d1d1d" stroke-width="2"/>
+  <path d="M56 42 Q58 26 74 28 Q86 30 84 40 Q74 32 56 42Z" fill="#2b2b2b"/>
+  <path d="M63 40 l5 -1 M75 39 l5 1" stroke="#1d1d1d" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="65" cy="43" r="1.5" fill="#1d1d1d"/><circle cx="77" cy="43" r="1.5" fill="#1d1d1d"/>
+  <path d="M61 49 Q70 60 80 49 Z" fill="#fff" stroke="#1d1d1d" stroke-width="1.5"/>
+  <path d="M86 46 l2 -4 2 4 4 2 -4 2 -2 4 -2 -4 -4 -2z" fill="#f2c14e"/>
+  <!-- pointing arm -->
+  <path d="M92 72 Q120 58 150 44" stroke="#26324a" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <circle cx="152" cy="43" r="4" fill="#f1c8a5" stroke="#1d1d1d" stroke-width="1.5"/>
+  <line x1="155" y1="41" x2="186" y2="30" stroke="#f1c8a5" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

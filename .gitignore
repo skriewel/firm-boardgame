@@ -1,0 +1,17 @@
+# Zwischenstände und große Binärdateien (aus den Skripten neu erzeugbar)
+video_build/
+hoerproben/
+*.mp4
+*.wav
+*.mp3
+
+# Archive / Exporte
+*.zip
+*.7z
+
+# Python
+__pycache__/
+*.pyc
+
+# Lokale Tool-Einstellungen
+.claude/settings.local.json

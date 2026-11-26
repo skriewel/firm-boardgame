@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 100" preserveAspectRatio="xMidYMid slice">
+  <rect width="190" height="40" fill="#dbeefa"/>
+  <rect y="40" width="190" height="60" fill="#b98b5a"/>
+  <path d="M0 56 Q60 52 190 58 M0 86 Q90 82 190 90" stroke="#a47848" stroke-width="3" fill="none"/>
+  <g fill="#a47848"><circle cx="20" cy="70" r="2"/><circle cx="160" cy="48" r="1.5"/><circle cx="70" cy="94" r="2"/></g>
+  <!-- trench -->
+  <path d="M104 40 L110 80 L140 80 L146 40Z" fill="#6b4a2a"/>
+  <!-- planned cable (GIS) vs real cable -->
+  <line x1="0" y1="62" x2="190" y2="62" stroke="#2f6fb5" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="4" y="59" font-family="Segoe UI, Arial" font-size="7" font-weight="700" fill="#2f6fb5">GIS</text>
+  <line x1="0" y1="76" x2="190" y2="76" stroke="#1d1d1d" stroke-width="6"/>
+  <line x1="0" y1="76" x2="190" y2="76" stroke="#e07a2b" stroke-width="3.5"/>
+  <g stroke="#1d1d1d" stroke-width="1.2"><line x1="168" y1="63" x2="168" y2="73"/><path d="M168 63 l-2 3 h4z M168 73 l-2 -3 h4z" fill="#1d1d1d"/></g>
+  <text x="171" y="71" font-family="Segoe UI, Arial" font-size="7" font-weight="700" fill="#1d1d1d">2 m</text>
+  <!-- excavator -->
+  <rect x="14" y="30" width="58" height="10" rx="5" fill="#333" stroke="#1d1d1d" stroke-width="1.5"/>
+  <g fill="#666"><circle cx="20" cy="35" r="3"/><circle cx="32" cy="35" r="3"/><circle cx="44" cy="35" r="3"/><circle cx="56" cy="35" r="3"/><circle cx="66" cy="35" r="3"/></g>
+  <rect x="18" y="16" width="48" height="14" rx="2" fill="#f2c14e" stroke="#1d1d1d" stroke-width="1.5"/>
+  <path d="M24 16 L26 2 L46 2 L48 16Z" fill="#f2c14e" stroke="#1d1d1d" stroke-width="1.5"/>
+  <path d="M29 5 L42 5 L44 14 L28 14Z" fill="#cfe6f7" stroke="#1d1d1d" stroke-width="1"/>
+  <!-- arm -->
+  <path d="M60 18 L96 4 L124 46" stroke="#1d1d1d" stroke-width="7" fill="none" stroke-linejoin="round"/>
+  <path d="M60 18 L96 4 L124 46" stroke="#f2c14e" stroke-width="4.5" fill="none" stroke-linejoin="round"/>
+  <path d="M116 46 L132 46 L130 64 Q124 72 116 66Z" fill="#888" stroke="#1d1d1d" stroke-width="1.5"/>
+  <g fill="#1d1d1d"><path d="M118 66 l1 4 2 -4z M123 68 l1 4 2 -4z"/></g>
+  <!-- spark -->
+  <path d="M124 76 l4 -10 2 8 8 -6 -4 9 10 1 -9 4 7 7 -10 -3 -1 10 -4 -9 -6 7 1 -10 -9 -1 9 -4 -6 -7z" fill="#ffe14d" stroke="#e07a2b" stroke-width="1.2"/>
+</svg>

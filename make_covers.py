@@ -1,0 +1,33 @@
+"""Render the cover SVGs in cover/ to 1600x1600 PNGs via headless Edge (fonts and color emoji as on the cards).
+
+python make_covers.py            -> every cover/*.svg -> cover/*.png
+python make_covers.py cover/x.svg -> just that one
+"""
+import subprocess
+import sys
+from pathlib import Path
+
+import make_pnp as P
+
+HERE = Path(__file__).parent
+
+
+def render(svg):
+    svg = Path(svg).resolve()
+    page = svg.with_suffix(".render.html")
+    page.write_text("<!doctype html><html><head><meta charset='utf-8'><style>html,body{margin:0;overflow:hidden}"
+                    "svg{display:block;width:1600px;height:1600px}</style></head><body>"
+                    + svg.read_text(encoding="utf-8") + "</body></html>", encoding="utf-8")
+    png = svg.with_suffix(".png")
+    try:
+        subprocess.run([P.EDGE, "--headless", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
+                        "--window-size=1600,1600", f"--screenshot={png.resolve()}", page.resolve().as_uri()],
+                       check=True, capture_output=True, timeout=120)
+    finally:
+        page.unlink(missing_ok=True)
+    print("wrote", png.relative_to(HERE))
+
+
+if __name__ == "__main__":
+    for f in (sys.argv[1:] or sorted((HERE / "cover").glob("*.svg"))):
+        render(f)
