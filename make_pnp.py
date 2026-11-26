@@ -214,9 +214,9 @@ def tokens_page():
 
 
 def score_page():
-    rows = L(["Player / Role", "Contracts (active ★)", "Presales still sideways (−3 each)", "Repository (★; duplicate modules and unused features 1★)",
+    rows = L(["Player / Role", "Contracts (active ★)", "Presales still sideways (−3 each)", "Repository (★; duplicate modules and features 1★)",
               "★ tokens", "Award 1", "Award 2", "Award 3", "Hand: 1★ per 3 cards", "Role bonus (Consulting)", "🎫 (−1 each)", "TOTAL"],
-             ["Person / Rolle", "Verträge (aktive ★)", "Presales noch quer (je −3)", "Repository (★; doppelte Module und ungenutzte Features 1★)",
+             ["Person / Rolle", "Verträge (aktive ★)", "Presales noch quer (je −3)", "Repository (★; doppelte Module und Features 1★)",
               "★-Marker", "Auszeichnung 1", "Auszeichnung 2", "Auszeichnung 3", "Hand: 1★ je 3 Karten", "Rollenbonus (Beratung)",
               "🎫 (je −1)", "SUMME"])
     title = L("Ship It! / Raus damit! — Year-end close / Jahresabschluss", "Raus damit! — Jahresabschluss")

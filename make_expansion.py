@@ -13,7 +13,7 @@ import i18n_de as D
 import make_pnp as P
 import make_rules_pdf as R
 
-EXP = "0.2"
+EXP = "0.3"
 NAME = "change-request"   # file-name part
 HERE = Path(__file__).parent
 E = html.escape
@@ -86,7 +86,7 @@ def objective_motto_cards():
 
 
 def score_page():
-    rows = ["Person / Rolle", "Verträge (aktive ★)", "Presales noch quer (je −3)", "Repository (★; doppelte Module und ungenutzte Features 1★)",
+    rows = ["Person / Rolle", "Verträge (aktive ★)", "Presales noch quer (je −3)", "Repository (★; doppelte Module und Features 1★)",
             "★-Marker", "Auszeichnung 1", "Auszeichnung 2", "Auszeichnung 3", "Auszeichnung 4 (nur Neue Geschäftsführung)",
             "Hand: 1★ je 3 Karten (Verwaltung: je 2)", "Rollenbonus (Beratung)", "Zielvereinbarung", "🎫 (je −1; Zertifizierungsjahr je −2)",
             "SUMME"]
@@ -117,7 +117,7 @@ def build_pnp():
 </ul>
 <p>Auf A4 in <b>100 % / tatsächlicher Größe</b> drucken. Die Karten sind 63 × 88 mm, wie im Grundspiel. Die Karten-IDs beginnen mit
 <b>X</b>, damit ihr die Erweiterung wieder aussortieren könnt.</p>
-<p>Benötigt das Grundspiel (Regeln v0.8). Regeln der Erweiterung: <code>rules_{NAME}_E{EXP}_de.pdf</code>. Mit Change Request spielen bis zu <b>5 Personen</b>.</p>
+<p>Benötigt das Grundspiel (Regeln v0.9). Regeln der Erweiterung: <code>rules_{NAME}_E{EXP}_de.pdf</code>. Mit Change Request spielen bis zu <b>5 Personen</b>.</p>
 <h3>Zusätzliche Ticket-Marker (für 5 Personen)</h3><div class="tokgrid">{'<div class="tok tk">🎫</div>' * 10}</div></section>"""
     body = [cover] + P.sheets(rc + ea + cc + om) + [score_page()]
     doc = (f"<!doctype html><html lang='de'><head><meta charset='utf-8'><title>Raus damit! Change Request PnP E{EXP}</title>"
@@ -132,7 +132,7 @@ def build_pnp():
 def build_rules():
     md = (HERE / f"expansion_{NAME}_E{EXP}_de.md").read_text(encoding="utf-8")
     md = md.split("\n## 9. Balance")[0].rstrip().rstrip("-").rstrip()          # design notes are not for players
-    md = re.sub(r"\n\*Für das Grundspiel ab Regeln v0\.\d\..*?\*\n", "\n*Für das Grundspiel ab Regeln v0.8. Mit Erweiterung 2–5 Personen.*\n", md)
+    md = re.sub(r"\n\*Für das Grundspiel ab Regeln v0\.\d\..*?\*\n", "\n*Für das Grundspiel ab Regeln v0.9. Mit Erweiterung 2–5 Personen.*\n", md)
     body = R.md_to_html(md)
 
     def after_table(body, heading, html_block):
@@ -157,7 +157,7 @@ def build_rules():
 .row4 .demo-cards { zoom: 0.66; }
 """
     cover = R.cover_page(f"cover/cover_E{EXP}_de.png", f"""<div class="cover"><h1>Raus damit! — Change Request</h1>
-<div class="sub">Die Erweiterung · Neue Kolleg:innen, neue Kunden · Regeln E{EXP} · Testprototyp · für Grundspiel v0.8</div></div>""")
+<div class="sub">Die Erweiterung · Neue Kolleg:innen, neue Kunden · Regeln E{EXP} · Testprototyp · für Grundspiel v0.9</div></div>""")
     doc = (f"<!doctype html><html lang='de'><head><meta charset='utf-8'><title>Raus damit! Change Request Regeln E{EXP}</title>"
            f"<style>{css}</style></head><body>{cover}{body}</body></html>")
     out_html, out_pdf = HERE / f"rules_{NAME}_E{EXP}_de.html", HERE / f"rules_{NAME}_E{EXP}_de.pdf"

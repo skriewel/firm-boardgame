@@ -1,8 +1,8 @@
-"""Rules-v0.8 simulator for 'Ship It! / Raus damit!' with a simple greedy AI.
+"""Rules-v0.9 simulator for 'Ship It! / Raus damit!' with a simple greedy AI.
 
 python simulate.py --seed 7                 -> writes sim_game_seed7.md (full log)
 python simulate.py --batch 500              -> statistics over many games
-python simulate.py --batch 500 --exp        -> same with expansion E0.2 (roles, customers, events, awards)
+python simulate.py --batch 500 --exp        -> same with expansion E0.3 (roles, customers, events, awards)
       [--objectives] [--motto random|none|<key>]   optional expansion modules
 """
 import argparse
@@ -70,6 +70,11 @@ VARIANT.update(projdev_sector=True, sector_role_only=True, start_market_min=2)  
 VARIANT.update(consult_depth=True, usage_scoring=True, std_full=True, consult_clean_star=1 / 3,
                usage_mode="player",     # each player checks only their own features ("global": all features compete)
                usage_ties="strict")     # exactly `slots` features per icon count fully ("all": ties at the cut-off count too)
+# v0.9: usage scoring dropped again (too fiddly at the table). Instead "duplicate features" at release, like
+# duplicate modules: a feature whose tech icons BIS already has at least twice each scores only 1★.
+# Sales: role card gives +1 card when selling. Project Development: no extra card per 🔧 placed.
+VARIANT.update(usage_scoring=False, std_full=False, feat_dup=2, feat_dup_std_exempt=False,
+               sales_role_bonus=1, projdev_payout_bonus=0)
 CORE_SECTORS = {"⚡", "💧"}
 CORE_TECH = Counter(c for c in B.CORE[2] if c in "🗺📊🔌📱")
 
@@ -500,8 +505,18 @@ class Game:
                 opts.append((v, c, e, cost))
         return opts
 
+    def feature_redundant(self, p, c, prod):
+        """Release-time variant: a feature whose tech icons BIS already has >= feat_dup times each scores only 1★."""
+        t = VARIANT.get("feat_dup", 0)
+        if not t or c.btype != "Feature" or c.stars <= 1 or (VARIANT.get("feat_dup_std_exempt") and p.role_key == "Standard Dev"):
+            return False
+        icons = [i for i in c.bicons if i in TECH]
+        return bool(icons) and all(prod[i] >= t for i in icons)
+
     def expected_stars(self, p, c):
         """AI estimate of a card's final ★ under v0.8 usage scoring."""
+        if self.feature_redundant(p, c, self.product(with_pending=True)):
+            return 1
         if not (VARIANT["usage_scoring"] and c.btype == "Feature" and c.stars > 1) \
                 or (VARIANT["std_full"] and p.role_key == "Standard Dev"):
             return c.stars
@@ -823,12 +838,15 @@ class Game:
             pending = []
         if pending:
             dm = any(r.card.dm for _, r in pending)
-            for _, r in pending:
+            for owner, r in pending:
                 self.release_counter += 1
                 before = self.product()
-                r.dup = r.card.btype == "Module" and before[r.card.bicons[0]] > 0
+                feat_dup = self.feature_redundant(owner, r.card, before)
+                r.dup = (r.card.btype == "Module" and before[r.card.bicons[0]] > 0) or feat_dup
                 r.pending, r.order = False, self.release_counter
-            self.log(f"- Service Release: {', '.join(r.card.bname for _, r in pending)}" + (" — **data-model upgrade!**" if dm else ""))
+                self.stats["dup_features"] += feat_dup
+            self.log(f"- Service Release: {', '.join(r.card.bname + (' (duplicate, 1★)' if r.dup else '') for _, r in pending)}"
+                     + (" — **data-model upgrade!**" if dm else ""))
             self.stats["releases"] += 1
             self.stats["dm_releases"] += dm
             for p in self.players:

@@ -47,7 +47,7 @@ def kw_de(kw):
 
 
 def export_expansion():
-    """Expansion 'Change Request' E0.2 (expansion.py): core pack + the two optional modules."""
+    """Expansion 'Change Request' E0.3 (expansion.py): core pack + the two optional modules."""
     ctype_de = T.CUSTOMER_TYPE | X.EXP_CUSTOMER_TYPES
     import make_pnp  # English keyword texts of the base game (expansion customers may reuse base keywords)
     kwt = lambda k: X.EXP_KEYWORDS.get(k) or (make_pnp.KEYWORD_TEXT[k], T.KEYWORD_TEXT[k])

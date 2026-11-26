@@ -132,7 +132,7 @@
     },
     showEnd({ res, ranked, awardRows }) {
       const g = UI.game;
-      const rows = [[T("Contracts (active ★)", "Verträge (aktive ★)"), "contracts"], [T("Presales still sideways", "Presales noch quer"), "presale"], [T("Repository (unused features 1★)", "Repository (ungenutzte Features 1★)"), "repo"], [T("★ tokens", "★-Marker"), "tokens"],
+      const rows = [[T("Contracts (active ★)", "Verträge (aktive ★)"), "contracts"], [T("Presales still sideways", "Presales noch quer"), "presale"], [T("Repository (duplicates 1★)", "Repository (doppelte 1★)"), "repo"], [T("★ tokens", "★-Marker"), "tokens"],
         [T("Awards", "Auszeichnungen"), "awards"], [g.opt.exp ? T("Hand (1★ per 3 cards; Administration: per 2)", "Hand (1★ je 3 Karten; Verwaltung: je 2)") : T("Hand (1★ per 3 cards)", "Hand (1★ je 3 Karten)"), "hand"], [T("Role bonus", "Rollenbonus"), "role"]]
         .concat(g.opt.objectives ? [[T("Target agreement", "Zielvereinbarung"), "objective"]] : [])
         .concat([[g.mk === "tix2" ? T("🎫 (2★ each)", "🎫 (je 2★)") : "🎫", "tickets"]]);

@@ -1,4 +1,4 @@
-// Ship It! / Raus damit! — game engine (rules v0.8 + optional expansion 'Change Request' E0.2) with AI players.
+// Ship It! / Raus damit! — game engine (rules v0.9 + optional expansion 'Change Request' E0.3) with AI players.
 // The engine is UI-agnostic: every human decision goes through `this.ui` (see ui.js).
 "use strict";
 
@@ -649,7 +649,6 @@ class Game {
     if (plan.sectCov) this.log(T(`Project Development role: Project Devs cover ${plan.sectCov} missing ${plan.sectCov === 1 ? "sector" : "sectors"} (${2 * plan.sectCov} 🔧).`, `Rolle Projektentwicklung: Projektentwickler decken ${plan.sectCov} fehlende ${plan.sectCov === 1 ? "Sparte" : "Sparten"} ab (${2 * plan.sectCov} 🔧).`));
     if (c.tools) this.log(T(`Places ${c.tools} 🔧 on ${con.name}.`, `Legt ${c.tools} 🔧 auf ${con.nameDe}.`), "dim");
     if (active) this.give(p, con.fee + c.tools * this.payoutRate(con), T("license fee + project payout", "Lizenzgebühr + Projekterlös"));
-    if (p.roleKey === "Project Dev" && c.tools) this.give(p, c.tools, T("Project Development role", "Rolle Projektentwicklung"));
     if (plan.fieldBonus) this.give(p, plan.fieldBonus, NM("Field Service Consultant"));
     if (con.kw.includes("Can't you just quickly")) {
       c.tools += 1;
@@ -658,8 +657,8 @@ class Game {
     this.takeTickets(p, plan.tix, NM("Script Wizard"));
     if (this.q === 4 && plan.tools) this.takeTickets(p, plan.tools, T("Q4 go-live on Dec 23", "Q4-Go-live am 23.12."));
     for (const e of this.ready(p, "Sales")) {
-      if (e.isRole) continue;
-      if (e.name === "Sales Rep") { this.exhaust(p, e); this.give(p, 2, e.label); }
+      if (e.isRole) { this.exhaust(p, e); this.give(p, 1, T("Sales role card", "Rollenkarte Vertrieb")); } // v0.9
+      else if (e.name === "Sales Rep") { this.exhaust(p, e); this.give(p, 2, e.label); }
       else if (e.name === "Key Account Manager") {
         this.exhaust(p, e); this.give(p, 1, e.label);
         if (con.stars >= 4) { p.stars += 1; this.log(`${e.label}: +1★.`, "good"); }
@@ -782,11 +781,11 @@ class Game {
       const dm = pending.some(([, r]) => r.card.dm);
       for (const [, r] of pending) {
         const before = this.product();
-        r.dup = r.card.btype === "Module" && (before[r.card.biconsArr[0]] || 0) > 0;
+        r.dup = (r.card.btype === "Module" && (before[r.card.biconsArr[0]] || 0) > 0) || this.featureRedundant(r.card, before);
         r.pending = false;
         r.order = ++this.releaseCounter;
       }
-      this.log(`Service Release: ${pending.map(([, r]) => N(r.card, "bname")).join(", ")}${dm ? T(" — <b>data-model upgrade!</b>", " — <b>Datenmodell-Upgrade!</b>") : ""}`, "event");
+      this.log(`Service Release: ${pending.map(([, r]) => N(r.card, "bname") + (r.dup ? T(" (duplicate, 1★)", " (doppelt, 1★)") : "")).join(", ")}${dm ? T(" — <b>data-model upgrade!</b>", " — <b>Datenmodell-Upgrade!</b>") : ""}`, "event");
       for (const p of this.players) {
         const dmMult = dm && p.roleKey !== "Project Dev" ? 2 : 1;
         let units = this.migUnits(p) * dmMult;
@@ -886,50 +885,25 @@ class Game {
       default: return 0;
     }
   }
-  // v0.8 "used features": per tech icon, each player's features with that icon fill as many slots as the most
-  // demanding active contract on the table needs beyond BIS Core (highest ★ first). Returns the set of used cards.
-  usedFeatures(extra = null) {
-    const demand = {};
-    for (const o of this.players) for (const c of o.contracts) if (c.active) {
-      const k = countOf(c.c.techArr);
-      for (const i of Object.keys(k)) demand[i] = Math.max(demand[i] || 0, k[i]);
-    }
-    const core = countOf(icons(D.core.icons));
-    const used = new Set();
-    for (const o of this.players) {
-      const feats = o.repo.map((r) => r.card).filter((c) => c.btype === "Feature");
-      if (extra && extra.p === o) feats.push(extra.card);
-      for (const icon of TECH) {
-        const slots = (demand[icon] || 0) - (core[icon] || 0);
-        if (slots <= 0) continue;
-        feats.filter((c) => c.biconsArr.includes(icon)).sort((a, b) => b.stars - a.stars).slice(0, slots).forEach((c) => used.add(c));
-      }
-    }
-    return used;
+  // v0.9 "duplicate features": at release, a feature whose tech icons BIS already has at least twice each scores 1★
+  // (like duplicate modules). Features with 0–1★ are not affected.
+  featureRedundant(c, prod) {
+    if (c.btype !== "Feature" || c.stars <= 1) return false;
+    const tech = c.biconsArr.filter((i) => TECH.includes(i));
+    return tech.length > 0 && tech.every((i) => (prod[i] || 0) >= 2);
   }
-  repoStars(p, r, used) {
-    if (r.dup) return 1;
-    const c = r.card;
-    if (c.btype === "Feature" && c.stars > 1 && !used.has(c) && p.roleKey !== "Standard Dev") return 1;
-    return c.stars;
+  repoStars(p, r) {
+    return r.dup ? 1 : r.card.stars;
   }
   expectedStars(p, c) {
-    if (c.btype !== "Feature" || c.stars <= 1 || p.roleKey === "Standard Dev") return c.stars;
-    if (this.usedFeatures({ p, card: c }).has(c)) return c.stars;
-    const core = countOf(icons(D.core.icons));
-    const marketNeed = this.market.some((con) => c.biconsArr.some((i) => con.techArr.filter((x) => x === i).length > (core[i] || 0)));
-    return 1 + (marketNeed ? 0.5 * (c.stars - 1) : 0);
+    return this.featureRedundant(c, this.product(true)) ? 1 : c.stars;
   }
   score() {
-    const used = this.usedFeatures();
     const res = this.players.map((p) => {
       const active = p.contracts.filter((c) => c.active);
-      const unused = p.repo.filter((r) => !r.dup && this.repoStars(p, r, used) < r.card.stars);
-      if (unused.length) this.log(T(`${this.pname(p)}: nobody uses ${unused.map((r) => `<b>${r.card.bname}</b>`).join(", ")} (1★ each).`,
-        `${this.pname(p)}: Keiner nutzt ${unused.map((r) => `<b>${r.card.bnameDe || r.card.bname}</b>`).join(", ")} (je 1★).`), "dim");
       return {
         p, contracts: sum(active, (c) => c.c.stars + (this.mk === "heat" && c.c.sectorsArr.includes("♨") ? 1 : 0)), presale: -3 * p.contracts.filter((c) => !c.active).length,
-        repo: sum(p.repo, (r) => this.repoStars(p, r, used)), tokens: p.stars, awards: 0,
+        repo: sum(p.repo, (r) => this.repoStars(p, r)), tokens: p.stars, awards: 0,
         hand: Math.floor(p.hand.length / (p.roleKey === "Admin" ? 2 : 3)),
         role: p.roleKey === "Consultant" ? Math.floor(active.filter((c) => c.tools === 0).length / 3) : 0,
         objective: p.objective && this.objectiveMet(p, p.objective.key) ? p.objective.stars : 0,
@@ -974,8 +948,7 @@ class Game {
     const reviewsLeft = 5 - this.q;
     const tender = con.kw.includes("Public tender") ? this.n : 0;
     let cards = con.fee + plan.tools * this.payoutRate(con) + (con.maint + (p.roleKey === "Support" ? 1 : 0)) * reviewsLeft;
-    if (p.roleKey === "Project Dev") cards += plan.tools;
-    const salesBonus = sum(this.ready(p, "Sales"), (e) => (e.isRole ? 0 : e.name === "Sales Rep" ? 2 : e.name === "Key Account Manager" ? 1 : 0));
+    const salesBonus = sum(this.ready(p, "Sales"), (e) => (e.isRole ? 1 : e.name === "Sales Rep" ? 2 : e.name === "Key Account Manager" ? 1 : 0));
     const mig = plan.tools * (con.kw.includes("National") ? 2 : 1) * Math.max(0, 4 - this.q) * 0.6;
     const q4tix = this.q === 4 ? plan.tools : 0;
     const extra = con.kw.includes("Can't you just quickly") ? 1 : 0;

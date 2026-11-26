@@ -1,4 +1,4 @@
-"""Expansion 'Raus damit! — Change Request' (Neue Kolleg:innen, neue Kunden; draft E0.2, for base rules v0.8): card data (balance-tested with simulate.py --exp).
+"""Expansion 'Raus damit! — Change Request' (Neue Kolleg:innen, neue Kunden; draft E0.3, for base rules v0.9): card data (balance-tested with simulate.py --exp).
 
 Design rule: no new rules, only more variety. New roles count as an existing employee type,
 so the main deck (and its role ratio) stays untouched. Everything a card does is printed on it.

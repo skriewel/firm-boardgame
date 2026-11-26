@@ -7,7 +7,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
-VERSION = "0.8"
+VERSION = "0.9"
 OUT = f"cards_v{VERSION}.xlsx"
 SEED = 42  # pairing of employee tops and feature bottoms; change to reshuffle
 
@@ -187,12 +187,12 @@ CUSTOMERS = [
 
 # ---------------------------------------------------------------- roles
 ROLES = [
-    ("Standard Development", "Standardentwicklung", "Standard Dev", "Shipping costs you 1 less (min. 0). +1★ for every 2nd card you ship. Your features always score full ★.",
+    ("Standard Development", "Standardentwicklung", "Standard Dev", "Shipping costs you 1 less (min. 0). +1★ for every 2nd card you ship.",
      "Not in the standard. Never will be."),
-    ("Project Development", "Projektentwicklung", "Project Dev", "Your Project Devs may also cover a missing sector: 2 🔧 per sector. +1 card for each 🔧 you place. In data-model upgrades, your 🔧 count only once.",
+    ("Project Development", "Projektentwicklung", "Project Dev", "Your Project Devs may also cover a missing sector: 2 🔧 per sector. In data-model upgrades, your 🔧 count only once.",
      "Just a small script…"),
     ("Sales", "Vertrieb", "Sales",
-     "May take contracts missing 1 sector (max. 1 at a time): put them sideways; they pay and score only once the module is released. Still missing at game end: −3★. Your role card gives no card bonus when selling.",
+     "May take contracts missing 1 sector (max. 1 at a time): put them sideways; they pay and score only once the module is released. Still missing at game end: −3★. Your role card gives +1 card when selling.",
      "The roadmap says Q3."),
     ("Consulting", "Beratung", "Consultant", "Your role card covers up to 2 tech icons without 🔧 (not 🔌; only icons BIS already has). Game end: +1★ for every 3 of your contracts without 🔧.",
      "It's all configurable!"),
