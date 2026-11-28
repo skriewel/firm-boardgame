@@ -219,3 +219,9 @@ html[lang="de"] .l-en, html:not([lang="de"]) .l-de { display: none !important; }
 .main .top { flex-wrap: wrap; row-gap: 0; }
 .main .role { flex: 1 0 auto; max-width: calc(100% - 27px); line-height: 1.05; }
 .main .skills { flex: none; white-space: nowrap; margin-left: auto; line-height: 1.1; }
+
+/* v0.10 playtest feedback: sector icons on orange square plates, tech icons on blue round plates */
+.ico.sec, .ico.tec { display: inline-flex; align-items: center; justify-content: center; width: 1.3em; height: 1.3em;
+  margin: 0 .06em; line-height: 1; vertical-align: middle; }
+.ico.sec { background: #fde3bf; border: 1px solid #c47a1c; border-radius: .22em; }
+.ico.tec { background: #e2edfb; border: 1px solid #4f7fbf; border-radius: 50%; }

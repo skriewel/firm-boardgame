@@ -13,7 +13,7 @@ import i18n_de as D
 import make_pnp as P
 import make_rules_pdf as R
 
-EXP = "0.3"
+EXP = "0.4"
 NAME = "change-request"   # file-name part
 HERE = Path(__file__).parent
 E = html.escape
@@ -44,13 +44,13 @@ def customer_cards():
     for i, (en, de, typ, sect, tech, fee, payout, maint, stars, kw) in enumerate(X.EXP_CUSTOMERS, 1):
         kws = [k.strip() for k in kw.split(";") if k.strip()]
         kw_html = "".join(f"<div>{E(X.EXP_KEYWORDS[k][1] if k in X.EXP_KEYWORDS else D.KEYWORD_TEXT[k])}</div>" for k in kws)
-        sect_html = sect or '<span class="nosect">keine Sparte nötig</span>'
+        sect_html = P.chips(sect) or '<span class="nosect">keine Sparte nötig</span>'
         out.append(f"""
 <div class="card cust" style="--c:{TYPE_COLOR[typ]}">
   <div class="chead">KUNDE · {E(TYPE_DE[typ].upper())}</div>
   {P.names(en, de, 10.5)}
   {f'<div class="pic cpic">{P.art(en)}</div>' if P.art(en) else ''}
-  <div class="req"><div class="sect">{sect_html}</div><div class="tech">{tech}</div></div>
+  <div class="req"><div class="sect">{sect_html}</div><div class="tech">{P.chips(tech)}</div></div>
   <div class="cfoot">
     <table class="stats">
       <tr><td>Lizenzgebühr</td><td>{fee} {'Karte' if fee == 1 else 'Karten'}</td></tr>
@@ -117,7 +117,7 @@ def build_pnp():
 </ul>
 <p>Auf A4 in <b>100 % / tatsächlicher Größe</b> drucken. Die Karten sind 63 × 88 mm, wie im Grundspiel. Die Karten-IDs beginnen mit
 <b>X</b>, damit ihr die Erweiterung wieder aussortieren könnt.</p>
-<p>Benötigt das Grundspiel (Regeln v0.9). Regeln der Erweiterung: <code>rules_{NAME}_E{EXP}_de.pdf</code>. Mit Change Request spielen bis zu <b>5 Personen</b>.</p>
+<p>Benötigt das Grundspiel (Regeln v0.10). Regeln der Erweiterung: <code>rules_{NAME}_E{EXP}_de.pdf</code>. Mit Change Request spielen bis zu <b>5 Personen</b>.</p>
 <h3>Zusätzliche Ticket-Marker (für 5 Personen)</h3><div class="tokgrid">{'<div class="tok tk">🎫</div>' * 10}</div></section>"""
     body = [cover] + P.sheets(rc + ea + cc + om) + [score_page()]
     doc = (f"<!doctype html><html lang='de'><head><meta charset='utf-8'><title>Raus damit! Change Request PnP E{EXP}</title>"
@@ -132,7 +132,7 @@ def build_pnp():
 def build_rules():
     md = (HERE / f"expansion_{NAME}_E{EXP}_de.md").read_text(encoding="utf-8")
     md = md.split("\n## 9. Balance")[0].rstrip().rstrip("-").rstrip()          # design notes are not for players
-    md = re.sub(r"\n\*Für das Grundspiel ab Regeln v0\.\d\..*?\*\n", "\n*Für das Grundspiel ab Regeln v0.9. Mit Erweiterung 2–5 Personen.*\n", md)
+    md = re.sub(r"\n\*Für das Grundspiel ab Regeln v0\.\d\..*?\*\n", "\n*Für das Grundspiel ab Regeln v0.10. Mit Erweiterung 2–5 Personen.*\n", md)
     body = R.md_to_html(md)
 
     def after_table(body, heading, html_block):
@@ -157,7 +157,7 @@ def build_rules():
 .row4 .demo-cards { zoom: 0.66; }
 """
     cover = R.cover_page(f"cover/cover_E{EXP}_de.png", f"""<div class="cover"><h1>Raus damit! — Change Request</h1>
-<div class="sub">Die Erweiterung · Neue Kolleg:innen, neue Kunden · Regeln E{EXP} · Testprototyp · für Grundspiel v0.9</div></div>""")
+<div class="sub">Die Erweiterung · Neue Kolleg:innen, neue Kunden · Regeln E{EXP} · Testprototyp · für Grundspiel v0.10</div></div>""")
     doc = (f"<!doctype html><html lang='de'><head><meta charset='utf-8'><title>Raus damit! Change Request Regeln E{EXP}</title>"
            f"<style>{css}</style></head><body>{cover}{body}</body></html>")
     out_html, out_pdf = HERE / f"rules_{NAME}_E{EXP}_de.html", HERE / f"rules_{NAME}_E{EXP}_de.pdf"

@@ -7,7 +7,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
-VERSION = "0.9"
+VERSION = "0.10"
 OUT = f"cards_v{VERSION}.xlsx"
 SEED = 42  # pairing of employee tops and feature bottoms; change to reshuffle
 

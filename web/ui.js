@@ -45,7 +45,8 @@
     }
   };
   // wrap every sector/tech icon in a string (already escaped / plain icon text)
-  const ic = (str, ctx = "") => String(str || "").replace(ICON_RE, (i) => `<span class="ico" data-tip="${esc(iconTip(i, ctx))}">${i}</span>`);
+  const ic = (str, ctx = "") => String(str || "").replace(ICON_RE, (i) =>
+    `<span class="ico ${SECT_SET.has(i.replace(/️/g, "")) ? "sec" : "tec"}" data-tip="${esc(iconTip(i, ctx))}">${i}</span>`);
   const TIPS = {
     star: ["Victory points (★)", "Siegpunkte (★)"],
     dm: ["🧬 Data-model change: the release doubles everyone's migration, and everyone with contracts takes 1 🎫.", "🧬 Datenmodelländerung: Das Release verdoppelt die Migration aller, und alle mit Verträgen nehmen 1 🎫."],
@@ -276,6 +277,7 @@
         const nm = esc(N(c)), bn = esc(N(c, "bname"));
         html += `<div class="selbox"><div class="sbt">${T("Selected", "Ausgewählt")}: <b>${nm}</b> / <b>${bn}</b></div>
           <button class="act" data-a="hire" ${canHire ? "" : "disabled"}>${T(`Hire ${nm} (pay ${hc})`, `${nm} einstellen (zahle ${hc})`)}</button>
+          ${g.upgradeOptions(me, c).map((u, i) => `<button class="act" data-a="upgrade" data-k="${i}">${T(`Upgrade ${esc(u.old.label)} → ${nm} (pay ${u.cost})`, `${esc(u.old.label)} → ${nm} befördern (zahle ${u.cost})`)}</button>`).join("")}
           ${ships.map((s, i) => `<button class="act" data-a="ship" data-k="${i}">${T(`Ship ${bn} with ${esc(s.emp.label)} (pay ${s.cost})`, `${bn} mit ${esc(s.emp.label)} entwickeln (zahle ${s.cost})`)}</button>`).join("")
             || `<div class="hint">${T(`To ship this, you need a ready Standard Dev with ${c.btype === "Module" ? "any skill" : c.bicons}.`, `Zum Entwickeln brauchst du einen bereiten Standardentwickler mit ${c.btype === "Module" ? "beliebiger Fähigkeit" : c.bicons}.`)}</div>`}
           <button class="ghost" data-a="unselect">${T("Cancel", "Abbrechen")}</button></div>`;
@@ -330,6 +332,7 @@
       const emp = (id) => me.team.find((e) => e.uid === +id);
       if (a === "unselect") { UI.selected = null; return UI.render(); }
       if (a === "hire") return UI.finish({ type: "hire", card: UI.selected });
+      if (a === "upgrade") return UI.finish(g.upgradeOptions(me, UI.selected)[+b.dataset.k]);
       if (a === "ship") return UI.finish(g.shipOptions(me, UI.selected)[+b.dataset.k]);
       if (a === "book") return UI.finish({ type: "book", emp: null });
       if (a === "bookb") return UI.finish({ type: "book", emp: g.ready(me).find((e) => e.role === "Project Dev" || e.role === "Consultant") });

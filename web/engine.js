@@ -1,4 +1,4 @@
-// Ship It! / Raus damit! — game engine (rules v0.9 + optional expansion 'Change Request' E0.3) with AI players.
+// Ship It! / Raus damit! — game engine (rules v0.10 + optional expansion 'Change Request' E0.4) with AI players.
 // The engine is UI-agnostic: every human decision goes through `this.ui` (see ui.js).
 "use strict";
 
@@ -140,6 +140,16 @@ class Game {
   handLimit(p) { return (this.mk === "hand5" ? 5 : 7) + (p.roleKey === "Admin" ? 2 : 0); }
   hireCost(p, c) {
     return Math.max(0, c.cost - (p.roleKey === "Admin" ? 1 : 0)) + (this.event && this.event.name === "Skills Shortage" ? 1 : 0);
+  }
+  // v0.10: upgrade an employee to a hand card of the same role with equal or higher hire cost.
+  // Pay the difference, min. 1; Administration: its −1 applies, min. 0. Skills Shortage: +1.
+  upgradeCost(p, old, c) {
+    const diff = c.cost - old.card.cost;
+    return (p.roleKey === "Admin" ? Math.max(0, diff - 1) : Math.max(1, diff)) + (this.event && this.event.name === "Skills Shortage" ? 1 : 0);
+  }
+  upgradeOptions(p, c) {
+    return p.team.filter((e) => !e.isRole && e.role === c.role && c.cost >= e.card.cost && this.upgradeCost(p, e, c) <= p.hand.length - 1)
+      .map((e) => ({ type: "upgrade", card: c, old: e, cost: this.upgradeCost(p, e, c) }));
   }
   product(withPending = false) {
     const cnt = countOf(icons(D.core.icons).concat(this.mk === "cloud" ? ["🔌"] : []));
@@ -574,6 +584,7 @@ class Game {
   async execute(p, a) {
     switch (a.type) {
       case "hire": return this.doHire(p, a.card);
+      case "upgrade": return this.doUpgrade(p, a.old, a.card);
       case "ship": return this.doShip(p, a.card, a.emp, a.cost);
       case "sell": return this.doSell(p, a.con, a.plan);
       case "book": return this.doBook(p, a.emp);
@@ -605,6 +616,20 @@ class Game {
       this.discardPile.push(fire.card);
       this.log(T(`${this.pname(p)} lets ${fire.label} go (team full).`, `${this.pname(p)} entlässt ${fire.label} (Team voll).`), "dim");
     }
+  }
+
+  async doUpgrade(p, old, c) {
+    const why = T(`upgrading ${old.label} to ${c.name}`, `die Beförderung von ${old.label} zu ${c.nameDe}`);
+    const chosen = await this.choosePayment(p, this.upgradeCost(p, old, c), c, why, true);
+    if (chosen === null) return "cancel";
+    p.hand.splice(p.hand.indexOf(c), 1);
+    const info = `<span class="dim">[${RL(c.role)}${c.skills ? ", " + c.skills : ""}]</span>`;
+    this.log(T(`${this.pname(p)} <b>upgrades</b> ${old.label} → ${c.name} ${info}.`, `${this.pname(p)} <b>befördert</b> ${old.label} → ${c.nameDe} ${info}.`));
+    this.commitPayment(p, chosen, why);
+    const fresh = this.empFromCard(c);
+    fresh.exhausted = old.exhausted;  // takes over the old desk: an exhausted employee stays exhausted
+    p.team[p.team.indexOf(old)] = fresh;
+    this.discardPile.push(old.card);
   }
 
   async doShip(p, c, e, cost) {
@@ -1002,6 +1027,12 @@ class Game {
       let v = this.roleNeed(p, c.role) * (5 - this.q) / 4 * 3 + 0.3 * c.skillsArr.length - 0.4 * this.hireCost(p, c) - 0.3;
       if (c.name.startsWith("The Colleague")) v += 0.5;
       opts.push([v + noise(), { type: "hire", card: c }]);
+    }
+    for (const c of p.hand) for (const a of this.upgradeOptions(p, c)) {
+      const gain = 0.3 * (c.skillsArr.length - a.old.skills.length) + 0.25 * (c.cost - a.old.card.cost)
+        + (c.name.startsWith("The Colleague") ? 0.5 : 0) + (a.old.name === "Working Student" ? 0.4 : 0);
+      const v = gain * (5 - this.q) / 4 * 2 - 0.4 * a.cost - 0.3 + (p.team.length >= 6 ? 0.6 : 0);
+      opts.push([v + noise(), a]);
     }
     const billable = this.ready(p).filter((e) => e.role === "Project Dev" || e.role === "Consultant");
     opts.push([(p.roleKey === "Admin" ? 0.6 : 0.45) * (billable.length ? 2 : 1) + Math.max(0, 4 - p.hand.length) * 0.25 + noise(), { type: "book", emp: billable[0] || null }]);

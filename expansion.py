@@ -1,4 +1,4 @@
-"""Expansion 'Raus damit! — Change Request' (Neue Kolleg:innen, neue Kunden; draft E0.3, for base rules v0.9): card data (balance-tested with simulate.py --exp).
+"""Expansion 'Raus damit! — Change Request' (Neue Kolleg:innen, neue Kunden; draft E0.4, for base rules v0.10): card data (balance-tested with simulate.py --exp).
 
 Design rule: no new rules, only more variety. New roles count as an existing employee type,
 so the main deck (and its role ratio) stays untouched. Everything a card does is printed on it.
@@ -18,8 +18,8 @@ EXP_ROLES = [
      "Beim Verkauf deckt jeder Projektentwickler, den du einsetzt, 1 zusätzliches Technik-Symbol ab, ohne zusätzliches 🔧. Bei der Migration kosten dich deine 🔧 insgesamt höchstens 4.",
      "Let me quickly sort that out with the customer.", "Das kläre ich kurz mit dem Kunden."),
     ("Administration", "Verwaltung", "Project Manager", "Admin",
-     "Hiring costs you 1 less (min. 0). Hand limit 9 instead of 7. Game end: 1★ per 2 cards in hand (instead of per 3).",
-     "Einstellen kostet dich 1 weniger (min. 0). Handlimit 9 statt 7. Spielende: 1★ je 2 Handkarten (statt je 3).",
+     "Hiring and upgrading cost you 1 less (min. 0). Hand limit 9 instead of 7. Game end: 1★ per 2 cards in hand (instead of per 3).",
+     "Einstellen und Befördern kosten dich 1 weniger (min. 0). Handlimit 9 statt 7. Spielende: 1★ je 2 Handkarten (statt je 3).",
      "Please book your hours by Friday.", "Bitte Stunden bis Freitag buchen."),
     ("Product Management", "Produktmanagement", "Standard Dev", "ProdMgmt",
      "When you ship a card with an icon that a contract in the market requires more often than the product provides it: +1★ (\"Roadmap delivered\").",
@@ -66,8 +66,8 @@ EXP_EVENTS = [
      "♨ contracts taken this quarter: project payout +2.",
      "In diesem Quartal genommene ♨-Verträge: Projekterlös +2."),
     ("Skills Shortage", "Fachkräftemangel",
-     "This quarter, hiring costs +1.",
-     "In diesem Quartal kostet Einstellen +1."),
+     "This quarter, hiring and upgrading cost +1.",
+     "In diesem Quartal kosten Einstellen und Befördern +1."),
     ("Release Postponed", "Release verschoben",
      "No Service Release this quarter: pending cards stay pending, no migration.",
      "In diesem Quartal gibt es kein Service Release: Ausstehende Karten bleiben quer, keine Migration."),

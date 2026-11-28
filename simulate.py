@@ -1,8 +1,8 @@
-"""Rules-v0.9 simulator for 'Ship It! / Raus damit!' with a simple greedy AI.
+"""Rules-v0.10 simulator for 'Ship It! / Raus damit!' with a simple greedy AI.
 
 python simulate.py --seed 7                 -> writes sim_game_seed7.md (full log)
 python simulate.py --batch 500              -> statistics over many games
-python simulate.py --batch 500 --exp        -> same with expansion E0.3 (roles, customers, events, awards)
+python simulate.py --batch 500 --exp        -> same with expansion E0.4 (roles, customers, events, awards)
       [--objectives] [--motto random|none|<key>]   optional expansion modules
 """
 import argparse
@@ -75,6 +75,10 @@ VARIANT.update(consult_depth=True, usage_scoring=True, std_full=True, consult_cl
 # Sales: role card gives +1 card when selling. Project Development: no extra card per 🔧 placed.
 VARIANT.update(usage_scoring=False, std_full=False, feat_dup=2, feat_dup_std_exempt=False,
                sales_role_bonus=1, projdev_payout_bonus=0)
+# Test switch (playtest feedback after v0.9): upgrade an employee to a hand card of the same role with equal or
+# higher hire cost; pay the difference, min. 1 (Administration role: its −1 applies, min. 0).
+VARIANT.update(upgrade=False, upgrade_min=1, upgrade_ai_bonus=0)
+VARIANT.update(upgrade=True)  # v0.10
 CORE_SECTORS = {"⚡", "💧"}
 CORE_TECH = Counter(c for c in B.CORE[2] if c in "🗺📊🔌📱")
 
@@ -594,6 +598,17 @@ class Game:
                     if c.name.startswith("The Colleague"):
                         v += 0.5
                     opts.append((v + noise(), "hire", c))
+        if VARIANT["upgrade"]:
+            for c in p.hand:
+                for e in p.team:
+                    if e.is_role or e.role != c.role or c.cost < e.card.cost:
+                        continue
+                    pay = self.upgrade_cost(p, e, c)
+                    if pay > len(p.hand) - 1:
+                        continue
+                    gain = 0.3 * (len(c.skills) - len(e.skills)) + 0.25 * (c.cost - e.card.cost)                         + (0.5 if c.name.startswith("The Colleague") else 0) + (0.4 if e.name == "Working Student" else 0)
+                    v = gain * (5 - self.q) / 4 * 2 - 0.4 * pay - 0.3 + (0.6 if len(p.team) >= 6 else 0) + VARIANT["upgrade_ai_bonus"]
+                    opts.append((v + noise(), "upgrade", (e, c)))
         billable = [e for e in self.ready(p) if e.role in ("Project Dev", "Consultant")]
         nb = (2 if billable else 1) + (VARIANT["consult_book_bonus"] if p.role_key == "Consultant" else 0)
         opts.append(((0.6 if p.role_key == "Admin" else 0.45) * nb + max(0, 4 - len(p.hand)) * 0.25 + noise(), "book", billable[:1]))
@@ -633,6 +648,22 @@ class Game:
 
     def act_ship(self, p, arg):
         self.do_ship(p, *arg)
+
+    def upgrade_cost(self, p, e, c):
+        diff = c.cost - e.card.cost
+        cost = max(0, diff - 1) if p.role_key == "Admin" else max(VARIANT["upgrade_min"], diff)
+        return cost + (1 if self.event and self.event.name == "Skills Shortage" else 0)
+
+    def act_upgrade(self, p, arg):
+        e, c = arg
+        pay = self.upgrade_cost(p, e, c)
+        p.hand.remove(c)
+        self.log(f"- **{p.name} upgrades** {e.name} → {c.name} [{c.role}, {''.join(sorted(c.skills)) or '–'}] (pays {pay}).")
+        self.pay(p, pay, why="upgrade")
+        new = emp_from_card(c)
+        new.exhausted = e.exhausted  # the new colleague takes over the old one's desk, exhausted or not
+        p.team[p.team.index(e)] = new
+        self.discard.append(e.card)
 
     def act_hire(self, p, c):
         p.hand.remove(c)

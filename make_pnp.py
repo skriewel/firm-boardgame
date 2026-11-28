@@ -92,6 +92,20 @@ def names(en, de, base, sub=8.5, long=24, longer=34, cls=("name", "de")):
             f'<div class="{cls[1]}" style="font-size:{fit(de, sub, long, longer):.1f}pt">{E(de)}</div>')
 
 
+SECTOR_ICONS, TECH_ICONS = "⚡🔥💧♨📡", "🗺📊🔌📱"
+
+
+def chips(icons):
+    """Sector icons as orange square plates, tech icons as blue round plates (playtest: tell them apart at a glance)."""
+    out = []
+    for ch in icons:
+        if ch == "️":
+            continue
+        cls = "sec" if ch in SECTOR_ICONS else "tec" if ch in TECH_ICONS else None
+        out.append(f'<span class="chip {cls}">{ch}</span>' if cls else ch)
+    return "".join(out)
+
+
 def fit(name, base, long=24, longer=34):
     n = len(name)
     return base if n <= long else base * 0.85 if n <= longer else base * 0.72
@@ -111,13 +125,13 @@ def main_cards():
   <div class="top">
     <div class="cost" title="Hire cost">{cost}</div>
     <div class="role">{E(role_label(role).upper())}</div>
-    <div class="skills">{skills or '&nbsp;'}</div>
+    <div class="skills">{chips(skills) or '&nbsp;'}</div>
   </div>
   {names(en, de, 10.5)}
   {f'<div class="art pic">{art(en)}</div>' if art(en) else f'<div class="art">{L("art", "Bild")}</div>'}
   <div class="ability">{ab(ability)}</div>
   <div class="bottom {'module' if btype == 'Module' else ''}">
-    <div class="brow"><span class="btype">{L(btype, 'Modul' if btype == 'Module' else 'Feature').upper()}</span><span class="bicons">{bic}{' 🧬' if dm else ''}</span>
+    <div class="brow"><span class="btype">{L(btype, 'Modul' if btype == 'Module' else 'Feature').upper()}</span><span class="bicons">{chips(bic)}{' 🧬' if dm else ''}</span>
       <span class="ship" title="Ship cost">⚙{ship}</span><span class="stars">★{stars}</span></div>
     {names(ben, bde, 8.5, 7, 26, 36, ("bname", "bde"))}
     {f'<div class="flavor">{E(tr(flavor))}</div>' if flavor else ''}
@@ -139,7 +153,7 @@ def customer_cards():
   <div class="chead">{L('CUSTOMER', 'KUNDE')} · {E(typ_l.upper())}</div>
   {names(en, de, 10.5)}
   {f'<div class="pic cpic">{art(en)}</div>' if art(en) else ''}
-  <div class="req"><div class="sect">{sect}</div><div class="tech">{tech}</div></div>
+  <div class="req"><div class="sect">{chips(sect)}</div><div class="tech">{chips(tech)}</div></div>
   <div class="cfoot">
     <table class="stats">
       <tr><td>{L('License fee', 'Lizenzgebühr')}</td><td>{fee} {L('card' if fee == 1 else 'cards', 'Karte' if fee == 1 else 'Karten')}</td></tr>
@@ -168,12 +182,12 @@ def simple(kind, color, title, de, body, foot="", cid=""):
 AID_EN = """<ol class=aid>
 <li><b>Standup:</b> quarter card, event.</li>
 <li><b>Sprint:</b> 1 action each, in turn, until all have 3 (2p: 4).
- <br>Hire · Ship · Sell · Book hours (1 / billable 2) · Close 🎫 · Standardize · Ability</li>
+ <br>Hire/upgrade · Ship · Sell · Book hours (1 / billable 2) · Close 🎫 · Standardize · Ability</li>
 <li><b>Review:</b> Release + migration (1 card or 🎫 per 🔧; 🧬 doubles + 1 🎫 each) · Maintenance income · Escalation (4+ 🎫: −1 action) · Retro (ready, hand 7, refill market, fewest ★ starts)</li></ol>"""
 AID_DE = """<ol class=aid>
 <li><b>Standup:</b> Quartalskarte, Ereignis.</li>
 <li><b>Sprint:</b> reihum je 1 Aktion, bis alle 3 hatten (zu zweit: 4).
- <br>Einstellen · Entwickeln · Verkaufen · Stunden buchen (1 / abrechenbar 2) · 🎫 schließen · Standardisieren · Fähigkeit</li>
+ <br>Einstellen/Befördern · Entwickeln · Verkaufen · Stunden buchen (1 / abrechenbar 2) · 🎫 schließen · Standardisieren · Fähigkeit</li>
 <li><b>Review:</b> Release + Migration (1 Karte oder 🎫 je 🔧; 🧬 verdoppelt + je 1 🎫) · Wartung kassieren · Eskalation (4+ 🎫: −1 Aktion) · Retro (bereitmachen, Hand 7, Markt auffüllen, wenigste ★ beginnt)</li></ol>"""
 
 
@@ -198,7 +212,7 @@ def other_cards():
     core_foot = D.CORE_FLAVOR if LANG == "de" else (txt.split("'")[1] if "'" in txt else "")
     core_txt = L("Part of BIS from the start. Belongs to nobody.", "Von Anfang an Teil von BIS. Gehört niemandem.")
     out.append(simple(L("SHARED PRODUCT", "GEMEINSAMES PRODUKT"), "#1f3864", en, de,
-                      f"<div class=coreicons>{ic}</div><p>{core_txt}</p>", core_foot, "CORE"))
+                      f"<div class=coreicons>{chips(ic)}</div><p>{core_txt}</p>", core_foot, "CORE"))
     for k in range(4):
         out.append(simple(L("PLAYER AID", "SPIELHILFE"), "#444", "Turn Overview", "Rundenübersicht",
                           L(AID_EN, AID_DE), "", f"AID{k + 1}"))
@@ -268,6 +282,12 @@ body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1d1d1d; }
 .brow { display: flex; align-items: center; gap: 1.5mm; }
 .btype { font-size: 6pt; font-weight: 700; color: #666; flex: 1; }
 .bicons { font-size: 12pt; }
+/* sector vs tech plates (v0.10 playtest feedback) */
+.chip { display: inline-flex; align-items: center; justify-content: center; width: 1.32em; height: 1.32em;
+        margin: 0 0.06em; line-height: 1; vertical-align: middle; }
+.chip.sec { background: #fde3bf; border: 0.35mm solid #c47a1c; border-radius: 0.22em; }
+.chip.tec { background: #e2edfb; border: 0.35mm solid #4f7fbf; border-radius: 50%; }
+.cust .sect .chip, .coreicons .chip { margin: 0 0.12em; }
 .ship { font-size: 8pt; font-weight: 700; background: #fff; border: 0.3mm solid #888; border-radius: 1mm; padding: 0 1mm; }
 .stars { font-size: 10pt; font-weight: 700; color: #b08a1e; }
 .bname { font-weight: 700; line-height: 1.1; margin-top: 0.8mm; }
