@@ -83,6 +83,7 @@ VARIANT.update(upgrade=True)  # v0.10
 # since a card in hand is worth only 1/3★ at game end but a 🎫 costs 1★).
 VARIANT.update(q4_mig_cards=False)
 VARIANT.update(post_review_sale=False)  # test: one more customer per player after the final review
+VARIANT.update(support_agent_close=1, free_close=False, support_hire_early=False)  # test: Support Agent closes N; closing once per quarter is a free action
 CORE_SECTORS = {"⚡", "💧"}
 CORE_TECH = Counter(c for c in B.CORE[2] if c in "🗺📊🔌📱")
 
@@ -250,6 +251,8 @@ class Game:
         if role == "Sales":
             return 0.5 if cnt[role] == 0 else 0.15
         if role == "Support":
+            if VARIANT["support_hire_early"] or VARIANT["free_close"] or VARIANT["support_agent_close"] > 1:  # stronger Support cards: worth hiring before the tickets pile up
+                return 0.6 if (p.tickets >= 1 or self.q <= 2) and cnt[role] == 0 else 0.2
             return 0.6 if p.tickets >= 2 and cnt[role] == 0 else 0.2
         return 0.3 if len(p.team) >= 3 else 0.1
 
@@ -584,6 +587,12 @@ class Game:
 
     def take_action(self, p):
         self.free_abilities(p)
+        sup = self.ready(p, "Support")
+        if getattr(p, "free_close", False) and p.tickets and sup:
+            p.free_close = False
+            self.stats["free_close"] += 1
+            self.log(f"  - free action (once per quarter):")
+            self.act_close(p, max(sup, key=self.close_amount(p)))
         opts = []
         noise = lambda: self.rng.random() * 0.3
         for con in self.market:
@@ -643,7 +652,7 @@ class Game:
 
     def close_amount(self, p):
         def f(e):
-            base = 2 if e.name == "2nd-Level Support" else 1
+            base = 2 if e.name == "2nd-Level Support" else VARIANT["support_agent_close"] if e.name == "Support Agent" else 1
             return base + (1 if p.role_key == "Support" else 0)
         return f
 
@@ -736,6 +745,8 @@ class Game:
     def act_confluence(self, p, e):
         self.exhaust(p, e)
         top = self.draw(3)
+        if not top:  # deck and discard both empty
+            return
         best = max(top, key=lambda c: self.keep_value(p, c))
         top.remove(best)
         p.hand.append(best)
@@ -856,6 +867,7 @@ class Game:
             p.left = p.actions + (1 if self.motto == "q1action" and self.q == 1 else 0)
             p.shipped = False
             p.hack_used = False
+            p.free_close = VARIANT["free_close"]
         order = self.players[self.start:] + self.players[:self.start]
         if VARIANT["q4_reverse_order"] and self.q == 4:  # Q4 starts with the player who acted last in Q3
             order = [self.players[(self.start - 2 - i) % self.n] for i in range(self.n)]
