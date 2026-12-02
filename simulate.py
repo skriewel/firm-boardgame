@@ -83,7 +83,7 @@ VARIANT.update(upgrade=True)  # v0.10
 # since a card in hand is worth only 1/3★ at game end but a 🎫 costs 1★).
 VARIANT.update(q4_mig_cards=False)
 VARIANT.update(post_review_sale=False)  # test: one more customer per player after the final review
-VARIANT.update(support_agent_close=1, free_close=False, support_hire_early=False)  # test: Support Agent closes N; closing once per quarter is a free action
+VARIANT.update(support_agent_close=1, free_close=False, support_hire_early=False, free_close_role="full")  # free_close_role: full | no_star | none (Support role ability on free closes)  # test: Support Agent closes N; closing once per quarter is a free action
 CORE_SECTORS = {"⚡", "💧"}
 CORE_TECH = Counter(c for c in B.CORE[2] if c in "🗺📊🔌📱")
 
@@ -588,11 +588,13 @@ class Game:
     def take_action(self, p):
         self.free_abilities(p)
         sup = self.ready(p, "Support")
+        if p.role_key == "Support" and VARIANT["free_close_role"] != "full":
+            sup = [e for e in sup if not e.is_role]  # optional: keep the role Supportler for a ★-earning regular close
         if getattr(p, "free_close", False) and p.tickets and sup:
             p.free_close = False
             self.stats["free_close"] += 1
             self.log(f"  - free action (once per quarter):")
-            self.act_close(p, max(sup, key=self.close_amount(p)))
+            self.act_close(p, max(sup, key=self.close_amount(p)), free=True)
         opts = []
         noise = lambda: self.rng.random() * 0.3
         for con in self.market:
@@ -705,12 +707,14 @@ class Game:
             self.exhaust(p, billable[0])
         self.give(p, (2 if billable else 1) + (VARIANT["consult_book_bonus"] if p.role_key == "Consultant" else 0), "booked hours")
 
-    def act_close(self, p, e):
-        n = min(p.tickets, self.close_amount(p)(e))
+    def act_close(self, p, e, free=False):
+        role_mode = VARIANT["free_close_role"] if free else "full"
+        amt = self.close_amount(p)(e) - (1 if role_mode == "none" and p.role_key == "Support" else 0)
+        n = min(p.tickets, amt)
         self.exhaust(p, e)
         p.tickets -= n
         self.log(f"- **{p.name} closes** {n} 🎫 with {e.name} → {p.tickets} 🎫.")
-        if p.role_key == "Support":
+        if p.role_key == "Support" and role_mode == "full":
             p.stars += n
             self.log(f"  - Support role: +{n}★.")
 
