@@ -1,8 +1,10 @@
-"""Print-and-play sheets and rules PDF for the expansion "Change Request" (German), in the style of the base game.
+"""Print-and-play sheets (German) and rules (German + English) for the expansion "Change Request", in the style of the base game.
 
 python make_expansion.py  -> pnp_change-request_E<EXP>_de.html/.pdf    (cards from expansion.py + score pad)
-                           -> rules_change-request_E<EXP>_de.html/.pdf  (from expansion_change-request_E<EXP>_de.md,
-                              without the balance notes, with cover/cover_E<EXP>_de.png as title page)
+                           -> rules_change-request_E<EXP>_<lang>.html/.pdf for lang de and en
+                              (from expansion_change-request_E<EXP>_<lang>.md, without the balance notes,
+                              with cover/cover_E<EXP>_<lang>.png as title page)
+Keep the English rules (expansion_change-request_E<EXP>_en.md) in step with the German ones.
 """
 import html
 import re
@@ -26,16 +28,16 @@ OBJ_COLOR, MOTTO_COLOR, EVENT_COLOR, AWARD_COLOR = "#1f7a8c", "#6a3d9a", "#a33b3
 
 def tag(text):
     t = E(text)
-    return t.replace("[Action]", "<b class=tag>AKTION</b>").replace("[Free]", "<b class=tag>FREI</b>")
+    return t.replace("[Action]", f"<b class=tag>{P.L('ACTION', 'AKTION')}</b>").replace("[Free]", f"<b class=tag>{P.L('FREE', 'FREI')}</b>")
 
 
 # ---------------------------------------------------------------- cards
 def role_cards():
     out = []
     for i, (en, de, typ, key, ab_en, ab_de, fl_en, fl_de) in enumerate(X.EXP_ROLES, 1):
-        counts = f"Zählt als <b>{E(D.ROLE_LABEL[typ])}</b> mit den Fähigkeiten 🗺📊🔌📱."
-        out.append(P.simple("ROLLE · " + D.ROLE_LABEL[typ].upper(), P.ROLE_COLOR[typ], en, de,
-                            f"<p>{counts}</p><p>{tag(ab_de)}</p>", f"„{fl_de}“", f"XR{i}"))
+        counts = P.L(f"Counts as <b>{E(typ)}</b> with the skills 🗺📊🔌📱.", f"Zählt als <b>{E(D.ROLE_LABEL[typ])}</b> mit den Fähigkeiten 🗺📊🔌📱.")
+        out.append(P.simple(P.L("ROLE · ", "ROLLE · ") + P.role_label(typ).upper(), P.ROLE_COLOR[typ], en, de,
+                            f"<p>{counts}</p><p>{tag(P.L(ab_en, ab_de))}</p>", P.L(f"“{fl_en}”", f"„{fl_de}“"), f"XR{i}"))
     return out
 
 
@@ -43,19 +45,20 @@ def customer_cards():
     out = []
     for i, (en, de, typ, sect, tech, fee, payout, maint, stars, kw) in enumerate(X.EXP_CUSTOMERS, 1):
         kws = [k.strip() for k in kw.split(";") if k.strip()]
-        kw_html = "".join(f"<div>{E(X.EXP_KEYWORDS[k][1] if k in X.EXP_KEYWORDS else D.KEYWORD_TEXT[k])}</div>" for k in kws)
-        sect_html = P.chips(sect) or '<span class="nosect">keine Sparte nötig</span>'
+        isde = P.LANG == "de"
+        kw_html = "".join(f"<div>{E(X.EXP_KEYWORDS[k][1 if isde else 0] if k in X.EXP_KEYWORDS else (D.KEYWORD_TEXT if isde else P.KEYWORD_TEXT)[k])}</div>" for k in kws)
+        sect_html = P.chips(sect) or f'<span class="nosect">{P.L("no sector needed", "keine Sparte nötig")}</span>'
         out.append(f"""
 <div class="card cust" style="--c:{TYPE_COLOR[typ]}">
-  <div class="chead">KUNDE · {E(TYPE_DE[typ].upper())}</div>
+  <div class="chead">{P.L("CUSTOMER", "KUNDE")} · {E((TYPE_DE[typ] if isde else typ).upper())}</div>
   {P.names(en, de, 10.5)}
   {f'<div class="pic cpic">{P.art(en)}</div>' if P.art(en) else ''}
   <div class="req"><div class="sect">{sect_html}</div><div class="tech">{P.chips(tech)}</div></div>
   <div class="cfoot">
     <table class="stats">
-      <tr><td>Lizenzgebühr</td><td>{fee} {'Karte' if fee == 1 else 'Karten'}</td></tr>
-      <tr><td>Projekterlös</td><td>{payout} / 🔧</td></tr>
-      <tr><td>Wartung</td><td>{maint} / Quartal</td></tr>
+      <tr><td>{P.L("License fee", "Lizenzgebühr")}</td><td>{fee} {P.L('card' if fee == 1 else 'cards', 'Karte' if fee == 1 else 'Karten')}</td></tr>
+      <tr><td>{P.L("Project payout", "Projekterlös")}</td><td>{payout} / 🔧</td></tr>
+      <tr><td>{P.L("Maintenance", "Wartung")}</td><td>{maint} / {P.L("quarter", "Quartal")}</td></tr>
     </table>
     <div class="frow"><div class="bigstar">★{stars}</div><div class="kw">{kw_html}</div></div>
   </div>
@@ -129,10 +132,28 @@ def build_pnp():
 
 
 # ---------------------------------------------------------------- rules
-def build_rules():
-    md = (HERE / f"expansion_{NAME}_E{EXP}_de.md").read_text(encoding="utf-8")
+RULES_TEXT = {
+    "de": dict(base_line="\n*Für das Grundspiel ab Regeln v0.11. Mit Erweiterung 2–5 Personen.*\n",
+               roles="2. Neue Rollen", customers="3. Neue Kunden", newpage="<h2>6. Optionales Modul",
+               demo=("Ingenieurbüro Eiche & Partner", "Kommunaler IT-Dienstleister", "Stadtwerke Posemuckel"),
+               title="Raus damit! — Change Request",
+               sub="Die Erweiterung · Neue Kolleg:innen, neue Kunden · Regeln E{exp} · Testprototyp · für Grundspiel v0.11",
+               doc="Raus damit! Change Request Regeln E{exp}"),
+    "en": dict(base_line="\n*For the base game from rules v0.11. With the expansion 2–5 players.*\n",
+               roles="2. New roles", customers="3. New customers", newpage="<h2>6. Optional module",
+               demo=("Engineering Firm Oak & Partners", "Municipal IT Service Provider", "Municipal Utility Posemuckel"),
+               title="Ship It! — Change Request",
+               sub="The expansion · New colleagues, new customers · Rules E{exp} · playtest prototype · for base game v0.11",
+               doc="Ship It! Change Request rules E{exp}"),
+}
+
+
+def build_rules(lang):
+    T = RULES_TEXT[lang]
+    P.LANG = lang
+    md = (HERE / f"expansion_{NAME}_E{EXP}_{lang}.md").read_text(encoding="utf-8")
     md = md.split("\n## 9. Balance")[0].rstrip().rstrip("-").rstrip()          # design notes are not for players
-    md = re.sub(r"\n\*Für das Grundspiel ab Regeln v0\.\d+\..*?\*\n", "\n*Für das Grundspiel ab Regeln v0.11. Mit Erweiterung 2–5 Personen.*\n", md)
+    md = re.sub(r"\n\*(?:Für das Grundspiel ab Regeln|For the base game from rules) v0\.\d+\..*?\*\n", T["base_line"], md)
     body = R.md_to_html(md)
 
     def after_table(body, heading, html_block):
@@ -141,31 +162,31 @@ def build_rules():
         return body[:j] + html_block + body[j:]
 
     roles = "".join(role_cards())
-    cust = {c[1]: c for c in X.EXP_CUSTOMERS}
     ccards = customer_cards()
-    pick = [ccards[[c[1] for c in X.EXP_CUSTOMERS].index(n)] for n in
-            ("Ingenieurbüro Eiche & Partner", "Kommunaler IT-Dienstleister", "Stadtwerke Posemuckel")]
-    assert all(n in cust for n in ("Ingenieurbüro Eiche & Partner",))
-    body = after_table(body, "2. Neue Rollen", f'<div class="demo row3 row4"><div class="demo-cards">{roles}</div></div>')
-    body = after_table(body, "3. Neue Kunden", f'<div class="demo row3"><div class="demo-cards">{"".join(pick)}</div></div>')
-    body = R.keep_together(R.tags(body, True))
-    body = body.replace("<h2>6. Optionales Modul", '<h2 class="newpage">6. Optionales Modul', 1)
+    col = 0 if lang == "en" else 1
+    pick = [ccards[[c[col] for c in X.EXP_CUSTOMERS].index(n)] for n in T["demo"]]
+    body = after_table(body, T["roles"], f'<div class="demo row3 row4"><div class="demo-cards">{roles}</div></div>')
+    body = after_table(body, T["customers"], f'<div class="demo row3"><div class="demo-cards">{"".join(pick)}</div></div>')
+    body = R.keep_together(R.tags(body, lang == "de"))
+    body = body.replace(T["newpage"], T["newpage"].replace("<h2>", '<h2 class="newpage">'), 1)
 
     css = R.CSS + EXTRA_CSS + """
 .row3 .demo-cards { zoom: 0.86; gap: 2.5mm; }
 .row3 { justify-content: center; margin: 2mm 0 5mm; }
 .row4 .demo-cards { zoom: 0.66; }
 """
-    cover = R.cover_page(f"cover/cover_E{EXP}_de.png", f"""<div class="cover"><h1>Raus damit! — Change Request</h1>
-<div class="sub">Die Erweiterung · Neue Kolleg:innen, neue Kunden · Regeln E{EXP} · Testprototyp · für Grundspiel v0.11</div></div>""")
-    doc = (f"<!doctype html><html lang='de'><head><meta charset='utf-8'><title>Raus damit! Change Request Regeln E{EXP}</title>"
+    cover = R.cover_page(f"cover/cover_E{EXP}_{lang}.png", f"""<div class="cover"><h1>{T["title"]}</h1>
+<div class="sub">{T["sub"].format(exp=EXP)}</div></div>""")
+    doc = (f"<!doctype html><html lang='{lang}'><head><meta charset='utf-8'><title>{T['doc'].format(exp=EXP)}</title>"
            f"<style>{css}</style></head><body>{cover}{body}</body></html>")
-    out_html, out_pdf = HERE / f"rules_{NAME}_E{EXP}_de.html", HERE / f"rules_{NAME}_E{EXP}_de.pdf"
+    out_html, out_pdf = HERE / f"rules_{NAME}_E{EXP}_{lang}.html", HERE / f"rules_{NAME}_E{EXP}_{lang}.pdf"
     out_html.write_text(doc, encoding="utf-8")
     P.print_pdf(out_html, out_pdf)
+    P.LANG = "de"
     print("wrote", out_pdf.name)
 
 
 if __name__ == "__main__":
     build_pnp()
-    build_rules()
+    build_rules("de")
+    build_rules("en")

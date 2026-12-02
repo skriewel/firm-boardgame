@@ -80,7 +80,8 @@ def copy_rules():
     for old in RULES_OUT.glob("*"):
         old.unlink()
     for src, dst in ((f"rules_v{B.VERSION}.html", "rules_en.html"), (f"rules_v{B.VERSION}_de.html", "rules_de.html"),
-                     (f"rules_change-request_E{exp}_de.html", "rules_change-request_de.html")):
+                     (f"rules_change-request_E{exp}_de.html", "rules_change-request_de.html"),
+                     (f"rules_change-request_E{exp}_en.html", "rules_change-request_en.html")):
         if not (here / src).exists():
             print(f"warning: {src} missing (run make_rules_pdf.py / make_expansion.py first)")
             continue

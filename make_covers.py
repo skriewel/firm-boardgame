@@ -19,10 +19,17 @@ def render(svg):
                     "svg{display:block;width:1600px;height:1600px}</style></head><body>"
                     + svg.read_text(encoding="utf-8") + "</body></html>", encoding="utf-8")
     png = svg.with_suffix(".png")
+    before = png.stat().st_mtime if png.exists() else 0
     try:
         subprocess.run([P.EDGE, "--headless", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
                         "--window-size=1600,1600", f"--screenshot={png.resolve()}", page.resolve().as_uri()],
                        check=True, capture_output=True, timeout=120)
+        import time
+        for _ in range(240):  # Edge may hand off to a running instance and return before the screenshot exists
+            if png.exists() and png.stat().st_mtime > before and png.stat().st_size > 0:
+                time.sleep(0.5)
+                break
+            time.sleep(0.5)
     finally:
         page.unlink(missing_ok=True)
     print("wrote", png.relative_to(HERE))
