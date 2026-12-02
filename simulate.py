@@ -79,6 +79,9 @@ VARIANT.update(usage_scoring=False, std_full=False, feat_dup=2, feat_dup_std_exe
 # higher hire cost; pay the difference, min. 1 (Administration role: its −1 applies, min. 0).
 VARIANT.update(upgrade=False, upgrade_min=1, upgrade_ai_bonus=0)
 VARIANT.update(upgrade=True)  # v0.10
+# Test switch (after v0.10): Q4 migration may also be paid with cards (AI then pays as many cards as it can,
+# since a card in hand is worth only 1/3★ at game end but a 🎫 costs 1★).
+VARIANT.update(q4_mig_cards=False)
 CORE_SECTORS = {"⚡", "💧"}
 CORE_TECH = Counter(c for c in B.CORE[2] if c in "🗺📊🔌📱")
 
@@ -893,7 +896,10 @@ class Game:
                 if p.role_key == "TPL":
                     units = min(units, VARIANT.get("tpl_mig_cap", 3))
                 if units:
-                    pay_n = 0 if self.q == 4 else max(0, min(units, len(p.hand) - 3))  # v0.2: Q4 only tickets
+                    if self.q == 4:  # v0.2: Q4 only tickets (test switch: cards allowed)
+                        pay_n = min(units, len(p.hand)) if VARIANT["q4_mig_cards"] else 0
+                    else:
+                        pay_n = max(0, min(units, len(p.hand) - 3))
                     pay_n = min(pay_n, len(p.hand))
                     self.log(f"  - {p.name} migration: {units} unit(s).")
                     self.pay(p, pay_n, why="migration")
