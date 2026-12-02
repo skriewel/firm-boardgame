@@ -82,6 +82,7 @@ VARIANT.update(upgrade=True)  # v0.10
 # Test switch (after v0.10): Q4 migration may also be paid with cards (AI then pays as many cards as it can,
 # since a card in hand is worth only 1/3★ at game end but a 🎫 costs 1★).
 VARIANT.update(q4_mig_cards=False)
+VARIANT.update(post_review_sale=False)  # test: one more customer per player after the final review
 CORE_SECTORS = {"⚡", "💧"}
 CORE_TECH = Counter(c for c in B.CORE[2] if c in "🗺📊🔌📱")
 
@@ -276,7 +277,7 @@ class Game:
 
     # ---------------- selling
     def plan_sale(self, p, con, sector_by_pd=False):
-        if self.q < (con.avail_from or 0):
+        if self.q + (1 if getattr(self, "final_sale", False) else 0) < (con.avail_from or 0):
             return None
         presales = [e for e in self.ready(p) if e.name == "Pre-Sales Demo Magician"]
         prod = self.product(with_pending=bool(presales) or "Pilot customer" in con.kw)
@@ -383,7 +384,7 @@ class Game:
         return r
 
     def sale_value(self, p, con, plan):
-        reviews_left = 5 - self.q
+        reviews_left = 0 if getattr(self, "final_sale", False) else 5 - self.q
         tender = self.n if "Public tender" in con.kw else 0
         if len(p.hand) < tender:
             return None
@@ -392,7 +393,7 @@ class Game:
             cards += self.paid_tools(plan) * VARIANT["projdev_payout_bonus"]
         sales_bonus = sum(2 if e.name == "Sales Rep" else VARIANT["sales_role_bonus"] if (e.is_role and e.role == "Sales") else 1 if e.name == "Key Account Manager" else 0
                           for e in self.ready(p, "Sales"))
-        mig = plan.tools * (2 if "National" in con.kw else 1) * max(0, 4 - self.q) * 0.6
+        mig = 0 if getattr(self, "final_sale", False) else plan.tools * (2 if "National" in con.kw else 1) * max(0, 4 - self.q) * 0.6
         q4_tix = plan.tools if self.q == 4 else 0
         extra_tool = 1 if "Can't you just quickly" in con.kw else 0
         v = con.stars + 0.45 * (cards + sales_bonus) - 0.6 * mig - 0.35 * len(plan.used) - plan.tix - q4_tix \
@@ -402,7 +403,7 @@ class Game:
         if p.role_key == "Consultant" and any(e.role == "Consultant" for e in plan.used):
             v += VARIANT["consult_sale_star"] + 0.45 * (VARIANT["consult_sale_card"] + VARIANT["consult_review_card"] * reviews_left)
         if "Partner" in con.kw:
-            v -= 0.8 * (reviews_left - 1)
+            v -= 0.8 * max(0, reviews_left - 1)
         if p.role_key == "TPL":
             v += 0.6 * mig  # migration cost is capped
         if plan.presale:
@@ -1129,7 +1130,29 @@ class Game:
             self.standup()
             self.sprint()
             self.review()
+        if VARIANT["post_review_sale"]:
+            self.final_sales()
         return self.score()
+
+    def final_sales(self):
+        """Test switch: after the final review each player may win one more customer (no further review)."""
+        self.final_sale = True
+        self.log("\n**After the final review: one last customer each**")
+        order = self.players[self.start:] + self.players[:self.start]
+        for p in order:
+            self.free_abilities(p)
+            opts = []
+            for con in self.market:
+                for plan in (self.plan_sale(p, con), self.plan_sale(p, con, True) if VARIANT["projdev_sector"] else None):
+                    if plan and not plan.presale:
+                        v = self.sale_value(p, con, plan)
+                        if v is not None and v > 0:
+                            opts.append((v, con, plan))
+            if opts:
+                v, con, plan = max(opts, key=lambda o: o[0])
+                self.do_sell(p, con, plan)
+                self.stats["final_sales"] += 1
+        self.final_sale = False
 
 
 def main():
