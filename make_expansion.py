@@ -1,10 +1,11 @@
-"""Print-and-play sheets (German) and rules (German + English) for the expansion "Change Request", in the style of the base game.
+"""Print-and-play sheets and rules, German + English, for the expansion "Change Request", in the style of the base game.
 
-python make_expansion.py  -> pnp_change-request_E<EXP>_de.html/.pdf    (cards from expansion.py + score pad)
+python make_expansion.py  -> pnp_change-request_E<EXP>_<lang>.html/.pdf for lang de and en (cards from expansion.py + score pad;
+                              the English edition has German subtitles, like the base game's English PnP)
                            -> rules_change-request_E<EXP>_<lang>.html/.pdf for lang de and en
                               (from expansion_change-request_E<EXP>_<lang>.md, without the balance notes,
                               with cover/cover_E<EXP>_<lang>.png as title page)
-Keep the English rules (expansion_change-request_E<EXP>_en.md) in step with the German ones.
+Keep the English rules (expansion_change-request_E<EXP>_en.md) and the EN card texts in expansion.py in step with the German ones.
 """
 import html
 import re
@@ -68,35 +69,45 @@ def customer_cards():
 
 
 def event_award_cards():
-    out = [P.simple("EREIGNIS", EVENT_COLOR, en, de, f"<p>{E(eff_de)}</p>", "", f"XE{i:02d}")
+    L = P.L
+    out = [P.simple(L("EVENT", "EREIGNIS"), EVENT_COLOR, en, de, f"<p>{E(L(eff_en, eff_de))}</p>", "", f"XE{i:02d}")
            for i, (en, de, eff_en, eff_de) in enumerate(X.EXP_EVENTS, 1)]
-    small = "Sieg 3★ · Gleichstand je 1★ · ein Wert von 0 gewinnt nie (außer Ticketheld)."
-    out += [P.simple("AUSZEICHNUNG · MITARBEITER DES JAHRES", AWARD_COLOR, en, de,
-                     f"<p>{E(c_de)}</p><p class=small>{small}</p>", "", f"XA{i}")
+    small = L("Winner 3★ · ties 1★ each · a value of 0 never wins (except Ticket Hero).",
+              "Sieg 3★ · Gleichstand je 1★ · ein Wert von 0 gewinnt nie (außer Ticketheld).")
+    out += [P.simple(L("AWARD · EMPLOYEE OF THE YEAR", "AUSZEICHNUNG · MITARBEITER DES JAHRES"), AWARD_COLOR, en, de,
+                     f"<p>{E(L(c_en, c_de))}</p><p class=small>{small}</p>", "", f"XA{i}")
             for i, (en, de, c_en, c_de) in enumerate(X.EXP_AWARDS, 1)]
     return out
 
 
 def objective_motto_cards():
-    out = [P.simple("ZIELVEREINBARUNG · GEHEIM", OBJ_COLOR, en, de,
-                    f"<p>{E(c_de)}</p><div class=objstars>+{st}★</div><p class=small>Erst bei Spielende aufdecken.</p>",
-                    X.OBJECTIVE_FLAVOR[1], f"XZ{i:02d}")
+    L = P.L
+    out = [P.simple(L("TARGET AGREEMENT · SECRET", "ZIELVEREINBARUNG · GEHEIM"), OBJ_COLOR, en, de,
+                    f"<p>{E(L(c_en, c_de))}</p><div class=objstars>+{st}★</div><p class=small>{L('Reveal only at game end.', 'Erst bei Spielende aufdecken.')}</p>",
+                    L(f"“{X.OBJECTIVE_FLAVOR[0]}”", X.OBJECTIVE_FLAVOR[1]), f"XZ{i:02d}")
            for i, (en, de, c_en, c_de, st, key) in enumerate(X.OBJECTIVES, 1)]
-    out += [P.simple("JAHRESMOTTO", MOTTO_COLOR, en, de,
-                     f"<p>{E(r_de)}</p><p class=small>Gilt für die ganze Partie.</p>", "", f"XJ{i}")
+    out += [P.simple(L("YEAR MOTTO", "JAHRESMOTTO"), MOTTO_COLOR, en, de,
+                     f"<p>{E(L(r_en, r_de))}</p><p class=small>{L('Applies for the whole game.', 'Gilt für die ganze Partie.')}</p>", "", f"XJ{i}")
             for i, (en, de, r_en, r_de, key) in enumerate(X.MOTTOS, 1)]
     return out
 
 
 def score_page():
-    rows = ["Person / Rolle", "Verträge (aktive ★)", "Presales noch quer (je −3)", "Repository (★; doppelte Module und Features 1★)",
-            "★-Marker", "Auszeichnung 1", "Auszeichnung 2", "Auszeichnung 3", "Auszeichnung 4 (nur Neue Geschäftsführung)",
-            "Hand: 1★ je 3 Karten (Verwaltung: je 2)", "Rollenbonus (Beratung)", "Zielvereinbarung", "🎫 (je −1; Zertifizierungsjahr je −2)",
-            "SUMME"]
+    rows = P.L(["Player / Role", "Contracts (active ★)", "Presales still sideways (−3 each)", "Repository (★; duplicate modules and features 1★)",
+                "★ tokens", "Award 1", "Award 2", "Award 3", "Award 4 (New Management only)",
+                "Hand: 1★ per 3 cards (Administration: per 2)", "Role bonus (Consulting)", "Target agreement", "🎫 (−1 each; Certification Year −2 each)",
+                "TOTAL"],
+               ["Person / Rolle", "Verträge (aktive ★)", "Presales noch quer (je −3)", "Repository (★; doppelte Module und Features 1★)",
+                "★-Marker", "Auszeichnung 1", "Auszeichnung 2", "Auszeichnung 3", "Auszeichnung 4 (nur Neue Geschäftsführung)",
+                "Hand: 1★ je 3 Karten (Verwaltung: je 2)", "Rollenbonus (Beratung)", "Zielvereinbarung", "🎫 (je −1; Zertifizierungsjahr je −2)",
+                "SUMME"])
     table = "".join(f"<tr><th>{E(r)}</th>" + "<td></td>" * 5 + "</tr>" for r in rows)
-    return f"""<section class="page score"><h1>Raus damit! — Jahresabschluss (mit Change Request)</h1>
+    title = P.L("Ship It! — Year-end close (with Change Request)", "Raus damit! — Jahresabschluss (mit Change Request)")
+    foot = P.L("Tie-breakers: fewest 🎫, then most cards in hand. Insolvency variant: 2p 12+ / 3p 20+ / 4p 25+ / 5p 30+ 🎫 combined.",
+               "Gleichstand: wenigste 🎫, dann meiste Handkarten. Variante Insolvenz: zusammen 12+ (zu zweit) / 20+ (zu dritt) / 25+ (zu viert) / 30+ (zu fünft) 🎫.")
+    return f"""<section class="page score"><h1>{title}</h1>
 <table class=pad>{table}</table><table class=pad>{table}</table>
-<p class=small>Gleichstand: wenigste 🎫, dann meiste Handkarten. Variante Insolvenz: zusammen 12+ (zu zweit) / 20+ (zu dritt) / 25+ (zu viert) / 30+ (zu fünft) 🎫.</p></section>"""
+<p class=small>{foot}</p></section>"""
 
 
 EXTRA_CSS = """
@@ -108,10 +119,13 @@ EXTRA_CSS = """
 """
 
 
-def build_pnp():
+def build_pnp(lang):
+    P.LANG = lang
     rc, cc, ea, om = role_cards(), customer_cards(), event_award_cards(), objective_motto_cards()
     n = len(rc) + len(cc) + len(ea) + len(om)
-    cover = f"""<section class="page cover"><h1>Raus damit! — Change Request</h1><h2>Die Erweiterung · Neue Kolleg:innen, neue Kunden · Print &amp; Play E{EXP} (Testprototyp)</h2>
+    tokens = '<div class="tok tk">🎫</div>' * 10
+    if lang == "de":
+        cover = f"""<section class="page cover"><h1>Raus damit! — Change Request</h1><h2>Die Erweiterung · Neue Kolleg:innen, neue Kunden · Print &amp; Play E{EXP} (Testprototyp)</h2>
 <ul>
 <li>{n} Karten: {len(rc)} Rollen, {len(cc)} Kunden, {len(X.EXP_EVENTS)} Ereignisse, {len(X.EXP_AWARDS)} Auszeichnungen</li>
 <li>Optionale Module: {len(X.OBJECTIVES)} Zielvereinbarungen, {len(X.MOTTOS)} Jahresmottos</li>
@@ -121,13 +135,28 @@ def build_pnp():
 <p>Auf A4 in <b>100 % / tatsächlicher Größe</b> drucken. Die Karten sind 63 × 88 mm, wie im Grundspiel. Die Karten-IDs beginnen mit
 <b>X</b>, damit ihr die Erweiterung wieder aussortieren könnt.</p>
 <p>Benötigt das Grundspiel (Regeln v0.11). Regeln der Erweiterung: <code>rules_{NAME}_E{EXP}_de.pdf</code>. Mit Change Request spielen bis zu <b>5 Personen</b>.</p>
-<h3>Zusätzliche Ticket-Marker (für 5 Personen)</h3><div class="tokgrid">{'<div class="tok tk">🎫</div>' * 10}</div></section>"""
+<h3>Zusätzliche Ticket-Marker (für 5 Personen)</h3><div class="tokgrid">{tokens}</div></section>"""
+        title = f"Raus damit! Change Request PnP E{EXP}"
+    else:
+        cover = f"""<section class="page cover"><h1>Ship It! / Raus damit! — Change Request</h1><h2>The expansion · New colleagues, new customers · Print &amp; Play E{EXP} (playtest prototype)</h2>
+<ul>
+<li>{n} cards: {len(rc)} roles, {len(cc)} customers, {len(X.EXP_EVENTS)} events, {len(X.EXP_AWARDS)} awards</li>
+<li>Optional modules: {len(X.OBJECTIVES)} target agreements, {len(X.MOTTOS)} year mottos</li>
+<li>Score pad with the extra rows and a column for 5 players at the end</li>
+<li>10 extra ticket tokens for 5-player games (at the bottom of this page)</li>
+</ul>
+<p>Print on A4 at <b>100% / actual size</b>. Cards are 63 × 88 mm, as in the base game. Card IDs start with
+<b>X</b>, so you can sort the expansion out again.</p>
+<p>Requires the base game (rules v0.11). Expansion rules: <code>rules_{NAME}_E{EXP}_en.pdf</code>. With Change Request, up to <b>5 players</b> can play.</p>
+<h3>Extra ticket tokens (for 5 players)</h3><div class="tokgrid">{tokens}</div></section>"""
+        title = f"Ship It! Change Request PnP E{EXP}"
     body = [cover] + P.sheets(rc + ea + cc + om) + [score_page()]
-    doc = (f"<!doctype html><html lang='de'><head><meta charset='utf-8'><title>Raus damit! Change Request PnP E{EXP}</title>"
+    doc = (f"<!doctype html><html lang='{lang}'><head><meta charset='utf-8'><title>{title}</title>"
            f"<style>{P.CSS}{EXTRA_CSS}</style></head><body>{''.join(body)}</body></html>")
-    out_html, out_pdf = HERE / f"pnp_{NAME}_E{EXP}_de.html", HERE / f"pnp_{NAME}_E{EXP}_de.pdf"
+    out_html, out_pdf = HERE / f"pnp_{NAME}_E{EXP}_{lang}.html", HERE / f"pnp_{NAME}_E{EXP}_{lang}.pdf"
     out_html.write_text(doc, encoding="utf-8")
     P.print_pdf(out_html, out_pdf)
+    P.LANG = "de"
     print(f"wrote {out_pdf.name} ({len(body)} pages)")
 
 
@@ -187,6 +216,7 @@ def build_rules(lang):
 
 
 if __name__ == "__main__":
-    build_pnp()
+    build_pnp("de")
+    build_pnp("en")
     build_rules("de")
     build_rules("en")
