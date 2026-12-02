@@ -72,16 +72,22 @@ RULES_OUT = OUT.parent / "rules"
 
 
 def copy_rules():
-    """Copy the current rules PDFs to web/rules/ under stable names, so the game's links never change."""
+    """Copy the current rules (HTML, made by make_rules_pdf.py / make_expansion.py) and their cover images to web/rules/
+    under stable names, so the game's links never change."""
     here = Path(__file__).parent
     exp = re.search(r'^EXP = "([^"]+)"', (here / "make_expansion.py").read_text(encoding="utf-8"), re.M).group(1)
     RULES_OUT.mkdir(exist_ok=True)
-    for src, dst in ((f"rules_v{B.VERSION}.pdf", "rules_en.pdf"), (f"rules_v{B.VERSION}_de.pdf", "rules_de.pdf"),
-                     (f"rules_change-request_E{exp}_de.pdf", "rules_change-request_de.pdf")):
-        if (here / src).exists():
-            shutil.copyfile(here / src, RULES_OUT / dst)
-        else:
+    for old in RULES_OUT.glob("*"):
+        old.unlink()
+    for src, dst in ((f"rules_v{B.VERSION}.html", "rules_en.html"), (f"rules_v{B.VERSION}_de.html", "rules_de.html"),
+                     (f"rules_change-request_E{exp}_de.html", "rules_change-request_de.html")):
+        if not (here / src).exists():
             print(f"warning: {src} missing (run make_rules_pdf.py / make_expansion.py first)")
+            continue
+        html = (here / src).read_text(encoding="utf-8")
+        for img in set(re.findall(r'src="cover/([^"]+)"', html)):
+            shutil.copyfile(here / "cover" / img, RULES_OUT / img)
+        (RULES_OUT / dst).write_text(html.replace('src="cover/', 'src="'), encoding="utf-8")
 
 
 def main():

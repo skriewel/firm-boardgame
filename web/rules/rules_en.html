@@ -1,0 +1,548 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><title>Ship It! Rules v0.11</title><style>
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1d1d1d; }
+.page { width: 210mm; height: 297mm; page-break-after: always; position: relative; overflow: hidden; }
+.sheet { display: grid; grid-template-columns: repeat(3, 63mm); grid-template-rows: repeat(3, 88mm);
+         width: 189mm; margin: 16.5mm auto 0; }
+.card { width: 63mm; height: 88mm; border: 0.2mm dashed #999; position: relative; overflow: hidden;
+        padding: 2.6mm 3mm; background: #fff; }
+.card::before { content: ""; position: absolute; inset: 1.2mm; border: 0.6mm solid var(--c); border-radius: 2.5mm; pointer-events: none; }
+.id { position: absolute; right: 3mm; bottom: 1.7mm; font-size: 5pt; color: #999; }
+.name { font-weight: 700; line-height: 1.1; margin-top: 0.6mm; }
+.de { font-style: italic; color: #555; line-height: 1.1; font-size: 8.5pt; }
+.tag { background: #1d1d1d; color: #fff; font-size: 5.5pt; padding: 0 0.8mm; border-radius: 0.6mm; }
+/* main */
+.main .top { display: flex; align-items: center; gap: 1.5mm; }
+.main .cost { width: 7mm; height: 7mm; border-radius: 50%; background: var(--c); color: #fff; font-weight: 700;
+              display: flex; align-items: center; justify-content: center; font-size: 11pt; flex: none; }
+.main .role { font-size: 6.5pt; font-weight: 700; color: var(--c); letter-spacing: .3px; flex: 1; }
+.main .skills { font-size: 11pt; white-space: nowrap; }
+.main .art { height: 13mm; margin: 1mm 0; border-radius: 1.5mm; background: repeating-linear-gradient(45deg,#f1f1f1,#f1f1f1 2mm,#e8e8e8 2mm,#e8e8e8 4mm);
+             color: #bbb; font-size: 6pt; display: flex; align-items: center; justify-content: center; }
+.main .art.pic { height: 22mm; background: none; padding: 0; }
+.pic svg { width: 100%; height: 100%; display: block; border-radius: 1.5mm; }
+/* customer: art grows into the free space; payouts, keywords and ★ sit in a tinted footer on the bottom edge */
+.card.cust { display: flex; flex-direction: column; }
+.cpic { flex: 1 1 0; min-height: 10mm; margin-top: 1.2mm; }
+.cfoot { margin: auto -1.8mm -1.4mm; padding: 1mm 2mm 1.2mm; background: #f3f5f8; border-top: 0.5mm dashed #888;
+         border-radius: 0 0 2mm 2mm; }
+.frow { display: flex; align-items: flex-end; gap: 2mm; margin-top: 0.8mm; }
+.cfoot .kw { margin: 0; flex: 1; padding-bottom: 1.6mm; }
+.spic.withfoot { bottom: 12.5mm; height: 24mm; }
+.spic { position: absolute; left: 3.2mm; right: 3.2mm; bottom: 9mm; height: 30mm; }
+.main .ability { font-size: 7pt; line-height: 1.2; min-height: 8mm; }
+.main .bottom { position: absolute; left: 1.2mm; right: 1.2mm; bottom: 1.2mm; height: 30mm; background: #f3f5f8;
+                border-top: 0.5mm dashed #888; padding: 1.5mm 2mm 0; border-radius: 0 0 2mm 2mm; }
+.main .bottom.module { background: #eaf4ec; }
+.brow { display: flex; align-items: center; gap: 1.5mm; }
+.btype { font-size: 6pt; font-weight: 700; color: #666; flex: 1; }
+.bicons { font-size: 12pt; }
+/* sector vs tech plates (v0.10 playtest feedback) */
+.chip { display: inline-flex; align-items: center; justify-content: center; width: 1.32em; height: 1.32em;
+        margin: 0 0.06em; line-height: 1; vertical-align: middle; }
+.chip.sec { background: #fde3bf; border: 0.35mm solid #c47a1c; border-radius: 0.22em; }
+.chip.tec { background: #e2edfb; border: 0.35mm solid #4f7fbf; border-radius: 50%; }
+.cust .sect .chip, .coreicons .chip { margin: 0 0.12em; }
+.ship { font-size: 8pt; font-weight: 700; background: #fff; border: 0.3mm solid #888; border-radius: 1mm; padding: 0 1mm; }
+.stars { font-size: 10pt; font-weight: 700; color: #b08a1e; }
+.bname { font-weight: 700; line-height: 1.1; margin-top: 0.8mm; }
+.bde { font-style: italic; font-size: 7pt; color: #555; }
+.flavor { font-size: 6.3pt; font-style: italic; color: #666; margin-top: 0.8mm; line-height: 1.15; }
+/* customer */
+.chead { font-size: 6pt; font-weight: 700; color: #fff; background: var(--c); margin: -0.4mm -0.6mm 0; padding: 0.8mm 1.5mm; border-radius: 1.5mm; }
+.cust .req { margin: 1.2mm 0 1.2mm; text-align: center; }
+.cust .sect { font-size: 17pt; letter-spacing: 1mm; }
+.cust .tech { font-size: 14pt; letter-spacing: 0.6mm; }
+.stats { width: 100%; font-size: 7.5pt; border-collapse: collapse; }
+.stats td { padding: 0.4mm 0; border-bottom: 0.2mm solid #ddd; }
+.stats td:last-child { text-align: right; font-weight: 700; }
+.kw { font-size: 6.5pt; margin-top: 1.5mm; line-height: 1.25; color: #333; }
+.bigstar { font-size: 18pt; font-weight: 800; color: #b08a1e; line-height: 1; flex: none; }
+/* simple */
+.simple .body { font-size: 8pt; line-height: 1.3; margin-top: 2mm; }
+.simple .body p { margin: 0 0 1.5mm; }
+.simple .foot { position: absolute; left: 3.5mm; right: 3.5mm; bottom: 4mm; }
+.small { font-size: 6.5pt; color: #555; }
+.coreicons { font-size: 22pt; text-align: center; margin: 3mm 0; letter-spacing: 1.5mm; }
+.aid { font-size: 6.6pt; padding-left: 4mm; margin: 0; line-height: 1.3; }
+.aid li { margin-bottom: 1.2mm; }
+/* tokens / score */
+.tokens h2, .score h1 { font-size: 12pt; text-align: center; margin: 10mm 0 4mm; }
+.tokgrid { display: grid; grid-template-columns: repeat(10, 17mm); gap: 1.5mm; justify-content: center; }
+.tok { width: 17mm; height: 17mm; border-radius: 50%; border: 0.4mm dashed #888; display: flex; align-items: center;
+       justify-content: center; font-size: 15pt; font-weight: 800; }
+.tok.tk { background: #fff3c4; } .tok.wr { background: #dbe8f7; font-size: 20pt; }
+.tok.s1 { background: #fbf1d3; color: #8a6a10; } .tok.s3 { background: #f2d98c; color: #6b5009; }
+.pad { width: 180mm; margin: 0 auto 6mm; border-collapse: collapse; font-size: 9pt; }
+.pad th, .pad td { border: 0.3mm solid #555; height: 8.5mm; padding: 0 2mm; }
+.pad th { text-align: left; width: 72mm; background: #f1f1f1; }
+.score p { text-align: center; }
+.cover { padding: 25mm 22mm; }
+.cover h1 { font-size: 26pt; margin: 0; } .cover h2 { font-weight: 400; margin-top: 2mm; }
+.cover li { margin-bottom: 2mm; }
+
+@page { size: A4; margin: 16mm 17mm 18mm; }
+body { font-size: 10pt; line-height: 1.45; }
+.cover { padding: 0; margin-bottom: 4mm; border-bottom: 1mm solid #1f3864; }
+.cover h1 { font-size: 28pt; margin: 0; color: #1f3864; }
+.cover .sub { font-size: 12pt; color: #555; margin: 1mm 0 3mm; }
+h2 { font-size: 15pt; color: #1f3864; border-bottom: 0.4mm solid #c9d3e3; padding-bottom: 1mm; margin: 6mm 0 2.5mm; }
+h2.newpage { page-break-before: always; margin-top: 0; }
+h3 { font-size: 11.5pt; color: #2f6fb5; margin: 4mm 0 1.5mm; }
+h4 { font-size: 10.5pt; margin: 3mm 0 1mm; }
+h5 { font-size: 10pt; margin: 2.5mm 0 0.5mm; color: #1f3864; }
+h2, h3, h4, h5 { break-after: avoid; page-break-after: avoid; }
+p { margin: 0 0 2mm; }
+ul, ol { margin: 0 0 2mm; padding-left: 6mm; }
+li { margin-bottom: 0.8mm; }
+table { border-collapse: collapse; width: 100%; margin: 1mm 0 3mm; page-break-inside: avoid; font-size: 9pt; }
+th { background: #1f3864; color: #fff; text-align: left; padding: 1.2mm 2mm; }
+td { border-bottom: 0.25mm solid #d5d9e0; padding: 1.2mm 2mm; vertical-align: top; }
+tr:nth-child(even) td { background: #f6f8fb; }
+hr { display: none; }
+blockquote { margin: 2mm 0; padding: 2mm 4mm; background: #fff8e1; border-left: 1mm solid #e0b84a; }
+em { color: #444; }
+.tag { background: #1d1d1d; color: #fff; font-size: 7pt; padding: 0 1mm; border-radius: 0.8mm; }
+.demo { display: flex; gap: 5mm; align-items: center; margin: 2mm 0 4mm; page-break-inside: avoid; }
+.demo-cards { display: flex; gap: 3mm; flex: none; }
+.demo-cards .card { border: none; }
+.demo-legend { font-size: 8.5pt; color: #333; }
+.area { border: 0.3mm solid #c9d3e3; border-radius: 2mm; padding: 3mm; margin: 2mm 0 3mm; background: #fafbfd; page-break-inside: avoid; }
+.area .row { display: flex; gap: 2mm; align-items: center; margin-bottom: 2mm; }
+.area .lab { width: 24mm; font-weight: 700; font-size: 8.5pt; color: #1f3864; }
+.area .c { border: 0.4mm solid #888; border-radius: 1.5mm; padding: 2mm 3mm; font-size: 8pt; background: #fff; min-width: 22mm; text-align: center; }
+.area .role { border-color: #2f6fb5; color: #2f6fb5; font-weight: 700; }
+.area .feat { background: #f3f5f8; }
+.area .side { transform: rotate(-6deg); background: #eaf4ec; }
+.area .cust { background: #eef6f1; border-color: #3a8f6b; }
+.area .ghost { border-style: dashed; color: #888; }
+.area .note { font-size: 8pt; color: #555; }
+.backpage { page-break-before: always; }
+.keep { break-inside: avoid; page-break-inside: avoid; }
+.coverpage { page-break-after: always; }
+.coverpage img { display: block; width: 176mm; height: 176mm; border-radius: 3mm; margin: 0 0 8mm; }
+.coverpage .cover { border-bottom: none; }
+</style></head><body><div class="coverpage"><img src="cover_v0.11_en.png" alt=""><div class="cover"><h1>Ship It! / Raus damit!</h1>
+<div class="sub">Rules v0.11 · playtest prototype · 2–4 players · 20–45 min</div></div></div><p><em>A competitive card game for 2–4 colleagues at FIRM / FIRMA. 20–45 minutes. Ages: anyone who has ever filed a ticket.</em></p>
+<hr />
+<h2>1. Theme &amp; goal</h2>
+<p>You all work at <strong>FIRM</strong>, maker of <strong>BIS</strong> — a business information system with a built-in GIS and lots of industry modules for utilities, grid operators and telecom providers.</p>
+<p>Everybody wants the same thing: <strong>Employee of the Year / Mitarbeiter des Jahres</strong>. Over one fiscal year (4 quarters) you hire colleagues, ship features into the <strong>shared BIS product</strong>, win customers and — if needed — customize the product until it barely resembles the standard.</p>
+<p>The catch: <strong>every quarterly Service Release breaks customizations</strong>, and data-model upgrades break <em>everything</em>. Whoever holds the most customizations collects the most <strong>Jira tickets</strong> 🎫.</p>
+<p>The player with the most ★ after Q4 wins.</p>
+<hr />
+<h2>2. Components</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Count</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main deck</td>
+<td>66</td>
+<td>Multi-use: employee (top) / feature or module (bottom) / money</td>
+</tr>
+<tr>
+<td>Customer deck</td>
+<td>30</td>
+<td>Contracts</td>
+</tr>
+<tr>
+<td>Role cards</td>
+<td>6</td>
+<td>Your department</td>
+</tr>
+<tr>
+<td>BIS Core card</td>
+<td>1</td>
+<td>Starting product</td>
+</tr>
+<tr>
+<td>Quarter cards</td>
+<td>4</td>
+<td>Q1–Q4, round tracker with a quarter rule</td>
+</tr>
+<tr>
+<td>Event cards</td>
+<td>12</td>
+<td>One per quarter</td>
+</tr>
+<tr>
+<td>Award cards</td>
+<td>9</td>
+<td>3 per game</td>
+</tr>
+<tr>
+<td>🎫 Ticket tokens</td>
+<td>30</td>
+<td>Bugs, escalations, technical debt</td>
+</tr>
+<tr>
+<td>🔧 Customization tokens</td>
+<td>20</td>
+<td>Placed on contracts</td>
+</tr>
+<tr>
+<td>★ tokens</td>
+<td>25× "1", 10× "3"</td>
+<td>Points earned during play</td>
+</tr>
+<tr>
+<td>Score pad</td>
+<td>1</td>
+<td>Year-end close</td>
+</tr>
+</tbody>
+</table>
+<h3>Icons</h3>
+<table>
+<thead>
+<tr>
+<th>Icon</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>⚡ 🔥 💧 ♨ 📡</td>
+<td><strong>Sectors / industry modules:</strong> Electricity, Gas, Water/Wastewater, District heating, Telecom/Fibre</td>
+</tr>
+<tr>
+<td>🗺 📊 🔌 📱</td>
+<td><strong>Technology:</strong> GIS/Map, Business, Interfaces, Field/Mobile</td>
+</tr>
+<tr>
+<td>🧬</td>
+<td>Data-model change (triggers a data-model upgrade on release)</td>
+</tr>
+<tr>
+<td>🔧</td>
+<td>Customization</td>
+</tr>
+<tr>
+<td>🎫</td>
+<td>Ticket (−1★ at game end)</td>
+</tr>
+<tr>
+<td>★</td>
+<td>Points</td>
+</tr>
+<tr>
+<td>⟳</td>
+<td>Exhaust (turn the card sideways)</td>
+</tr>
+</tbody>
+</table>
+<p>On the cards, <strong>sector icons sit on orange squares</strong> and <strong>tech icons on blue circles</strong>.</p>
+<h3>The multi-use card</h3>
+<div class="demo"><div class="demo-cards">
+<div class="card main" style="--c:#b5892f">
+  <div class="top">
+    <div class="cost" title="Hire cost">1</div>
+    <div class="role">SALES</div>
+    <div class="skills">&nbsp;</div>
+  </div>
+  <div class="name" style="font-size:10.5pt">Trade Fair Booth Hero</div><div class="de" style="font-size:8.5pt">Messestand-Held</div>
+  <div class="art pic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 100" preserveAspectRatio="xMidYMid slice"><rect width="260" height="100" fill="#f4efe6"/><rect x="0" y="84" width="260" height="16" fill="#9aa3ad"/><rect x="150" y="6" width="104" height="22" fill="#2f6fb5" stroke="#1d1d1d" stroke-width="2"/><text x="202" y="22" font-family="Segoe UI, Arial" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">BIS</text><rect x="150" y="56" width="104" height="30" fill="#fff" stroke="#1d1d1d" stroke-width="2"/><rect x="158" y="50" width="3" height="10" fill="#c0392b" transform="rotate(-10 159 55)"/><rect x="166" y="50" width="3" height="10" fill="#2f6fb5" transform="rotate(-5 167 55)"/><rect x="174" y="50" width="3" height="10" fill="#2c8a5a" transform="rotate(0 175 55)"/><rect x="182" y="50" width="3" height="10" fill="#f2c14e" transform="rotate(5 183 55)"/><rect x="190" y="50" width="3" height="10" fill="#c0392b" transform="rotate(10 191 55)"/><circle cx="204" cy="52" r="4" fill="#f2c14e" stroke="#1d1d1d"/><circle cx="213" cy="52" r="4" fill="#e57373" stroke="#1d1d1d"/><circle cx="222" cy="52" r="4" fill="#7fc8a9" stroke="#1d1d1d"/><circle cx="231" cy="52" r="4" fill="#8ab4f8" stroke="#1d1d1d"/><circle cx="240" cy="52" r="4" fill="#c9a0e8" stroke="#1d1d1d"/><rect x="120" y="14" width="22" height="70" fill="#fff" stroke="#1d1d1d" stroke-width="1.5"/><rect x="120" y="14" width="22" height="12" fill="#b5892f"/><path d="M131 40 l1.7999999999999998 3.9000000000000004 4.199999999999999 0.6000000000000001 -3.0 3.0 0.72 4.199999999999999 -3.7199999999999998 -1.98 -3.7199999999999998 1.98 0.72 -4.199999999999999 -3.0 -3.0 4.199999999999999 -0.6000000000000001z" fill="#f2c14e"/><rect x="116" y="84" width="30" height="3" fill="#1d1d1d"/><path d="M45 100 L48 66 Q70 52 92 66 L95 100Z" fill="#b5892f" stroke="#1d1d1d" stroke-width="2"/><circle cx="70" cy="40" r="12" fill="#f6d7bd" stroke="#1d1d1d" stroke-width="2"/><path d="M58 38 L60 25 L65 30 L69 23 L73 30 L78 24 L80 32 L83 37 Q70 30 58 38Z" fill="#d9a94a"/><circle cx="69" cy="41" r="1.5" fill="#1d1d1d"/><circle cx="77" cy="41" r="1.5" fill="#1d1d1d"/><path d="M68 45 Q73 52 78 45Z" fill="#fff" stroke="#1d1d1d" stroke-width="1.3"/><path d="M86 70 Q99.0 52.0 112 46" stroke="#b5892f" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="112" cy="46" r="3.6" fill="#f6d7bd" stroke="#1d1d1d" stroke-width="1.3"/><path d="M54 70 Q42.0 59.0 30 60" stroke="#b5892f" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="30" cy="60" r="3.6" fill="#f6d7bd" stroke="#1d1d1d" stroke-width="1.3"/><path d="M20 56 L40 56 L38 80 L22 80Z" fill="#fff" stroke="#1d1d1d" stroke-width="1.5"/><path d="M24 56 q6 -8 12 0" fill="none" stroke="#1d1d1d" stroke-width="1.3"/><text x="30" y="72" font-family="Segoe UI, Arial" font-size="8" font-weight="700" fill="#b5892f" text-anchor="middle">★</text><path d="M112 46 L114 32" stroke="#1d1d1d" stroke-width="1.3"/><path d="M114 23 l1.5 3.25 3.5 0.5 -2.5 2.5 0.6 3.5 -3.1 -1.6500000000000001 -3.1 1.6500000000000001 0.6 -3.5 -2.5 -2.5 3.5 -0.5z" fill="#e57373"/></svg>
+</div>
+  <div class="ability"><b class=tag>ACTION</b> Look at top 3 customer cards, add 1 to the market.</div>
+  <div class="bottom ">
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec">📊</span> 🧬</span>
+      <span class="ship" title="Ship cost">⚙1</span><span class="stars">★3</span></div>
+    <div class="bname" style="font-size:8.5pt">Historization</div><div class="bde" style="font-size:7.0pt">Historisierung</div>
+    <div class="flavor">What was the network like in 2011? Now you know.</div>
+  </div>
+  <div class="id">M47</div>
+</div>
+<div class="card cust" style="--c:#26324a">
+  <div class="chead">CUSTOMER · NATIONAL GRID OPERATOR</div>
+  <div class="name" style="font-size:8.9pt">National Power Grid Operator</div><div class="de" style="font-size:7.2pt">Bundesweiter Stromnetzbetreiber</div>
+  <div class="pic cpic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 100" preserveAspectRatio="xMidYMid slice"><rect width="190" height="100" fill="#cfe3f3"/><path d="M0 60 L30 30 L55 52 L90 18 L125 50 L150 30 L190 58 V100 H0Z" fill="#a8b8c8"/><path d="M90 18 L98 26 L84 26Z M30 30 L36 36 L24 36Z" fill="#fff"/><path d="M0 80 Q50 66 100 76 Q150 66 190 74 V100 H0Z" fill="#9cc98a"/><path d="M0 94 Q90 86 190 92 V100 H0Z" fill="#7fb36d"/><g stroke="#5b6470" stroke-width="1.5" fill="none"><path d="M14 96 L20 42 L26 96 M16 77.1 H24 M18 58.2 H22 M11 48 H29"/></g><g stroke="#5b6470" stroke-width="1.5" fill="none"><path d="M64 86 L70 48 L76 86 M66 72.7 H74 M68 59.400000000000006 H72 M61 54 H79"/></g><g stroke="#5b6470" stroke-width="1.5" fill="none"><path d="M104 80 L110 54 L116 80 M106 70.9 H114 M108 61.8 H112 M101 60 H119"/></g><g stroke="#5b6470" stroke-width="1.5" fill="none"><path d="M134 76 L140 58 L146 76 M136 69.7 H144 M138 63.4 H142 M131 64 H149"/></g><g stroke="#5b6470" stroke-width="1.5" fill="none"><path d="M154 74 L160 62 L166 74 M156 69.8 H164 M158 65.6 H162 M151 68 H169"/></g><path d="M11 48 Q36.0 59 61 54 Q81.0 63 101 58 Q116.0 67 131 62 Q141.0 69 151 64 Q170.5 71 190 66" stroke="#5b6470" stroke-width="0.8" fill="none"/><path d="M29 48 Q54.0 59 79 54 Q99.0 63 119 58 Q134.0 67 149 62 Q159.0 69 169 64" stroke="#5b6470" stroke-width="0.8" fill="none"/></svg>
+</div>
+  <div class="req"><div class="sect"><span class="chip sec">⚡</span></div><div class="tech"><span class="chip tec">🔌</span><span class="chip tec">🔌</span><span class="chip tec">📱</span><span class="chip tec">📱</span></div></div>
+  <div class="cfoot">
+    <table class="stats">
+      <tr><td>License fee</td><td>4 cards</td></tr>
+      <tr><td>Project payout</td><td>3 / 🔧</td></tr>
+      <tr><td>Maintenance</td><td>2 / quarter</td></tr>
+    </table>
+    <div class="frow"><div class="bigstar">★7</div><div class="kw"><div>National: each 🔧 costs double at migration.</div></div></div>
+  </div>
+  <div class="id">C12</div>
+</div></div>
+<div class="demo-legend"><b>Left:</b> main card. Top = employee (hire cost in the circle, role, skills, ability).
+Bottom strip = feature or module (⚙ ship cost, ★ points, 🧬 data-model change).<br>
+<b>Right:</b> customer card. Required sectors (top row) and tech icons, payouts, keywords, ★ value.</div></div>
+<p>Each main-deck card can be used <strong>one</strong> of three ways:</p>
+<ol>
+<li><strong>Hire</strong> — play it face up in your <strong>team</strong> as an employee (pay the hire cost).</li>
+<li><strong>Ship</strong> — play it into your <strong>repository</strong> as a feature or module (pay the ship cost).</li>
+<li><strong>Pay</strong> — discard it as <strong>1 money</strong>.</li>
+</ol>
+<p><strong>Money = cards in hand.</strong> To pay a cost of X, discard X other cards from your hand.</p>
+<p><strong>Employee roles:</strong> Standard Dev · Project Dev · Consultant · Sales · Support · Project Manager.</p>
+<hr />
+<h2>3. Setup</h2>
+<ol>
+<li>Place the <strong>BIS Core</strong> card in the middle of the table. It provides ⚡ 💧 🗺 📊.</li>
+<li>Shuffle the role cards.<ul>
+<li><strong>2–3 players:</strong> deal <strong>2</strong> to each player; keep 1, return the other face down.</li>
+<li><strong>4 players:</strong> deal <strong>1</strong> to each player and lay <strong>2</strong> face up. In reverse seat order (last player first), each player may swap their role for a face-up one.</li>
+</ul>
+</li>
+<li>Shuffle the main deck and deal <strong>5 cards</strong> to each player.</li>
+<li>Shuffle the customer deck and build the <strong>market</strong> of <strong>players + 2</strong> contracts. Reveal customer cards one at a time until <strong>at least 2 contracts need only ⚡ and/or 💧</strong> (the sectors in BIS Core).<ul>
+<li>The market is these 2 contracts plus the first other revealed contracts, up to players + 2 in total. If fewer were revealed, fill up from the deck.</li>
+<li>Shuffle all other revealed cards back into the customer deck.</li>
+</ul>
+</li>
+<li>Shuffle the award cards and reveal <strong>3</strong>. These are this year's categories.</li>
+<li>Stack the quarter cards Q1 (top) to Q4. Shuffle the event deck.</li>
+<li>Start player: whoever most recently forgot to book their hours.</li>
+</ol>
+<h3>Your play area</h3>
+<div class="area">
+<div class="row"><span class="lab">Team</span><span class="c role">Role card</span><span class="c">Employee</span><span class="c">Employee</span><span class="c ghost">… max 5</span></div>
+<div class="row"><span class="lab">Repository</span><span class="c feat">Feature</span><span class="c feat">Feature</span><span class="c feat side">Module (pending)</span></div>
+<div class="row"><span class="lab">Customers</span><span class="c cust">Contract 🔧</span><span class="c cust">Contract</span></div>
+<div class="note">Your repository is <b>your part of the shared BIS product</b>. Pending cards lie sideways until the next Service Release.</div></div>
+<p><strong>The BIS product is shared:</strong> it consists of the BIS Core plus <strong>all released features and modules in every player's repository</strong>. Anyone can sell anything in the product. But the ★ on a feature card belong to whoever shipped it.</p>
+<hr />
+<h2>4. A quarter (round)</h2>
+<p>Each quarter has 3 phases.</p>
+<h3>4.1 Standup</h3>
+<ol>
+<li>Turn up the next <strong>quarter card</strong> and apply its rule.</li>
+<li>Reveal <strong>1 event</strong> and apply it (some last the whole quarter).</li>
+</ol>
+<h3>4.2 Sprint</h3>
+<p>Starting with the start player and going clockwise, each player takes <strong>1 action</strong> at a time, until everyone has taken <strong>3 actions</strong>. (2 players: 4 actions each.)</p>
+<p>Most actions need you to <strong>exhaust ⟳</strong> an employee: turn it sideways. An exhausted employee can't be used again until the Retro. Your <strong>role card is also an employee</strong> of its role, with all four tech skills 🗺 📊 🔌 📱.</p>
+<h4>Actions</h4>
+<h5>A. Hire / Einstellen</h5>
+<p>Play a card from your hand into your team and pay its hire cost. Max 5 employees (excluding the role card). You may fire one (discard it) to make room.</p>
+<p><em>Upgrade / Befördern</em> (instead of a new hire): replace one of your employees with a hand card <strong>of the same type</strong> (e.g. Consultant → Consultant) whose hire cost is <strong>equal or higher</strong>. Pay only the <strong>difference, but at least 1</strong>. Discard the old employee. The new one takes over its place and state: if the old one was exhausted, the new one is too. Your role card can't be upgraded.</p>
+<h5>B. Ship / Entwickeln</h5>
+<p>Exhaust a <strong>Standard Dev</strong> whose skills include at least one of the feature's tech icons (any Standard Dev can ship a module). Pay the ship cost. Put the card <strong>sideways</strong> in your repository: it's <strong>pending</strong> until the next Service Release (Review).</p>
+<h5>C. Sell / Verkaufen</h5>
+<p>Take a contract from the market. Requirements:</p>
+<ul>
+<li><strong>Sectors:</strong> every sector icon on the contract must be in the released product. <em>(No exceptions, except special abilities and the Project Development role.)</em></li>
+<li><strong>Tech:</strong> every tech icon must be covered. Icons are counted: 📊📊 needs two 📊 in the product. Missing tech icons can be covered (sector icons can't, see above):<ul>
+<li><strong>Consultant</strong> (no 🔧): exhaust a Consultant with that skill → covers 1 tech icon <strong>that BIS already has at least once</strong> (i.e. an extra copy). <em>Consultants can't cover 🔌, nor an icon BIS doesn't have yet.</em> ("You can only configure what's already there.")</li>
+<li><strong>Project Dev</strong> (with 🔧): exhaust a Project Dev with that skill → covers 1 tech icon and place <strong>1 🔧</strong> on the contract.</li>
+</ul>
+</li>
+</ul>
+<p>Then get paid:</p>
+<ul>
+<li>Draw cards equal to the contract's <strong>license fee</strong>.</li>
+<li>If it carries any 🔧: draw <strong>project payout × number of 🔧</strong> in addition.</li>
+</ul>
+<p>Place the contract in your customer area. Don't refill the market until the Retro.</p>
+<p>You may exhaust any number of <strong>Sales</strong> employees while selling to use their bonuses.</p>
+<h5>D. Book hours / Stunden buchen</h5>
+<p>Draw <strong>1 card</strong>. If you exhaust a Project Dev or Consultant ("billable!"), draw <strong>2</strong> instead.</p>
+<h5>E. Close tickets / Tickets schließen</h5>
+<p>Exhaust a <strong>Support</strong> employee and remove as many 🎫 from yourself as it shows.</p>
+<p><em>Once per quarter for free:</em> you may close tickets <strong>once per quarter without spending an action</strong>, at any time during your turn. Exhaust a Support employee as usual; all abilities apply (e.g. the Support role's +1 🎫 and +1★ per 🎫). ("Quickly fixed it between two meetings.")</p>
+<h5>F. Standardize / In den Standard überführen</h5>
+<p>Exhaust a <strong>Standard Dev</strong> and pay 1 card: remove <strong>1 🔧</strong> from any contract, yours or another player's. Gain <strong>1★</strong>.</p>
+<h5>G. Use an ability</h5>
+<p>Some employees have an ability marked <strong><b class=tag>ACTION</b></strong>. Exhaust them to use it.</p>
+<p><strong>Free abilities</strong> (marked <strong><b class=tag>FREE</b></strong>, e.g. Project Managers) can be used at any time during your turn and don't cost an action. The same goes for the once-per-quarter free ticket close (action E).</p>
+<p><strong>Pass:</strong> you may pass an action (no effect).</p>
+<h3>4.3 Review</h3>
+<p>In this order:</p>
+<ol>
+<li>
+<p><strong>Service Release.</strong> If any pending cards exist, turn them all upright: they are now part of BIS.</p>
+<ul>
+<li><strong>Duplicate modules:</strong> a module whose sector was already in BIS when it's released scores only <strong>1★</strong> at game end. Turn it 180° as a reminder. If two modules of the same sector are released together, the one shipped first scores fully.</li>
+<li><strong>Duplicate features</strong> ("nobody needs a third one"): a feature whose tech icons <strong>BIS already has at least twice each</strong> when it's released also scores only <strong>1★</strong>. Turn it 180° as well. Example: BIS has 📱📱 (from two released features); a new 📱 feature is a duplicate, a new 📱🔌 feature is not if BIS has only one 🔌. Released together: in the order they were shipped. Features with 0★ or 1★ are not affected.</li>
+</ul>
+<p>Then <strong>migration</strong>:</p>
+<ul>
+<li>
+<p>For each 🔧 you hold: <strong>pay 1 card or take 1 🎫</strong> (your choice, per token). <strong>In Q4, migration can only be paid in 🎫.</strong>
+    National customers: each 🔧 costs <strong>2</strong> cards or 2 🎫.</p>
+</li>
+<li>
+<p><strong>Data-model upgrade:</strong> if the release contained <strong>at least one 🧬</strong> card (no matter how many):</p>
+<ul>
+<li>every 🔧 costs <strong>double</strong> this time, and</li>
+<li>every player who holds at least 1 contract takes <strong>1 🎫</strong> (migration scripts).</li>
+</ul>
+</li>
+</ul>
+<p><em>Tip: bundle data-model changes into one release. Just like in real life. Nobody does it in real life either.</em></p>
+</li>
+<li>
+<p><strong>Income.</strong> Each contract pays its <strong>maintenance</strong> value in cards.</p>
+</li>
+<li><strong>Escalation.</strong> A player with <strong>4+ 🎫</strong> gets <strong>1 action fewer</strong> next quarter.</li>
+<li><strong>Retro.</strong><ul>
+<li>Ready all exhausted employees.</li>
+<li>Discard down to <strong>7 cards</strong> in hand.</li>
+<li>Refill the market to players + 2 contracts.</li>
+<li><strong>New start player:</strong> the player with the fewest ★ on the table (printed ★ on their active contracts + repository cards) starts the next quarter. Ties: the tied player sitting furthest clockwise from the current start player.</li>
+</ul>
+</li>
+</ol>
+<p>After the Q4 Review, the game ends.</p>
+<hr />
+<h2>5. Quarters</h2>
+<table>
+<thead>
+<tr>
+<th>Quarter</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Q1 — Budget approval / Budgetfreigabe</strong></td>
+<td>Each player draws 2 cards.</td>
+</tr>
+<tr>
+<td><strong>Q2 — Trade fair season / Messezeit</strong></td>
+<td>Reveal 1 extra contract into the market this quarter.</td>
+</tr>
+<tr>
+<td><strong>Q3 — Summer holidays / Sommerurlaub</strong></td>
+<td>Each player exhausts 1 employee of their choice (on vacation).</td>
+</tr>
+<tr>
+<td><strong>Q4 — Year-end rally / Jahresendrallye</strong></td>
+<td>Project payout +1 per 🔧 (customers must spend their budget). Every 🔧 placed this quarter also gives the placer 1 🎫 (go-live on Dec 23). Migration can only be paid in 🎫. Reveal <strong>2 extra contracts</strong> into the market.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6. Special customer rules</h2>
+<table>
+<thead>
+<tr>
+<th>Keyword</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Can't you just quickly…? / Kann man nicht mal eben…?</strong></td>
+<td>When taken, place 1 🔧 even on a pure license deal (no payout for it).</td>
+</tr>
+<tr>
+<td><strong>Like the old system / Wie das Altsystem</strong></td>
+<td>Must be taken with at least 1 🔧.</td>
+</tr>
+<tr>
+<td><strong>Committee / Gremium</strong></td>
+<td>Enters the market sideways. Can only be taken from the next quarter on.</td>
+</tr>
+<tr>
+<td><strong>Funding deadline / Förderfrist</strong></td>
+<td>If still in the market at the Retro of the quarter it appeared, discard it.</td>
+</tr>
+<tr>
+<td><strong>Public tender / Ausschreibung</strong></td>
+<td>To take it, additionally discard cards equal to the number of players.</td>
+</tr>
+<tr>
+<td><strong>National / Bundesweit</strong></td>
+<td>Each 🔧 costs double at migration.</td>
+</tr>
+<tr>
+<td><strong>Pays in shares / Zahlt in Anteilen</strong></td>
+<td>No license fee; higher ★.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<div class="keep"><h2>7. Game end &amp; scoring (year-end close / Jahresabschluss)</h2>
+<p>Score on the pad:</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>★</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contracts (printed ★)</td>
+<td>+</td>
+</tr>
+<tr>
+<td>Features &amp; modules <strong>in your repository</strong> (printed ★; duplicate modules and features 1★)</td>
+<td>+</td>
+</tr>
+<tr>
+<td>★ tokens</td>
+<td>+</td>
+</tr>
+<tr>
+<td>Awards: winner <strong>3★</strong> (ties: each tied player <strong>1★</strong>). Nobody wins an award with a value of 0, except Ticket Hero</td>
+<td>+</td>
+</tr>
+<tr>
+<td>Every <strong>3 cards</strong> left in hand ("unpaid overtime")</td>
+<td>+1</td>
+</tr>
+<tr>
+<td>Role bonus (Consulting: every 3 contracts without 🔧)</td>
+<td>+1</td>
+</tr>
+<tr>
+<td>Each 🎫</td>
+<td>−1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tie-breakers:</strong> fewest 🎫, then most cards in hand.</p>
+<p>The winner is <strong>Employee of the Year</strong>. Everyone else gets a mug.</p>
+<h3>Optional variant: Insolvency / Insolvenz</h3>
+<p>If at game end the players hold too many 🎫 combined (<strong>2 players: 12+, 3 players: 20+, 4 players: 25+</strong>), FIRM goes bankrupt. Only the player with the fewest 🎫 wins ("I always warned you").</p>
+<hr />
+<div class="keep"><h2 class="newpage">8. Roles (quick reference)</h2>
+<p>Your role card is an employee of its role with all four tech skills 🗺 📊 🔌 📱.</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Ability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Standard Development / Standardentwicklung</strong></td>
+<td>Shipping costs you 1 less (min. 0). <strong>+1★ for every 2nd card you ship</strong> (take a ★ token on your 2nd, 4th, 6th … ship).</td>
+</tr>
+<tr>
+<td><strong>Project Development / Projektentwicklung</strong></td>
+<td><strong>Your Project Devs may also cover a missing sector:</strong> exhaust a Project Dev (any skill; not the Interface Specialist) per missing sector and place <strong>2 🔧</strong> on the contract. In data-model upgrades, your 🔧 count only <strong>once</strong> (not double).</td>
+</tr>
+<tr>
+<td><strong>Sales / Vertrieb</strong></td>
+<td>May take contracts missing 1 sector, <strong>max. 1 such contract at a time</strong>. Put it sideways: it pays and scores only once the module is released. Still missing at game end: −3★. When selling, your role card gives <strong>+1 card</strong> (Sales Rep cards: +2).</td>
+</tr>
+<tr>
+<td><strong>Consulting / Beratung</strong></td>
+<td>Your role card covers up to 2 tech icons without 🔧 (not 🔌; only icons BIS already has). <strong>Game end: +1★ for every 3 of your contracts without 🔧</strong> ("It's all configurable!").</td>
+</tr>
+<tr>
+<td><strong>Project Management / Projektleitung</strong></td>
+<td><b class=tag>FREE</b> Once per quarter: ready 1 employee. At migration: ignore up to 2 of your 🔧.</td>
+</tr>
+<tr>
+<td><strong>Support</strong></td>
+<td>Each of your contracts pays +1 maintenance. Your Support employees close +1 🎫; +1★ per 🎫 you close.</td>
+</tr>
+</tbody>
+</table></div>
+<hr /></body></html>
