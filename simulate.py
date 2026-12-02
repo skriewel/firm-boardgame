@@ -83,7 +83,8 @@ VARIANT.update(upgrade=True)  # v0.10
 # since a card in hand is worth only 1/3★ at game end but a 🎫 costs 1★).
 VARIANT.update(q4_mig_cards=False)
 VARIANT.update(post_review_sale=False)  # test: one more customer per player after the final review
-VARIANT.update(support_agent_close=1, free_close=False, support_hire_early=False, free_close_role="full")  # free_close_role: full | no_star | none (Support role ability on free closes)  # test: Support Agent closes N; closing once per quarter is a free action
+VARIANT.update(support_agent_close=1, free_close=False, support_hire_early=False, free_close_role="full")  # test: Support Agent closes N; free close once per quarter; free_close_role: full | no_star | none
+VARIANT.update(free_close=True)  # v0.11: once per quarter, closing tickets is a free action
 CORE_SECTORS = {"⚡", "💧"}
 CORE_TECH = Counter(c for c in B.CORE[2] if c in "🗺📊🔌📱")
 

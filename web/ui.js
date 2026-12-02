@@ -288,7 +288,10 @@
       if (billable.length) html += `<button class="act" data-a="bookb">${T(`Book billable hours with ${esc(billable[0].label)} (+2)`, `Abrechenbare Stunden mit ${esc(billable[0].label)} buchen (+2)`)}</button>`;
       for (const e of g.ready(me, "Support")) {
         const others = g.canCloseOthers(me, e) && g.others(me).some((o) => o.tickets);
-        if (me.tickets || others) html += `<button class="act" data-a="close" data-e="${e.uid}">${T(`Close tickets with ${esc(e.label)}`, `Tickets mit ${esc(e.label)} schließen`)} (${g.closeAmount(me, e)})</button>`;
+        if (me.tickets || others) {
+          if (me.freeClose) html += `<button class="act" data-a="close" data-free="1" data-e="${e.uid}">${T(`Close tickets with ${esc(e.label)} – free, once per quarter`, `Tickets mit ${esc(e.label)} schließen – frei, 1× pro Quartal`)} (${g.closeAmount(me, e)})</button>`;
+          html += `<button class="act" data-a="close" data-e="${e.uid}">${T(`Close tickets with ${esc(e.label)}`, `Tickets mit ${esc(e.label)} schließen`)} (${g.closeAmount(me, e)})</button>`;
+        }
       }
       const devs = g.ready(me, "Standard Dev");
       const withTools = g.players.some((o) => o.contracts.some((c) => c.tools));
@@ -343,7 +346,7 @@
         if (cand.length > 1) target = await UI.chooseOption({ title: T("Close tickets", "Tickets schließen"), text: T("Whose tickets do you close?", "Wessen Tickets schließt du?"), options: cand.map((o) => ({ label: `${esc(o.name)} (${o.tickets} 🎫)`, value: o })), cancelable: true });
         else if (cand.length === 1) target = cand[0];
         if (!target) return;
-        return UI.finish({ type: "close", emp: e, target });
+        return UI.finish({ type: "close", emp: e, target, free: b.dataset.free === "1" });
       }
       if (a === "std") {
         const list = g.players.flatMap((o) => o.contracts.filter((c) => c.tools).map((c) => ({ o, c })));

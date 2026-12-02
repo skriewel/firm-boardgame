@@ -48,6 +48,14 @@ def print_pdf(html_path, pdf_path):
     tmp = pdf_path.with_name(pdf_path.stem + ".tmp.pdf")
     subprocess.run([EDGE, "--headless", "--disable-gpu", "--no-pdf-header-footer", f"--print-to-pdf={tmp}",
                     html_path.resolve().as_uri()], check=True, capture_output=True, timeout=180)
+    import time
+    last = -1
+    for _ in range(240):  # Edge may hand off to a running instance and return before the PDF is written
+        size = tmp.stat().st_size if tmp.exists() else -1
+        if size > 0 and size == last:
+            break
+        last = size
+        time.sleep(0.5)
     try:
         tmp.replace(pdf_path)
     except PermissionError:
@@ -182,12 +190,12 @@ def simple(kind, color, title, de, body, foot="", cid=""):
 AID_EN = """<ol class=aid>
 <li><b>Standup:</b> quarter card, event.</li>
 <li><b>Sprint:</b> 1 action each, in turn, until all have 3 (2p: 4).
- <br>Hire/upgrade · Ship · Sell · Book hours (1 / billable 2) · Close 🎫 · Standardize · Ability</li>
+ <br>Hire/upgrade · Ship · Sell · Book hours (1 / billable 2) · Close 🎫 · Standardize · Ability<br>Once per quarter: close 🎫 for free (no action)</li>
 <li><b>Review:</b> Release + migration (1 card or 🎫 per 🔧; 🧬 doubles + 1 🎫 each) · Maintenance income · Escalation (4+ 🎫: −1 action) · Retro (ready, hand 7, refill market, fewest ★ starts)</li></ol>"""
 AID_DE = """<ol class=aid>
 <li><b>Standup:</b> Quartalskarte, Ereignis.</li>
 <li><b>Sprint:</b> reihum je 1 Aktion, bis alle 3 hatten (zu zweit: 4).
- <br>Einstellen/Befördern · Entwickeln · Verkaufen · Stunden buchen (1 / abrechenbar 2) · 🎫 schließen · Standardisieren · Fähigkeit</li>
+ <br>Einstellen/Befördern · Entwickeln · Verkaufen · Stunden buchen (1 / abrechenbar 2) · 🎫 schließen · Standardisieren · Fähigkeit<br>1× pro Quartal: 🎫 frei schließen (ohne Aktion)</li>
 <li><b>Review:</b> Release + Migration (1 Karte oder 🎫 je 🔧; 🧬 verdoppelt + je 1 🎫) · Wartung kassieren · Eskalation (4+ 🎫: −1 Aktion) · Retro (bereitmachen, Hand 7, Markt auffüllen, wenigste ★ beginnt)</li></ol>"""
 
 

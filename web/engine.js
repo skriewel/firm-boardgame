@@ -1,4 +1,4 @@
-// Ship It! / Raus damit! — game engine (rules v0.10 + optional expansion 'Change Request' E0.4) with AI players.
+// Ship It! / Raus damit! — game engine (rules v0.11 + optional expansion 'Change Request' E0.5) with AI players.
 // The engine is UI-agnostic: every human decision goes through `this.ui` (see ui.js).
 "use strict";
 
@@ -424,6 +424,7 @@ class Game {
       p.qActions = p.actions + (this.mk === "q1action" && this.q === 1 ? 1 : 0);
       p.left = p.qActions;
       p.shipped = false;
+      p.freeClose = true; // v0.11: once per quarter, closing tickets costs no action
     }
     while (this.players.some((p) => p.left > 0)) {
       for (let i = 0; i < this.n; i++) {
@@ -434,7 +435,7 @@ class Game {
         if (p.isHuman) {
           let r;
           do r = await this.execute(p, await this.ui.humanTurn(p)); // "cancel" = back to choosing an action
-          while (r === "cancel");
+          while (r === "cancel" || r === "free"); // a free action doesn't end the turn
         } else {
           this.aiFree(p);
           await this.ui.aiDelay(p);
@@ -588,7 +589,7 @@ class Game {
       case "ship": return this.doShip(p, a.card, a.emp, a.cost);
       case "sell": return this.doSell(p, a.con, a.plan);
       case "book": return this.doBook(p, a.emp);
-      case "close": return this.doClose(p, a.emp, a.target || p);
+      case "close": return this.doClose(p, a.emp, a.target || p, !!a.free);
       case "standardize": return this.doStandardize(p, a.emp, a.contract, a.owner);
       case "fix": return this.doFix(p, a.emp);
       case "tradefair": return this.doTradeFair(p, a.emp);
@@ -699,13 +700,15 @@ class Game {
     this.give(p, emp ? 2 : 1, T("booked hours", "gebuchte Stunden"));
   }
 
-  async doClose(p, e, target) {
+  async doClose(p, e, target, free = false) {
     const n = Math.min(target.tickets, this.closeAmount(p, e));
+    if (free) p.freeClose = false;
     this.exhaust(p, e);
     target.tickets -= n;
-    this.log(T(`${this.pname(p)} <b>closes</b> ${n} 🎫${target !== p ? ` of ${this.pname(target)}` : ""} with ${e.label}.`, `${this.pname(p)} <b>schließt</b> ${n} 🎫${target !== p ? ` von ${this.pname(target)}` : ""} mit ${e.label}.`), "good");
+    this.log(T(`${this.pname(p)} <b>closes</b> ${n} 🎫${target !== p ? ` of ${this.pname(target)}` : ""} with ${e.label}${free ? " (free, once per quarter)" : ""}.`, `${this.pname(p)} <b>schließt</b> ${n} 🎫${target !== p ? ` von ${this.pname(target)}` : ""} mit ${e.label}${free ? " (frei, 1× pro Quartal)" : ""}.`), "good");
     if (p.roleKey === "Support" && n) { p.stars += n; this.log(T(`Support role: +${n}★.`, `Rolle Support: +${n}★.`), "good"); }
     if (e.name === "Hotline Hero" && target !== p && n) { p.stars += 1; this.log(`${e.label}: +1★.`, "good"); }
+    if (free) return "free";
   }
 
   async doStandardize(p, e, contract, owner) {
@@ -965,7 +968,7 @@ class Game {
       return [0.9, 0.6, 0.35][m] ?? 0.1;
     }
     if (role === "Sales") return k === 0 ? 0.5 : 0.15;
-    if (role === "Support") return p.tickets >= 2 && k === 0 ? 0.6 : 0.2;
+    if (role === "Support") return (p.tickets >= 1 || this.q <= 2) && k === 0 ? 0.6 : 0.2; // v0.11: free closes make Support worth hiring early
     return p.team.length >= 3 ? 0.3 : 0.1;
   }
   saleValue(p, a) {
@@ -999,6 +1002,9 @@ class Game {
     return v;
   }
   aiFree(p) {
+    const sup = this.ready(p, "Support");
+    if (p.freeClose && p.tickets && sup.length) // v0.11: free ticket close once per quarter
+      this.doClose(p, sup.reduce((a, b) => (this.closeAmount(p, b) > this.closeAmount(p, a) ? b : a)), p, true);
     for (const opt of this.freeReadyOptions(p)) {
       const t = opt.targets.find((e) => ["Standard Dev", "Project Dev", "Consultant"].includes(e.role) && e.exhausted);
       if (t) this.useFreeReady(p, opt.source, t);
