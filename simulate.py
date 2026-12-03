@@ -85,6 +85,7 @@ VARIANT.update(q4_mig_cards=False)
 VARIANT.update(post_review_sale=False)  # test: one more customer per player after the final review
 VARIANT.update(support_agent_close=1, free_close=False, support_hire_early=False, free_close_role="full")  # test: Support Agent closes N; free close once per quarter; free_close_role: full | no_star | none
 VARIANT.update(free_close=True)  # v0.11: once per quarter, closing tickets is a free action
+VARIANT.update(team_award="count", team_obj="count", team_obj_min=5)  # test: award "Team Player" / objective "Full Team" by team value (sum of printed hire costs) instead of head count
 VARIANT.update(emp_score=None, emp_score_ai=0.9)  # test: employees in your team score at game end: None | "flat" (1★) | "cost" (★ = hire cost) | "half" (★ = hire cost / 2, rounded up)
 CORE_SECTORS = {"⚡", "💧"}
 CORE_TECH = Counter(c for c in B.CORE[2] if c in "🗺📊🔌📱")
@@ -1019,7 +1020,7 @@ class Game:
             "Customizing Artist": self.tools(p),
             "Pure Standard": sum(c.tools == 0 for c in cs),
             "Full Coverage": len({s for c in cs for s in c.c.sectors}),
-            "Team Player": len(p.team) - 1,
+            "Team Player": self.team_value(p) if VARIANT["team_award"] == "value" else len(p.team) - 1,
             "Release Hero": sum(r.card.ship >= 2 for r in p.repo),
             "Module Collector": sum(r.card.btype == "Module" for r in p.repo),
             "Field Service Pro": sum(c.c.tech.count("📱") for c in cs),
@@ -1033,6 +1034,11 @@ class Game:
             "Market Pioneer": sum(1 for c in cs if c.pioneer),
         }[name]
 
+    @staticmethod
+    def team_value(p):
+        """Sum of the printed hire costs of your employees (role card not counted)."""
+        return sum(e.card.cost for e in p.team if not e.is_role)
+
     def objective_met(self, key, p):
         cs = [c for c in p.contracts if c.active]
         return {
@@ -1041,7 +1047,7 @@ class Game:
             "tix1": p.tickets <= 1,
             "sect4": len({s for c in cs for s in c.c.sectors}) >= 4,
             "dm2": sum(r.card.dm for r in p.repo) >= 2,
-            "team3": len(p.team) - 1 >= 3,
+            "team3": self.team_value(p) >= VARIANT["team_obj_min"] if VARIANT["team_obj"] == "value" else len(p.team) - 1 >= 3,
             "big1": any(c.c.stars >= 7 for c in cs),
             "if4": sum(c.c.tech.count("🔌") for c in cs) >= 4,
             "mob3": sum(c.c.tech.count("📱") for c in cs) >= 3,
