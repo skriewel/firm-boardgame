@@ -85,6 +85,7 @@ VARIANT.update(q4_mig_cards=False)
 VARIANT.update(post_review_sale=False)  # test: one more customer per player after the final review
 VARIANT.update(support_agent_close=1, free_close=False, support_hire_early=False, free_close_role="full")  # test: Support Agent closes N; free close once per quarter; free_close_role: full | no_star | none
 VARIANT.update(free_close=True)  # v0.11: once per quarter, closing tickets is a free action
+VARIANT.update(emp_score=None, emp_score_ai=0.9)  # test: employees in your team score at game end: None | "flat" (1★) | "cost" (★ = hire cost) | "half" (★ = hire cost / 2, rounded up)
 CORE_SECTORS = {"⚡", "💧"}
 CORE_TECH = Counter(c for c in B.CORE[2] if c in "🗺📊🔌📱")
 
@@ -240,6 +241,14 @@ class Game:
             p.team.remove(e)
             self.discard.append(e.card)
             self.log(f"  - Working Student leaves (semester ends).")
+
+    @staticmethod
+    def emp_points(card):
+        """Test switch emp_score: ★ an employee card in your team scores at game end (role cards score nothing)."""
+        mode = VARIANT["emp_score"]
+        if not mode:
+            return 0
+        return {"flat": 1, "cost": card.cost, "half": (card.cost + 1) // 2}[mode]
 
     # ---------------- hand valuation & paying
     def role_need(self, p, role):
@@ -611,6 +620,7 @@ class Game:
                 hc = self.hire_cost(p, c)
                 if hc <= len(p.hand) - 1:
                     v = self.role_need(p, c.role) * (5 - self.q) / 4 * 3 + 0.3 * len(c.skills) - 0.4 * hc - 0.3
+                    v += VARIANT["emp_score_ai"] * self.emp_points(c)
                     if c.name.startswith("The Colleague"):
                         v += 0.5
                     opts.append((v + noise(), "hire", c))
@@ -624,6 +634,7 @@ class Game:
                         continue
                     gain = 0.3 * (len(c.skills) - len(e.skills)) + 0.25 * (c.cost - e.card.cost)                         + (0.5 if c.name.startswith("The Colleague") else 0) + (0.4 if e.name == "Working Student" else 0)
                     v = gain * (5 - self.q) / 4 * 2 - 0.4 * pay - 0.3 + (0.6 if len(p.team) >= 6 else 0) + VARIANT["upgrade_ai_bonus"]
+                    v += VARIANT["emp_score_ai"] * (self.emp_points(c) - self.emp_points(e.card))
                     opts.append((v + noise(), "upgrade", (e, c)))
         billable = [e for e in self.ready(p) if e.role in ("Project Dev", "Consultant")]
         nb = (2 if billable else 1) + (VARIANT["consult_book_bonus"] if p.role_key == "Consultant" else 0)
@@ -1098,7 +1109,8 @@ class Game:
                 self.stats[f"obj_met_{p.objective[5]}"] += met
             res[p.name] = dict(contracts=con, repo=rep, tokens=p.stars, awards=0,
                                tickets=-p.tickets * (2 if self.motto == "tix2" else 1),
-                               hand=len(p.hand) // (2 if p.role_key == "Admin" else 3), objective=obj)
+                               hand=len(p.hand) // (2 if p.role_key == "Admin" else 3), objective=obj,
+                               employees=sum(self.emp_points(e.card) for e in p.team if not e.is_role))
         for a in self.awards:
             vals = {p.name: self.award_metric(a[0], p) for p in self.players}
             best = max(vals.values())
@@ -1220,7 +1232,7 @@ def main():
         print(f"{n} games, {args.players} players")
         print("avg score per player:", round(sum(scores) / len(scores), 1), " min", min(scores), " max", max(scores))
         print("avg winning margin:", round(sum(margins) / n, 1))
-        for k in ["contracts", "repo", "tokens", "awards", "tickets", "hand", "objective"]:
+        for k in ["contracts", "repo", "tokens", "awards", "tickets", "hand", "objective", "employees"]:
             print(f"  avg {k}: {tot['score_' + k] / (args.players * n):.1f}")
         for k in sorted(k for k in tot if not k.startswith(("score_", "obj_", "motto_"))):
             print(f"  {k}: {tot[k] / n:.2f} per game")
