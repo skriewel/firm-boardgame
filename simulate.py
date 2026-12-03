@@ -85,7 +85,8 @@ VARIANT.update(q4_mig_cards=False)
 VARIANT.update(post_review_sale=False)  # test: one more customer per player after the final review
 VARIANT.update(support_agent_close=1, free_close=False, support_hire_early=False, free_close_role="full")  # test: Support Agent closes N; free close once per quarter; free_close_role: full | no_star | none
 VARIANT.update(free_close=True)  # v0.11: once per quarter, closing tickets is a free action
-VARIANT.update(team_award="count", team_obj="count", team_obj_min=5)  # test: award "Team Player" / objective "Full Team" by team value (sum of printed hire costs) instead of head count
+VARIANT.update(team_award="count", team_obj="count", team_obj_min=5)
+VARIANT.update(team_award_extra=False, team_obj_extra=False)  # test: "Most Valuable Team" as an additional award / target agreement (team value >= team_obj_min, 3★)  # test: award "Team Player" / objective "Full Team" by team value (sum of printed hire costs) instead of head count
 VARIANT.update(emp_score=None, emp_score_ai=0.9)  # test: employees in your team score at game end: None | "flat" (1★) | "cost" (★ = hire cost) | "half" (★ = hire cost / 2, rounded up)
 CORE_SECTORS = {"⚡", "💧"}
 CORE_TECH = Counter(c for c in B.CORE[2] if c in "🗺📊🔌📱")
@@ -126,6 +127,8 @@ class Game:
         self.events = [Obj(name=e[0], effect=e[2]) for e in B.EVENTS + (X.EXP_EVENTS if exp else [])]
         self.rng.shuffle(self.events)
         awards = list(B.AWARDS) + ([a[:3] for a in X.EXP_AWARDS] if exp else [])
+        if VARIANT["team_award_extra"]:
+            awards.append(("Most Valuable Team", "Wertvollstes Team", "Highest total hire cost of your employees."))
         self.rng.shuffle(awards)
         self.awards = awards[:4 if motto == "awards4" else 3]
         self.market = []
@@ -164,6 +167,8 @@ class Game:
                                + (VARIANT["start_bonus"][i] if VARIANT["start_bonus"] else 0))
         if objectives:
             objs = list(X.OBJECTIVES)
+            if VARIANT["team_obj_extra"]:
+                objs.append(("Valuable Team", "Wertvolles Team", "Team value at least 5.", "Teamwert mindestens 5.", 3, "teamval"))
             self.rng.shuffle(objs)
             for i, p in enumerate(self.players):
                 p.objective = self.rng.choice(objs[2 * i:2 * i + 2])
@@ -1020,6 +1025,7 @@ class Game:
             "Customizing Artist": self.tools(p),
             "Pure Standard": sum(c.tools == 0 for c in cs),
             "Full Coverage": len({s for c in cs for s in c.c.sectors}),
+            "Most Valuable Team": self.team_value(p),
             "Team Player": self.team_value(p) if VARIANT["team_award"] == "value" else len(p.team) - 1,
             "Release Hero": sum(r.card.ship >= 2 for r in p.repo),
             "Module Collector": sum(r.card.btype == "Module" for r in p.repo),
@@ -1047,6 +1053,7 @@ class Game:
             "tix1": p.tickets <= 1,
             "sect4": len({s for c in cs for s in c.c.sectors}) >= 4,
             "dm2": sum(r.card.dm for r in p.repo) >= 2,
+            "teamval": self.team_value(p) >= VARIANT["team_obj_min"],
             "team3": self.team_value(p) >= VARIANT["team_obj_min"] if VARIANT["team_obj"] == "value" else len(p.team) - 1 >= 3,
             "big1": any(c.c.stars >= 7 for c in cs),
             "if4": sum(c.c.tech.count("🔌") for c in cs) >= 4,
