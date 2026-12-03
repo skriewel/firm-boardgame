@@ -86,7 +86,8 @@ VARIANT.update(post_review_sale=False)  # test: one more customer per player aft
 VARIANT.update(support_agent_close=1, free_close=False, support_hire_early=False, free_close_role="full")  # test: Support Agent closes N; free close once per quarter; free_close_role: full | no_star | none
 VARIANT.update(free_close=True)  # v0.11: once per quarter, closing tickets is a free action
 VARIANT.update(team_award="count", team_obj="count", team_obj_min=5)
-VARIANT.update(team_award_extra=False, team_obj_extra=False)  # test: "Most Valuable Team" as an additional award / target agreement (team value >= team_obj_min, 3★)  # test: award "Team Player" / objective "Full Team" by team value (sum of printed hire costs) instead of head count
+VARIANT.update(team_award_extra=False, team_obj_extra=False)
+VARIANT.update(booster_awards=(), booster_objs=(), booster_events=())  # test: booster-pack cards (names from BOOSTER_*) added to the pools  # test: "Most Valuable Team" as an additional award / target agreement (team value >= team_obj_min, 3★)  # test: award "Team Player" / objective "Full Team" by team value (sum of printed hire costs) instead of head count
 VARIANT.update(emp_score=None, emp_score_ai=0.9)  # test: employees in your team score at game end: None | "flat" (1★) | "cost" (★ = hire cost) | "half" (★ = hire cost / 2, rounded up)
 CORE_SECTORS = {"⚡", "💧"}
 CORE_TECH = Counter(c for c in B.CORE[2] if c in "🗺📊🔌📱")
@@ -108,6 +109,27 @@ def emp_from_role(role_name):
 
 
 # ------------------------------------------------------------------ game
+# Booster-pack candidates (test only; see VARIANT booster_*). Mottos: market3, iface, hirecut, billable3 (via --motto).
+BOOSTER_AWARDS = {
+    "Treasurer": ("Kassenwart", "Most cards in hand at game end."),
+    "Year-End Closer": ("Jahresendspurt", "Most contracts taken in Q4."),
+    "Firefighter": ("Ticket-Feuerwehr", "Most 🎫 closed during the game."),
+    "Fibre Pioneer": ("Glasfaser-Pionier", "Most contracts with 📡."),
+}
+BOOSTER_OBJS = {  # key: (EN, DE, stars)
+    "closed3": ("Firefighting", "Feuerwehreinsatz", 3),
+    "fibre2": ("Fibre Offensive", "Glasfaser-Offensive", 4),
+    "q4two": ("Year-End Business", "Jahresendgeschäft", 3),
+    "early2": ("Early Bird", "Früher Vogel", 4),
+}
+BOOSTER_EVENTS = {
+    "Budget Cut": "Each player with 6+ cards in hand discards 2.",
+    "Back from Parental Leave": "This quarter, hiring costs 1 less (min. 0).",
+    "Customer Advisory Board": "Each player with at least 1 active contract draws 1 card.",
+    "Feature Freeze": "This quarter, shipping costs +1.",
+}
+
+
 class Game:
     def __init__(self, seed, n_players=2, verbose=True, exp=False, objectives=False, motto=None):
         self.rng = random.Random(seed)
@@ -125,8 +147,10 @@ class Game:
         self.cdeck = build_customers(exp)
         self.rng.shuffle(self.cdeck)
         self.events = [Obj(name=e[0], effect=e[2]) for e in B.EVENTS + (X.EXP_EVENTS if exp else [])]
+        self.events += [Obj(name=k, effect=BOOSTER_EVENTS[k]) for k in VARIANT["booster_events"]]
         self.rng.shuffle(self.events)
         awards = list(B.AWARDS) + ([a[:3] for a in X.EXP_AWARDS] if exp else [])
+        awards += [(k, BOOSTER_AWARDS[k][0], BOOSTER_AWARDS[k][1]) for k in VARIANT["booster_awards"]]
         if VARIANT["team_award_extra"]:
             awards.append(("Most Valuable Team", "Wertvollstes Team", "Highest total hire cost of your employees."))
         self.rng.shuffle(awards)
@@ -167,6 +191,7 @@ class Game:
                                + (VARIANT["start_bonus"][i] if VARIANT["start_bonus"] else 0))
         if objectives:
             objs = list(X.OBJECTIVES)
+            objs += [(BOOSTER_OBJS[k][0], BOOSTER_OBJS[k][1], "", "", BOOSTER_OBJS[k][2], k) for k in VARIANT["booster_objs"]]
             if VARIANT["team_obj_extra"]:
                 objs.append(("Valuable Team", "Wertvolles Team", "Team value at least 5.", "Teamwert mindestens 5.", 3, "teamval"))
             self.rng.shuffle(objs)
@@ -218,7 +243,8 @@ class Game:
         return (5 if self.motto == "hand5" else 7) + (2 if p.role_key == "Admin" else 0)
 
     def hire_cost(self, p, c):
-        cost = c.cost - (1 if p.role_key == "Admin" else 0)
+        cost = c.cost - (1 if p.role_key == "Admin" else 0) - (1 if self.motto == "hirecut" else 0) \
+            - (1 if self.event and self.event.name == "Back from Parental Leave" else 0)
         return max(0, cost) + (1 if self.event and self.event.name == "Skills Shortage" else 0)
 
     def product(self, with_pending=False):
@@ -513,7 +539,7 @@ class Game:
                     cost = 0
                 if e.name == "App Developer" and "📱" in c.bicons:
                     cost -= 1
-                cost = max(0, cost)
+                cost = max(0, cost) + (1 if self.event and self.event.name == "Feature Freeze" else 0)
                 if self.event and self.event.name == "Hackathon" and not p.hack_used:
                     cost = 0
                 if len(p.hand) - 1 < cost:
@@ -643,7 +669,7 @@ class Game:
                     v += VARIANT["emp_score_ai"] * (self.emp_points(c) - self.emp_points(e.card))
                     opts.append((v + noise(), "upgrade", (e, c)))
         billable = [e for e in self.ready(p) if e.role in ("Project Dev", "Consultant")]
-        nb = (2 if billable else 1) + (VARIANT["consult_book_bonus"] if p.role_key == "Consultant" else 0)
+        nb = ((3 if self.motto == "billable3" else 2) if billable else 1) + (VARIANT["consult_book_bonus"] if p.role_key == "Consultant" else 0)
         opts.append(((0.6 if p.role_key == "Admin" else 0.45) * nb + max(0, 4 - len(p.hand)) * 0.25 + noise(), "book", billable[:1]))
         sup = self.ready(p, "Support")
         if p.tickets and sup:
@@ -723,7 +749,7 @@ class Game:
         self.log(f"- **{p.name} books hours**" + (f" (billable: {billable[0].name})." if billable else "."))
         if billable:
             self.exhaust(p, billable[0])
-        self.give(p, (2 if billable else 1) + (VARIANT["consult_book_bonus"] if p.role_key == "Consultant" else 0), "booked hours")
+        self.give(p, ((3 if self.motto == "billable3" else 2) if billable else 1) + (VARIANT["consult_book_bonus"] if p.role_key == "Consultant" else 0), "booked hours")
 
     def act_close(self, p, e, free=False):
         role_mode = VARIANT["free_close_role"] if free else "full"
@@ -731,6 +757,7 @@ class Game:
         n = min(p.tickets, amt)
         self.exhaust(p, e)
         p.tickets -= n
+        p.closed = getattr(p, "closed", 0) + n
         self.log(f"- **{p.name} closes** {n} 🎫 with {e.name} → {p.tickets} 🎫.")
         if p.role_key == "Support" and role_mode == "full":
             p.stars += n
@@ -777,7 +804,7 @@ class Game:
 
     # ---------------- phases
     def refill(self, appear_q):
-        while len(self.market) < self.n + 2 and self.cdeck:
+        while len(self.market) < self.n + (3 if self.motto == "market3" else 2) and self.cdeck:
             c = self.cdeck.pop()
             c.appeared, c.avail_from = appear_q, appear_q + (1 if "Committee" in c.kw else 0)
             self.market.append(c)
@@ -855,6 +882,10 @@ class Game:
                     self.take_tickets(p, 1, "autumn storm")
             elif ev == "New Org Chart":
                 self.pay(p, 1, why="org chart workshop")
+            elif ev == "Budget Cut" and len(p.hand) >= 6:
+                self.pay(p, 2, why="budget cut")
+            elif ev == "Customer Advisory Board" and any(c.active for c in p.contracts):
+                self.give(p, 1, "customer advisory board")
         if ev == "License Audit":
             m = max(len(p.contracts) for p in self.players)
             for p in self.players:
@@ -1026,6 +1057,10 @@ class Game:
             "Pure Standard": sum(c.tools == 0 for c in cs),
             "Full Coverage": len({s for c in cs for s in c.c.sectors}),
             "Most Valuable Team": self.team_value(p),
+            "Treasurer": len(p.hand),
+            "Year-End Closer": p.sold_q[4],
+            "Firefighter": getattr(p, "closed", 0),
+            "Fibre Pioneer": sum("📡" in c.c.sectors for c in cs if c.active),
             "Team Player": self.team_value(p) if VARIANT["team_award"] == "value" else len(p.team) - 1,
             "Release Hero": sum(r.card.ship >= 2 for r in p.repo),
             "Module Collector": sum(r.card.btype == "Module" for r in p.repo),
@@ -1054,6 +1089,10 @@ class Game:
             "sect4": len({s for c in cs for s in c.c.sectors}) >= 4,
             "dm2": sum(r.card.dm for r in p.repo) >= 2,
             "teamval": self.team_value(p) >= VARIANT["team_obj_min"],
+            "closed3": getattr(p, "closed", 0) >= VARIANT.get("obj_closed_min", 2),
+            "fibre2": sum("📡" in c.c.sectors for c in cs) >= 2,
+            "q4two": p.sold_q[4] >= VARIANT.get("obj_q4_min", 2),
+            "early2": sum(1 for c in cs if c.q_sold <= 2) >= VARIANT.get("obj_early_min", 2),
             "team3": self.team_value(p) >= VARIANT["team_obj_min"] if VARIANT["team_obj"] == "value" else len(p.team) - 1 >= 3,
             "big1": any(c.c.stars >= 7 for c in cs),
             "if4": sum(c.c.tech.count("🔌") for c in cs) >= 4,
@@ -1112,6 +1151,8 @@ class Game:
             rep = sum(self.repo_stars(p, r, used) for r in p.repo)
             if self.motto == "heat":
                 con += sum(1 for c in p.contracts if c.active and "♨" in c.c.sectors)
+            if self.motto == "iface":
+                con += sum(1 for c in p.contracts if c.active and "🔌" in c.c.tech)
             if p.role_key == "Consultant" and VARIANT["consult_clean_star"]:
                 p.stars += int(VARIANT["consult_clean_star"] * sum(1 for c in p.contracts if c.active and c.tools == 0))
             obj = 0
