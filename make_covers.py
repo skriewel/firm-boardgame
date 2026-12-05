@@ -2,6 +2,9 @@
 
 python make_covers.py            -> every cover/*.svg -> cover/*.png
 python make_covers.py cover/x.svg -> just that one
+
+Since Dec 2026 the covers in cover/ are illustrated raster images (PNG, from the image generator); the earlier
+SVG drafts are in old_versions/cover/. Only use this script for a new SVG cover.
 """
 import subprocess
 import sys
