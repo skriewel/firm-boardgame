@@ -545,12 +545,32 @@
     while (w.nextNode()) nodes.push(w.currentNode);
     nodes.forEach(iconText);
   }
+  // Very long card names (one long word such as "Schnittstellenspezialistin") would stick out of the card:
+  // shrink their font in small steps until they fit (multi-word names simply wrap).
+  const FIT_SEL = ".card .nm, .card .bn, .chip .cn";
+  function fitNames() {
+    document.querySelectorAll(FIT_SEL).forEach((el) => {
+      if (!el.clientWidth) return;
+      el.style.fontSize = "";
+      let size = parseFloat(getComputedStyle(el).fontSize);
+      while (el.scrollWidth > el.clientWidth + 1 && size > 7.5) {
+        size -= 0.5;
+        el.style.fontSize = size + "px";
+      }
+    });
+  }
+  let fitQueued = false;
+  const queueFit = () => { if (!fitQueued) { fitQueued = true; requestAnimationFrame(() => { fitQueued = false; fitNames(); }); } };
   document.addEventListener("DOMContentLoaded", () => {
     iconify(document.body);
-    new MutationObserver((muts) => muts.forEach((m) => {
-      if (m.type === "characterData") iconText(m.target);
-      else m.addedNodes.forEach(iconify);
-    })).observe(document.body, { childList: true, subtree: true, characterData: true });
+    new MutationObserver((muts) => {
+      muts.forEach((m) => {
+        if (m.type === "characterData") iconText(m.target);
+        else m.addedNodes.forEach(iconify);
+      });
+      queueFit();
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+    window.addEventListener("resize", queueFit);
   });
   window.ShipItUI = UI;
 })();
