@@ -228,10 +228,14 @@ class Game {
     p.tickets += k;
     this.log(T(`${this.pname(p)} takes ${k} 🎫 (${why}) → ${p.tickets} 🎫.`, `${this.pname(p)} nimmt ${k} 🎫 (${why}) → ${p.tickets} 🎫.`), "bad");
   }
-  async chooseEmployee(p, list, title, text, aiChoice) {
+  async chooseEmployee(p, list, title, text, aiChoice, cancelable = false) {
     if (!list.length) return null;
     if (!p.isHuman) return aiChoice;
-    return this.ui.chooseOption({ title, text, options: list.map((e) => ({ label: `${e.label}${e.isRole ? T(" (role card)", " (Rollenkarte)") : ""} — ${RL(e.role)}`, value: e })) });
+    return this.ui.chooseOption({ title, text, cancelable, options: list.map((e) => ({ label: `${e.label}${e.isRole ? T(" (role card)", " (Rollenkarte)") : ""} — ${RL(e.role)}`, value: e })) });
+  }
+  // Free actions of the human can be taken back until the turn's real action is done (they reveal nothing).
+  undoable(p, restore) {
+    if (p.isHuman && this.ui.pushUndo) this.ui.pushUndo(restore);
   }
 
   // ---------------------------------------------------------------- setup
@@ -436,6 +440,7 @@ class Game {
           let r;
           do r = await this.execute(p, await this.ui.humanTurn(p)); // "cancel" = back to choosing an action
           while (r === "cancel" || r === "free"); // a free action doesn't end the turn
+          if (this.ui.clearUndo) this.ui.clearUndo(); // the real action is done: free actions are final now
         } else {
           this.aiFree(p);
           await this.ui.aiDelay(p);
@@ -604,15 +609,20 @@ class Game {
     const why = T(`hiring ${c.name}`, `die Einstellung von ${c.nameDe}`);
     const chosen = await this.choosePayment(p, this.hireCost(p, c), c, why, true);
     if (chosen === null) return "cancel";
+    const fresh = this.empFromCard(c);
+    const staff = p.team.filter((e) => !e.isRole).concat([fresh]);
+    let fire = null;
+    if (staff.length > 5) { // choose before anything changes, so the human can still cancel the hire
+      const ai = staff.slice().sort((x, y) => this.roleNeed(p, x.role) - this.roleNeed(p, y.role))[0];
+      fire = await this.chooseEmployee(p, staff, T("Team is full", "Team ist voll"), T("You may have at most 5 employees. Choose one to let go.", "Du darfst höchstens 5 Mitarbeiter haben. Wähle einen, der gehen muss."), ai, true);
+      if (fire === null) return "cancel";
+    }
     p.hand.splice(p.hand.indexOf(c), 1);
     const info = `<span class="dim">[${RL(c.role)}${c.skills ? ", " + c.skills : ""}]</span>`;
     this.log(T(`${this.pname(p)} <b>hires</b> ${c.name} ${info}.`, `${this.pname(p)} <b>stellt</b> ${c.nameDe} <b>ein</b> ${info}.`));
     this.commitPayment(p, chosen, why);
-    p.team.push(this.empFromCard(c));
-    const staff = p.team.filter((e) => !e.isRole);
-    if (staff.length > 5) {
-      const ai = staff.slice().sort((x, y) => this.roleNeed(p, x.role) - this.roleNeed(p, y.role))[0];
-      const fire = await this.chooseEmployee(p, staff, T("Team is full", "Team ist voll"), T("You may have at most 5 employees. Choose one to let go.", "Du darfst höchstens 5 Mitarbeiter haben. Wähle einen, der gehen muss."), ai);
+    p.team.push(fresh);
+    if (fire) {
       p.team = p.team.filter((e) => e !== fire);
       this.discardPile.push(fire.card);
       this.log(T(`${this.pname(p)} lets ${fire.label} go (team full).`, `${this.pname(p)} entlässt ${fire.label} (Team voll).`), "dim");
@@ -702,7 +712,11 @@ class Game {
 
   async doClose(p, e, target, free = false) {
     const n = Math.min(target.tickets, this.closeAmount(p, e));
-    if (free) p.freeClose = false;
+    if (free) {
+      const snap = { t: target.tickets, s: p.stars, u: e.uses, x: e.exhausted };
+      this.undoable(p, () => { target.tickets = snap.t; p.stars = snap.s; e.uses = snap.u; e.exhausted = snap.x; p.freeClose = true; });
+      p.freeClose = false;
+    }
     this.exhaust(p, e);
     target.tickets -= n;
     this.log(T(`${this.pname(p)} <b>closes</b> ${n} 🎫${target !== p ? ` of ${this.pname(target)}` : ""} with ${e.label}${free ? " (free, once per quarter)" : ""}.`, `${this.pname(p)} <b>schließt</b> ${n} 🎫${target !== p ? ` von ${this.pname(target)}` : ""} mit ${e.label}${free ? " (frei, 1× pro Quartal)" : ""}.`), "good");
@@ -788,6 +802,11 @@ class Game {
     return out;
   }
   useFreeReady(p, source, target) {
+    const snap = { ro: p.roleOnce, su: source.uses, sx: source.exhausted, tu: target.uses, tx: target.exhausted };
+    this.undoable(p, () => {
+      if (source === "role") p.roleOnce = snap.ro; else { source.uses = snap.su; source.exhausted = snap.sx; }
+      target.uses = snap.tu; target.exhausted = snap.tx;
+    });
     if (source === "role") p.roleOnce = false; else this.exhaust(p, source);
     target.exhausted = false;
     this.refreshUses(target);

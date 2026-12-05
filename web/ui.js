@@ -66,7 +66,20 @@
     speed: "Normal",
     selected: null,          // selected hand card (human turn)
     turnResolve: null,
+    undo: [],                // free actions of this turn that can still be taken back: { restore, logN }
+    endData: null,           // final scoring, to reopen it after "Look at the board"
     // ------------------------------------------------------------ engine hooks
+    pushUndo(restore) { UI.undo.push({ restore, logN: $("#log").children.length }); },
+    clearUndo() { UI.undo = []; },
+    takeBack() {
+      const u = UI.undo.pop();
+      if (!u) return;
+      u.restore();
+      const box = $("#log");
+      while (box.children.length > u.logN) box.lastChild.remove();
+      UI.log(T("Free action taken back.", "Freie Aktion zurückgenommen."), "dim");
+      UI.render();
+    },
     log(msg, cls) {
       const el = document.createElement("div");
       el.className = "logline " + (cls || "");
@@ -131,7 +144,9 @@
           (box) => ($(".opt", box).onclick = () => { UI.closeModal(); resolve(); }));
       });
     },
-    showEnd({ res, ranked, awardRows }) {
+    showEnd(data) {
+      UI.endData = data;
+      const { res, ranked, awardRows } = data;
       const g = UI.game;
       const rows = [[T("Contracts (active ★)", "Verträge (aktive ★)"), "contracts"], [T("Presales still sideways", "Presales noch quer"), "presale"], [T("Repository (duplicates 1★)", "Repository (doppelte 1★)"), "repo"], [T("★ tokens", "★-Marker"), "tokens"],
         [T("Awards", "Auszeichnungen"), "awards"], [g.opt.exp ? T("Hand (1★ per 3 cards; Administration: per 2)", "Hand (1★ je 3 Karten; Verwaltung: je 2)") : T("Hand (1★ per 3 cards)", "Hand (1★ je 3 Karten)"), "hand"], [T("Role bonus", "Rollenbonus"), "role"]]
@@ -146,8 +161,18 @@
         <p>${win.isHuman ? T("Everyone else gets a mug.", "Alle anderen bekommen eine Tasse.") : T("You get a mug. ☕", "Du bekommst eine Tasse. ☕")}</p>
         <table class="scoretab"><tr><th></th>${head}</tr>${body}<tr class="tot"><td>${T("Total", "Summe")}</td>${res.map((r) => `<td>${r.total}</td>`).join("")}</tr></table>
         <ul class="awards">${aw}</ul><div class="opts"><button class="opt primary" id="again">${T("Play again", "Nochmal spielen")}</button><button class="opt" id="stay">${T("Look at the board", "Spielfeld ansehen")}</button></div>`,
-        (box) => { $("#again", box).onclick = () => location.reload(); $("#stay", box).onclick = () => UI.closeModal(); });
+        (box) => { $("#again", box).onclick = UI.newGame; $("#stay", box).onclick = () => { UI.closeModal(); UI.render(); }; });
       g.ui.render();
+    },
+    // back to the setup screen (only offered once the game is over)
+    newGame() {
+      UI.closeModal();
+      UI.game = null; UI.endData = null; UI.undo = []; UI.selected = null; UI.turnResolve = null;
+      $("#log").innerHTML = "";
+      $("#banner").classList.remove("show");
+      $("#game").classList.add("hidden");
+      $("#setup").classList.remove("hidden");
+      window.scrollTo(0, 0);
     },
     // ------------------------------------------------------------ modal
     modal(html, bind, wide) {
@@ -263,7 +288,10 @@
     },
     renderActions(g, me, myTurn) {
       const box = $("#actions");
-      if (g.over) { box.innerHTML = `<div class="wait">${T("Game over.", "Spiel vorbei.")}</div>`; return; }
+      if (g.over) {
+        box.innerHTML = `<div class="wait">${T("Game over.", "Spiel vorbei.")}</div><div class="gen">${UI.endData ? `<button class="act" data-a="score">${T("Show final scoring", "Endwertung anzeigen")}</button>` : ""}<button class="act" data-a="newgame">${T("New game", "Neues Spiel")}</button></div>`;
+        return;
+      }
       if (!myTurn) {
         box.innerHTML = g.current ? `<div class="wait">${esc(g.current.name)} ${T("is thinking…", "denkt nach…")}</div>` : `<div class="wait">…</div>`;
         return;
@@ -303,6 +331,7 @@
       }
       if (g.qaCard(me) && g.qaTargets(me).length) html += `<button class="act" data-a="qa">${T("Test a pending card or 🔧 contract (QA: they take 1 🎫, you +1★)", "Ausstehende Karte oder 🔧-Vertrag testen (QS: 1 🎫 für sie, +1★ für dich)")}</button>`;
       html += `<button class="ghost" data-a="pass">${T("Pass", "Passen")}</button></div>`;
+      if (UI.undo.length) html += `<div class="gen"><button class="ghost" data-a="undo">${T("↶ Take back free action", "↶ Freie Aktion zurücknehmen")}</button></div>`;
       box.innerHTML = html;
     },
 
@@ -323,7 +352,8 @@
       document.querySelectorAll("button.free").forEach((b) => (b.onclick = async () => {
         const e = me.team.find((x) => x.uid === +b.dataset.free);
         const opt = g.freeReadyOptions(me).find((o) => o.source === e || (o.source === "role" && e.isRole));
-        const t = await g.chooseEmployee(me, opt.targets, T("Ready a colleague", "Kollegen bereit machen"), T("Choose an exhausted employee to ready (free, no action).", "Wähle einen erschöpften Mitarbeiter, den du bereit machst (frei, keine Aktion)."), opt.targets[0]);
+        const t = await g.chooseEmployee(me, opt.targets, T("Ready a colleague", "Kollegen bereit machen"), T("Choose an exhausted employee to ready (free, no action).", "Wähle einen erschöpften Mitarbeiter, den du bereit machst (frei, keine Aktion)."), opt.targets[0], true);
+        if (!t) return;
         g.useFreeReady(me, opt.source, t);
         UI.render();
       }));
@@ -332,6 +362,9 @@
     async onAction(b) {
       const g = UI.game, me = g.human();
       const a = b.dataset.a;
+      if (a === "newgame") return UI.newGame();
+      if (a === "score") return UI.showEnd(UI.endData);
+      if (a === "undo") return UI.takeBack();
       const emp = (id) => me.team.find((e) => e.uid === +id);
       if (a === "unselect") { UI.selected = null; return UI.render(); }
       if (a === "hire") return UI.finish({ type: "hire", card: UI.selected });
