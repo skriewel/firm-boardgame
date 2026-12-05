@@ -296,6 +296,7 @@ body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1d1d1d; }
         margin: 0 0.06em; line-height: 1; vertical-align: middle; }
 /* the emoji glyph is scaled down inside its plate: wide glyphs (🗺, 📡) stuck out of the circle and sat off-centre */
 .chip .gl { font-size: 0.74em; line-height: 1; display: block; text-align: center; letter-spacing: 0; }  /* the rows' letter-spacing added space after the glyph and pushed it left */
+.chip.sec .gl { font-size: 0.86em; }  /* square plates have room for a bigger glyph */
 .chip.sec { background: #fde3bf; border: 0.35mm solid #c47a1c; border-radius: 0.22em; }
 .chip.tec { background: #e2edfb; border: 0.35mm solid #4f7fbf; border-radius: 50%; }
 .cust .sect .chip, .coreicons .chip { margin: 0 0.12em; }
@@ -307,7 +308,7 @@ body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1d1d1d; }
 /* customer */
 .chead { font-size: 6pt; font-weight: 700; color: #fff; background: var(--c); margin: -0.4mm -0.6mm 0; padding: 0.8mm 1.5mm; border-radius: 1.5mm; }
 .cust .req { margin: 1.2mm 0 1.2mm; text-align: center; }
-.cust .sect { font-size: 17pt; letter-spacing: 1mm; }
+.cust .sect { font-size: 14pt; letter-spacing: 1mm; margin-bottom: 0.8mm; }  /* same plate height as the tech circles */
 .cust .tech { font-size: 14pt; letter-spacing: 0.6mm; }
 .stats { width: 100%; font-size: 7.5pt; border-collapse: collapse; }
 .stats td { padding: 0.4mm 0; border-bottom: 0.2mm solid #ddd; }
