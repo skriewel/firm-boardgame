@@ -88,7 +88,7 @@ VARIANT.update(free_close=True)  # v0.11: once per quarter, closing tickets is a
 VARIANT.update(team_award="count", team_obj="count", team_obj_min=5)
 VARIANT.update(team_award_extra=False, team_obj_extra=False)
 VARIANT.update(booster_awards=(), booster_objs=(), booster_events=())  # test: booster-pack cards (names from BOOSTER_*) added to the pools  # test: "Most Valuable Team" as an additional award / target agreement (team value >= team_obj_min, 3★)  # test: award "Team Player" / objective "Full Team" by team value (sum of printed hire costs) instead of head count
-VARIANT.update(emp_score=None, emp_score_ai=0.9)  # test: employees in your team score at game end: None | "flat" (1★) | "cost" (★ = hire cost) | "half" (★ = hire cost / 2, rounded up)
+VARIANT.update(emp_score=None, emp_score_ai=0.9)  # test: employees in your team score at game end: None | "flat" (1★) | "cost" (★ = hire cost) | "half" (★ = hire cost / 2, rounded up) | "top3_1"/"top3_2" (cost 3+: 1★/2★) | "top4_2" (cost 4: 2★) | "over2" (★ = cost − 2)
 CORE_SECTORS = {"⚡", "💧"}
 CORE_TECH = Counter(c for c in B.CORE[2] if c in "🗺📊🔌📱")
 
@@ -280,7 +280,10 @@ class Game:
         mode = VARIANT["emp_score"]
         if not mode:
             return 0
-        return {"flat": 1, "cost": card.cost, "half": (card.cost + 1) // 2}[mode]
+        return {"flat": 1, "cost": card.cost, "half": (card.cost + 1) // 2,
+                # only expensive employees score: hire cost 3+ / exactly 4 (Old Colleague, Industry Expert)
+                "top3_1": 1 if card.cost >= 3 else 0, "top3_2": 2 if card.cost >= 3 else 0,
+                "top4_2": 2 if card.cost >= 4 else 0, "over2": max(0, card.cost - 2)}[mode]
 
     # ---------------- hand valuation & paying
     def role_need(self, p, role):
