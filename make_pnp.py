@@ -111,7 +111,7 @@ def chips(icons):
         if ch == "️":
             continue
         cls = "sec" if ch in SECTOR_ICONS else "tec" if ch in TECH_ICONS else None
-        out.append(f'<span class="chip {cls}">{ch}</span>' if cls else ch)
+        out.append(f'<span class="chip {cls}"><span class="gl">{ch}</span></span>' if cls else ch)
     return "".join(out)
 
 
@@ -294,6 +294,8 @@ body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1d1d1d; }
 /* sector vs tech plates (v0.10 playtest feedback) */
 .chip { display: inline-flex; align-items: center; justify-content: center; width: 1.32em; height: 1.32em;
         margin: 0 0.06em; line-height: 1; vertical-align: middle; }
+/* the emoji glyph is scaled down inside its plate: wide glyphs (🗺, 📡) stuck out of the circle and sat off-centre */
+.chip .gl { font-size: 0.74em; line-height: 1; display: block; text-align: center; }
 .chip.sec { background: #fde3bf; border: 0.35mm solid #c47a1c; border-radius: 0.22em; }
 .chip.tec { background: #e2edfb; border: 0.35mm solid #4f7fbf; border-radius: 50%; }
 .cust .sect .chip, .coreicons .chip { margin: 0 0.12em; }
