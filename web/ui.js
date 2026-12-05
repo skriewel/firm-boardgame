@@ -108,7 +108,7 @@
     chooseOption({ title, text, options, cancelable }) {
       return new Promise((resolve) => {
         UI.modal(`<h3>${title}</h3><p>${text || ""}</p><div class="opts">${options.map((o, i) => `<button class="opt" data-i="${i}">${o.label}</button>`).join("")}</div>
-          ${cancelable ? `<div class="pickbar"><button class="ghost" id="optcancel">${T("Cancel — choose another action", "Abbrechen — andere Aktion wählen")}</button></div>` : ""}`,
+          ${cancelable ? `<div class="pickbar"><button class="ghost" id="optcancel" data-tip="${T("Choose another action", "Andere Aktion wählen")}">${T("Cancel", "Abbrechen")}</button></div>` : ""}`,
           (box) => {
             box.querySelectorAll(".opt").forEach((b) => (b.onclick = () => { UI.closeModal(); resolve(options[+b.dataset.i].value); }));
             if (cancelable) $("#optcancel", box).onclick = () => { UI.closeModal(); resolve(null); };
@@ -119,7 +119,7 @@
       return new Promise((resolve) => {
         const sel = new Set();
         const html = `<h3>${title}</h3><p>${text}</p><div class="pickgrid">${cards.map((c, i) => `<div class="pick" data-i="${i}">${UI.mainCard(c, "mini")}</div>`).join("")}</div>
-          <div class="pickbar"><span id="pickcount"></span>${cancelable ? `<button id="pickcancel" class="ghost">${T("Cancel — choose another action", "Abbrechen — andere Aktion wählen")}</button>` : ""}<button id="picksug" class="ghost">${T("Suggest", "Vorschlag")}</button><button id="pickok" class="primary" disabled>${T("Confirm", "Bestätigen")}</button></div>`;
+          <div class="pickbar"><span id="pickcount"></span>${cancelable ? `<button id="pickcancel" class="ghost" data-tip="${T("Choose another action", "Andere Aktion wählen")}">${T("Cancel", "Abbrechen")}</button>` : ""}<button id="picksug" class="ghost">${T("Suggest", "Vorschlag")}</button><button id="pickok" class="primary" disabled>${T("Confirm", "Bestätigen")}</button></div>`;
         UI.modal(html, (box) => {
           const upd = () => {
             box.querySelectorAll(".pick").forEach((el) => el.classList.toggle("on", sel.has(+el.dataset.i)));
