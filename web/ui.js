@@ -205,7 +205,7 @@
         <div class="nm">${esc(N(c))}</div>${T(`<div class="de">${esc(c.nameDe)}</div>`, "")}${pic(c)}
         <div class="ab">${tag(N(c, "ability"))}</div>
         <div class="bot ${c.btype === "Module" ? "mod" : ""}">
-          <div class="brow"><span class="bt">${c.btype === "Module" ? T("Module", "Modul") : "Feature"}</span><span class="bi">${ic(c.bicons, "ship")}${c.dm ? tip("dm", "🧬") : ""}</span>${tip("ship", `<span class="sh">⚙${c.ship}</span>`)}${tip("star", `<span class="st">★${c.stars}</span>`)}</div>
+          <div class="bt">${c.btype === "Module" ? T("Module", "Modul") : "Feature"}</div><div class="brow"><span class="bi">${ic(c.bicons, "ship")}${c.dm ? tip("dm", "🧬") : ""}</span>${tip("ship", `<span class="sh">⚙${c.ship}</span>`)}${tip("star", `<span class="st">★${c.stars}</span>`)}</div>
           <div class="bn">${esc(N(c, "bname"))}</div>
         </div></div>`;
     },

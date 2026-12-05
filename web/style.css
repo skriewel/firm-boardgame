@@ -93,7 +93,9 @@ button.free { background: #fff6dc; border-color: #e0b84a; }
 .main .ab { font-size: 10px; color: #333; margin: 3px 0; flex: 1; }
 .main .bot { background: #f3f5f8; border-top: 1px dashed #999; margin: 0 -7px -6px; padding: 4px 7px; border-radius: 0 0 7px 7px; }
 .main .bot.mod { background: #eaf4ec; }
-.brow { display: flex; align-items: center; gap: 4px; } .bt { font-size: 8px; font-weight: 700; color: #666; flex: 1; }
+.bt { font-size: 8px; font-weight: 700; color: #666; text-transform: uppercase; letter-spacing: .3px; margin-bottom: 1px; }  /* own line: icons get the full width */
+.brow { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; }
+.brow .bi { flex: 1; white-space: nowrap; } .brow .sh, .brow .st { white-space: nowrap; }
 .bi { font-size: 14px; } .sh { font-size: 10px; font-weight: 700; border: 1px solid #999; border-radius: 3px; padding: 0 2px; background: #fff; }
 .st { color: var(--gold); font-weight: 800; } .bn { font-weight: 700; font-size: 11px; line-height: 1.15; }
 .card.mini { width: 132px; min-height: 176px; }
