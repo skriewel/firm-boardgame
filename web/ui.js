@@ -482,25 +482,75 @@
     };
   });
   // One floating tooltip for every [data-tip] (innermost wins, so a symbol's tip beats its card's tip).
+  // Hovering a card illustration shows the whole, uncropped picture (with the card's tip text below it, if any).
   const tipEl = document.createElement("div");
   tipEl.id = "tip";
   document.addEventListener("DOMContentLoaded", () => document.body.appendChild(tipEl));
   let tipFor = null;
   document.addEventListener("mouseover", (ev) => {
-    const el = ev.target.closest && ev.target.closest("[data-tip]");
+    const img = ev.target.matches && ev.target.matches('img[src^="art/"]') ? ev.target : null;
+    const el = img || (ev.target.closest && ev.target.closest("[data-tip]"));
     if (el === tipFor) return;
     tipFor = el;
-    if (!el || !el.dataset.tip) { tipEl.classList.remove("show"); return; }
-    tipEl.textContent = el.dataset.tip;
+    const text = img ? (img.closest("[data-tip]") || {}).dataset?.tip || "" : el && el.dataset.tip;
+    if (!el || (!img && !text)) { tipEl.classList.remove("show", "art"); return; }
+    if (img) {
+      tipEl.innerHTML = `<img src="${img.getAttribute("src")}" alt="">${text ? `<div>${esc(text)}</div>` : ""}`;
+      tipEl.classList.add("art");
+    } else {
+      tipEl.textContent = text;
+      tipEl.classList.remove("art");
+    }
     tipEl.classList.add("show");
-    const r = el.getBoundingClientRect(), t = tipEl.getBoundingClientRect();
-    let x = r.left + r.width / 2 - t.width / 2, y = r.top - t.height - 8;
-    if (y < 4) y = r.bottom + 8;
-    x = Math.max(4, Math.min(x, window.innerWidth - t.width - 4));
-    tipEl.style.left = x + "px";
-    tipEl.style.top = y + "px";
+    const place = () => {
+      const r = el.getBoundingClientRect(), t = tipEl.getBoundingClientRect();
+      let x = r.left + r.width / 2 - t.width / 2, y = r.top - t.height - 8;
+      if (y < 4) y = r.bottom + 8;
+      if (y + t.height > window.innerHeight - 4) y = Math.max(4, window.innerHeight - t.height - 4);
+      x = Math.max(4, Math.min(x, window.innerWidth - t.width - 4));
+      tipEl.style.left = x + "px";
+      tipEl.style.top = y + "px";
+    };
+    place();
+    const big = img && tipEl.querySelector("img");
+    if (big && !big.complete) big.onload = () => tipFor === el && place();
   });
   document.addEventListener("scroll", () => { tipFor = null; tipEl.classList.remove("show"); }, true);
   document.addEventListener("click", () => { tipFor = null; tipEl.classList.remove("show"); }, true);
+  // Drawn icons (web/icons/*.png, from icons.py) instead of the emoji glyphs: every text node that the game renders
+  // is scanned, so all templates, the log, modals and tooltips get them without touching each string.
+  const ICON_FILE = {
+    "⚡": "sector-electricity", "🔥": "sector-gas", "💧": "sector-water", "♨": "sector-heat", "📡": "sector-telecom",
+    "🗺": "tech-gis", "📊": "tech-business-app", "🔌": "tech-interfaces", "📱": "tech-mobile",
+    "🎫": "ticket", "★": "victory-point", "🔧": "customizing", "🧬": "data-model-change", "⚙": "ship-cost",
+    "💰": "license-fee", "🔁": "maintenance", "✋": "hand", "🏆": "award", "🏅": "award",
+  };
+  const ICON_SPLIT = new RegExp(`(${Object.keys(ICON_FILE).join("|")})️?`, "u");
+  const NO_ICON = new Set(["OPTION", "SELECT", "TEXTAREA", "INPUT", "SCRIPT", "STYLE", "TITLE"]);
+  function iconText(node) {
+    if (!ICON_SPLIT.test(node.data) || !node.parentNode || NO_ICON.has(node.parentNode.nodeName)) return;
+    const frag = document.createDocumentFragment();
+    node.data.split(ICON_SPLIT).forEach((part, i) => {
+      if (i % 2 === 0) { if (part) frag.appendChild(document.createTextNode(part)); return; }
+      const im = document.createElement("img");
+      im.className = "ic"; im.src = `icons/${ICON_FILE[part]}.png`; im.alt = part; im.draggable = false;
+      frag.appendChild(im);
+    });
+    node.parentNode.replaceChild(frag, node);
+  }
+  function iconify(root) {
+    if (root.nodeType === 3) return iconText(root);
+    if (root.nodeType !== 1 || NO_ICON.has(root.nodeName)) return;
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [];
+    while (w.nextNode()) nodes.push(w.currentNode);
+    nodes.forEach(iconText);
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+    iconify(document.body);
+    new MutationObserver((muts) => muts.forEach((m) => {
+      if (m.type === "characterData") iconText(m.target);
+      else m.addedNodes.forEach(iconify);
+    })).observe(document.body, { childList: true, subtree: true, characterData: true });
+  });
   window.ShipItUI = UI;
 })();

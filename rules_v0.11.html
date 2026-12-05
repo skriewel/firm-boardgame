@@ -22,6 +22,7 @@ body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1d1d1d; }
              color: #bbb; font-size: 6pt; display: flex; align-items: center; justify-content: center; }
 .main .art.pic { height: 22mm; background: none; padding: 0; }
 .pic svg { width: 100%; height: 100%; display: block; border-radius: 1.5mm; }
+.pic img { width: 100%; height: 100%; display: block; border-radius: 1.5mm; object-fit: cover; object-position: 50% 30%; }
 /* customer: art grows into the free space; payouts, keywords and ★ sit in a tinted footer on the bottom edge */
 .card.cust { display: flex; flex-direction: column; }
 .cpic { flex: 1 1 0; min-height: 10mm; margin-top: 1.2mm; }
@@ -41,6 +42,9 @@ body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1d1d1d; }
 /* sector vs tech plates (v0.10 playtest feedback) */
 .chip { display: inline-flex; align-items: center; justify-content: center; width: 1.32em; height: 1.32em;
         margin: 0 0.06em; line-height: 1; vertical-align: middle; }
+/* the emoji glyph is scaled down inside its plate: wide glyphs (🗺, 📡) stuck out of the circle and sat off-centre */
+.chip .gl { font-size: 0.74em; line-height: 1; display: block; text-align: center; letter-spacing: 0; }  /* the rows' letter-spacing added space after the glyph and pushed it left */
+.chip.sec .gl { font-size: 0.86em; }  /* square plates have room for a bigger glyph */
 .chip.sec { background: #fde3bf; border: 0.35mm solid #c47a1c; border-radius: 0.22em; }
 .chip.tec { background: #e2edfb; border: 0.35mm solid #4f7fbf; border-radius: 50%; }
 .cust .sect .chip, .coreicons .chip { margin: 0 0.12em; }
@@ -52,7 +56,7 @@ body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1d1d1d; }
 /* customer */
 .chead { font-size: 6pt; font-weight: 700; color: #fff; background: var(--c); margin: -0.4mm -0.6mm 0; padding: 0.8mm 1.5mm; border-radius: 1.5mm; }
 .cust .req { margin: 1.2mm 0 1.2mm; text-align: center; }
-.cust .sect { font-size: 17pt; letter-spacing: 1mm; }
+.cust .sect { font-size: 14pt; letter-spacing: 1mm; margin-bottom: 0.8mm; }  /* same plate height as the tech circles */
 .cust .tech { font-size: 14pt; letter-spacing: 0.6mm; }
 .stats { width: 100%; font-size: 7.5pt; border-collapse: collapse; }
 .stats td { padding: 0.4mm 0; border-bottom: 0.2mm solid #ddd; }
@@ -123,14 +127,16 @@ em { color: #444; }
 .coverpage { page-break-after: always; }
 .coverpage img { display: block; width: 176mm; height: 176mm; border-radius: 3mm; margin: 0 0 8mm; }
 .coverpage .cover { border-bottom: none; }
+
+img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline-block; object-fit: contain; }
 </style></head><body><div class="coverpage"><img src="cover/cover_v0.11_en.png" alt=""><div class="cover"><h1>Ship It! / Raus damit!</h1>
 <div class="sub">Rules v0.11 · playtest prototype · 2–4 players · 20–45 min</div></div></div><p><em>A competitive card game for 2–4 colleagues at FIRM / FIRMA. 20–45 minutes. Ages: anyone who has ever filed a ticket.</em></p>
 <hr />
 <h2>1. Theme &amp; goal</h2>
 <p>You all work at <strong>FIRM</strong>, maker of <strong>BIS</strong> — a business information system with a built-in GIS and lots of industry modules for utilities, grid operators and telecom providers.</p>
 <p>Everybody wants the same thing: <strong>Employee of the Year / Mitarbeiter des Jahres</strong>. Over one fiscal year (4 quarters) you hire colleagues, ship features into the <strong>shared BIS product</strong>, win customers and — if needed — customize the product until it barely resembles the standard.</p>
-<p>The catch: <strong>every quarterly Service Release breaks customizations</strong>, and data-model upgrades break <em>everything</em>. Whoever holds the most customizations collects the most <strong>Jira tickets</strong> 🎫.</p>
-<p>The player with the most ★ after Q4 wins.</p>
+<p>The catch: <strong>every quarterly Service Release breaks customizations</strong>, and data-model upgrades break <em>everything</em>. Whoever holds the most customizations collects the most <strong>Jira tickets</strong> <img class="ic" src="icons/ticket.png" alt="🎫">.</p>
+<p>The player with the most <img class="ic" src="icons/victory-point.png" alt="★"> after Q4 wins.</p>
 <hr />
 <h2>2. Components</h2>
 <table>
@@ -178,17 +184,17 @@ em { color: #444; }
 <td>3 per game</td>
 </tr>
 <tr>
-<td>🎫 Ticket tokens</td>
+<td><img class="ic" src="icons/ticket.png" alt="🎫"> Ticket tokens</td>
 <td>30</td>
 <td>Bugs, escalations, technical debt</td>
 </tr>
 <tr>
-<td>🔧 Customization tokens</td>
+<td><img class="ic" src="icons/customizing.png" alt="🔧"> Customization tokens</td>
 <td>20</td>
 <td>Placed on contracts</td>
 </tr>
 <tr>
-<td>★ tokens</td>
+<td><img class="ic" src="icons/victory-point.png" alt="★"> tokens</td>
 <td>25× "1", 10× "3"</td>
 <td>Points earned during play</td>
 </tr>
@@ -209,27 +215,27 @@ em { color: #444; }
 </thead>
 <tbody>
 <tr>
-<td>⚡ 🔥 💧 ♨ 📡</td>
+<td><img class="ic" src="icons/sector-electricity.png" alt="⚡"> <img class="ic" src="icons/sector-gas.png" alt="🔥"> <img class="ic" src="icons/sector-water.png" alt="💧"> <img class="ic" src="icons/sector-heat.png" alt="♨"> <img class="ic" src="icons/sector-telecom.png" alt="📡"></td>
 <td><strong>Sectors / industry modules:</strong> Electricity, Gas, Water/Wastewater, District heating, Telecom/Fibre</td>
 </tr>
 <tr>
-<td>🗺 📊 🔌 📱</td>
+<td><img class="ic" src="icons/tech-gis.png" alt="🗺"> <img class="ic" src="icons/tech-business-app.png" alt="📊"> <img class="ic" src="icons/tech-interfaces.png" alt="🔌"> <img class="ic" src="icons/tech-mobile.png" alt="📱"></td>
 <td><strong>Technology:</strong> GIS/Map, Business, Interfaces, Field/Mobile</td>
 </tr>
 <tr>
-<td>🧬</td>
+<td><img class="ic" src="icons/data-model-change.png" alt="🧬"></td>
 <td>Data-model change (triggers a data-model upgrade on release)</td>
 </tr>
 <tr>
-<td>🔧</td>
+<td><img class="ic" src="icons/customizing.png" alt="🔧"></td>
 <td>Customization</td>
 </tr>
 <tr>
-<td>🎫</td>
-<td>Ticket (−1★ at game end)</td>
+<td><img class="ic" src="icons/ticket.png" alt="🎫"></td>
+<td>Ticket (−1<img class="ic" src="icons/victory-point.png" alt="★"> at game end)</td>
 </tr>
 <tr>
-<td>★</td>
+<td><img class="ic" src="icons/victory-point.png" alt="★"></td>
 <td>Points</td>
 </tr>
 <tr>
@@ -248,12 +254,11 @@ em { color: #444; }
     <div class="skills">&nbsp;</div>
   </div>
   <div class="name" style="font-size:10.5pt">Trade Fair Booth Hero</div><div class="de" style="font-size:8.5pt">Messestand-Held</div>
-  <div class="art pic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 100" preserveAspectRatio="xMidYMid slice"><rect width="260" height="100" fill="#f4efe6"/><rect x="0" y="84" width="260" height="16" fill="#9aa3ad"/><rect x="150" y="6" width="104" height="22" fill="#2f6fb5" stroke="#1d1d1d" stroke-width="2"/><text x="202" y="22" font-family="Segoe UI, Arial" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">BIS</text><rect x="150" y="56" width="104" height="30" fill="#fff" stroke="#1d1d1d" stroke-width="2"/><rect x="158" y="50" width="3" height="10" fill="#c0392b" transform="rotate(-10 159 55)"/><rect x="166" y="50" width="3" height="10" fill="#2f6fb5" transform="rotate(-5 167 55)"/><rect x="174" y="50" width="3" height="10" fill="#2c8a5a" transform="rotate(0 175 55)"/><rect x="182" y="50" width="3" height="10" fill="#f2c14e" transform="rotate(5 183 55)"/><rect x="190" y="50" width="3" height="10" fill="#c0392b" transform="rotate(10 191 55)"/><circle cx="204" cy="52" r="4" fill="#f2c14e" stroke="#1d1d1d"/><circle cx="213" cy="52" r="4" fill="#e57373" stroke="#1d1d1d"/><circle cx="222" cy="52" r="4" fill="#7fc8a9" stroke="#1d1d1d"/><circle cx="231" cy="52" r="4" fill="#8ab4f8" stroke="#1d1d1d"/><circle cx="240" cy="52" r="4" fill="#c9a0e8" stroke="#1d1d1d"/><rect x="120" y="14" width="22" height="70" fill="#fff" stroke="#1d1d1d" stroke-width="1.5"/><rect x="120" y="14" width="22" height="12" fill="#b5892f"/><path d="M131 40 l1.7999999999999998 3.9000000000000004 4.199999999999999 0.6000000000000001 -3.0 3.0 0.72 4.199999999999999 -3.7199999999999998 -1.98 -3.7199999999999998 1.98 0.72 -4.199999999999999 -3.0 -3.0 4.199999999999999 -0.6000000000000001z" fill="#f2c14e"/><rect x="116" y="84" width="30" height="3" fill="#1d1d1d"/><path d="M45 100 L48 66 Q70 52 92 66 L95 100Z" fill="#b5892f" stroke="#1d1d1d" stroke-width="2"/><circle cx="70" cy="40" r="12" fill="#f6d7bd" stroke="#1d1d1d" stroke-width="2"/><path d="M58 38 L60 25 L65 30 L69 23 L73 30 L78 24 L80 32 L83 37 Q70 30 58 38Z" fill="#d9a94a"/><circle cx="69" cy="41" r="1.5" fill="#1d1d1d"/><circle cx="77" cy="41" r="1.5" fill="#1d1d1d"/><path d="M68 45 Q73 52 78 45Z" fill="#fff" stroke="#1d1d1d" stroke-width="1.3"/><path d="M86 70 Q99.0 52.0 112 46" stroke="#b5892f" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="112" cy="46" r="3.6" fill="#f6d7bd" stroke="#1d1d1d" stroke-width="1.3"/><path d="M54 70 Q42.0 59.0 30 60" stroke="#b5892f" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="30" cy="60" r="3.6" fill="#f6d7bd" stroke="#1d1d1d" stroke-width="1.3"/><path d="M20 56 L40 56 L38 80 L22 80Z" fill="#fff" stroke="#1d1d1d" stroke-width="1.5"/><path d="M24 56 q6 -8 12 0" fill="none" stroke="#1d1d1d" stroke-width="1.3"/><text x="30" y="72" font-family="Segoe UI, Arial" font-size="8" font-weight="700" fill="#b5892f" text-anchor="middle">★</text><path d="M112 46 L114 32" stroke="#1d1d1d" stroke-width="1.3"/><path d="M114 23 l1.5 3.25 3.5 0.5 -2.5 2.5 0.6 3.5 -3.1 -1.6500000000000001 -3.1 1.6500000000000001 0.6 -3.5 -2.5 -2.5 3.5 -0.5z" fill="#e57373"/></svg>
-</div>
+  <div class="art pic"><img src="art_print/trade-fair-booth-hero.jpg" alt=""></div>
   <div class="ability"><b class=tag>ACTION</b> Look at top 3 customer cards, add 1 to the market.</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec">📊</span> 🧬</span>
-      <span class="ship" title="Ship cost">⚙1</span><span class="stars">★3</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span> <img class="ic" src="icons/data-model-change.png" alt="🧬"></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">3</span></div>
     <div class="bname" style="font-size:8.5pt">Historization</div><div class="bde" style="font-size:7.0pt">Historisierung</div>
     <div class="flavor">What was the network like in 2011? Now you know.</div>
   </div>
@@ -262,22 +267,21 @@ em { color: #444; }
 <div class="card cust" style="--c:#26324a">
   <div class="chead">CUSTOMER · NATIONAL GRID OPERATOR</div>
   <div class="name" style="font-size:8.9pt">National Power Grid Operator</div><div class="de" style="font-size:7.2pt">Bundesweiter Stromnetzbetreiber</div>
-  <div class="pic cpic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 100" preserveAspectRatio="xMidYMid slice"><rect width="190" height="100" fill="#cfe3f3"/><path d="M0 60 L30 30 L55 52 L90 18 L125 50 L150 30 L190 58 V100 H0Z" fill="#a8b8c8"/><path d="M90 18 L98 26 L84 26Z M30 30 L36 36 L24 36Z" fill="#fff"/><path d="M0 80 Q50 66 100 76 Q150 66 190 74 V100 H0Z" fill="#9cc98a"/><path d="M0 94 Q90 86 190 92 V100 H0Z" fill="#7fb36d"/><g stroke="#5b6470" stroke-width="1.5" fill="none"><path d="M14 96 L20 42 L26 96 M16 77.1 H24 M18 58.2 H22 M11 48 H29"/></g><g stroke="#5b6470" stroke-width="1.5" fill="none"><path d="M64 86 L70 48 L76 86 M66 72.7 H74 M68 59.400000000000006 H72 M61 54 H79"/></g><g stroke="#5b6470" stroke-width="1.5" fill="none"><path d="M104 80 L110 54 L116 80 M106 70.9 H114 M108 61.8 H112 M101 60 H119"/></g><g stroke="#5b6470" stroke-width="1.5" fill="none"><path d="M134 76 L140 58 L146 76 M136 69.7 H144 M138 63.4 H142 M131 64 H149"/></g><g stroke="#5b6470" stroke-width="1.5" fill="none"><path d="M154 74 L160 62 L166 74 M156 69.8 H164 M158 65.6 H162 M151 68 H169"/></g><path d="M11 48 Q36.0 59 61 54 Q81.0 63 101 58 Q116.0 67 131 62 Q141.0 69 151 64 Q170.5 71 190 66" stroke="#5b6470" stroke-width="0.8" fill="none"/><path d="M29 48 Q54.0 59 79 54 Q99.0 63 119 58 Q134.0 67 149 62 Q159.0 69 169 64" stroke="#5b6470" stroke-width="0.8" fill="none"/></svg>
-</div>
-  <div class="req"><div class="sect"><span class="chip sec">⚡</span></div><div class="tech"><span class="chip tec">🔌</span><span class="chip tec">🔌</span><span class="chip tec">📱</span><span class="chip tec">📱</span></div></div>
+  <div class="pic cpic"><img src="art_print/national-power-grid-operator.jpg" alt=""></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-electricity.png" alt="⚡"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></div></div>
   <div class="cfoot">
     <table class="stats">
       <tr><td>License fee</td><td>4 cards</td></tr>
-      <tr><td>Project payout</td><td>3 / 🔧</td></tr>
+      <tr><td>Project payout</td><td>3 / <img class="ic" src="icons/customizing.png" alt="🔧"></td></tr>
       <tr><td>Maintenance</td><td>2 / quarter</td></tr>
     </table>
-    <div class="frow"><div class="bigstar">★7</div><div class="kw"><div>National: each 🔧 costs double at migration.</div></div></div>
+    <div class="frow"><div class="bigstar"><img class="ic" src="icons/victory-point.png" alt="★">7</div><div class="kw"><div>National: each <img class="ic" src="icons/customizing.png" alt="🔧"> costs double at migration.</div></div></div>
   </div>
   <div class="id">C12</div>
 </div></div>
 <div class="demo-legend"><b>Left:</b> main card. Top = employee (hire cost in the circle, role, skills, ability).
-Bottom strip = feature or module (⚙ ship cost, ★ points, 🧬 data-model change).<br>
-<b>Right:</b> customer card. Required sectors (top row) and tech icons, payouts, keywords, ★ value.</div></div>
+Bottom strip = feature or module (<img class="ic" src="icons/ship-cost.png" alt="⚙"> ship cost, <img class="ic" src="icons/victory-point.png" alt="★"> points, <img class="ic" src="icons/data-model-change.png" alt="🧬"> data-model change).<br>
+<b>Right:</b> customer card. Required sectors (top row) and tech icons, payouts, keywords, <img class="ic" src="icons/victory-point.png" alt="★"> value.</div></div>
 <p>Each main-deck card can be used <strong>one</strong> of three ways:</p>
 <ol>
 <li><strong>Hire</strong> — play it face up in your <strong>team</strong> as an employee (pay the hire cost).</li>
@@ -289,14 +293,14 @@ Bottom strip = feature or module (⚙ ship cost, ★ points, 🧬 data-model cha
 <hr />
 <h2>3. Setup</h2>
 <ol>
-<li>Place the <strong>BIS Core</strong> card in the middle of the table. It provides ⚡ 💧 🗺 📊.</li>
+<li>Place the <strong>BIS Core</strong> card in the middle of the table. It provides <img class="ic" src="icons/sector-electricity.png" alt="⚡"> <img class="ic" src="icons/sector-water.png" alt="💧"> <img class="ic" src="icons/tech-gis.png" alt="🗺"> <img class="ic" src="icons/tech-business-app.png" alt="📊">.</li>
 <li>Shuffle the role cards.<ul>
 <li><strong>2–3 players:</strong> deal <strong>2</strong> to each player; keep 1, return the other face down.</li>
 <li><strong>4 players:</strong> deal <strong>1</strong> to each player and lay <strong>2</strong> face up. In reverse seat order (last player first), each player may swap their role for a face-up one.</li>
 </ul>
 </li>
 <li>Shuffle the main deck and deal <strong>5 cards</strong> to each player.</li>
-<li>Shuffle the customer deck and build the <strong>market</strong> of <strong>players + 2</strong> contracts. Reveal customer cards one at a time until <strong>at least 2 contracts need only ⚡ and/or 💧</strong> (the sectors in BIS Core).<ul>
+<li>Shuffle the customer deck and build the <strong>market</strong> of <strong>players + 2</strong> contracts. Reveal customer cards one at a time until <strong>at least 2 contracts need only <img class="ic" src="icons/sector-electricity.png" alt="⚡"> and/or <img class="ic" src="icons/sector-water.png" alt="💧"></strong> (the sectors in BIS Core).<ul>
 <li>The market is these 2 contracts plus the first other revealed contracts, up to players + 2 in total. If fewer were revealed, fill up from the deck.</li>
 <li>Shuffle all other revealed cards back into the customer deck.</li>
 </ul>
@@ -309,9 +313,9 @@ Bottom strip = feature or module (⚙ ship cost, ★ points, 🧬 data-model cha
 <div class="area">
 <div class="row"><span class="lab">Team</span><span class="c role">Role card</span><span class="c">Employee</span><span class="c">Employee</span><span class="c ghost">… max 5</span></div>
 <div class="row"><span class="lab">Repository</span><span class="c feat">Feature</span><span class="c feat">Feature</span><span class="c feat side">Module (pending)</span></div>
-<div class="row"><span class="lab">Customers</span><span class="c cust">Contract 🔧</span><span class="c cust">Contract</span></div>
+<div class="row"><span class="lab">Customers</span><span class="c cust">Contract <img class="ic" src="icons/customizing.png" alt="🔧"></span><span class="c cust">Contract</span></div>
 <div class="note">Your repository is <b>your part of the shared BIS product</b>. Pending cards lie sideways until the next Service Release.</div></div>
-<p><strong>The BIS product is shared:</strong> it consists of the BIS Core plus <strong>all released features and modules in every player's repository</strong>. Anyone can sell anything in the product. But the ★ on a feature card belong to whoever shipped it.</p>
+<p><strong>The BIS product is shared:</strong> it consists of the BIS Core plus <strong>all released features and modules in every player's repository</strong>. Anyone can sell anything in the product. But the <img class="ic" src="icons/victory-point.png" alt="★"> on a feature card belong to whoever shipped it.</p>
 <hr />
 <h2>4. A quarter (round)</h2>
 <p>Each quarter has 3 phases.</p>
@@ -322,7 +326,7 @@ Bottom strip = feature or module (⚙ ship cost, ★ points, 🧬 data-model cha
 </ol>
 <h3>4.2 Sprint</h3>
 <p>Starting with the start player and going clockwise, each player takes <strong>1 action</strong> at a time, until everyone has taken <strong>3 actions</strong>. (2 players: 4 actions each.)</p>
-<p>Most actions need you to <strong>exhaust ⟳</strong> an employee: turn it sideways. An exhausted employee can't be used again until the Retro. Your <strong>role card is also an employee</strong> of its role, with all four tech skills 🗺 📊 🔌 📱.</p>
+<p>Most actions need you to <strong>exhaust ⟳</strong> an employee: turn it sideways. An exhausted employee can't be used again until the Retro. Your <strong>role card is also an employee</strong> of its role, with all four tech skills <img class="ic" src="icons/tech-gis.png" alt="🗺"> <img class="ic" src="icons/tech-business-app.png" alt="📊"> <img class="ic" src="icons/tech-interfaces.png" alt="🔌"> <img class="ic" src="icons/tech-mobile.png" alt="📱">.</p>
 <h4>Actions</h4>
 <h5>A. Hire / Einstellen</h5>
 <p>Play a card from your hand into your team and pay its hire cost. Max 5 employees (excluding the role card). You may fire one (discard it) to make room.</p>
@@ -333,26 +337,26 @@ Bottom strip = feature or module (⚙ ship cost, ★ points, 🧬 data-model cha
 <p>Take a contract from the market. Requirements:</p>
 <ul>
 <li><strong>Sectors:</strong> every sector icon on the contract must be in the released product. <em>(No exceptions, except special abilities and the Project Development role.)</em></li>
-<li><strong>Tech:</strong> every tech icon must be covered. Icons are counted: 📊📊 needs two 📊 in the product. Missing tech icons can be covered (sector icons can't, see above):<ul>
-<li><strong>Consultant</strong> (no 🔧): exhaust a Consultant with that skill → covers 1 tech icon <strong>that BIS already has at least once</strong> (i.e. an extra copy). <em>Consultants can't cover 🔌, nor an icon BIS doesn't have yet.</em> ("You can only configure what's already there.")</li>
-<li><strong>Project Dev</strong> (with 🔧): exhaust a Project Dev with that skill → covers 1 tech icon and place <strong>1 🔧</strong> on the contract.</li>
+<li><strong>Tech:</strong> every tech icon must be covered. Icons are counted: <img class="ic" src="icons/tech-business-app.png" alt="📊"><img class="ic" src="icons/tech-business-app.png" alt="📊"> needs two <img class="ic" src="icons/tech-business-app.png" alt="📊"> in the product. Missing tech icons can be covered (sector icons can't, see above):<ul>
+<li><strong>Consultant</strong> (no <img class="ic" src="icons/customizing.png" alt="🔧">): exhaust a Consultant with that skill → covers 1 tech icon <strong>that BIS already has at least once</strong> (i.e. an extra copy). <em>Consultants can't cover <img class="ic" src="icons/tech-interfaces.png" alt="🔌">, nor an icon BIS doesn't have yet.</em> ("You can only configure what's already there.")</li>
+<li><strong>Project Dev</strong> (with <img class="ic" src="icons/customizing.png" alt="🔧">): exhaust a Project Dev with that skill → covers 1 tech icon and place <strong>1 <img class="ic" src="icons/customizing.png" alt="🔧"></strong> on the contract.</li>
 </ul>
 </li>
 </ul>
 <p>Then get paid:</p>
 <ul>
 <li>Draw cards equal to the contract's <strong>license fee</strong>.</li>
-<li>If it carries any 🔧: draw <strong>project payout × number of 🔧</strong> in addition.</li>
+<li>If it carries any <img class="ic" src="icons/customizing.png" alt="🔧">: draw <strong>project payout × number of <img class="ic" src="icons/customizing.png" alt="🔧"></strong> in addition.</li>
 </ul>
 <p>Place the contract in your customer area. Don't refill the market until the Retro.</p>
 <p>You may exhaust any number of <strong>Sales</strong> employees while selling to use their bonuses.</p>
 <h5>D. Book hours / Stunden buchen</h5>
 <p>Draw <strong>1 card</strong>. If you exhaust a Project Dev or Consultant ("billable!"), draw <strong>2</strong> instead.</p>
 <h5>E. Close tickets / Tickets schließen</h5>
-<p>Exhaust a <strong>Support</strong> employee and remove as many 🎫 from yourself as it shows.</p>
-<p><em>Once per quarter for free:</em> you may close tickets <strong>once per quarter without spending an action</strong>, at any time during your turn. Exhaust a Support employee as usual; all abilities apply (e.g. the Support role's +1 🎫 and +1★ per 🎫). ("Quickly fixed it between two meetings.")</p>
+<p>Exhaust a <strong>Support</strong> employee and remove as many <img class="ic" src="icons/ticket.png" alt="🎫"> from yourself as it shows.</p>
+<p><em>Once per quarter for free:</em> you may close tickets <strong>once per quarter without spending an action</strong>, at any time during your turn. Exhaust a Support employee as usual; all abilities apply (e.g. the Support role's +1 <img class="ic" src="icons/ticket.png" alt="🎫"> and +1<img class="ic" src="icons/victory-point.png" alt="★"> per <img class="ic" src="icons/ticket.png" alt="🎫">). ("Quickly fixed it between two meetings.")</p>
 <h5>F. Standardize / In den Standard überführen</h5>
-<p>Exhaust a <strong>Standard Dev</strong> and pay 1 card: remove <strong>1 🔧</strong> from any contract, yours or another player's. Gain <strong>1★</strong>.</p>
+<p>Exhaust a <strong>Standard Dev</strong> and pay 1 card: remove <strong>1 <img class="ic" src="icons/customizing.png" alt="🔧"></strong> from any contract, yours or another player's. Gain <strong>1<img class="ic" src="icons/victory-point.png" alt="★"></strong>.</p>
 <h5>G. Use an ability</h5>
 <p>Some employees have an ability marked <strong><b class=tag>ACTION</b></strong>. Exhaust them to use it.</p>
 <p><strong>Free abilities</strong> (marked <strong><b class=tag>FREE</b></strong>, e.g. Project Managers) can be used at any time during your turn and don't cost an action. The same goes for the once-per-quarter free ticket close (action E).</p>
@@ -363,20 +367,20 @@ Bottom strip = feature or module (⚙ ship cost, ★ points, 🧬 data-model cha
 <li>
 <p><strong>Service Release.</strong> If any pending cards exist, turn them all upright: they are now part of BIS.</p>
 <ul>
-<li><strong>Duplicate modules:</strong> a module whose sector was already in BIS when it's released scores only <strong>1★</strong> at game end. Turn it 180° as a reminder. If two modules of the same sector are released together, the one shipped first scores fully.</li>
-<li><strong>Duplicate features</strong> ("nobody needs a third one"): a feature whose tech icons <strong>BIS already has at least twice each</strong> when it's released also scores only <strong>1★</strong>. Turn it 180° as well. Example: BIS has 📱📱 (from two released features); a new 📱 feature is a duplicate, a new 📱🔌 feature is not if BIS has only one 🔌. Released together: in the order they were shipped. Features with 0★ or 1★ are not affected.</li>
+<li><strong>Duplicate modules:</strong> a module whose sector was already in BIS when it's released scores only <strong>1<img class="ic" src="icons/victory-point.png" alt="★"></strong> at game end. Turn it 180° as a reminder. If two modules of the same sector are released together, the one shipped first scores fully.</li>
+<li><strong>Duplicate features</strong> ("nobody needs a third one"): a feature whose tech icons <strong>BIS already has at least twice each</strong> when it's released also scores only <strong>1<img class="ic" src="icons/victory-point.png" alt="★"></strong>. Turn it 180° as well. Example: BIS has <img class="ic" src="icons/tech-mobile.png" alt="📱"><img class="ic" src="icons/tech-mobile.png" alt="📱"> (from two released features); a new <img class="ic" src="icons/tech-mobile.png" alt="📱"> feature is a duplicate, a new <img class="ic" src="icons/tech-mobile.png" alt="📱"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"> feature is not if BIS has only one <img class="ic" src="icons/tech-interfaces.png" alt="🔌">. Released together: in the order they were shipped. Features with 0<img class="ic" src="icons/victory-point.png" alt="★"> or 1<img class="ic" src="icons/victory-point.png" alt="★"> are not affected.</li>
 </ul>
 <p>Then <strong>migration</strong>:</p>
 <ul>
 <li>
-<p>For each 🔧 you hold: <strong>pay 1 card or take 1 🎫</strong> (your choice, per token). <strong>In Q4, migration can only be paid in 🎫.</strong>
-    National customers: each 🔧 costs <strong>2</strong> cards or 2 🎫.</p>
+<p>For each <img class="ic" src="icons/customizing.png" alt="🔧"> you hold: <strong>pay 1 card or take 1 <img class="ic" src="icons/ticket.png" alt="🎫"></strong> (your choice, per token). <strong>In Q4, migration can only be paid in <img class="ic" src="icons/ticket.png" alt="🎫">.</strong>
+    National customers: each <img class="ic" src="icons/customizing.png" alt="🔧"> costs <strong>2</strong> cards or 2 <img class="ic" src="icons/ticket.png" alt="🎫">.</p>
 </li>
 <li>
-<p><strong>Data-model upgrade:</strong> if the release contained <strong>at least one 🧬</strong> card (no matter how many):</p>
+<p><strong>Data-model upgrade:</strong> if the release contained <strong>at least one <img class="ic" src="icons/data-model-change.png" alt="🧬"></strong> card (no matter how many):</p>
 <ul>
-<li>every 🔧 costs <strong>double</strong> this time, and</li>
-<li>every player who holds at least 1 contract takes <strong>1 🎫</strong> (migration scripts).</li>
+<li>every <img class="ic" src="icons/customizing.png" alt="🔧"> costs <strong>double</strong> this time, and</li>
+<li>every player who holds at least 1 contract takes <strong>1 <img class="ic" src="icons/ticket.png" alt="🎫"></strong> (migration scripts).</li>
 </ul>
 </li>
 </ul>
@@ -385,12 +389,12 @@ Bottom strip = feature or module (⚙ ship cost, ★ points, 🧬 data-model cha
 <li>
 <p><strong>Income.</strong> Each contract pays its <strong>maintenance</strong> value in cards.</p>
 </li>
-<li><strong>Escalation.</strong> A player with <strong>4+ 🎫</strong> gets <strong>1 action fewer</strong> next quarter.</li>
+<li><strong>Escalation.</strong> A player with <strong>4+ <img class="ic" src="icons/ticket.png" alt="🎫"></strong> gets <strong>1 action fewer</strong> next quarter.</li>
 <li><strong>Retro.</strong><ul>
 <li>Ready all exhausted employees.</li>
 <li>Discard down to <strong>7 cards</strong> in hand.</li>
 <li>Refill the market to players + 2 contracts.</li>
-<li><strong>New start player:</strong> the player with the fewest ★ on the table (printed ★ on their active contracts + repository cards) starts the next quarter. Ties: the tied player sitting furthest clockwise from the current start player.</li>
+<li><strong>New start player:</strong> the player with the fewest <img class="ic" src="icons/victory-point.png" alt="★"> on the table (printed <img class="ic" src="icons/victory-point.png" alt="★"> on their active contracts + repository cards) starts the next quarter. Ties: the tied player sitting furthest clockwise from the current start player.</li>
 </ul>
 </li>
 </ol>
@@ -419,7 +423,7 @@ Bottom strip = feature or module (⚙ ship cost, ★ points, 🧬 data-model cha
 </tr>
 <tr>
 <td><strong>Q4 — Year-end rally / Jahresendrallye</strong></td>
-<td>Project payout +1 per 🔧 (customers must spend their budget). Every 🔧 placed this quarter also gives the placer 1 🎫 (go-live on Dec 23). Migration can only be paid in 🎫. Reveal <strong>2 extra contracts</strong> into the market.</td>
+<td>Project payout +1 per <img class="ic" src="icons/customizing.png" alt="🔧"> (customers must spend their budget). Every <img class="ic" src="icons/customizing.png" alt="🔧"> placed this quarter also gives the placer 1 <img class="ic" src="icons/ticket.png" alt="🎫"> (go-live on Dec 23). Migration can only be paid in <img class="ic" src="icons/ticket.png" alt="🎫">. Reveal <strong>2 extra contracts</strong> into the market.</td>
 </tr>
 </tbody>
 </table>
@@ -435,11 +439,11 @@ Bottom strip = feature or module (⚙ ship cost, ★ points, 🧬 data-model cha
 <tbody>
 <tr>
 <td><strong>Can't you just quickly…? / Kann man nicht mal eben…?</strong></td>
-<td>When taken, place 1 🔧 even on a pure license deal (no payout for it).</td>
+<td>When taken, place 1 <img class="ic" src="icons/customizing.png" alt="🔧"> even on a pure license deal (no payout for it).</td>
 </tr>
 <tr>
 <td><strong>Like the old system / Wie das Altsystem</strong></td>
-<td>Must be taken with at least 1 🔧.</td>
+<td>Must be taken with at least 1 <img class="ic" src="icons/customizing.png" alt="🔧">.</td>
 </tr>
 <tr>
 <td><strong>Committee / Gremium</strong></td>
@@ -455,11 +459,11 @@ Bottom strip = feature or module (⚙ ship cost, ★ points, 🧬 data-model cha
 </tr>
 <tr>
 <td><strong>National / Bundesweit</strong></td>
-<td>Each 🔧 costs double at migration.</td>
+<td>Each <img class="ic" src="icons/customizing.png" alt="🔧"> costs double at migration.</td>
 </tr>
 <tr>
 <td><strong>Pays in shares / Zahlt in Anteilen</strong></td>
-<td>No license fee; higher ★.</td>
+<td>No license fee; higher <img class="ic" src="icons/victory-point.png" alt="★">.</td>
 </tr>
 </tbody>
 </table>
@@ -470,24 +474,24 @@ Bottom strip = feature or module (⚙ ship cost, ★ points, 🧬 data-model cha
 <thead>
 <tr>
 <th>Source</th>
-<th>★</th>
+<th><img class="ic" src="icons/victory-point.png" alt="★"></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Contracts (printed ★)</td>
+<td>Contracts (printed <img class="ic" src="icons/victory-point.png" alt="★">)</td>
 <td>+</td>
 </tr>
 <tr>
-<td>Features &amp; modules <strong>in your repository</strong> (printed ★; duplicate modules and features 1★)</td>
+<td>Features &amp; modules <strong>in your repository</strong> (printed <img class="ic" src="icons/victory-point.png" alt="★">; duplicate modules and features 1<img class="ic" src="icons/victory-point.png" alt="★">)</td>
 <td>+</td>
 </tr>
 <tr>
-<td>★ tokens</td>
+<td><img class="ic" src="icons/victory-point.png" alt="★"> tokens</td>
 <td>+</td>
 </tr>
 <tr>
-<td>Awards: winner <strong>3★</strong> (ties: each tied player <strong>1★</strong>). Nobody wins an award with a value of 0, except Ticket Hero</td>
+<td>Awards: winner <strong>3<img class="ic" src="icons/victory-point.png" alt="★"></strong> (ties: each tied player <strong>1<img class="ic" src="icons/victory-point.png" alt="★"></strong>). Nobody wins an award with a value of 0, except Ticket Hero</td>
 <td>+</td>
 </tr>
 <tr>
@@ -495,22 +499,22 @@ Bottom strip = feature or module (⚙ ship cost, ★ points, 🧬 data-model cha
 <td>+1</td>
 </tr>
 <tr>
-<td>Role bonus (Consulting: every 3 contracts without 🔧)</td>
+<td>Role bonus (Consulting: every 3 contracts without <img class="ic" src="icons/customizing.png" alt="🔧">)</td>
 <td>+1</td>
 </tr>
 <tr>
-<td>Each 🎫</td>
+<td>Each <img class="ic" src="icons/ticket.png" alt="🎫"></td>
 <td>−1</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Tie-breakers:</strong> fewest 🎫, then most cards in hand.</p>
+<p><strong>Tie-breakers:</strong> fewest <img class="ic" src="icons/ticket.png" alt="🎫">, then most cards in hand.</p>
 <p>The winner is <strong>Employee of the Year</strong>. Everyone else gets a mug.</p>
 <h3>Optional variant: Insolvency / Insolvenz</h3>
-<p>If at game end the players hold too many 🎫 combined (<strong>2 players: 12+, 3 players: 20+, 4 players: 25+</strong>), FIRM goes bankrupt. Only the player with the fewest 🎫 wins ("I always warned you").</p>
+<p>If at game end the players hold too many <img class="ic" src="icons/ticket.png" alt="🎫"> combined (<strong>2 players: 12+, 3 players: 20+, 4 players: 25+</strong>), FIRM goes bankrupt. Only the player with the fewest <img class="ic" src="icons/ticket.png" alt="🎫"> wins ("I always warned you").</p>
 <hr />
 <div class="keep"><h2 class="newpage">8. Roles (quick reference)</h2>
-<p>Your role card is an employee of its role with all four tech skills 🗺 📊 🔌 📱.</p>
+<p>Your role card is an employee of its role with all four tech skills <img class="ic" src="icons/tech-gis.png" alt="🗺"> <img class="ic" src="icons/tech-business-app.png" alt="📊"> <img class="ic" src="icons/tech-interfaces.png" alt="🔌"> <img class="ic" src="icons/tech-mobile.png" alt="📱">.</p>
 <table>
 <thead>
 <tr>
@@ -521,27 +525,27 @@ Bottom strip = feature or module (⚙ ship cost, ★ points, 🧬 data-model cha
 <tbody>
 <tr>
 <td><strong>Standard Development / Standardentwicklung</strong></td>
-<td>Shipping costs you 1 less (min. 0). <strong>+1★ for every 2nd card you ship</strong> (take a ★ token on your 2nd, 4th, 6th … ship).</td>
+<td>Shipping costs you 1 less (min. 0). <strong>+1<img class="ic" src="icons/victory-point.png" alt="★"> for every 2nd card you ship</strong> (take a <img class="ic" src="icons/victory-point.png" alt="★"> token on your 2nd, 4th, 6th … ship).</td>
 </tr>
 <tr>
 <td><strong>Project Development / Projektentwicklung</strong></td>
-<td><strong>Your Project Devs may also cover a missing sector:</strong> exhaust a Project Dev (any skill; not the Interface Specialist) per missing sector and place <strong>2 🔧</strong> on the contract. In data-model upgrades, your 🔧 count only <strong>once</strong> (not double).</td>
+<td><strong>Your Project Devs may also cover a missing sector:</strong> exhaust a Project Dev (any skill; not the Interface Specialist) per missing sector and place <strong>2 <img class="ic" src="icons/customizing.png" alt="🔧"></strong> on the contract. In data-model upgrades, your <img class="ic" src="icons/customizing.png" alt="🔧"> count only <strong>once</strong> (not double).</td>
 </tr>
 <tr>
 <td><strong>Sales / Vertrieb</strong></td>
-<td>May take contracts missing 1 sector, <strong>max. 1 such contract at a time</strong>. Put it sideways: it pays and scores only once the module is released. Still missing at game end: −3★. When selling, your role card gives <strong>+1 card</strong> (Sales Rep cards: +2).</td>
+<td>May take contracts missing 1 sector, <strong>max. 1 such contract at a time</strong>. Put it sideways: it pays and scores only once the module is released. Still missing at game end: −3<img class="ic" src="icons/victory-point.png" alt="★">. When selling, your role card gives <strong>+1 card</strong> (Sales Rep cards: +2).</td>
 </tr>
 <tr>
 <td><strong>Consulting / Beratung</strong></td>
-<td>Your role card covers up to 2 tech icons without 🔧 (not 🔌; only icons BIS already has). <strong>Game end: +1★ for every 3 of your contracts without 🔧</strong> ("It's all configurable!").</td>
+<td>Your role card covers up to 2 tech icons without <img class="ic" src="icons/customizing.png" alt="🔧"> (not <img class="ic" src="icons/tech-interfaces.png" alt="🔌">; only icons BIS already has). <strong>Game end: +1<img class="ic" src="icons/victory-point.png" alt="★"> for every 3 of your contracts without <img class="ic" src="icons/customizing.png" alt="🔧"></strong> ("It's all configurable!").</td>
 </tr>
 <tr>
 <td><strong>Project Management / Projektleitung</strong></td>
-<td><b class=tag>FREE</b> Once per quarter: ready 1 employee. At migration: ignore up to 2 of your 🔧.</td>
+<td><b class=tag>FREE</b> Once per quarter: ready 1 employee. At migration: ignore up to 2 of your <img class="ic" src="icons/customizing.png" alt="🔧">.</td>
 </tr>
 <tr>
 <td><strong>Support</strong></td>
-<td>Each of your contracts pays +1 maintenance. Your Support employees close +1 🎫; +1★ per 🎫 you close.</td>
+<td>Each of your contracts pays +1 maintenance. Your Support employees close +1 <img class="ic" src="icons/ticket.png" alt="🎫">; +1<img class="ic" src="icons/victory-point.png" alt="★"> per <img class="ic" src="icons/ticket.png" alt="🎫"> you close.</td>
 </tr>
 </tbody>
 </table></div>

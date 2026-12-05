@@ -154,7 +154,7 @@ def build_pnp(lang):
     doc = (f"<!doctype html><html lang='{lang}'><head><meta charset='utf-8'><title>{title}</title>"
            f"<style>{P.CSS}{EXTRA_CSS}</style></head><body>{''.join(body)}</body></html>")
     out_html, out_pdf = HERE / f"pnp_{NAME}_E{EXP}_{lang}.html", HERE / f"pnp_{NAME}_E{EXP}_{lang}.pdf"
-    out_html.write_text(doc, encoding="utf-8")
+    out_html.write_text(P.IC.apply(doc), encoding="utf-8")
     P.print_pdf(out_html, out_pdf)
     print(f"wrote {out_pdf.name} ({len(body)} pages)")
     # duplex version with card backs (same backs as the base game, so the cards mix into its decks)
@@ -217,7 +217,7 @@ def build_rules(lang):
     doc = (f"<!doctype html><html lang='{lang}'><head><meta charset='utf-8'><title>{T['doc'].format(exp=EXP)}</title>"
            f"<style>{css}</style></head><body>{cover}{body}</body></html>")
     out_html, out_pdf = HERE / f"rules_{NAME}_E{EXP}_{lang}.html", HERE / f"rules_{NAME}_E{EXP}_{lang}.pdf"
-    out_html.write_text(doc, encoding="utf-8")
+    out_html.write_text(P.IC.apply(doc), encoding="utf-8")
     P.print_pdf(out_html, out_pdf)
     P.LANG = "de"
     print("wrote", out_pdf.name)

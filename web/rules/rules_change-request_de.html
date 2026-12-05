@@ -22,6 +22,7 @@ body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1d1d1d; }
              color: #bbb; font-size: 6pt; display: flex; align-items: center; justify-content: center; }
 .main .art.pic { height: 22mm; background: none; padding: 0; }
 .pic svg { width: 100%; height: 100%; display: block; border-radius: 1.5mm; }
+.pic img { width: 100%; height: 100%; display: block; border-radius: 1.5mm; object-fit: cover; object-position: 50% 30%; }
 /* customer: art grows into the free space; payouts, keywords and ★ sit in a tinted footer on the bottom edge */
 .card.cust { display: flex; flex-direction: column; }
 .cpic { flex: 1 1 0; min-height: 10mm; margin-top: 1.2mm; }
@@ -41,6 +42,9 @@ body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1d1d1d; }
 /* sector vs tech plates (v0.10 playtest feedback) */
 .chip { display: inline-flex; align-items: center; justify-content: center; width: 1.32em; height: 1.32em;
         margin: 0 0.06em; line-height: 1; vertical-align: middle; }
+/* the emoji glyph is scaled down inside its plate: wide glyphs (🗺, 📡) stuck out of the circle and sat off-centre */
+.chip .gl { font-size: 0.74em; line-height: 1; display: block; text-align: center; letter-spacing: 0; }  /* the rows' letter-spacing added space after the glyph and pushed it left */
+.chip.sec .gl { font-size: 0.86em; }  /* square plates have room for a bigger glyph */
 .chip.sec { background: #fde3bf; border: 0.35mm solid #c47a1c; border-radius: 0.22em; }
 .chip.tec { background: #e2edfb; border: 0.35mm solid #4f7fbf; border-radius: 50%; }
 .cust .sect .chip, .coreicons .chip { margin: 0 0.12em; }
@@ -52,7 +56,7 @@ body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1d1d1d; }
 /* customer */
 .chead { font-size: 6pt; font-weight: 700; color: #fff; background: var(--c); margin: -0.4mm -0.6mm 0; padding: 0.8mm 1.5mm; border-radius: 1.5mm; }
 .cust .req { margin: 1.2mm 0 1.2mm; text-align: center; }
-.cust .sect { font-size: 17pt; letter-spacing: 1mm; }
+.cust .sect { font-size: 14pt; letter-spacing: 1mm; margin-bottom: 0.8mm; }  /* same plate height as the tech circles */
 .cust .tech { font-size: 14pt; letter-spacing: 0.6mm; }
 .stats { width: 100%; font-size: 7.5pt; border-collapse: collapse; }
 .stats td { padding: 0.4mm 0; border-bottom: 0.2mm solid #ddd; }
@@ -133,6 +137,8 @@ em { color: #444; }
 .row3 .demo-cards { zoom: 0.86; gap: 2.5mm; }
 .row3 { justify-content: center; margin: 2mm 0 5mm; }
 .row4 .demo-cards { zoom: 0.66; }
+
+img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline-block; object-fit: contain; }
 </style></head><body><div class="coverpage"><img src="cover_E0.5_de.png" alt=""><div class="cover"><h1>Raus damit! — Change Request</h1>
 <div class="sub">Die Erweiterung · Neue Kolleg:innen, neue Kunden · Regeln E0.5 · Testprototyp · für Grundspiel v0.11</div></div></div><p><em>Neue Kolleg:innen, neue Kunden.</em></p>
 <p><em>Für das Grundspiel ab Regeln v0.11. Mit Erweiterung 2–5 Personen.</em></p>
@@ -175,7 +181,7 @@ em { color: #444; }
 </ul>
 <hr />
 <h2>2. Neue Rollen</h2>
-<p>Jede Rollenkarte ist, wie im Grundspiel, ein Mitarbeiter mit allen vier Technik-Fähigkeiten 🗺 📊 🔌 📱. Neu ist nur, dass sie als <strong>bestehender Typ</strong> zählt.</p>
+<p>Jede Rollenkarte ist, wie im Grundspiel, ein Mitarbeiter mit allen vier Technik-Fähigkeiten <img class="ic" src="../icons/tech-gis.png" alt="🗺"> <img class="ic" src="../icons/tech-business-app.png" alt="📊"> <img class="ic" src="../icons/tech-interfaces.png" alt="🔌"> <img class="ic" src="../icons/tech-mobile.png" alt="📱">. Neu ist nur, dass sie als <strong>bestehender Typ</strong> zählt.</p>
 <table>
 <thead>
 <tr>
@@ -189,25 +195,25 @@ em { color: #444; }
 <tr>
 <td><strong>QS / Test</strong></td>
 <td>Supportler</td>
-<td><strong>[Aktion]</strong> Erschöpfe deine Rollenkarte: Teste eine ausstehende Karte oder einen Vertrag mit 🔧 einer anderen Person. Sie nimmt 1 🎫, du nimmst dir 1★ („Bug gefunden“).</td>
+<td><strong>[Aktion]</strong> Erschöpfe deine Rollenkarte: Teste eine ausstehende Karte oder einen Vertrag mit <img class="ic" src="../icons/customizing.png" alt="🔧"> einer anderen Person. Sie nimmt 1 <img class="ic" src="../icons/ticket.png" alt="🎫">, du nimmst dir 1<img class="ic" src="../icons/victory-point.png" alt="★"> („Bug gefunden“).</td>
 <td>„Läuft bei mir“ ist kein Testergebnis.</td>
 </tr>
 <tr>
 <td><strong>Technische Projektleitung</strong></td>
 <td>Projektentwickler</td>
-<td>Beim Verkauf deckt jeder Projektentwickler, den du einsetzt, 1 zusätzliches Technik-Symbol ab, ohne zusätzliches 🔧. Bei der Migration kosten dich deine 🔧 insgesamt höchstens 4.</td>
+<td>Beim Verkauf deckt jeder Projektentwickler, den du einsetzt, 1 zusätzliches Technik-Symbol ab, ohne zusätzliches <img class="ic" src="../icons/customizing.png" alt="🔧">. Bei der Migration kosten dich deine <img class="ic" src="../icons/customizing.png" alt="🔧"> insgesamt höchstens 4.</td>
 <td>Das kläre ich kurz mit dem Kunden.</td>
 </tr>
 <tr>
 <td><strong>Verwaltung</strong> (HR / Controlling / PMO)</td>
 <td>Projektleiter</td>
-<td>Einstellen und Befördern kosten dich 1 weniger (min. 0; beim Befördern also Differenz − 1). Handlimit 9 statt 7. Spielende: 1★ je <strong>2</strong> Handkarten (statt je 3).</td>
+<td>Einstellen und Befördern kosten dich 1 weniger (min. 0; beim Befördern also Differenz − 1). Handlimit 9 statt 7. Spielende: 1<img class="ic" src="../icons/victory-point.png" alt="★"> je <strong>2</strong> Handkarten (statt je 3).</td>
 <td>Bitte Stunden bis Freitag buchen.</td>
 </tr>
 <tr>
 <td><strong>Produktmanagement</strong></td>
 <td>Standardentwickler</td>
-<td>Wenn du eine Karte mit einem Symbol entwickelst, von dem ein Vertrag im Markt mehr verlangt, als das Produkt hat: +1★ („Roadmap erfüllt“).</td>
+<td>Wenn du eine Karte mit einem Symbol entwickelst, von dem ein Vertrag im Markt mehr verlangt, als das Produkt hat: +1<img class="ic" src="../icons/victory-point.png" alt="★"> („Roadmap erfüllt“).</td>
 <td>Steht auf der Roadmap. Seit 2019.</td>
 </tr>
 </tbody>
@@ -215,43 +221,39 @@ em { color: #444; }
 <div class="card simple" style="--c:#7b4fa8">
   <div class="chead">ROLLE · SUPPORTLER</div>
   <div class="name" style="font-size:11.0pt">QS / Test</div>
-  <div class="body"><p>Zählt als <b>Supportler</b> mit den Fähigkeiten 🗺📊🔌📱.</p><p><b class=tag>AKTION</b> Erschöpfe deine Rollenkarte: Teste eine ausstehende Karte oder einen Vertrag mit 🔧 einer anderen Person. Sie nimmt 1 🎫, du nimmst dir 1★ („Bug gefunden“).</p></div>
-  <div class="pic spic withfoot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 100" preserveAspectRatio="xMidYMid slice"><rect width="190" height="100" fill="#ece4f6"/><g transform="rotate(8 140.0 58.0)"><rect x="118" y="30" width="44" height="56" rx="2" fill="#fff" stroke="#1d1d1d" stroke-width="1.2"/><line x1="122" y1="38" x2="158" y2="38" stroke="#aab2bd" stroke-width="1.4"/><line x1="122" y1="44" x2="158" y2="44" stroke="#aab2bd" stroke-width="1.4"/><line x1="122" y1="50" x2="158" y2="50" stroke="#aab2bd" stroke-width="1.4"/><line x1="122" y1="56" x2="158" y2="56" stroke="#aab2bd" stroke-width="1.4"/><line x1="122" y1="62" x2="158" y2="62" stroke="#aab2bd" stroke-width="1.4"/></g><g transform="translate(146 62) scale(1.1)" stroke="#1d1d1d" stroke-width="1"><path d="M-6 -3 l-4 -3 M-6 0 h-5 M-6 3 l-4 3 M6 -3 l4 -3 M6 0 h5 M6 3 l4 3 M-2 -7 l-3 -4 M2 -7 l3 -4" fill="none"/><ellipse rx="6.5" ry="7.5" fill="#c0392b"/><line x1="0" y1="-7.5" x2="0" y2="7.5"/><circle cy="-8" r="3" fill="#1d1d1d"/><circle cx="-3" cy="-1" r="1.3" fill="#1d1d1d"/><circle cx="3" cy="3" r="1.3" fill="#1d1d1d"/></g><g transform="translate(140 54) rotate(40)"><rect x="14" y="-2.5" width="19.5" height="5" rx="2" fill="#5a3b26" stroke="#1d1d1d"/><circle r="15" fill="#dff1ff" fill-opacity=".6" stroke="#1d1d1d" stroke-width="2.2"/></g><path d="M31 100 L34 66 Q56 52 78 66 L81 100Z" fill="#7b4fa8" stroke="#1d1d1d" stroke-width="2"/><ellipse cx="71" cy="43" rx="5" ry="9" fill="#2b2b2b"/><circle cx="56" cy="40" r="12" fill="#c68a5e" stroke="#1d1d1d" stroke-width="2"/><path d="M44 39 Q44 26 56 27 Q68 26 68 39 Q60 31 44 39Z" fill="#2b2b2b"/><circle cx="55" cy="41" r="1.5" fill="#1d1d1d"/><circle cx="63" cy="41" r="1.5" fill="#1d1d1d"/><g stroke="#1d1d1d" stroke-width="1.4" fill="#fff" fill-opacity=".35"><circle cx="55" cy="41" r="4"/><circle cx="63" cy="41" r="4"/></g><path d="M54 45 Q59 52 64 45Z" fill="#fff" stroke="#1d1d1d" stroke-width="1.3"/><path d="M72 70 Q92.0 62.0 112 66" stroke="#7b4fa8" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="112" cy="66" r="3.6" fill="#c68a5e" stroke="#1d1d1d" stroke-width="1.3"/><path d="M6 8 h56 v16 h-33.6 l-6 6 v-6 h-16.400000000000002Z" fill="#fff" stroke="#1d1d1d" stroke-width="1.2"/><text x="34" y="19" font-family="Segoe UI, Arial" font-size="6" font-weight="700" fill="#5b6470" text-anchor="middle">Läuft bei mir?</text><path d="M178 11 l2.1 4.55 4.8999999999999995 0.7000000000000001 -3.5 3.5 0.84 4.8999999999999995 -4.34 -2.31 -4.34 2.31 0.84 -4.8999999999999995 -3.5 -3.5 4.8999999999999995 -0.7000000000000001z" fill="#f2c14e"/></svg>
-</div>
+  <div class="body"><p>Zählt als <b>Supportler</b> mit den Fähigkeiten <img class="ic" src="../icons/tech-gis.png" alt="🗺"><img class="ic" src="../icons/tech-business-app.png" alt="📊"><img class="ic" src="../icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../icons/tech-mobile.png" alt="📱">.</p><p><b class=tag>AKTION</b> Erschöpfe deine Rollenkarte: Teste eine ausstehende Karte oder einen Vertrag mit <img class="ic" src="../icons/customizing.png" alt="🔧"> einer anderen Person. Sie nimmt 1 <img class="ic" src="../icons/ticket.png" alt="🎫">, du nimmst dir 1<img class="ic" src="../icons/victory-point.png" alt="★"> („Bug gefunden“).</p></div>
+  <div class="pic spic withfoot"><img src="art_print/qa-testing.jpg" alt=""></div>
   <div class="flavor foot">„„Läuft bei mir“ ist kein Testergebnis.“</div>
   <div class="id">XR1</div>
 </div>
 <div class="card simple" style="--c:#c0562b">
   <div class="chead">ROLLE · PROJEKTENTWICKLER</div>
   <div class="name" style="font-size:9.3pt">Technische Projektleitung</div>
-  <div class="body"><p>Zählt als <b>Projektentwickler</b> mit den Fähigkeiten 🗺📊🔌📱.</p><p>Beim Verkauf deckt jeder Projektentwickler, den du einsetzt, 1 zusätzliches Technik-Symbol ab, ohne zusätzliches 🔧. Bei der Migration kosten dich deine 🔧 insgesamt höchstens 4.</p></div>
-  <div class="pic spic withfoot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 100" preserveAspectRatio="xMidYMid slice"><rect width="190" height="100" fill="#fbe9df"/><rect y="86" width="190" height="14" fill="#e8cdb8"/><rect x="150" y="30" width="32" height="56" fill="#a8c0dc" stroke="#1d1d1d" stroke-width="1.2"/><rect x="153" y="34" width="3" height="3" fill="#dfeaf6"/><rect x="159" y="34" width="3" height="3" fill="#dfeaf6"/><rect x="165" y="34" width="3" height="3" fill="#dfeaf6"/><rect x="171" y="34" width="3" height="3" fill="#dfeaf6"/><rect x="177" y="34" width="3" height="3" fill="#dfeaf6"/><rect x="153" y="40" width="3" height="3" fill="#dfeaf6"/><rect x="159" y="40" width="3" height="3" fill="#dfeaf6"/><rect x="165" y="40" width="3" height="3" fill="#dfeaf6"/><rect x="171" y="40" width="3" height="3" fill="#dfeaf6"/><rect x="177" y="40" width="3" height="3" fill="#dfeaf6"/><rect x="153" y="46" width="3" height="3" fill="#dfeaf6"/><rect x="159" y="46" width="3" height="3" fill="#dfeaf6"/><rect x="165" y="46" width="3" height="3" fill="#dfeaf6"/><rect x="171" y="46" width="3" height="3" fill="#dfeaf6"/><rect x="177" y="46" width="3" height="3" fill="#dfeaf6"/><rect x="153" y="52" width="3" height="3" fill="#dfeaf6"/><rect x="159" y="52" width="3" height="3" fill="#dfeaf6"/><rect x="165" y="52" width="3" height="3" fill="#dfeaf6"/><rect x="171" y="52" width="3" height="3" fill="#dfeaf6"/><rect x="177" y="52" width="3" height="3" fill="#dfeaf6"/><rect x="153" y="58" width="3" height="3" fill="#dfeaf6"/><rect x="159" y="58" width="3" height="3" fill="#dfeaf6"/><rect x="165" y="58" width="3" height="3" fill="#dfeaf6"/><rect x="171" y="58" width="3" height="3" fill="#dfeaf6"/><rect x="177" y="58" width="3" height="3" fill="#dfeaf6"/><rect x="153" y="64" width="3" height="3" fill="#dfeaf6"/><rect x="159" y="64" width="3" height="3" fill="#dfeaf6"/><rect x="165" y="64" width="3" height="3" fill="#dfeaf6"/><rect x="171" y="64" width="3" height="3" fill="#dfeaf6"/><rect x="177" y="64" width="3" height="3" fill="#dfeaf6"/><rect x="153" y="70" width="3" height="3" fill="#dfeaf6"/><rect x="159" y="70" width="3" height="3" fill="#dfeaf6"/><rect x="165" y="70" width="3" height="3" fill="#dfeaf6"/><rect x="171" y="70" width="3" height="3" fill="#dfeaf6"/><rect x="177" y="70" width="3" height="3" fill="#dfeaf6"/><rect x="153" y="76" width="3" height="3" fill="#dfeaf6"/><rect x="159" y="76" width="3" height="3" fill="#dfeaf6"/><rect x="165" y="76" width="3" height="3" fill="#dfeaf6"/><rect x="171" y="76" width="3" height="3" fill="#dfeaf6"/><rect x="177" y="76" width="3" height="3" fill="#dfeaf6"/><path d="M55 100 L58 66 Q80 52 102 66 L105 100Z" fill="#c0562b" stroke="#1d1d1d" stroke-width="2"/><circle cx="80" cy="40" r="12" fill="#f1c8a5" stroke="#1d1d1d" stroke-width="2"/><path d="M68 39 Q68 26 80 27 Q92 26 92 39 Q84 31 68 39Z" fill="#5a3b26"/><circle cx="74" cy="41" r="1.5" fill="#1d1d1d"/><circle cx="82" cy="41" r="1.5" fill="#1d1d1d"/><path d="M69 43 Q80 62 91 43 Q86 50 80 50 Q74 50 69 43Z" fill="#5a3b26"/><path d="M74 46 Q78 49 82 46" stroke="#1d1d1d" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M64 70 Q64.0 51.0 64 44" stroke="#c0562b" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="64" cy="44" r="3.6" fill="#f1c8a5" stroke="#1d1d1d" stroke-width="1.3"/><path d="M96 70 Q104.0 64.0 112 70" stroke="#c0562b" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="112" cy="70" r="3.6" fill="#f1c8a5" stroke="#1d1d1d" stroke-width="1.3"/><g transform="translate(64 40) scale(1.1)"><rect x="-5" y="-9" width="10" height="18" rx="2" fill="#26324a" stroke="#1d1d1d"/><rect x="-3.5" y="-6.5" width="7" height="12" fill="#8ab4f8"/></g><g transform="translate(104 62)"><rect width="22" height="16" rx="2" fill="#5a3b26" stroke="#1d1d1d" stroke-width="1.2"/><path d="M7 0 v-3 h8 v3" fill="none" stroke="#1d1d1d" stroke-width="1.2"/></g><text x="116" y="74" font-family="Segoe UI, Arial" font-size="7" font-weight="700" fill="#1d1d1d" text-anchor="middle">🔧</text><path d="M8 8 h50 v18 h-30.0 l-6 6 v-6 h-14.0Z" fill="#fff" stroke="#1d1d1d" stroke-width="1.2"/><text x="33" y="20" font-family="Segoe UI, Arial" font-size="6" font-weight="700" fill="#5b6470" text-anchor="middle">kurz klären…</text><path d="M100 30 Q125 10 148 26" stroke="#5b6470" stroke-width="1.2" fill="none" stroke-dasharray="3 2"/><path d="M148 26 l-6 0 3 -5z" fill="#5b6470"/></svg>
-</div>
+  <div class="body"><p>Zählt als <b>Projektentwickler</b> mit den Fähigkeiten <img class="ic" src="../icons/tech-gis.png" alt="🗺"><img class="ic" src="../icons/tech-business-app.png" alt="📊"><img class="ic" src="../icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../icons/tech-mobile.png" alt="📱">.</p><p>Beim Verkauf deckt jeder Projektentwickler, den du einsetzt, 1 zusätzliches Technik-Symbol ab, ohne zusätzliches <img class="ic" src="../icons/customizing.png" alt="🔧">. Bei der Migration kosten dich deine <img class="ic" src="../icons/customizing.png" alt="🔧"> insgesamt höchstens 4.</p></div>
+  <div class="pic spic withfoot"><img src="art_print/technical-project-lead.jpg" alt=""></div>
   <div class="flavor foot">„Das kläre ich kurz mit dem Kunden.“</div>
   <div class="id">XR2</div>
 </div>
 <div class="card simple" style="--c:#5b6470">
   <div class="chead">ROLLE · PROJEKTLEITER</div>
   <div class="name" style="font-size:11.0pt">Verwaltung</div>
-  <div class="body"><p>Zählt als <b>Projektleiter</b> mit den Fähigkeiten 🗺📊🔌📱.</p><p>Einstellen und Befördern kosten dich 1 weniger (min. 0). Handlimit 9 statt 7. Spielende: 1★ je 2 Handkarten (statt je 3).</p></div>
-  <div class="pic spic withfoot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 100" preserveAspectRatio="xMidYMid slice"><rect width="190" height="100" fill="#eceef1"/><rect x="126" y="36" width="10" height="50" fill="#8ab4f8" stroke="#1d1d1d" stroke-width="1.1"/><rect x="128" y="44" width="6" height="12" fill="#fff"/><rect x="137" y="34" width="10" height="50" fill="#e57373" stroke="#1d1d1d" stroke-width="1.1"/><rect x="139" y="42" width="6" height="12" fill="#fff"/><rect x="148" y="36" width="10" height="50" fill="#7fc8a9" stroke="#1d1d1d" stroke-width="1.1"/><rect x="150" y="44" width="6" height="12" fill="#fff"/><rect x="159" y="34" width="10" height="50" fill="#f2c14e" stroke="#1d1d1d" stroke-width="1.1"/><rect x="161" y="42" width="6" height="12" fill="#fff"/><rect x="170" y="36" width="10" height="50" fill="#c9a0e8" stroke="#1d1d1d" stroke-width="1.1"/><rect x="172" y="44" width="6" height="12" fill="#fff"/><rect x="120" y="86" width="64" height="4" fill="#8a5a3a"/><path d="M27 100 L30 66 Q52 52 74 66 L77 100Z" fill="#5b6470" stroke="#1d1d1d" stroke-width="2"/><circle cx="52" cy="25" r="5.5" fill="#c8c8c8" stroke="#1d1d1d" stroke-width="1.2"/><circle cx="52" cy="40" r="12" fill="#f6d7bd" stroke="#1d1d1d" stroke-width="2"/><path d="M40 39 Q40 26 52 27 Q64 26 64 39 Q56 31 40 39Z" fill="#c8c8c8"/><circle cx="51" cy="41" r="1.5" fill="#1d1d1d"/><circle cx="59" cy="41" r="1.5" fill="#1d1d1d"/><g stroke="#1d1d1d" stroke-width="1.4" fill="#fff" fill-opacity=".35"><circle cx="51" cy="41" r="4"/><circle cx="59" cy="41" r="4"/></g><line x1="52" y1="47" x2="58" y2="47" stroke="#1d1d1d" stroke-width="1.4" stroke-linecap="round"/><path d="M68 70 Q82.0 58.0 96 58" stroke="#5b6470" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="96" cy="58" r="3.6" fill="#f6d7bd" stroke="#1d1d1d" stroke-width="1.3"/><rect x="86" y="44" width="28" height="36" rx="2" fill="#a8702e" stroke="#1d1d1d" stroke-width="1.3"/><rect x="89" y="49" width="22" height="28" fill="#fff"/><rect x="94.0" y="41" width="12" height="6" rx="1.5" fill="#bfc6cc" stroke="#1d1d1d"/><line x1="97" y1="55.0" x2="108" y2="55.0" stroke="#aab2bd" stroke-width="1.4"/><rect x="91" y="52.5" width="4" height="4" fill="none" stroke="#1d1d1d" stroke-width=".8"/><path d="M91 54.0 l2 2 4 -5" stroke="#2c8a5a" stroke-width="1.4" fill="none"/><line x1="97" y1="60.5" x2="108" y2="60.5" stroke="#aab2bd" stroke-width="1.4"/><rect x="91" y="58.0" width="4" height="4" fill="none" stroke="#1d1d1d" stroke-width=".8"/><path d="M91 59.5 l2 2 4 -5" stroke="#2c8a5a" stroke-width="1.4" fill="none"/><line x1="97" y1="66.0" x2="108" y2="66.0" stroke="#aab2bd" stroke-width="1.4"/><rect x="91" y="63.5" width="4" height="4" fill="none" stroke="#1d1d1d" stroke-width=".8"/><line x1="97" y1="71.5" x2="108" y2="71.5" stroke="#aab2bd" stroke-width="1.4"/><rect x="91" y="69.0" width="4" height="4" fill="none" stroke="#1d1d1d" stroke-width=".8"/><path d="M66 6 h60 v16 h-36.0 l-6 6 v-6 h-18.0Z" fill="#fff" stroke="#1d1d1d" stroke-width="1.2"/><text x="96" y="17" font-family="Segoe UI, Arial" font-size="6.5" font-weight="800" fill="#c0392b" text-anchor="middle">bis Freitag!</text></svg>
-</div>
+  <div class="body"><p>Zählt als <b>Projektleiter</b> mit den Fähigkeiten <img class="ic" src="../icons/tech-gis.png" alt="🗺"><img class="ic" src="../icons/tech-business-app.png" alt="📊"><img class="ic" src="../icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../icons/tech-mobile.png" alt="📱">.</p><p>Einstellen und Befördern kosten dich 1 weniger (min. 0). Handlimit 9 statt 7. Spielende: 1<img class="ic" src="../icons/victory-point.png" alt="★"> je 2 Handkarten (statt je 3).</p></div>
+  <div class="pic spic withfoot"><img src="art_print/administration.jpg" alt=""></div>
   <div class="flavor foot">„Bitte Stunden bis Freitag buchen.“</div>
   <div class="id">XR3</div>
 </div>
 <div class="card simple" style="--c:#2f6fb5">
   <div class="chead">ROLLE · STANDARDENTWICKLER</div>
   <div class="name" style="font-size:11.0pt">Produktmanagement</div>
-  <div class="body"><p>Zählt als <b>Standardentwickler</b> mit den Fähigkeiten 🗺📊🔌📱.</p><p>Wenn du eine Karte mit einem Symbol entwickelst, von dem ein Vertrag im Markt mehr verlangt, als das Produkt hat: +1★ („Roadmap erfüllt“).</p></div>
-  <div class="pic spic withfoot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 100" preserveAspectRatio="xMidYMid slice"><rect width="190" height="100" fill="#e3edf8"/><path d="M0 70 Q50 56 100 66 Q150 56 190 64 V100 H0Z" fill="#b7d6a3"/><path d="M0 84 Q90 76 190 82 V100 H0Z" fill="#9cc98a"/><path d="M78 100 C90 80 160 84 130 68 C108 56 150 52 160 40" stroke="#bfc6cc" stroke-width="12" fill="none"/><path d="M78 100 C90 80 160 84 130 68 C108 56 150 52 160 40" stroke="#fff" stroke-width="1.2" stroke-dasharray="4 4" fill="none"/><line x1="150" y1="82" x2="150" y2="66" stroke="#1d1d1d" stroke-width="1.2"/><path d="M150 66 h16 l-3 4 3 4 h-16z" fill="#f2c14e" stroke="#1d1d1d" stroke-width=".8"/><text x="157" y="72.4" font-family="Segoe UI, Arial" font-size="4.5" font-weight="800" fill="#1d1d1d" text-anchor="middle">2019</text><line x1="118" y1="64" x2="118" y2="48" stroke="#1d1d1d" stroke-width="1.2"/><path d="M118 48 h16 l-3 4 3 4 h-16z" fill="#f2c14e" stroke="#1d1d1d" stroke-width=".8"/><text x="125" y="54.4" font-family="Segoe UI, Arial" font-size="4.5" font-weight="800" fill="#1d1d1d" text-anchor="middle">2020</text><line x1="162" y1="40" x2="162" y2="24" stroke="#1d1d1d" stroke-width="1.2"/><path d="M162 24 h16 l-3 4 3 4 h-16z" fill="#e57373" stroke="#1d1d1d" stroke-width=".8"/><text x="169" y="30.4" font-family="Segoe UI, Arial" font-size="4.5" font-weight="800" fill="#1d1d1d" text-anchor="middle">2027</text><path d="M21 100 L24 66 Q46 52 68 66 L71 100Z" fill="#2f6fb5" stroke="#1d1d1d" stroke-width="2"/><circle cx="46" cy="40" r="12" fill="#e0ac85" stroke="#1d1d1d" stroke-width="2"/><path d="M34 39 Q34 26 46 27 Q58 26 58 39 Q50 31 34 39Z" fill="#d9a94a"/><circle cx="45" cy="41" r="1.5" fill="#1d1d1d"/><circle cx="53" cy="41" r="1.5" fill="#1d1d1d"/><g stroke="#1d1d1d" stroke-width="1.4" fill="#fff" fill-opacity=".35"><circle cx="45" cy="41" r="4"/><circle cx="53" cy="41" r="4"/></g><path d="M45 46 Q49 49 53 46" stroke="#1d1d1d" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M62 70 Q79.0 46.0 96 34" stroke="#2f6fb5" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="96" cy="34" r="3.6" fill="#e0ac85" stroke="#1d1d1d" stroke-width="1.3"/><line x1="96" y1="34" x2="114" y2="50" stroke="#1d1d1d" stroke-width="1.5"/><g transform="rotate(-6 17.0 23.0)"><rect x="6" y="12" width="22" height="22" fill="#f6e27a" stroke="#1d1d1d" stroke-width=".7"/><line x1="8" y1="20.8" x2="26" y2="20.8" stroke="#8a7a3a" stroke-width=".9"/><line x1="8" y1="26.3" x2="19.2" y2="26.3" stroke="#8a7a3a" stroke-width=".9"/></g><text x="17" y="26" font-family="Segoe UI, Arial" font-size="6" font-weight="800" fill="#c0392b" text-anchor="middle">2019</text></svg>
-</div>
+  <div class="body"><p>Zählt als <b>Standardentwickler</b> mit den Fähigkeiten <img class="ic" src="../icons/tech-gis.png" alt="🗺"><img class="ic" src="../icons/tech-business-app.png" alt="📊"><img class="ic" src="../icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../icons/tech-mobile.png" alt="📱">.</p><p>Wenn du eine Karte mit einem Symbol entwickelst, von dem ein Vertrag im Markt mehr verlangt, als das Produkt hat: +1<img class="ic" src="../icons/victory-point.png" alt="★"> („Roadmap erfüllt“).</p></div>
+  <div class="pic spic withfoot"><img src="art_print/product-management.jpg" alt=""></div>
   <div class="flavor foot">„Steht auf der Roadmap. Seit 2019.“</div>
   <div class="id">XR4</div>
 </div></div></div>
 <p><strong>Wie sie sich spielen</strong></p>
 <ul>
 <li><strong>QS</strong> lebt davon, dass andere entwickeln. Sie ist die einzige Rolle, die andere direkt ärgert, kostet dafür aber jedes Mal eine Aktion.</li>
-<li><strong>Technische Projektleitung</strong> ist das Scharnier zwischen Kunde und Entwicklung. Sie holt große Kundenprojekte mit wenig 🔧 und hält die Auslieferung bei vielen Kunden bezahlbar.</li>
+<li><strong>Technische Projektleitung</strong> ist das Scharnier zwischen Kunde und Entwicklung. Sie holt große Kundenprojekte mit wenig <img class="ic" src="../icons/customizing.png" alt="🔧"> und hält die Auslieferung bei vielen Kunden bezahlbar.</li>
 <li><strong>Verwaltung</strong> baut Personal günstig auf und hortet Geld („Rückstellungen“).</li>
 <li><strong>Produktmanagement</strong> entwickelt das, was der Markt gerade verlangt, und wird für jede erfüllte Roadmap belohnt.</li>
 </ul>
@@ -266,9 +268,9 @@ em { color: #444; }
 <th>Sparten</th>
 <th>Technik</th>
 <th>Lizenz</th>
-<th>Projekterlös / 🔧</th>
+<th>Projekterlös / <img class="ic" src="../icons/customizing.png" alt="🔧"></th>
 <th>Wartung</th>
-<th>★</th>
+<th><img class="ic" src="../icons/victory-point.png" alt="★"></th>
 <th>Stichwort</th>
 </tr>
 </thead>
@@ -277,7 +279,7 @@ em { color: #444; }
 <td>Ingenieurbüro Eiche &amp; Partner</td>
 <td>Ingenieurbüro</td>
 <td>–</td>
-<td>🗺📱</td>
+<td><img class="ic" src="../icons/tech-gis.png" alt="🗺"><img class="ic" src="../icons/tech-mobile.png" alt="📱"></td>
 <td>1</td>
 <td>2</td>
 <td>1</td>
@@ -287,8 +289,8 @@ em { color: #444; }
 <tr>
 <td>Vermessung Lot &amp; Söhne</td>
 <td>Ingenieurbüro</td>
-<td>📡</td>
-<td>🗺🔌📱</td>
+<td><img class="ic" src="../icons/sector-telecom.png" alt="📡"></td>
+<td><img class="ic" src="../icons/tech-gis.png" alt="🗺"><img class="ic" src="../icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../icons/tech-mobile.png" alt="📱"></td>
 <td>2</td>
 <td>2</td>
 <td>1</td>
@@ -299,7 +301,7 @@ em { color: #444; }
 <td>Planungsbüro Kreuz &amp; Quer</td>
 <td>Ingenieurbüro</td>
 <td>–</td>
-<td>🗺📊</td>
+<td><img class="ic" src="../icons/tech-gis.png" alt="🗺"><img class="ic" src="../icons/tech-business-app.png" alt="📊"></td>
 <td>1</td>
 <td>2</td>
 <td>1</td>
@@ -309,8 +311,8 @@ em { color: #444; }
 <tr>
 <td>Kommunaler IT-Dienstleister</td>
 <td>IT-Dienstleister</td>
-<td>⚡💧</td>
-<td>📊🔌🔌</td>
+<td><img class="ic" src="../icons/sector-electricity.png" alt="⚡"><img class="ic" src="../icons/sector-water.png" alt="💧"></td>
+<td><img class="ic" src="../icons/tech-business-app.png" alt="📊"><img class="ic" src="../icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../icons/tech-interfaces.png" alt="🔌"></td>
 <td>3</td>
 <td>2</td>
 <td>3</td>
@@ -320,8 +322,8 @@ em { color: #444; }
 <tr>
 <td>Systemhaus Netz &amp; Werk</td>
 <td>IT-Dienstleister</td>
-<td>⚡📡</td>
-<td>🗺🔌🔌</td>
+<td><img class="ic" src="../icons/sector-electricity.png" alt="⚡"><img class="ic" src="../icons/sector-telecom.png" alt="📡"></td>
+<td><img class="ic" src="../icons/tech-gis.png" alt="🗺"><img class="ic" src="../icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../icons/tech-interfaces.png" alt="🔌"></td>
 <td>2</td>
 <td>2</td>
 <td>3</td>
@@ -331,8 +333,8 @@ em { color: #444; }
 <tr>
 <td>Stadtwerke Posemuckel</td>
 <td>Kleines Stadtwerk</td>
-<td>⚡💧</td>
-<td>🗺📊📱</td>
+<td><img class="ic" src="../icons/sector-electricity.png" alt="⚡"><img class="ic" src="../icons/sector-water.png" alt="💧"></td>
+<td><img class="ic" src="../icons/tech-gis.png" alt="🗺"><img class="ic" src="../icons/tech-business-app.png" alt="📊"><img class="ic" src="../icons/tech-mobile.png" alt="📱"></td>
 <td>2</td>
 <td>2</td>
 <td>1</td>
@@ -342,8 +344,8 @@ em { color: #444; }
 <tr>
 <td>Stadtwerke Dingenskirchen</td>
 <td>Kleines Stadtwerk</td>
-<td>🔥♨</td>
-<td>🗺📊📱</td>
+<td><img class="ic" src="../icons/sector-gas.png" alt="🔥"><img class="ic" src="../icons/sector-heat.png" alt="♨"></td>
+<td><img class="ic" src="../icons/tech-gis.png" alt="🗺"><img class="ic" src="../icons/tech-business-app.png" alt="📊"><img class="ic" src="../icons/tech-mobile.png" alt="📱"></td>
 <td>0</td>
 <td>4</td>
 <td>1</td>
@@ -353,8 +355,8 @@ em { color: #444; }
 <tr>
 <td>Netzgesellschaft Mitte (frisch ausgegründet)</td>
 <td>Regionalversorger</td>
-<td>⚡🔥</td>
-<td>🗺📊🔌</td>
+<td><img class="ic" src="../icons/sector-electricity.png" alt="⚡"><img class="ic" src="../icons/sector-gas.png" alt="🔥"></td>
+<td><img class="ic" src="../icons/tech-gis.png" alt="🗺"><img class="ic" src="../icons/tech-business-app.png" alt="📊"><img class="ic" src="../icons/tech-interfaces.png" alt="🔌"></td>
 <td>3</td>
 <td>3</td>
 <td>1</td>
@@ -364,8 +366,8 @@ em { color: #444; }
 <tr>
 <td>Wärmewende eG</td>
 <td>Regionalversorger</td>
-<td>♨</td>
-<td>🗺📊</td>
+<td><img class="ic" src="../icons/sector-heat.png" alt="♨"></td>
+<td><img class="ic" src="../icons/tech-gis.png" alt="🗺"><img class="ic" src="../icons/tech-business-app.png" alt="📊"></td>
 <td>1</td>
 <td>3</td>
 <td>1</td>
@@ -375,8 +377,8 @@ em { color: #444; }
 <tr>
 <td>Kommunales Rechenzentrum Süd</td>
 <td>IT-Dienstleister</td>
-<td>💧♨</td>
-<td>🔌🔌📱</td>
+<td><img class="ic" src="../icons/sector-water.png" alt="💧"><img class="ic" src="../icons/sector-heat.png" alt="♨"></td>
+<td><img class="ic" src="../icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../icons/tech-mobile.png" alt="📱"></td>
 <td>2</td>
 <td>2</td>
 <td>3</td>
@@ -388,52 +390,49 @@ em { color: #444; }
 <div class="card cust" style="--c:#6b7f2a">
   <div class="chead">KUNDE · INGENIEURBÜRO</div>
   <div class="name" style="font-size:8.9pt">Ingenieurbüro Eiche &amp; Partner</div>
-  <div class="pic cpic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 100" preserveAspectRatio="xMidYMid slice"><rect width="190" height="100" fill="#dbeefa"/><path d="M0 72 Q50 58 100 68 Q150 58 190 66 V100 H0Z" fill="#9cc98a"/><path d="M0 86 Q90 78 190 84 V100 H0Z" fill="#7fb36d"/><g stroke="#5b6470" stroke-width="1.5" fill="none"><path d="M154 80 L160 34 L166 80 M156 63.900000000000006 H164 M158 47.800000000000004 H162 M151 40 H169"/></g><path d="M151 40 Q170.5 51 190 46" stroke="#5b6470" stroke-width="0.8" fill="none"/><path d="M100 32 Q125.5 45 151 40" stroke="#5b6470" stroke-width="0.8" fill="none"/><g transform="rotate(8 124 82)"><path d="M121 82 L122 50.099999999999994 L126 50.099999999999994 L127 82Z" fill="#7a4e1c" stroke="#1d1d1d" stroke-width="1.1"/><circle cx="124" cy="41.400000000000006" r="17.4" fill="#6d8f3a" stroke="#1d1d1d" stroke-width="1.1"/><circle cx="111.24" cy="50.099999999999994" r="11.600000000000001" fill="#6d8f3a" stroke="#1d1d1d" stroke-width="1.1"/><circle cx="136.76" cy="48.36" r="12.18" fill="#6d8f3a" stroke="#1d1d1d" stroke-width="1.1"/></g><path d="M150 34 l3 -5 M146 30 l5 3" stroke="#c0392b" stroke-width="2"/><path d="M27 100 L30 70 Q52 56 74 70 L77 100Z" fill="#6b7f2a" stroke="#1d1d1d" stroke-width="2"/><path d="M38 44 Q36 27 52 28 Q68 27 66 44 L67 61 L37 61Z" fill="#a8452a"/><circle cx="52" cy="44" r="12" fill="#e0ac85" stroke="#1d1d1d" stroke-width="2"/><path d="M40 43 Q40 30 52 31 Q64 30 64 43 Q56 35 40 43Z" fill="#a8452a"/><circle cx="51" cy="45" r="1.5" fill="#1d1d1d"/><circle cx="59" cy="45" r="1.5" fill="#1d1d1d"/><path d="M51 50 Q55 53 59 50" stroke="#1d1d1d" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M68 74 Q75.0 64.0 82 66" stroke="#6b7f2a" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="82" cy="66" r="3.6" fill="#e0ac85" stroke="#1d1d1d" stroke-width="1.3"/><path d="M40 34 Q52 22 64 34Z" fill="#f2c14e" stroke="#1d1d1d" stroke-width="1.2"/><rect x="38" y="33" width="28" height="3" fill="#f2c14e" stroke="#1d1d1d"/><rect x="76" y="58" width="14" height="18" rx="2" fill="#26324a" stroke="#1d1d1d"/><rect x="78" y="60" width="10" height="14" fill="#c9e6b8"/><path d="M90 60 Q106 40 116 36" stroke="#c0392b" stroke-width="1.2" fill="none" stroke-dasharray="2 2"/></svg>
-</div>
-  <div class="req"><div class="sect"><span class="nosect">keine Sparte nötig</span></div><div class="tech"><span class="chip tec">🗺</span><span class="chip tec">📱</span></div></div>
+  <div class="pic cpic"><img src="art_print/engineering-firm-oak-partners.jpg" alt=""></div>
+  <div class="req"><div class="sect"><span class="nosect">keine Sparte nötig</span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="../icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="../icons/tech-mobile.png" alt="📱"></span></span></div></div>
   <div class="cfoot">
     <table class="stats">
       <tr><td>Lizenzgebühr</td><td>1 Karte</td></tr>
-      <tr><td>Projekterlös</td><td>2 / 🔧</td></tr>
+      <tr><td>Projekterlös</td><td>2 / <img class="ic" src="../icons/customizing.png" alt="🔧"></td></tr>
       <tr><td>Wartung</td><td>1 / Quartal</td></tr>
     </table>
-    <div class="frow"><div class="bigstar">★3</div><div class="kw"><div>Baumbewertung: findet Gefahrenbäume an Leitungen (siehe Ereignis „Herbststurm“).</div></div></div>
+    <div class="frow"><div class="bigstar"><img class="ic" src="../icons/victory-point.png" alt="★">3</div><div class="kw"><div>Baumbewertung: findet Gefahrenbäume an Leitungen (siehe Ereignis „Herbststurm“).</div></div></div>
   </div>
   <div class="id">XC01</div>
 </div>
 <div class="card cust" style="--c:#3d4f8a">
   <div class="chead">KUNDE · IT-DIENSTLEISTER</div>
   <div class="name" style="font-size:8.9pt">Kommunaler IT-Dienstleister</div>
-  <div class="pic cpic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 100" preserveAspectRatio="xMidYMid slice"><rect width="190" height="100" fill="#e4e8f4"/><rect y="86" width="190" height="14" fill="#c9d3e3"/><rect x="18" y="60" width="46" height="26" fill="#f3efe6" stroke="#1d1d1d" stroke-width="1.2"/><path d="M15 61 L41.0 48 L67 61Z" fill="#5b6470" stroke="#1d1d1d" stroke-width="1.2"/><circle cx="41.0" cy="56" r="3" fill="#fff" stroke="#1d1d1d" stroke-width=".8"/><rect x="22.0" y="65" width="6.5" height="8" fill="#8ab4f8"/><rect x="31.5" y="65" width="6.5" height="8" fill="#8ab4f8"/><rect x="41.0" y="65" width="6.5" height="8" fill="#8ab4f8"/><rect x="50.5" y="65" width="6.5" height="8" fill="#8ab4f8"/><rect x="37.0" y="76" width="8" height="10" fill="#8a5a3a"/><rect x="108" y="32" width="22" height="54" rx="1.5" fill="#3a4256" stroke="#1d1d1d" stroke-width="1.3"/><rect x="110.5" y="35" width="17" height="5" fill="#545e75"/><circle cx="125" cy="37.5" r="1" fill="#f2c14e"/><rect x="110.5" y="42" width="17" height="5" fill="#545e75"/><circle cx="125" cy="44.5" r="1" fill="#7fe07f"/><rect x="110.5" y="49" width="17" height="5" fill="#545e75"/><circle cx="125" cy="51.5" r="1" fill="#7fe07f"/><rect x="110.5" y="56" width="17" height="5" fill="#545e75"/><circle cx="125" cy="58.5" r="1" fill="#f2c14e"/><rect x="110.5" y="63" width="17" height="5" fill="#545e75"/><circle cx="125" cy="65.5" r="1" fill="#7fe07f"/><rect x="110.5" y="70" width="17" height="5" fill="#545e75"/><circle cx="125" cy="72.5" r="1" fill="#7fe07f"/><rect x="110.5" y="77" width="17" height="5" fill="#545e75"/><circle cx="125" cy="79.5" r="1" fill="#f2c14e"/><rect x="134" y="32" width="22" height="54" rx="1.5" fill="#3a4256" stroke="#1d1d1d" stroke-width="1.3"/><rect x="136.5" y="35" width="17" height="5" fill="#545e75"/><circle cx="151" cy="37.5" r="1" fill="#f2c14e"/><rect x="136.5" y="42" width="17" height="5" fill="#545e75"/><circle cx="151" cy="44.5" r="1" fill="#7fe07f"/><rect x="136.5" y="49" width="17" height="5" fill="#545e75"/><circle cx="151" cy="51.5" r="1" fill="#7fe07f"/><rect x="136.5" y="56" width="17" height="5" fill="#545e75"/><circle cx="151" cy="58.5" r="1" fill="#f2c14e"/><rect x="136.5" y="63" width="17" height="5" fill="#545e75"/><circle cx="151" cy="65.5" r="1" fill="#7fe07f"/><rect x="136.5" y="70" width="17" height="5" fill="#545e75"/><circle cx="151" cy="72.5" r="1" fill="#7fe07f"/><rect x="136.5" y="77" width="17" height="5" fill="#545e75"/><circle cx="151" cy="79.5" r="1" fill="#f2c14e"/><rect x="160" y="40" width="22" height="46" rx="1.5" fill="#3a4256" stroke="#1d1d1d" stroke-width="1.3"/><rect x="162.5" y="43" width="17" height="5" fill="#545e75"/><circle cx="177" cy="45.5" r="1" fill="#f2c14e"/><rect x="162.5" y="50" width="17" height="5" fill="#545e75"/><circle cx="177" cy="52.5" r="1" fill="#7fe07f"/><rect x="162.5" y="57" width="17" height="5" fill="#545e75"/><circle cx="177" cy="59.5" r="1" fill="#7fe07f"/><rect x="162.5" y="64" width="17" height="5" fill="#545e75"/><circle cx="177" cy="66.5" r="1" fill="#f2c14e"/><rect x="162.5" y="71" width="17" height="5" fill="#545e75"/><circle cx="177" cy="73.5" r="1" fill="#7fe07f"/><rect x="162.5" y="78" width="17" height="5" fill="#545e75"/><circle cx="177" cy="80.5" r="1" fill="#7fe07f"/><path d="M64 70 Q84 60 108 66" stroke="#2f6fb5" stroke-width="2" fill="none"/><path d="M64 78 Q86 92 108 78" stroke="#c0562b" stroke-width="2" fill="none"/><path d="M31.4 13.7 L27.2 20.7 L30 20.7 L28.6 26.3 L33.5 18.6 L30.7 18.6Z" fill="#f2c14e" stroke="#1d1d1d" stroke-width=".9"/><path d="M52 13.6 Q56.8 20 52 22.4 Q47.2 20 52 13.6Z" fill="#5b8bd0" stroke="#1d1d1d" stroke-width=".9"/><path d="M86 22 a10 10 0 0 1 16 0 M82 18 a16 16 0 0 1 24 0" stroke="#2f6fb5" stroke-width="1.6" fill="none"/><circle cx="94" cy="26" r="2" fill="#2f6fb5"/></svg>
-</div>
-  <div class="req"><div class="sect"><span class="chip sec">⚡</span><span class="chip sec">💧</span></div><div class="tech"><span class="chip tec">📊</span><span class="chip tec">🔌</span><span class="chip tec">🔌</span></div></div>
+  <div class="pic cpic"><img src="art_print/municipal-it-service-provider.jpg" alt=""></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="../icons/sector-electricity.png" alt="⚡"></span></span><span class="chip sec"><span class="gl"><img class="ic" src="../icons/sector-water.png" alt="💧"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="../icons/tech-business-app.png" alt="📊"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="../icons/tech-interfaces.png" alt="🔌"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="../icons/tech-interfaces.png" alt="🔌"></span></span></div></div>
   <div class="cfoot">
     <table class="stats">
       <tr><td>Lizenzgebühr</td><td>3 Karten</td></tr>
-      <tr><td>Projekterlös</td><td>2 / 🔧</td></tr>
+      <tr><td>Projekterlös</td><td>2 / <img class="ic" src="../icons/customizing.png" alt="🔧"></td></tr>
       <tr><td>Wartung</td><td>3 / Quartal</td></tr>
     </table>
-    <div class="frow"><div class="bigstar">★5</div><div class="kw"><div>Partnerbetrieb: betreut BIS bei eigenen Kunden. Bei jedem Service Release nimmst du 1 🎫.</div></div></div>
+    <div class="frow"><div class="bigstar"><img class="ic" src="../icons/victory-point.png" alt="★">5</div><div class="kw"><div>Partnerbetrieb: betreut BIS bei eigenen Kunden. Bei jedem Service Release nimmst du 1 <img class="ic" src="../icons/ticket.png" alt="🎫">.</div></div></div>
   </div>
   <div class="id">XC04</div>
 </div>
 <div class="card cust" style="--c:#3a8f6b">
   <div class="chead">KUNDE · KLEINES STADTWERK</div>
   <div class="name" style="font-size:10.5pt">Stadtwerke Posemuckel</div>
-  <div class="pic cpic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 100" preserveAspectRatio="xMidYMid slice"><rect width="190" height="100" fill="#dbeefa"/><path d="M0 72 Q50 58 100 68 Q150 58 190 66 V100 H0Z" fill="#9cc98a"/><path d="M0 86 Q90 78 190 84 V100 H0Z" fill="#7fb36d"/><rect x="30" y="70" width="16" height="12" fill="#fff" stroke="#1d1d1d" stroke-width="1.2"/><path d="M28 71 L38.0 60.4 L48 71Z" fill="#c0562b" stroke="#1d1d1d" stroke-width="1.2"/><rect x="33" y="73" width="4" height="4" fill="#8ab4f8"/><rect x="39" y="73" width="4" height="4" fill="#8ab4f8"/><rect x="54" y="54" width="12" height="26" fill="#f3efe6" stroke="#1d1d1d" stroke-width="1.2"/><path d="M52 55 L60 38 L68 55Z" fill="#5b6470" stroke="#1d1d1d" stroke-width="1.2"/><path d="M60 32 V39 M57.5 34.5 H62.5" stroke="#1d1d1d" stroke-width="1"/><rect x="76" y="73" width="14" height="11" fill="#fff" stroke="#1d1d1d" stroke-width="1.2"/><path d="M74 74 L83.0 64.6 L92 74Z" fill="#a33b3b" stroke="#1d1d1d" stroke-width="1.2"/><rect x="79" y="76" width="4" height="4" fill="#8ab4f8"/><rect x="83" y="76" width="4" height="4" fill="#8ab4f8"/><g stroke="#1d1d1d" stroke-width="1.2"><line x1="165" y1="82" x2="167" y2="62"/><line x1="175" y1="82" x2="173" y2="62"/><rect x="161" y="48" width="18" height="15" rx="3" fill="#8ab4f8"/><path d="M161 49 Q170 41 179 49" fill="#5b6470"/></g><g stroke="#5b6470" stroke-width="1.5" fill="none"><path d="M134 84 L140 48 L146 84 M136 71.4 H144 M138 58.8 H142 M131 54 H149"/></g><path d="M131 54 Q160.5 59 190 50" stroke="#5b6470" stroke-width="0.8" fill="none"/><g transform="translate(70 22) rotate(-6)"><path d="M0 0 L-28 -6 L-28 10Z" fill="none"/><rect x="-64" y="-6" width="46" height="13" fill="#fff" stroke="#1d1d1d" stroke-width="1"/><text x="-41" y="3" font-family="Segoe UI, Arial" font-size="7" font-weight="800" fill="#c0392b" text-anchor="middle">PILOT</text><line x1="-18" y1="0" x2="0" y2="0" stroke="#1d1d1d" stroke-width=".8"/><path d="M0 -3 H22 Q30 0 22 3 H0Z" fill="#c0392b" stroke="#1d1d1d" stroke-width="1"/><path d="M8 -3 L4 -12 H9 L14 -3Z M8 3 L4 12 H9 L14 3Z" fill="#c9d3e3" stroke="#1d1d1d" stroke-width="1"/><path d="M0 -3 L-4 -8 H1 L4 -3Z" fill="#c9d3e3" stroke="#1d1d1d" stroke-width=".8"/></g><g transform="translate(150 18) scale(0.8)"><ellipse rx="14" ry="7" fill="#fff"/><ellipse cx="-9" cy="2" rx="9" ry="6" fill="#fff"/><ellipse cx="10" cy="2" rx="10" ry="6" fill="#fff"/></g></svg>
-</div>
-  <div class="req"><div class="sect"><span class="chip sec">⚡</span><span class="chip sec">💧</span></div><div class="tech"><span class="chip tec">🗺</span><span class="chip tec">📊</span><span class="chip tec">📱</span></div></div>
+  <div class="pic cpic"><img src="art_print/municipal-utility-posemuckel.jpg" alt=""></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="../icons/sector-electricity.png" alt="⚡"></span></span><span class="chip sec"><span class="gl"><img class="ic" src="../icons/sector-water.png" alt="💧"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="../icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="../icons/tech-business-app.png" alt="📊"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="../icons/tech-mobile.png" alt="📱"></span></span></div></div>
   <div class="cfoot">
     <table class="stats">
       <tr><td>Lizenzgebühr</td><td>2 Karten</td></tr>
-      <tr><td>Projekterlös</td><td>2 / 🔧</td></tr>
+      <tr><td>Projekterlös</td><td>2 / <img class="ic" src="../icons/customizing.png" alt="🔧"></td></tr>
       <tr><td>Wartung</td><td>1 / Quartal</td></tr>
     </table>
-    <div class="frow"><div class="bigstar">★4</div><div class="kw"><div>Pilotkunde: Beim Verkauf zählen ausstehende Karten als veröffentlicht.</div></div></div>
+    <div class="frow"><div class="bigstar"><img class="ic" src="../icons/victory-point.png" alt="★">4</div><div class="kw"><div>Pilotkunde: Beim Verkauf zählen ausstehende Karten als veröffentlicht.</div></div></div>
   </div>
   <div class="id">XC06</div>
 </div></div></div>
-<p><strong>Eiche &amp; Partner und Kreuz &amp; Quer verlangen keine Sparte.</strong> Lot &amp; Söhne vermisst für den Glasfaserausbau und braucht deshalb 📡. Für Verträge ohne Sparte braucht es keine neue Regel: „Alle Sparten-Symbole müssen im Produkt sein“ ist bei null Symbolen erfüllt. Sie sind früh verkaufbar und beleben Q1. Zusammen mit dem Ereignis „Anwendertreffen“ steigt die Zahl der Verkäufe in Q1 in der Simulation um 30–65 %.</p>
+<p><strong>Eiche &amp; Partner und Kreuz &amp; Quer verlangen keine Sparte.</strong> Lot &amp; Söhne vermisst für den Glasfaserausbau und braucht deshalb <img class="ic" src="../icons/sector-telecom.png" alt="📡">. Für Verträge ohne Sparte braucht es keine neue Regel: „Alle Sparten-Symbole müssen im Produkt sein“ ist bei null Symbolen erfüllt. Sie sind früh verkaufbar und beleben Q1. Zusammen mit dem Ereignis „Anwendertreffen“ steigt die Zahl der Verkäufe in Q1 in der Simulation um 30–65 %.</p>
 <p>„Wie das Altsystem“ und „Förderfrist“ kennt ihr aus dem Grundspiel.</p>
 <p><strong>Neue Stichwörter</strong> (der Text steht auf der Karte):</p>
 <table>
@@ -450,7 +449,7 @@ em { color: #444; }
 </tr>
 <tr>
 <td><strong>Partnerbetrieb</strong></td>
-<td>Betreut BIS bei eigenen Kunden. Bei jedem Service Release nimmst du 1 🎫.</td>
+<td>Betreut BIS bei eigenen Kunden. Bei jedem Service Release nimmst du 1 <img class="ic" src="../icons/ticket.png" alt="🎫">.</td>
 </tr>
 <tr>
 <td><strong>Pilotkunde</strong></td>
@@ -474,7 +473,7 @@ em { color: #444; }
 <tbody>
 <tr>
 <td><strong>Kommunale Wärmeplanung</strong></td>
-<td>In diesem Quartal genommene ♨-Verträge: Projekterlös +2.</td>
+<td>In diesem Quartal genommene <img class="ic" src="../icons/sector-heat.png" alt="♨">-Verträge: Projekterlös +2.</td>
 </tr>
 <tr>
 <td><strong>Fachkräftemangel</strong></td>
@@ -486,7 +485,7 @@ em { color: #444; }
 </tr>
 <tr>
 <td><strong>Pentest</strong></td>
-<td>Wer einen 🔌-Vertrag hat, nimmt 1 🎫, außer „Single Sign-On“ ist veröffentlicht.</td>
+<td>Wer einen <img class="ic" src="../icons/tech-interfaces.png" alt="🔌">-Vertrag hat, nimmt 1 <img class="ic" src="../icons/ticket.png" alt="🎫">, außer „Single Sign-On“ ist veröffentlicht.</td>
 </tr>
 <tr>
 <td><strong>Lizenzaudit</strong></td>
@@ -494,11 +493,11 @@ em { color: #444; }
 </tr>
 <tr>
 <td><strong>Weihnachtsfeier</strong></td>
-<td>Alle entfernen 1 🎫. (Die Terminfindung hat bis März gedauert.)</td>
+<td>Alle entfernen 1 <img class="ic" src="../icons/ticket.png" alt="🎫">. (Die Terminfindung hat bis März gedauert.)</td>
 </tr>
 <tr>
 <td><strong>Herbststurm</strong></td>
-<td>Der Baum liegt auf der Freileitung. Wer einen ⚡- oder 📡-Vertrag hat, nimmt 1 🎫, außer er hat einen Vertrag mit Baumbewertung: dann stattdessen 1★ („Hab ich doch gesagt“).</td>
+<td>Der Baum liegt auf der Freileitung. Wer einen <img class="ic" src="../icons/sector-electricity.png" alt="⚡">- oder <img class="ic" src="../icons/sector-telecom.png" alt="📡">-Vertrag hat, nimmt 1 <img class="ic" src="../icons/ticket.png" alt="🎫">, außer er hat einen Vertrag mit Baumbewertung: dann stattdessen 1<img class="ic" src="../icons/victory-point.png" alt="★"> („Hab ich doch gesagt“).</td>
 </tr>
 <tr>
 <td><strong>Neues Organigramm</strong></td>
@@ -534,11 +533,11 @@ em { color: #444; }
 </tr>
 <tr>
 <td><strong>Außendienst-Profi</strong></td>
-<td>Die meisten 📱, die deine Verträge verlangen.</td>
+<td>Die meisten <img class="ic" src="../icons/tech-mobile.png" alt="📱">, die deine Verträge verlangen.</td>
 </tr>
 <tr>
 <td><strong>Großkundenbetreuer</strong></td>
-<td>Die meisten Verträge mit ★6 oder mehr.</td>
+<td>Die meisten Verträge mit <img class="ic" src="../icons/victory-point.png" alt="★">6 oder mehr.</td>
 </tr>
 <tr>
 <td><strong>Lizenzkönig</strong></td>
@@ -561,14 +560,14 @@ em { color: #444; }
 <hr />
 <h2 class="newpage">6. Optionales Modul: Zielvereinbarungen</h2>
 <p><strong>Aufbau:</strong> Alle erhalten 2 Zielvereinbarungen, behalten 1 verdeckt und legen die andere ungesehen zurück.
-<strong>Spielende:</strong> Wer seine Bedingung erfüllt, deckt die Karte auf und erhält die angegebenen ★.</p>
+<strong>Spielende:</strong> Wer seine Bedingung erfüllt, deckt die Karte auf und erhält die angegebenen <img class="ic" src="../icons/victory-point.png" alt="★">.</p>
 <p><em>Spruch auf allen Karten: „Im Februar vereinbart. Im Dezember erinnert sich keiner.“</em></p>
 <table>
 <thead>
 <tr>
 <th>Zielvereinbarung</th>
 <th>Bedingung</th>
-<th>★</th>
+<th><img class="ic" src="../icons/victory-point.png" alt="★"></th>
 </tr>
 </thead>
 <tbody>
@@ -584,7 +583,7 @@ em { color: #444; }
 </tr>
 <tr>
 <td>Ticket-Disziplin</td>
-<td>Höchstens 1 🎫.</td>
+<td>Höchstens 1 <img class="ic" src="../icons/ticket.png" alt="🎫">.</td>
 <td>4</td>
 </tr>
 <tr>
@@ -594,7 +593,7 @@ em { color: #444; }
 </tr>
 <tr>
 <td>Innovationstreiber</td>
-<td>Mindestens 2 🧬-Karten im Repository.</td>
+<td>Mindestens 2 <img class="ic" src="../icons/data-model-change.png" alt="🧬">-Karten im Repository.</td>
 <td>4</td>
 </tr>
 <tr>
@@ -604,17 +603,17 @@ em { color: #444; }
 </tr>
 <tr>
 <td>Dicker Fisch</td>
-<td>Mindestens 1 Vertrag mit ★7 oder mehr.</td>
+<td>Mindestens 1 Vertrag mit <img class="ic" src="../icons/victory-point.png" alt="★">7 oder mehr.</td>
 <td>3</td>
 </tr>
 <tr>
 <td>Schnittstellen-Champion</td>
-<td>Deine Verträge verlangen mindestens 4 🔌.</td>
+<td>Deine Verträge verlangen mindestens 4 <img class="ic" src="../icons/tech-interfaces.png" alt="🔌">.</td>
 <td>4</td>
 </tr>
 <tr>
 <td>Außendienst-Offensive</td>
-<td>Deine Verträge verlangen mindestens 3 📱.</td>
+<td>Deine Verträge verlangen mindestens 3 <img class="ic" src="../icons/tech-mobile.png" alt="📱">.</td>
 <td>4</td>
 </tr>
 <tr>
@@ -629,7 +628,7 @@ em { color: #444; }
 </tr>
 <tr>
 <td>Projektgeschäft</td>
-<td>Mindestens 3 🔧 auf deinen Verträgen.</td>
+<td>Mindestens 3 <img class="ic" src="../icons/customizing.png" alt="🔧"> auf deinen Verträgen.</td>
 <td>4</td>
 </tr>
 <tr>
@@ -654,7 +653,7 @@ em { color: #444; }
 <tbody>
 <tr>
 <td><strong>Jahr der Cloud</strong></td>
-<td>Der BIS-Kern liefert zusätzlich 🔌.</td>
+<td>Der BIS-Kern liefert zusätzlich <img class="ic" src="../icons/tech-interfaces.png" alt="🔌">.</td>
 <td>Mehr Verkäufe in Q1 (1,4 statt 1,2). Beratung profitiert deutlich (44 %).</td>
 </tr>
 <tr>
@@ -679,12 +678,12 @@ em { color: #444; }
 </tr>
 <tr>
 <td><strong>Zertifizierungsjahr</strong></td>
-<td>Bei Spielende kostet jedes 🎫 2★ statt 1★.</td>
+<td>Bei Spielende kostet jedes <img class="ic" src="../icons/ticket.png" alt="🎫"> 2<img class="ic" src="../icons/victory-point.png" alt="★"> statt 1<img class="ic" src="../icons/victory-point.png" alt="★">.</td>
 <td>Hart: Ø 19 Punkte, Projektentwicklung fällt auf 22 %. Für Leute, die es spannend mögen.</td>
 </tr>
 <tr>
 <td><strong>Jahr der Wärmewende</strong></td>
-<td>Bei Spielende bringt jeder ♨-Vertrag +1★.</td>
+<td>Bei Spielende bringt jeder <img class="ic" src="../icons/sector-heat.png" alt="♨">-Vertrag +1<img class="ic" src="../icons/victory-point.png" alt="★">.</td>
 <td>Etwas mehr Punkte (25), kaum Verschiebung.</td>
 </tr>
 </tbody>
@@ -696,8 +695,8 @@ em { color: #444; }
 <li><strong>Rollen:</strong> Alle erhalten 2 Rollen und behalten 1. Die 10 Rollen reichen genau.</li>
 <li><strong>Markt:</strong> Personenzahl + 2, also 7 Verträge.</li>
 <li><strong>Aktionen:</strong> 3 pro Quartal, wie zu dritt und zu viert.</li>
-<li><strong>Ticket-Marker:</strong> Legt die 10 zusätzlichen 🎫 aus dem Print &amp; Play dazu (40 insgesamt). Zu fünft liegen oft mehr als 30 Tickets gleichzeitig aus.</li>
-<li><strong>Variante Insolvenz:</strong> Zu fünft geht FIRMA bei <strong>30+ 🎫</strong> zusammen pleite.</li>
+<li><strong>Ticket-Marker:</strong> Legt die 10 zusätzlichen <img class="ic" src="../icons/ticket.png" alt="🎫"> aus dem Print &amp; Play dazu (40 insgesamt). Zu fünft liegen oft mehr als 30 Tickets gleichzeitig aus.</li>
+<li><strong>Variante Insolvenz:</strong> Zu fünft geht FIRMA bei <strong>30+ <img class="ic" src="../icons/ticket.png" alt="🎫"></strong> zusammen pleite.</li>
 <li><strong>Nur mit Erweiterung:</strong> Die 30 Kundenkarten des Grundspiels reichen zu fünft nicht immer. Spielt zu fünft deshalb immer mit Change Request.</li>
 <li><strong>Spieldauer:</strong> Rechnet mit <strong>bis etwa 60 Minuten</strong>. Zwischen deinen Zügen spielen vier andere; das ist noch nicht am Tisch getestet.</li>
 </ul></body></html>

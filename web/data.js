@@ -4,7 +4,7 @@ window.GAME_DATA = {
  "main": [
   {
    "id": "M01",
-   "art": "art/junior-developer.svg",
+   "art": "art/junior-developer.webp",
    "name": "Junior Developer",
    "nameDe": "Junior-Entwickler",
    "role": "Standard Dev",
@@ -25,7 +25,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M02",
-   "art": "art/junior-developer.svg",
+   "art": "art/junior-developer.webp",
    "name": "Junior Developer",
    "nameDe": "Junior-Entwickler",
    "role": "Standard Dev",
@@ -46,7 +46,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M03",
-   "art": "art/junior-developer.svg",
+   "art": "art/junior-developer.webp",
    "name": "Junior Developer",
    "nameDe": "Junior-Entwickler",
    "role": "Standard Dev",
@@ -67,7 +67,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M04",
-   "art": "art/junior-developer.svg",
+   "art": "art/junior-developer.webp",
    "name": "Junior Developer",
    "nameDe": "Junior-Entwickler",
    "role": "Standard Dev",
@@ -88,7 +88,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M05",
-   "art": "art/senior-developer.svg",
+   "art": "art/senior-developer.webp",
    "name": "Senior Developer",
    "nameDe": "Senior-Entwickler",
    "role": "Standard Dev",
@@ -109,7 +109,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M06",
-   "art": "art/senior-developer.svg",
+   "art": "art/senior-developer.webp",
    "name": "Senior Developer",
    "nameDe": "Senior-Entwickler",
    "role": "Standard Dev",
@@ -130,7 +130,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M07",
-   "art": "art/senior-developer.svg",
+   "art": "art/senior-developer.webp",
    "name": "Senior Developer",
    "nameDe": "Senior-Entwickler",
    "role": "Standard Dev",
@@ -151,7 +151,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M08",
-   "art": "art/senior-developer.svg",
+   "art": "art/senior-developer.webp",
    "name": "Senior Developer",
    "nameDe": "Senior-Entwickler",
    "role": "Standard Dev",
@@ -172,7 +172,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M09",
-   "art": "art/data-model-architect.svg",
+   "art": "art/data-model-architect.webp",
    "name": "Data Model Architect",
    "nameDe": "Datenmodell-Architektin",
    "role": "Standard Dev",
@@ -193,7 +193,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M10",
-   "art": "art/data-model-architect.svg",
+   "art": "art/data-model-architect.webp",
    "name": "Data Model Architect",
    "nameDe": "Datenmodell-Architektin",
    "role": "Standard Dev",
@@ -214,7 +214,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M11",
-   "art": "art/the-colleague-who-understands-the-old-data-model.svg",
+   "art": "art/the-colleague-who-understands-the-old-data-model.webp",
    "name": "The Colleague Who Understands the Old Data Model",
    "nameDe": "Der Kollege, der das alte Datenmodell versteht",
    "role": "Standard Dev",
@@ -235,7 +235,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M12",
-   "art": "art/working-student.svg",
+   "art": "art/working-student.webp",
    "name": "Working Student",
    "nameDe": "Werkstudent",
    "role": "Standard Dev",
@@ -256,7 +256,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M13",
-   "art": "art/working-student.svg",
+   "art": "art/working-student.webp",
    "name": "Working Student",
    "nameDe": "Werkstudent",
    "role": "Standard Dev",
@@ -277,7 +277,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M14",
-   "art": "art/app-developer.svg",
+   "art": "art/app-developer.webp",
    "name": "App Developer",
    "nameDe": "App-Entwicklerin",
    "role": "Standard Dev",
@@ -298,7 +298,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M15",
-   "art": "art/app-developer.svg",
+   "art": "art/app-developer.webp",
    "name": "App Developer",
    "nameDe": "App-Entwicklerin",
    "role": "Standard Dev",
@@ -319,7 +319,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M16",
-   "art": "art/project-developer.svg",
+   "art": "art/project-developer.webp",
    "name": "Project Developer",
    "nameDe": "Projektentwickler",
    "role": "Project Dev",
@@ -340,7 +340,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M17",
-   "art": "art/project-developer.svg",
+   "art": "art/project-developer.webp",
    "name": "Project Developer",
    "nameDe": "Projektentwickler",
    "role": "Project Dev",
@@ -361,7 +361,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M18",
-   "art": "art/project-developer.svg",
+   "art": "art/project-developer.webp",
    "name": "Project Developer",
    "nameDe": "Projektentwickler",
    "role": "Project Dev",
@@ -382,7 +382,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M19",
-   "art": "art/project-developer.svg",
+   "art": "art/project-developer.webp",
    "name": "Project Developer",
    "nameDe": "Projektentwickler",
    "role": "Project Dev",
@@ -403,7 +403,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M20",
-   "art": "art/project-developer.svg",
+   "art": "art/project-developer.webp",
    "name": "Project Developer",
    "nameDe": "Projektentwickler",
    "role": "Project Dev",
@@ -424,7 +424,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M21",
-   "art": "art/interface-specialist.svg",
+   "art": "art/interface-specialist.webp",
    "name": "Interface Specialist",
    "nameDe": "Schnittstellenspezialistin",
    "role": "Project Dev",
@@ -445,7 +445,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M22",
-   "art": "art/interface-specialist.svg",
+   "art": "art/interface-specialist.webp",
    "name": "Interface Specialist",
    "nameDe": "Schnittstellenspezialistin",
    "role": "Project Dev",
@@ -466,7 +466,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M23",
-   "art": "art/interface-specialist.svg",
+   "art": "art/interface-specialist.webp",
    "name": "Interface Specialist",
    "nameDe": "Schnittstellenspezialistin",
    "role": "Project Dev",
@@ -487,7 +487,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M24",
-   "art": "art/script-wizard.svg",
+   "art": "art/script-wizard.webp",
    "name": "Script Wizard",
    "nameDe": "Skriptzauberer",
    "role": "Project Dev",
@@ -508,7 +508,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M25",
-   "art": "art/script-wizard.svg",
+   "art": "art/script-wizard.webp",
    "name": "Script Wizard",
    "nameDe": "Skriptzauberer",
    "role": "Project Dev",
@@ -529,7 +529,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M26",
-   "art": "art/gis-apprentice.svg",
+   "art": "art/gis-apprentice.webp",
    "name": "GIS Apprentice",
    "nameDe": "Azubi Geoinformatik",
    "role": "Project Dev",
@@ -550,7 +550,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M27",
-   "art": "art/gis-apprentice.svg",
+   "art": "art/gis-apprentice.webp",
    "name": "GIS Apprentice",
    "nameDe": "Azubi Geoinformatik",
    "role": "Project Dev",
@@ -571,7 +571,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M28",
-   "art": "art/after-hours-hotfixer.svg",
+   "art": "art/after-hours-hotfixer.webp",
    "name": "After-Hours Hotfixer",
    "nameDe": "Der Feierabend-Hotfixer",
    "role": "Project Dev",
@@ -592,7 +592,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M29",
-   "art": "art/consultant.svg",
+   "art": "art/consultant.webp",
    "name": "Consultant",
    "nameDe": "Berater",
    "role": "Consultant",
@@ -613,7 +613,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M30",
-   "art": "art/consultant.svg",
+   "art": "art/consultant.webp",
    "name": "Consultant",
    "nameDe": "Berater",
    "role": "Consultant",
@@ -634,7 +634,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M31",
-   "art": "art/consultant.svg",
+   "art": "art/consultant.webp",
    "name": "Consultant",
    "nameDe": "Berater",
    "role": "Consultant",
@@ -655,7 +655,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M32",
-   "art": "art/consultant.svg",
+   "art": "art/consultant.webp",
    "name": "Consultant",
    "nameDe": "Berater",
    "role": "Consultant",
@@ -676,7 +676,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M33",
-   "art": "art/senior-consultant.svg",
+   "art": "art/senior-consultant.webp",
    "name": "Senior Consultant",
    "nameDe": "Senior-Beraterin",
    "role": "Consultant",
@@ -697,7 +697,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M34",
-   "art": "art/senior-consultant.svg",
+   "art": "art/senior-consultant.webp",
    "name": "Senior Consultant",
    "nameDe": "Senior-Beraterin",
    "role": "Consultant",
@@ -718,7 +718,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M35",
-   "art": "art/senior-consultant.svg",
+   "art": "art/senior-consultant.webp",
    "name": "Senior Consultant",
    "nameDe": "Senior-Beraterin",
    "role": "Consultant",
@@ -739,7 +739,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M36",
-   "art": "art/field-service-consultant.svg",
+   "art": "art/field-service-consultant.webp",
    "name": "Field Service Consultant",
    "nameDe": "Außendienst-Berater",
    "role": "Consultant",
@@ -760,7 +760,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M37",
-   "art": "art/field-service-consultant.svg",
+   "art": "art/field-service-consultant.webp",
    "name": "Field Service Consultant",
    "nameDe": "Außendienst-Berater",
    "role": "Consultant",
@@ -781,7 +781,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M38",
-   "art": "art/industry-expert.svg",
+   "art": "art/industry-expert.webp",
    "name": "Industry Expert",
    "nameDe": "Branchenkennerin",
    "role": "Consultant",
@@ -802,7 +802,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M39",
-   "art": "art/sales-rep.svg",
+   "art": "art/sales-rep.webp",
    "name": "Sales Rep",
    "nameDe": "Vertriebler",
    "role": "Sales",
@@ -823,7 +823,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M40",
-   "art": "art/sales-rep.svg",
+   "art": "art/sales-rep.webp",
    "name": "Sales Rep",
    "nameDe": "Vertriebler",
    "role": "Sales",
@@ -844,7 +844,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M41",
-   "art": "art/sales-rep.svg",
+   "art": "art/sales-rep.webp",
    "name": "Sales Rep",
    "nameDe": "Vertriebler",
    "role": "Sales",
@@ -865,7 +865,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M42",
-   "art": "art/sales-rep.svg",
+   "art": "art/sales-rep.webp",
    "name": "Sales Rep",
    "nameDe": "Vertriebler",
    "role": "Sales",
@@ -886,7 +886,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M43",
-   "art": "art/sales-rep.svg",
+   "art": "art/sales-rep.webp",
    "name": "Sales Rep",
    "nameDe": "Vertriebler",
    "role": "Sales",
@@ -907,7 +907,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M44",
-   "art": "art/key-account-manager.svg",
+   "art": "art/key-account-manager.webp",
    "name": "Key Account Manager",
    "nameDe": "Key-Account-Managerin",
    "role": "Sales",
@@ -928,7 +928,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M45",
-   "art": "art/key-account-manager.svg",
+   "art": "art/key-account-manager.webp",
    "name": "Key Account Manager",
    "nameDe": "Key-Account-Managerin",
    "role": "Sales",
@@ -949,7 +949,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M46",
-   "art": "art/key-account-manager.svg",
+   "art": "art/key-account-manager.webp",
    "name": "Key Account Manager",
    "nameDe": "Key-Account-Managerin",
    "role": "Sales",
@@ -970,7 +970,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M47",
-   "art": "art/trade-fair-booth-hero.svg",
+   "art": "art/trade-fair-booth-hero.webp",
    "name": "Trade Fair Booth Hero",
    "nameDe": "Messestand-Held",
    "role": "Sales",
@@ -991,7 +991,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M48",
-   "art": "art/trade-fair-booth-hero.svg",
+   "art": "art/trade-fair-booth-hero.webp",
    "name": "Trade Fair Booth Hero",
    "nameDe": "Messestand-Held",
    "role": "Sales",
@@ -1012,7 +1012,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M49",
-   "art": "art/pre-sales-demo-magician.svg",
+   "art": "art/pre-sales-demo-magician.webp",
    "name": "Pre-Sales Demo Magician",
    "nameDe": "Pre-Sales-Demozauberer",
    "role": "Sales",
@@ -1033,7 +1033,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M50",
-   "art": "art/support-agent.svg",
+   "art": "art/support-agent.webp",
    "name": "Support Agent",
    "nameDe": "Support-Mitarbeiter",
    "role": "Support",
@@ -1054,7 +1054,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M51",
-   "art": "art/support-agent.svg",
+   "art": "art/support-agent.webp",
    "name": "Support Agent",
    "nameDe": "Support-Mitarbeiter",
    "role": "Support",
@@ -1075,7 +1075,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M52",
-   "art": "art/support-agent.svg",
+   "art": "art/support-agent.webp",
    "name": "Support Agent",
    "nameDe": "Support-Mitarbeiter",
    "role": "Support",
@@ -1096,7 +1096,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M53",
-   "art": "art/support-agent.svg",
+   "art": "art/support-agent.webp",
    "name": "Support Agent",
    "nameDe": "Support-Mitarbeiter",
    "role": "Support",
@@ -1117,7 +1117,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M54",
-   "art": "art/support-agent.svg",
+   "art": "art/support-agent.webp",
    "name": "Support Agent",
    "nameDe": "Support-Mitarbeiter",
    "role": "Support",
@@ -1138,7 +1138,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M55",
-   "art": "art/2nd-level-support.svg",
+   "art": "art/2nd-level-support.webp",
    "name": "2nd-Level Support",
    "nameDe": "2nd-Level-Support",
    "role": "Support",
@@ -1159,7 +1159,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M56",
-   "art": "art/2nd-level-support.svg",
+   "art": "art/2nd-level-support.webp",
    "name": "2nd-Level Support",
    "nameDe": "2nd-Level-Support",
    "role": "Support",
@@ -1180,7 +1180,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M57",
-   "art": "art/2nd-level-support.svg",
+   "art": "art/2nd-level-support.webp",
    "name": "2nd-Level Support",
    "nameDe": "2nd-Level-Support",
    "role": "Support",
@@ -1201,7 +1201,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M58",
-   "art": "art/hotline-hero.svg",
+   "art": "art/hotline-hero.webp",
    "name": "Hotline Hero",
    "nameDe": "Hotline-Heldin",
    "role": "Support",
@@ -1222,7 +1222,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M59",
-   "art": "art/hotline-hero.svg",
+   "art": "art/hotline-hero.webp",
    "name": "Hotline Hero",
    "nameDe": "Hotline-Heldin",
    "role": "Support",
@@ -1243,7 +1243,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M60",
-   "art": "art/the-person-who-still-has-the-confluence-password.svg",
+   "art": "art/the-person-who-still-has-the-confluence-password.webp",
    "name": "The Person Who Still Has the Confluence Password",
    "nameDe": "Die Person, die noch das Confluence-Passwort hat",
    "role": "Support",
@@ -1264,7 +1264,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M61",
-   "art": "art/project-manager.svg",
+   "art": "art/project-manager.webp",
    "name": "Project Manager",
    "nameDe": "Projektleiter",
    "role": "Project Manager",
@@ -1285,7 +1285,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M62",
-   "art": "art/project-manager.svg",
+   "art": "art/project-manager.webp",
    "name": "Project Manager",
    "nameDe": "Projektleiter",
    "role": "Project Manager",
@@ -1306,7 +1306,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M63",
-   "art": "art/project-manager.svg",
+   "art": "art/project-manager.webp",
    "name": "Project Manager",
    "nameDe": "Projektleiter",
    "role": "Project Manager",
@@ -1327,7 +1327,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M64",
-   "art": "art/project-manager.svg",
+   "art": "art/project-manager.webp",
    "name": "Project Manager",
    "nameDe": "Projektleiter",
    "role": "Project Manager",
@@ -1348,7 +1348,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M65",
-   "art": "art/scrum-master.svg",
+   "art": "art/scrum-master.webp",
    "name": "Scrum Master",
    "nameDe": "Scrum Master",
    "role": "Project Manager",
@@ -1369,7 +1369,7 @@ window.GAME_DATA = {
   },
   {
    "id": "M66",
-   "art": "art/gantt-artist.svg",
+   "art": "art/gantt-artist.webp",
    "name": "Gantt Artist",
    "nameDe": "Gantt-Künstlerin",
    "role": "Project Manager",
@@ -1392,7 +1392,7 @@ window.GAME_DATA = {
  "customers": [
   {
    "id": "C01",
-   "art": "art/municipal-utility-hintertupfingen.svg",
+   "art": "art/municipal-utility-hintertupfingen.webp",
    "name": "Municipal Utility Hintertupfingen",
    "nameDe": "Stadtwerke Hintertupfingen",
    "type": "Small municipal utility",
@@ -1408,7 +1408,7 @@ window.GAME_DATA = {
   },
   {
    "id": "C02",
-   "art": "art/municipal-utility-kleinkleckersdorf.svg",
+   "art": "art/municipal-utility-kleinkleckersdorf.webp",
    "name": "Municipal Utility Kleinkleckersdorf",
    "nameDe": "Stadtwerke Kleinkleckersdorf",
    "type": "Small municipal utility",
@@ -1424,7 +1424,7 @@ window.GAME_DATA = {
   },
   {
    "id": "C03",
-   "art": "art/municipal-utility-schilda.svg",
+   "art": "art/municipal-utility-schilda.webp",
    "name": "Municipal Utility Schilda",
    "nameDe": "Stadtwerke Schilda",
    "type": "Small municipal utility",
@@ -1440,7 +1440,7 @@ window.GAME_DATA = {
   },
   {
    "id": "C04",
-   "art": "art/municipal-utility-wolkenkuckucksheim.svg",
+   "art": "art/municipal-utility-wolkenkuckucksheim.webp",
    "name": "Municipal Utility Wolkenkuckucksheim",
    "nameDe": "Stadtwerke Wolkenkuckucksheim",
    "type": "Small municipal utility",
@@ -1456,7 +1456,7 @@ window.GAME_DATA = {
   },
   {
    "id": "C05",
-   "art": "art/municipal-utility-bad-irgendwo.svg",
+   "art": "art/municipal-utility-bad-irgendwo.webp",
    "name": "Municipal Utility Bad Irgendwo",
    "nameDe": "Stadtwerke Bad Irgendwo",
    "type": "Small municipal utility",
@@ -1472,7 +1472,7 @@ window.GAME_DATA = {
   },
   {
    "id": "C06",
-   "art": "art/municipal-utility-oberunterdorf.svg",
+   "art": "art/municipal-utility-oberunterdorf.webp",
    "name": "Municipal Utility Oberunterdorf",
    "nameDe": "Stadtwerke Oberunterdorf",
    "type": "Small municipal utility",
@@ -1488,7 +1488,7 @@ window.GAME_DATA = {
   },
   {
    "id": "C07",
-   "art": "art/regional-electricity-supplier.svg",
+   "art": "art/regional-electricity-supplier.webp",
    "name": "Regional Electricity Supplier",
    "nameDe": "Regionaler Stromversorger",
    "type": "Regional supplier",
@@ -1504,7 +1504,7 @@ window.GAME_DATA = {
   },
   {
    "id": "C08",
-   "art": "art/regional-gas-network.svg",
+   "art": "art/regional-gas-network.webp",
    "name": "Regional Gas Network",
    "nameDe": "Regionales Gasnetz",
    "type": "Regional supplier",
@@ -1520,7 +1520,7 @@ window.GAME_DATA = {
   },
   {
    "id": "C09",
-   "art": "art/district-heating-provider.svg",
+   "art": "art/district-heating-provider.webp",
    "name": "District Heating Provider",
    "nameDe": "Fernwärmeversorger",
    "type": "Regional supplier",
@@ -1536,7 +1536,7 @@ window.GAME_DATA = {
   },
   {
    "id": "C10",
-   "art": "art/regional-water-supplier.svg",
+   "art": "art/regional-water-supplier.webp",
    "name": "Regional Water Supplier",
    "nameDe": "Regionaler Wasserversorger",
    "type": "Regional supplier",
@@ -1552,7 +1552,7 @@ window.GAME_DATA = {
   },
   {
    "id": "C11",
-   "art": "art/regional-multi-utility.svg",
+   "art": "art/regional-multi-utility.webp",
    "name": "Regional Multi-Utility",
    "nameDe": "Regionaler Querverbund",
    "type": "Regional supplier",
@@ -1568,7 +1568,7 @@ window.GAME_DATA = {
   },
   {
    "id": "C12",
-   "art": "art/national-power-grid-operator.svg",
+   "art": "art/national-power-grid-operator.webp",
    "name": "National Power Grid Operator",
    "nameDe": "Bundesweiter Stromnetzbetreiber",
    "type": "National grid operator",
@@ -1584,7 +1584,7 @@ window.GAME_DATA = {
   },
   {
    "id": "C13",
-   "art": "art/national-gas-transmission-operator.svg",
+   "art": "art/national-gas-transmission-operator.webp",
    "name": "National Gas Transmission Operator",
    "nameDe": "Bundesweiter Gasnetzbetreiber",
    "type": "National grid operator",
@@ -1600,7 +1600,7 @@ window.GAME_DATA = {
   },
   {
    "id": "C14",
-   "art": "art/national-water-group.svg",
+   "art": "art/national-water-group.webp",
    "name": "National Water Group",
    "nameDe": "Bundesweiter Wasserkonzern",
    "type": "National grid operator",
@@ -1616,7 +1616,7 @@ window.GAME_DATA = {
   },
   {
    "id": "C15",
-   "art": "art/fibre-startup-glasfix.svg",
+   "art": "art/fibre-startup-glasfix.webp",
    "name": "Fibre Startup 'GlasFix'",
    "nameDe": "Glasfaser-Startup „GlasFix“",
    "type": "Fibre startup",
@@ -1632,7 +1632,7 @@ window.GAME_DATA = {
   },
   {
    "id": "C16",
-   "art": "art/county-fibre-rollout.svg",
+   "art": "art/county-fibre-rollout.webp",
    "name": "County Fibre Rollout",
    "nameDe": "Glasfaser-Ausbau Landkreis",
    "type": "Fibre startup",
@@ -1648,7 +1648,7 @@ window.GAME_DATA = {
   },
   {
    "id": "C17",
-   "art": "art/fibre-cooperative.svg",
+   "art": "art/fibre-cooperative.webp",
    "name": "Fibre Cooperative",
    "nameDe": "Glasfaser-Genossenschaft",
    "type": "Fibre startup",
@@ -1664,7 +1664,7 @@ window.GAME_DATA = {
   },
   {
    "id": "C18",
-   "art": "art/fibre-startup-lichtgeschwindigkeit.svg",
+   "art": "art/fibre-startup-lichtgeschwindigkeit.webp",
    "name": "Fibre Startup 'Lichtgeschwindigkeit'",
    "nameDe": "Glasfaser-Startup „Lichtgeschwindigkeit“",
    "type": "Fibre startup",
@@ -1680,7 +1680,7 @@ window.GAME_DATA = {
   },
   {
    "id": "C19",
-   "art": "art/wastewater-association-mittelland.svg",
+   "art": "art/wastewater-association-mittelland.webp",
    "name": "Wastewater Association Mittelland",
    "nameDe": "Abwasserzweckverband Mittelland",
    "type": "Wastewater association",
@@ -1696,7 +1696,7 @@ window.GAME_DATA = {
   },
   {
    "id": "C20",
-   "art": "art/wastewater-association-unterland.svg",
+   "art": "art/wastewater-association-unterland.webp",
    "name": "Wastewater Association Unterland",
    "nameDe": "Abwasserzweckverband Unterland",
    "type": "Wastewater association",
@@ -1712,7 +1712,7 @@ window.GAME_DATA = {
   },
   {
    "id": "C21",
-   "art": "art/water-wastewater-board.svg",
+   "art": "art/water-wastewater-board.webp",
    "name": "Water & Wastewater Board",
    "nameDe": "Wasser- und Abwasserverband",
    "type": "Wastewater association",
@@ -1728,7 +1728,7 @@ window.GAME_DATA = {
   },
   {
    "id": "C22",
-   "art": "art/telecom-giant.svg",
+   "art": "art/telecom-giant.webp",
    "name": "Telecom Giant",
    "nameDe": "Telko-Riese",
    "type": "Telecom giant",
@@ -1744,7 +1744,7 @@ window.GAME_DATA = {
   },
   {
    "id": "C23",
-   "art": "art/telecom-group.svg",
+   "art": "art/telecom-group.webp",
    "name": "Telecom Group",
    "nameDe": "Telekommunikationskonzern",
    "type": "Telecom giant",
@@ -1760,7 +1760,7 @@ window.GAME_DATA = {
   },
   {
    "id": "C24",
-   "art": "art/county-consortium.svg",
+   "art": "art/county-consortium.webp",
    "name": "County Consortium",
    "nameDe": "Landkreis-Verbund",
    "type": "Regional supplier",
@@ -1776,7 +1776,7 @@ window.GAME_DATA = {
   },
   {
    "id": "C25",
-   "art": "art/municipal-utility-kr-hwinkel.svg",
+   "art": "art/municipal-utility-kr-hwinkel.webp",
    "name": "Municipal Utility Krähwinkel",
    "nameDe": "Stadtwerke Krähwinkel",
    "type": "Small municipal utility",
@@ -1792,7 +1792,7 @@ window.GAME_DATA = {
   },
   {
    "id": "C26",
-   "art": "art/gas-heat-cooperative.svg",
+   "art": "art/gas-heat-cooperative.webp",
    "name": "Gas & Heat Cooperative",
    "nameDe": "Gas- und Wärmegenossenschaft",
    "type": "Regional supplier",
@@ -1808,7 +1808,7 @@ window.GAME_DATA = {
   },
   {
    "id": "C27",
-   "art": "art/regional-power-fibre-supplier.svg",
+   "art": "art/regional-power-fibre-supplier.webp",
    "name": "Regional Power & Fibre Supplier",
    "nameDe": "Regionaler Strom- und Glasfaserversorger",
    "type": "Regional supplier",
@@ -1824,7 +1824,7 @@ window.GAME_DATA = {
   },
   {
    "id": "C28",
-   "art": "art/wastewater-association-oberland.svg",
+   "art": "art/wastewater-association-oberland.webp",
    "name": "Wastewater Association Oberland",
    "nameDe": "Abwasserzweckverband Oberland",
    "type": "Wastewater association",
@@ -1840,7 +1840,7 @@ window.GAME_DATA = {
   },
   {
    "id": "C29",
-   "art": "art/radio-tower-operator.svg",
+   "art": "art/radio-tower-operator.webp",
    "name": "Radio Tower Operator",
    "nameDe": "Funkturmbetreiber",
    "type": "Telecom giant",
@@ -1856,7 +1856,7 @@ window.GAME_DATA = {
   },
   {
    "id": "C30",
-   "art": "art/big-city-utility.svg",
+   "art": "art/big-city-utility.webp",
    "name": "Big-City Utility",
    "nameDe": "Großstadtwerke",
    "type": "National grid operator",
@@ -1873,7 +1873,7 @@ window.GAME_DATA = {
  ],
  "roles": [
   {
-   "art": "art/standard-development.svg",
+   "art": "art/standard-development.webp",
    "name": "Standard Development",
    "nameDe": "Standardentwicklung",
    "key": "Standard Dev",
@@ -1884,7 +1884,7 @@ window.GAME_DATA = {
    "flavorDe": "Nicht im Standard. Wird es auch nie."
   },
   {
-   "art": "art/project-development.svg",
+   "art": "art/project-development.webp",
    "name": "Project Development",
    "nameDe": "Projektentwicklung",
    "key": "Project Dev",
@@ -1895,7 +1895,7 @@ window.GAME_DATA = {
    "flavorDe": "Nur ein kleines Skript…"
   },
   {
-   "art": "art/sales.svg",
+   "art": "art/sales.webp",
    "name": "Sales",
    "nameDe": "Vertrieb",
    "key": "Sales",
@@ -1906,7 +1906,7 @@ window.GAME_DATA = {
    "flavorDe": "Laut Roadmap kommt das in Q3."
   },
   {
-   "art": "art/consulting.svg",
+   "art": "art/consulting.webp",
    "name": "Consulting",
    "nameDe": "Beratung",
    "key": "Consultant",
@@ -1917,7 +1917,7 @@ window.GAME_DATA = {
    "flavorDe": "Das ist alles konfigurierbar!"
   },
   {
-   "art": "art/project-management.svg",
+   "art": "art/project-management.webp",
    "name": "Project Management",
    "nameDe": "Projektleitung",
    "key": "Project Manager",
@@ -1928,7 +1928,7 @@ window.GAME_DATA = {
    "flavorDe": "Der Go-live wird verschoben, nicht verpasst."
   },
   {
-   "art": "art/support.svg",
+   "art": "art/support.webp",
    "name": "Support",
    "nameDe": "Support",
    "key": "Support",
@@ -1941,84 +1941,84 @@ window.GAME_DATA = {
  ],
  "events": [
   {
-   "art": "art/meeting-that-could-have-been-an-email.svg",
+   "art": "art/meeting-that-could-have-been-an-email.webp",
    "name": "Meeting That Could Have Been an Email",
    "nameDe": "Meeting, das eine Mail hätte sein können",
    "effect": "Each player exhausts 1 employee.",
    "effectDe": "Alle erschöpfen je 1 Mitarbeiter."
   },
   {
-   "art": "art/excavator-finds-the-cable.svg",
+   "art": "art/excavator-finds-the-cable.webp",
    "name": "Excavator Finds the Cable",
    "nameDe": "Bagger findet Leitung",
    "effect": "The map was 2 m off. Each player with a 🗺 contract discards 1 card or takes 1 🎫.",
    "effectDe": "Die Karte lag 2 m daneben. Wer einen 🗺-Vertrag hat, wirft 1 Karte ab oder nimmt 1 🎫."
   },
   {
-   "art": "art/wrong-coordinate-system.svg",
+   "art": "art/wrong-coordinate-system.webp",
    "name": "Wrong Coordinate System",
    "nameDe": "Falsches Koordinatensystem",
    "effect": "Everything is 200 km off. Turn the most recently released 🗺 card face down. Any player may fix it (action + exhaust a Standard Dev): turn it back up, +1★.",
    "effectDe": "Alles liegt 200 km daneben. Dreht die zuletzt veröffentlichte 🗺-Karte verdeckt um. Wer will, repariert sie (Aktion + einen Standardentwickler erschöpfen): wieder aufdecken, +1★."
   },
   {
-   "art": "art/new-regulation.svg",
+   "art": "art/new-regulation.webp",
    "name": "New Regulation",
    "nameDe": "Neue Verordnung",
    "effect": "This quarter, every contract requires +1 📊.",
    "effectDe": "In diesem Quartal verlangt jeder Vertrag +1 📊."
   },
   {
-   "art": "art/funding-deadline.svg",
+   "art": "art/funding-deadline.webp",
    "name": "Funding Deadline",
    "nameDe": "Förderfrist",
    "effect": "📡 contracts taken this quarter: project payout +2.",
    "effectDe": "In diesem Quartal genommene 📡-Verträge: Projekterlös +2."
   },
   {
-   "art": "art/update-during-the-customer-demo.svg",
+   "art": "art/update-during-the-customer-demo.webp",
    "name": "Update During the Customer Demo",
    "nameDe": "Update während der Kundendemo",
    "effect": "The first player who sells this quarter takes 1 🎫.",
    "effectDe": "Wer in diesem Quartal als Erstes verkauft, nimmt 1 🎫."
   },
   {
-   "art": "art/merge-conflict.svg",
+   "art": "art/merge-conflict.webp",
    "name": "Merge Conflict",
    "nameDe": "Merge-Konflikt",
    "effect": "At the Review: if 2+ players shipped this quarter, each of them takes 1 🎫.",
    "effectDe": "Im Review: Haben 2+ Personen in diesem Quartal entwickelt, nimmt jede davon 1 🎫."
   },
   {
-   "art": "art/wiki-reorganization.svg",
+   "art": "art/wiki-reorganization.webp",
    "name": "Wiki Reorganization",
    "nameDe": "Wiki-Umstrukturierung",
    "effect": "Nobody finds anything. Each player discards 1 card.",
    "effectDe": "Keiner findet irgendwas. Alle werfen 1 Karte ab."
   },
   {
-   "art": "art/dead-zone.svg",
+   "art": "art/dead-zone.webp",
    "name": "Dead Zone",
    "nameDe": "Funkloch",
    "effect": "This quarter, 📱 in the product doesn't count, unless 'Offline Mode' is released.",
    "effectDe": "In diesem Quartal zählt 📱 im Produkt nicht, außer „Offlinemodus“ ist veröffentlicht."
   },
   {
-   "art": "art/ticket-system-migration.svg",
+   "art": "art/ticket-system-migration.webp",
    "name": "Ticket System Migration",
    "nameDe": "Ticketsystem-Migration",
    "effect": "Each player with 3+ 🎫 removes 1. (Lost in migration.)",
    "effectDe": "Wer 3+ 🎫 hat, entfernt 1. (Bei der Migration verloren gegangen.)"
   },
   {
-   "art": "art/headhunter-calls.svg",
+   "art": "art/headhunter-calls.webp",
    "name": "Headhunter Calls",
    "nameDe": "Headhunter ruft an",
    "effect": "The player with the most employees discards 1 of them (their choice).",
    "effectDe": "Wer die meisten Mitarbeiter hat, wirft 1 davon ab (eigene Wahl)."
   },
   {
-   "art": "art/month-end-close.svg",
+   "art": "art/month-end-close.webp",
    "name": "Month-End Close",
    "nameDe": "Monatsabschluss",
    "effect": "Hours finally booked: each player draws 1 card per 🔧 on their contracts.",
@@ -2027,63 +2027,63 @@ window.GAME_DATA = {
  ],
  "awards": [
   {
-   "art": "art/feature-king.svg",
+   "art": "art/feature-king.webp",
    "name": "Feature King",
    "nameDe": "Featurekönig",
    "cond": "Most cards in your repository.",
    "condDe": "Die meisten Karten im Repository."
   },
   {
-   "art": "art/ticket-hero.svg",
+   "art": "art/ticket-hero.webp",
    "name": "Ticket Hero",
    "nameDe": "Ticketheld",
    "cond": "Fewest 🎫.",
    "condDe": "Die wenigsten 🎫."
   },
   {
-   "art": "art/customer-darling.svg",
+   "art": "art/customer-darling.webp",
    "name": "Customer Darling",
    "nameDe": "Kundenliebling",
    "cond": "Most contracts.",
    "condDe": "Die meisten Verträge."
   },
   {
-   "art": "art/municipal-whisperer.svg",
+   "art": "art/municipal-whisperer.webp",
    "name": "Municipal Whisperer",
    "nameDe": "Stadtwerke-Flüsterer",
    "cond": "Most small municipal utility contracts.",
    "condDe": "Die meisten Verträge mit kleinen Stadtwerken."
   },
   {
-   "art": "art/interface-pope.svg",
+   "art": "art/interface-pope.webp",
    "name": "Interface Pope",
    "nameDe": "Schnittstellenpapst",
    "cond": "Most 🔌 required by your contracts.",
    "condDe": "Die meisten 🔌, die deine Verträge verlangen."
   },
   {
-   "art": "art/customizing-artist.svg",
+   "art": "art/customizing-artist.webp",
    "name": "Customizing Artist",
    "nameDe": "Customizing-Künstler",
    "cond": "Most 🔧 on your contracts.",
    "condDe": "Die meisten 🔧 auf deinen Verträgen."
   },
   {
-   "art": "art/pure-standard.svg",
+   "art": "art/pure-standard.webp",
    "name": "Pure Standard",
    "nameDe": "Reiner Standard",
    "cond": "Most contracts without 🔧.",
    "condDe": "Die meisten Verträge ohne 🔧."
   },
   {
-   "art": "art/full-coverage.svg",
+   "art": "art/full-coverage.webp",
    "name": "Full Coverage",
    "nameDe": "Flächendeckend",
    "cond": "Contracts in the most different sectors.",
    "condDe": "Verträge in den meisten verschiedenen Sparten."
   },
   {
-   "art": "art/team-player.svg",
+   "art": "art/team-player.webp",
    "name": "Team Player",
    "nameDe": "Teamplayer",
    "cond": "Most employees.",
@@ -2092,28 +2092,28 @@ window.GAME_DATA = {
  ],
  "quarters": [
   {
-   "art": "art/q1-budget-approval.svg",
+   "art": "art/q1-budget-approval.webp",
    "name": "Q1 — Budget Approval",
    "nameDe": "Q1 — Budgetfreigabe",
    "rule": "Each player draws 2 cards.",
    "ruleDe": "Alle ziehen 2 Karten."
   },
   {
-   "art": "art/q2-trade-fair-season.svg",
+   "art": "art/q2-trade-fair-season.webp",
    "name": "Q2 — Trade Fair Season",
    "nameDe": "Q2 — Messezeit",
    "rule": "Reveal 1 extra contract into the market this quarter.",
    "ruleDe": "Deckt in diesem Quartal 1 zusätzlichen Vertrag im Markt auf."
   },
   {
-   "art": "art/q3-summer-holidays.svg",
+   "art": "art/q3-summer-holidays.webp",
    "name": "Q3 — Summer Holidays",
    "nameDe": "Q3 — Sommerurlaub",
    "rule": "Each player exhausts 1 employee (on vacation).",
    "ruleDe": "Alle erschöpfen je 1 Mitarbeiter (im Urlaub)."
   },
   {
-   "art": "art/q4-year-end-rally.svg",
+   "art": "art/q4-year-end-rally.webp",
    "name": "Q4 — Year-End Rally",
    "nameDe": "Q4 — Jahresendrallye",
    "rule": "Project payout +1 per 🔧. Each 🔧 placed this quarter also gives its placer 1 🎫 (go-live on Dec 23). Migration this quarter can only be paid in 🎫. Reveal 2 extra contracts into the market.",
@@ -2138,7 +2138,7 @@ window.GAME_DATA = {
  "exp": {
   "roles": [
    {
-    "art": "art/qa-testing.svg",
+    "art": "art/qa-testing.webp",
     "name": "QA / Testing",
     "nameDe": "QS / Test",
     "key": "Support",
@@ -2151,7 +2151,7 @@ window.GAME_DATA = {
     "exp": true
    },
    {
-    "art": "art/technical-project-lead.svg",
+    "art": "art/technical-project-lead.webp",
     "name": "Technical Project Lead",
     "nameDe": "Technische Projektleitung",
     "key": "Project Dev",
@@ -2164,7 +2164,7 @@ window.GAME_DATA = {
     "exp": true
    },
    {
-    "art": "art/administration.svg",
+    "art": "art/administration.webp",
     "name": "Administration",
     "nameDe": "Verwaltung",
     "key": "Project Manager",
@@ -2177,7 +2177,7 @@ window.GAME_DATA = {
     "exp": true
    },
    {
-    "art": "art/product-management.svg",
+    "art": "art/product-management.webp",
     "name": "Product Management",
     "nameDe": "Produktmanagement",
     "key": "Standard Dev",
@@ -2193,7 +2193,7 @@ window.GAME_DATA = {
   "customers": [
    {
     "id": "X01",
-    "art": "art/engineering-firm-oak-partners.svg",
+    "art": "art/engineering-firm-oak-partners.webp",
     "name": "Engineering Firm Oak & Partners",
     "nameDe": "Ingenieurbüro Eiche & Partner",
     "type": "Engineering firm",
@@ -2212,7 +2212,7 @@ window.GAME_DATA = {
    },
    {
     "id": "X02",
-    "art": "art/surveyors-plumb-sons.svg",
+    "art": "art/surveyors-plumb-sons.webp",
     "name": "Surveyors Plumb & Sons",
     "nameDe": "Vermessung Lot & Söhne",
     "type": "Engineering firm",
@@ -2231,7 +2231,7 @@ window.GAME_DATA = {
    },
    {
     "id": "X03",
-    "art": "art/planning-office-criss-cross.svg",
+    "art": "art/planning-office-criss-cross.webp",
     "name": "Planning Office Criss & Cross",
     "nameDe": "Planungsbüro Kreuz & Quer",
     "type": "Engineering firm",
@@ -2250,7 +2250,7 @@ window.GAME_DATA = {
    },
    {
     "id": "X04",
-    "art": "art/municipal-it-service-provider.svg",
+    "art": "art/municipal-it-service-provider.webp",
     "name": "Municipal IT Service Provider",
     "nameDe": "Kommunaler IT-Dienstleister",
     "type": "IT service provider",
@@ -2269,7 +2269,7 @@ window.GAME_DATA = {
    },
    {
     "id": "X05",
-    "art": "art/systems-house-grid-works.svg",
+    "art": "art/systems-house-grid-works.webp",
     "name": "Systems House Grid & Works",
     "nameDe": "Systemhaus Netz & Werk",
     "type": "IT service provider",
@@ -2288,7 +2288,7 @@ window.GAME_DATA = {
    },
    {
     "id": "X06",
-    "art": "art/municipal-utility-posemuckel.svg",
+    "art": "art/municipal-utility-posemuckel.webp",
     "name": "Municipal Utility Posemuckel",
     "nameDe": "Stadtwerke Posemuckel",
     "type": "Small municipal utility",
@@ -2307,7 +2307,7 @@ window.GAME_DATA = {
    },
    {
     "id": "X07",
-    "art": "art/municipal-utility-dingenskirchen.svg",
+    "art": "art/municipal-utility-dingenskirchen.webp",
     "name": "Municipal Utility Dingenskirchen",
     "nameDe": "Stadtwerke Dingenskirchen",
     "type": "Small municipal utility",
@@ -2326,7 +2326,7 @@ window.GAME_DATA = {
    },
    {
     "id": "X08",
-    "art": "art/grid-company-centre-freshly-spun-off.svg",
+    "art": "art/grid-company-centre-freshly-spun-off.webp",
     "name": "Grid Company Centre (freshly spun off)",
     "nameDe": "Netzgesellschaft Mitte (frisch ausgegründet)",
     "type": "Regional supplier",
@@ -2345,7 +2345,7 @@ window.GAME_DATA = {
    },
    {
     "id": "X09",
-    "art": "art/heat-transition-cooperative.svg",
+    "art": "art/heat-transition-cooperative.webp",
     "name": "Heat Transition Cooperative",
     "nameDe": "Wärmewende eG",
     "type": "Regional supplier",
@@ -2364,7 +2364,7 @@ window.GAME_DATA = {
    },
    {
     "id": "X10",
-    "art": "art/municipal-data-centre-south.svg",
+    "art": "art/municipal-data-centre-south.webp",
     "name": "Municipal Data Centre South",
     "nameDe": "Kommunales Rechenzentrum Süd",
     "type": "IT service provider",
@@ -2384,7 +2384,7 @@ window.GAME_DATA = {
   ],
   "events": [
    {
-    "art": "art/municipal-heat-planning.svg",
+    "art": "art/municipal-heat-planning.webp",
     "name": "Municipal Heat Planning",
     "nameDe": "Kommunale Wärmeplanung",
     "effect": "♨ contracts taken this quarter: project payout +2.",
@@ -2392,7 +2392,7 @@ window.GAME_DATA = {
     "exp": true
    },
    {
-    "art": "art/skills-shortage.svg",
+    "art": "art/skills-shortage.webp",
     "name": "Skills Shortage",
     "nameDe": "Fachkräftemangel",
     "effect": "This quarter, hiring and upgrading cost +1.",
@@ -2400,7 +2400,7 @@ window.GAME_DATA = {
     "exp": true
    },
    {
-    "art": "art/release-postponed.svg",
+    "art": "art/release-postponed.webp",
     "name": "Release Postponed",
     "nameDe": "Release verschoben",
     "effect": "No Service Release this quarter: pending cards stay pending, no migration.",
@@ -2408,7 +2408,7 @@ window.GAME_DATA = {
     "exp": true
    },
    {
-    "art": "art/penetration-test.svg",
+    "art": "art/penetration-test.webp",
     "name": "Penetration Test",
     "nameDe": "Pentest",
     "effect": "Each player with a 🔌 contract takes 1 🎫, unless 'Single Sign-On' is released.",
@@ -2416,7 +2416,7 @@ window.GAME_DATA = {
     "exp": true
    },
    {
-    "art": "art/license-audit.svg",
+    "art": "art/license-audit.webp",
     "name": "License Audit",
     "nameDe": "Lizenzaudit",
     "effect": "The player(s) with the most contracts discard 2 cards.",
@@ -2424,7 +2424,7 @@ window.GAME_DATA = {
     "exp": true
    },
    {
-    "art": "art/christmas-party.svg",
+    "art": "art/christmas-party.webp",
     "name": "Christmas Party",
     "nameDe": "Weihnachtsfeier",
     "effect": "Each player removes 1 🎫. (Scheduling took until March.)",
@@ -2432,7 +2432,7 @@ window.GAME_DATA = {
     "exp": true
    },
    {
-    "art": "art/autumn-storm.svg",
+    "art": "art/autumn-storm.webp",
     "name": "Autumn Storm",
     "nameDe": "Herbststurm",
     "effect": "The tree is on the overhead line. Each player with a ⚡ or 📡 contract takes 1 🎫 — unless they have a Tree assessment contract: then they gain 1★ instead (\"Told you so\").",
@@ -2440,7 +2440,7 @@ window.GAME_DATA = {
     "exp": true
    },
    {
-    "art": "art/new-org-chart.svg",
+    "art": "art/new-org-chart.webp",
     "name": "New Org Chart",
     "nameDe": "Neues Organigramm",
     "effect": "Mandatory workshop: each player discards 1 card. Nothing else changes.",
@@ -2448,7 +2448,7 @@ window.GAME_DATA = {
     "exp": true
    },
    {
-    "art": "art/intern-deletes-the-test-database.svg",
+    "art": "art/intern-deletes-the-test-database.webp",
     "name": "Intern Deletes the Test Database",
     "nameDe": "Praktikant löscht die Testdatenbank",
     "effect": "The most recently released card becomes pending again (turn it sideways).",
@@ -2456,7 +2456,7 @@ window.GAME_DATA = {
     "exp": true
    },
    {
-    "art": "art/hackathon.svg",
+    "art": "art/hackathon.webp",
     "name": "Hackathon",
     "nameDe": "Hackathon",
     "effect": "This quarter, everyone may ship one card for free (ship cost 0).",
@@ -2464,7 +2464,7 @@ window.GAME_DATA = {
     "exp": true
    },
    {
-    "art": "art/user-conference.svg",
+    "art": "art/user-conference.webp",
     "name": "User Conference",
     "nameDe": "Anwendertreffen",
     "effect": "Reveal 2 extra contracts into the market this quarter. (The buffet was great. The roadmap slides less so.)",
@@ -2474,7 +2474,7 @@ window.GAME_DATA = {
   ],
   "awards": [
    {
-    "art": "art/release-hero.svg",
+    "art": "art/release-hero.webp",
     "name": "Release Hero",
     "nameDe": "Release-Held",
     "cond": "Most repository cards with ship cost 2+.",
@@ -2482,7 +2482,7 @@ window.GAME_DATA = {
     "exp": true
    },
    {
-    "art": "art/field-service-pro.svg",
+    "art": "art/field-service-pro.webp",
     "name": "Field Service Pro",
     "nameDe": "Außendienst-Profi",
     "cond": "Most 📱 required by your contracts.",
@@ -2490,7 +2490,7 @@ window.GAME_DATA = {
     "exp": true
    },
    {
-    "art": "art/key-account-hero.svg",
+    "art": "art/key-account-hero.webp",
     "name": "Key Account Hero",
     "nameDe": "Großkundenbetreuer",
     "cond": "Most contracts with ★6 or more.",
@@ -2498,7 +2498,7 @@ window.GAME_DATA = {
     "exp": true
    },
    {
-    "art": "art/license-champion.svg",
+    "art": "art/license-champion.webp",
     "name": "License Champion",
     "nameDe": "Lizenzkönig",
     "cond": "Highest total license fee of your contracts.",
@@ -2506,7 +2506,7 @@ window.GAME_DATA = {
     "exp": true
    },
    {
-    "art": "art/customer-variety.svg",
+    "art": "art/customer-variety.webp",
     "name": "Customer Variety",
     "nameDe": "Kundenvielfalt",
     "cond": "Most different customer types.",
@@ -2514,7 +2514,7 @@ window.GAME_DATA = {
     "exp": true
    },
    {
-    "art": "art/maintenance-champion.svg",
+    "art": "art/maintenance-champion.webp",
     "name": "Maintenance Champion",
     "nameDe": "Wartungsweltmeister",
     "cond": "Highest total maintenance of your contracts.",
@@ -2522,7 +2522,7 @@ window.GAME_DATA = {
     "exp": true
    },
    {
-    "art": "art/lean-organisation.svg",
+    "art": "art/lean-organisation.webp",
     "name": "Lean Organisation",
     "nameDe": "Schlanke Organisation",
     "cond": "Fewest employees (you need at least 1 contract).",
@@ -2532,7 +2532,7 @@ window.GAME_DATA = {
   ],
   "objectives": [
    {
-    "art": "art/municipal-caretaker.svg",
+    "art": "art/municipal-caretaker.webp",
     "name": "Municipal Caretaker",
     "nameDe": "Stadtwerke-Kümmerer",
     "cond": "At least 2 small municipal utility contracts.",
@@ -2541,7 +2541,7 @@ window.GAME_DATA = {
     "key": "muni2"
    },
    {
-    "art": "art/release-cadence.svg",
+    "art": "art/release-cadence.webp",
     "name": "Release Cadence",
     "nameDe": "Release-Takt",
     "cond": "At least 4 cards in your repository.",
@@ -2550,7 +2550,7 @@ window.GAME_DATA = {
     "key": "repo4"
    },
    {
-    "art": "art/ticket-discipline.svg",
+    "art": "art/ticket-discipline.webp",
     "name": "Ticket Discipline",
     "nameDe": "Ticket-Disziplin",
     "cond": "At most 1 🎫.",
@@ -2559,7 +2559,7 @@ window.GAME_DATA = {
     "key": "tix1"
    },
    {
-    "art": "art/sector-spread.svg",
+    "art": "art/sector-spread.webp",
     "name": "Sector Spread",
     "nameDe": "Spartenvielfalt",
     "cond": "Contracts in at least 4 different sectors.",
@@ -2568,7 +2568,7 @@ window.GAME_DATA = {
     "key": "sect4"
    },
    {
-    "art": "art/innovation-driver.svg",
+    "art": "art/innovation-driver.webp",
     "name": "Innovation Driver",
     "nameDe": "Innovationstreiber",
     "cond": "At least 2 🧬 cards in your repository.",
@@ -2577,7 +2577,7 @@ window.GAME_DATA = {
     "key": "dm2"
    },
    {
-    "art": "art/full-team.svg",
+    "art": "art/full-team.webp",
     "name": "Full Team",
     "nameDe": "Volle Mannschaft",
     "cond": "At least 3 employees in your team.",
@@ -2586,7 +2586,7 @@ window.GAME_DATA = {
     "key": "team3"
    },
    {
-    "art": "art/big-fish.svg",
+    "art": "art/big-fish.webp",
     "name": "Big Fish",
     "nameDe": "Dicker Fisch",
     "cond": "At least 1 contract with ★7 or more.",
@@ -2595,7 +2595,7 @@ window.GAME_DATA = {
     "key": "big1"
    },
    {
-    "art": "art/interface-champion.svg",
+    "art": "art/interface-champion.webp",
     "name": "Interface Champion",
     "nameDe": "Schnittstellen-Champion",
     "cond": "Your contracts require at least 4 🔌.",
@@ -2604,7 +2604,7 @@ window.GAME_DATA = {
     "key": "if4"
    },
    {
-    "art": "art/field-force.svg",
+    "art": "art/field-force.webp",
     "name": "Field Force",
     "nameDe": "Außendienst-Offensive",
     "cond": "Your contracts require at least 3 📱.",
@@ -2613,7 +2613,7 @@ window.GAME_DATA = {
     "key": "mob3"
    },
    {
-    "art": "art/module-owner.svg",
+    "art": "art/module-owner.webp",
     "name": "Module Owner",
     "nameDe": "Fachmodul-Verantwortung",
     "cond": "At least 2 modules in your repository.",
@@ -2622,7 +2622,7 @@ window.GAME_DATA = {
     "key": "mod2"
    },
    {
-    "art": "art/broad-customer-base.svg",
+    "art": "art/broad-customer-base.webp",
     "name": "Broad Customer Base",
     "nameDe": "Breite Kundenbasis",
     "cond": "Contracts with at least 4 different customer types.",
@@ -2631,7 +2631,7 @@ window.GAME_DATA = {
     "key": "types4"
    },
    {
-    "art": "art/project-business.svg",
+    "art": "art/project-business.webp",
     "name": "Project Business",
     "nameDe": "Projektgeschäft",
     "cond": "At least 3 🔧 on your contracts.",
@@ -2640,7 +2640,7 @@ window.GAME_DATA = {
     "key": "tools3"
    },
    {
-    "art": "art/recurring-revenue.svg",
+    "art": "art/recurring-revenue.webp",
     "name": "Recurring Revenue",
     "nameDe": "Wiederkehrende Umsätze",
     "cond": "Your contracts pay at least 6 maintenance in total.",
@@ -2653,7 +2653,7 @@ window.GAME_DATA = {
   "objectiveFlavorDe": "Im Februar vereinbart. Im Dezember erinnert sich keiner.",
   "mottos": [
    {
-    "art": "art/year-of-the-cloud.svg",
+    "art": "art/year-of-the-cloud.webp",
     "name": "Year of the Cloud",
     "nameDe": "Jahr der Cloud",
     "rule": "BIS Core also provides 🔌.",
@@ -2661,7 +2661,7 @@ window.GAME_DATA = {
     "key": "cloud"
    },
    {
-    "art": "art/new-management.svg",
+    "art": "art/new-management.webp",
     "name": "New Management",
     "nameDe": "Neue Geschäftsführung",
     "rule": "Reveal 4 awards instead of 3.",
@@ -2669,7 +2669,7 @@ window.GAME_DATA = {
     "key": "awards4"
    },
    {
-    "art": "art/austerity-year.svg",
+    "art": "art/austerity-year.webp",
     "name": "Austerity Year",
     "nameDe": "Sparjahr",
     "rule": "Hand limit 5 instead of 7.",
@@ -2677,7 +2677,7 @@ window.GAME_DATA = {
     "key": "hand5"
    },
    {
-    "art": "art/growth-year.svg",
+    "art": "art/growth-year.webp",
     "name": "Growth Year",
     "nameDe": "Wachstumsjahr",
     "rule": "Everyone starts with 7 cards instead of 5.",
@@ -2685,7 +2685,7 @@ window.GAME_DATA = {
     "key": "start7"
    },
    {
-    "art": "art/agile-transformation.svg",
+    "art": "art/agile-transformation.webp",
     "name": "Agile Transformation",
     "nameDe": "Agile Transformation",
     "rule": "In Q1, everyone has 1 extra action.",
@@ -2693,7 +2693,7 @@ window.GAME_DATA = {
     "key": "q1action"
    },
    {
-    "art": "art/certification-year.svg",
+    "art": "art/certification-year.webp",
     "name": "Certification Year",
     "nameDe": "Zertifizierungsjahr",
     "rule": "At game end, each 🎫 costs 2★ instead of 1★.",
@@ -2701,7 +2701,7 @@ window.GAME_DATA = {
     "key": "tix2"
    },
    {
-    "art": "art/year-of-the-heat-transition.svg",
+    "art": "art/year-of-the-heat-transition.webp",
     "name": "Year of the Heat Transition",
     "nameDe": "Jahr der Wärmewende",
     "rule": "At game end, each ♨ contract scores +1★.",

@@ -15,12 +15,18 @@ import i18n_de as T
 OUT = Path(__file__).parent / "web" / "data.js"
 ART_SRC = Path(__file__).parent / "art"
 ART_OUT = OUT.parent / "art"
+ART_RASTER = Path(__file__).parent / "art_print"   # raster illustrations (make_art.py); preferred over the SVGs
 USED_ART = set()
+WEB_W = 480
 
 
 def art(en):
-    """Relative web path of the card illustration (art/<slug of the English name>.svg, same rule as make_pnp.py), or ''."""
+    """Relative web path of the card illustration (raster art_print/<slug>.jpg -> art/<slug>.webp, else
+    art/<slug>.svg; slug of the English name, same rule as make_pnp.py), or ''."""
     slug = re.sub(r"[^a-z0-9]+", "-", en.lower()).strip("-")
+    if (ART_RASTER / f"{slug}.jpg").exists():
+        USED_ART.add(slug)
+        return f"art/{slug}.webp"
     if not (ART_SRC / f"{slug}.svg").exists():
         return ""
     USED_ART.add(slug)
@@ -33,7 +39,15 @@ def copy_art():
         shutil.rmtree(ART_OUT)
     ART_OUT.mkdir(parents=True)
     for slug in sorted(USED_ART):
-        shutil.copy(ART_SRC / f"{slug}.svg", ART_OUT / f"{slug}.svg")
+        jpg = ART_RASTER / f"{slug}.jpg"
+        if jpg.exists():
+            from PIL import Image
+            im = Image.open(jpg).convert("RGB")
+            if im.width > WEB_W:
+                im = im.resize((WEB_W, round(im.height * WEB_W / im.width)), Image.LANCZOS)
+            im.save(ART_OUT / f"{slug}.webp", quality=82, method=6)
+        else:
+            shutil.copy(ART_SRC / f"{slug}.svg", ART_OUT / f"{slug}.svg")
 
 
 def tde(text):
@@ -88,7 +102,7 @@ def copy_rules():
         html = (here / src).read_text(encoding="utf-8")
         for img in set(re.findall(r'src="cover/([^"]+)"', html)):
             shutil.copyfile(here / "cover" / img, RULES_OUT / img)
-        (RULES_OUT / dst).write_text(html.replace('src="cover/', 'src="'), encoding="utf-8")
+        (RULES_OUT / dst).write_text(html.replace('src="cover/', 'src="').replace('src="icons/', 'src="../icons/'), encoding="utf-8")
 
 
 def main():
@@ -123,7 +137,7 @@ def main():
                    "window.GAME_DATA = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
     print(f"wrote {OUT} (v{B.VERSION}: {len(main_cards)} main, {len(customers)} customers, {len(USED_ART)} illustrations; expansion: "
           f"{len(data['exp']['customers'])} customers, {len(data['exp']['objectives'])} objectives, {len(data['exp']['mottos'])} mottos)")
-    allart = {f.stem for f in ART_SRC.glob("*.svg")}
+    allart = {f.stem for f in ART_SRC.glob("*.svg")} | {f.stem for f in ART_RASTER.glob("*.jpg")}
     missing = [k for k, v in [("main", main_cards), ("customers", customers)] for c in v if not c["art"]]
     if allart - USED_ART:
         print("  art files not matching any card:", ", ".join(sorted(allart - USED_ART)))
