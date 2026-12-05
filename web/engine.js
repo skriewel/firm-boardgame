@@ -37,6 +37,9 @@ class Game {
     this.rnd = makeRng(seed ?? Math.floor(Math.random() * 1e9));
     // Expansion switches: exp = core pack (roles, customers, events, awards), objectives, motto = null | "random" | key.
     const X = D.exp || {};
+    // Guided tutorial (tutorial.js): 2 players, base game only, fixed cards and scripted steps.
+    this.tut = options.tutorial && window.ShipItTutorial ? window.ShipItTutorial.create() : null;
+    if (this.tut) options = {};
     this.opt = { exp: !!options.exp, objectives: !!options.objectives, motto: options.motto || null };
     if (nPlayers > 4) this.opt.exp = true; // 5 players need the expansion's roles and customers
     this.motto = null;
@@ -205,8 +208,9 @@ class Game {
   // Returns the cards to pay, [] for nothing to pay, or null if the human cancelled (only when cancelable).
   async choosePayment(p, k, exclude, why, cancelable = false) {
     if (k <= 0) return [];
-    const pool = p.hand.filter((c) => c !== exclude);
+    let pool = p.hand.filter((c) => c !== exclude);
     if (pool.length < k) return [];
+    if (this.tut && p.isHuman) { const safe = pool.filter((c) => !this.tut.keep(c)); if (safe.length >= k) pool = safe; }
     return p.isHuman
       ? await this.ui.pickCards({ title: T(`Pay ${k} ${cardsW(k)}`, `${k} ${cardsW(k)} zahlen`), text: T(`Discard ${k} ${cardsW(k)} from your hand for ${why}.`, `Wirf ${k} ${cardsW(k)} aus deiner Hand ab für ${why}.`), cards: pool, count: k, suggested: this.aiPick(p, pool, k), cancelable })
       : this.aiPick(p, pool, k);
@@ -240,6 +244,7 @@ class Game {
 
   // ---------------------------------------------------------------- setup
   async setup() {
+    if (this.tut) return this.tut.setup(this);
     if (this.motto) this.log(`${T("Year motto", "Jahresmotto")}: <b>${N(this.motto)}</b> — ${N(this.motto, "rule")}`, "event");
     const roles = this.shuffle(D.roles.concat(this.opt.exp ? D.exp.roles : []));
     if (2 * this.n <= roles.length) {
@@ -296,17 +301,35 @@ class Game {
   async play() {
     await this.setup();
     this.ui.render();
+    await this.tutInfo("intro");
+    await this.tutInfo("table");
     for (let q = 1; q <= 4; q++) {
       this.q = q;
       await this.standup();
+      await this.tutInfo("standup" + q);
       await this.sprint();
       await this.review();
+      if (this.tut && q === 2) {
+        const i = this.tut.info("end");
+        const goOn = await this.ui.chooseOption({ title: i.title, text: i.text, options: [
+          { label: T("Play on to the end", "Bis zum Ende weiterspielen"), value: true },
+          { label: T("New game", "Neues Spiel"), value: false }] });
+        this.tut = null;
+        if (this.ui.setTutStep) this.ui.setTutStep(null);
+        if (!goOn) { this.ui.newGame(); return; }
+        this.ui.render();
+      }
     }
     this.over = true;
     this.phase = "end";
     const res = this.score();
     this.ui.render();
     this.ui.showEnd(res);
+  }
+
+  async tutInfo(key) {
+    const i = this.tut && this.tut.info(key);
+    if (i) await this.ui.chooseOption({ title: i.title, text: i.text, options: [{ label: T("Continue", "Weiter"), value: true }] });
   }
 
   // v0.7 setup: reveal customers until at least 2 contracts need only BIS Core's sectors (⚡ and/or 💧);
@@ -438,13 +461,22 @@ class Game {
         this.ui.render();
         if (p.isHuman) {
           let r;
+          if (this.tut && this.ui.setTutStep) this.ui.setTutStep(this.tut.step());
           do r = await this.execute(p, await this.ui.humanTurn(p)); // "cancel" = back to choosing an action
           while (r === "cancel" || r === "free"); // a free action doesn't end the turn
           if (this.ui.clearUndo) this.ui.clearUndo(); // the real action is done: free actions are final now
+          if (this.tut) { this.tut.advance(); if (this.ui.setTutStep) this.ui.setTutStep(null); }
         } else {
-          this.aiFree(p);
-          await this.ui.aiDelay(p);
-          await this.execute(p, this.aiChoose(p));
+          if (this.tut) {
+            await this.ui.aiDelay(p);
+            await this.execute(p, this.tut.aiAction(this, p));
+            const note = this.tut.takeNote();
+            if (note) { this.ui.render(); await this.ui.chooseOption({ title: note.title, text: note.text, options: [{ label: T("Continue", "Weiter"), value: true }] }); }
+          } else {
+            this.aiFree(p);
+            await this.ui.aiDelay(p);
+            await this.execute(p, this.aiChoose(p));
+          }
         }
         p.left -= 1;
         this.ui.render();
@@ -818,6 +850,8 @@ class Game {
   async review() {
     this.phase = "review";
     this.log(`<b>Review</b>`, "q");
+    this.ui.render();
+    await this.tutInfo("review" + this.q);
     const pending = [];
     for (const p of this.players) for (const r of p.repo) if (r.pending) pending.push([p, r]);
     pending.sort((a, b) => a[1].shipIdx - b[1].shipIdx);

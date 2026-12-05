@@ -68,6 +68,19 @@
     turnResolve: null,
     undo: [],                // free actions of this turn that can still be taken back: { restore, logN }
     endData: null,           // final scoring, to reopen it after "Look at the board"
+    tutStep: null,           // tutorial: the step the human must do now (see tutorial.js)
+    setTutStep(s) { UI.tutStep = s; UI.renderCoach(); },
+    renderCoach(warn) {
+      const box = $("#coach"), g = UI.game, s = UI.tutStep;
+      if (!g || !g.tut) { box.classList.add("hidden"); box.innerHTML = ""; return; }
+      box.classList.remove("hidden");
+      box.innerHTML = s
+        ? `<div class="ch">🎓 ${s.title()} <small>${T(`Step ${s.n} of ${g.tut.total}`, `Schritt ${s.n} von ${g.tut.total}`)}</small></div><div>${s.text()}</div>`
+          + (warn ? `<div class="cw">${T("Not now — in the tutorial, please do exactly this step.", "Gerade nicht — im Tutorial bitte genau diesen Schritt machen.")}</div>` : "")
+        : `<div class="ch">🎓 Tutorial</div><div class="small">${T("Watch what Alex does — the log on the right tells you.", "Schau zu, was Alex macht — das Log rechts zeigt es.")}</div>`;
+      box.classList.remove("warn");
+      if (warn) { void box.offsetWidth; box.classList.add("warn"); }
+    },
     // ------------------------------------------------------------ engine hooks
     pushUndo(restore) { UI.undo.push({ restore, logN: $("#log").children.length }); },
     clearUndo() { UI.undo = []; },
@@ -100,6 +113,7 @@
       return new Promise((resolve) => { UI.turnResolve = resolve; UI.render(); });
     },
     finish(action) {
+      if (UI.tutStep && UI.game.tut && !UI.game.tut.allow(UI.tutStep, action)) { UI.renderCoach(true); return; }
       const r = UI.turnResolve;
       UI.turnResolve = null;
       UI.selected = null;
@@ -167,7 +181,8 @@
     // back to the setup screen (only offered once the game is over)
     newGame() {
       UI.closeModal();
-      UI.game = null; UI.endData = null; UI.undo = []; UI.selected = null; UI.turnResolve = null;
+      UI.game = null; UI.endData = null; UI.undo = []; UI.selected = null; UI.turnResolve = null; UI.tutStep = null;
+      UI.renderCoach();
       $("#log").innerHTML = "";
       $("#banner").classList.remove("show");
       $("#game").classList.add("hidden");
@@ -266,6 +281,10 @@
       $("#hand").innerHTML = me.hand.map((c, i) => `<div class="hcard ${UI.selected === c ? "sel" : ""}" data-h="${i}">${UI.mainCard(c)}</div>`).join("") || `<div class="empty">${T("No cards in hand.", "Keine Handkarten.")}</div>`;
       $("#handcount").textContent = `${me.hand.length} ${cardsW(me.hand.length)} = ${T("money", "Geld")}`;
       UI.renderActions(g, me, myTurn);
+      if (UI.tutStep) {
+        document.querySelectorAll("#hand .hcard").forEach((el) => el.classList.toggle("tut-hi", UI.tutStep.hand.includes((me.hand[+el.dataset.h] || {}).id)));
+        document.querySelectorAll("#market .card.cust").forEach((el) => el.classList.toggle("tut-hi", UI.tutStep.market.includes(el.dataset.con)));
+      }
       UI.bind();
     },
     planLabel(plan, con) {
@@ -401,13 +420,17 @@
   };
 
   // ------------------------------------------------------------ setup screen
-  function startGame(n, name) {
+  function startGame(n, name, tutorial = false) {
     $("#setup").classList.add("hidden");
     $("#game").classList.remove("hidden");
-    const options = readOptions();
-    try { localStorage.setItem(OPT_KEY, JSON.stringify(options)); } catch (e) { /* private mode */ }
-    const g = new Game({ nPlayers: n, humanName: name || T("You", "Du"), ui: UI, options });
+    let options = { tutorial: true };
+    if (!tutorial) {
+      options = readOptions();
+      try { localStorage.setItem(OPT_KEY, JSON.stringify(options)); } catch (e) { /* private mode */ }
+    }
+    const g = new Game({ nPlayers: n, humanName: name || T("You", "Du"), ui: UI, options, seed: tutorial ? 2026 : undefined });
     UI.game = g;
+    UI.renderCoach();
     g.play().catch((err) => { console.error(err); UI.log(`${T("Error", "Fehler")}: ${esc(err.message)}`, "bad"); });
   }
   function readOptions() {
@@ -439,6 +462,7 @@
       b.onclick = () => window.setLang(b.dataset.lang);
     });
     document.querySelectorAll("#setup .pc").forEach((b) => (b.onclick = () => startGame(+b.dataset.n, $("#pname").value.trim())));
+    $("#tutbtn").onclick = () => startGame(2, $("#pname").value.trim(), true);
     const sp = $("#speed");
     sp.innerHTML = Object.keys(SPEEDS).map((k) => `<option value="${k}" ${k === UI.speed ? "selected" : ""}>${T(k, SPEED_DE[k])}</option>`).join("");
     sp.onchange = () => (UI.speed = sp.value);

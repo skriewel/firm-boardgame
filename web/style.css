@@ -229,3 +229,14 @@ html[lang="de"] .l-en, html:not([lang="de"]) .l-de { display: none !important; }
 .rulebar .rbl { font-weight: 700; color: var(--accent); margin-right: 2px; }
 .rulebar .rbtn { padding: 6px 12px; border: 1px solid var(--accent); border-radius: 8px; color: var(--accent); text-decoration: none; font-weight: 600; font-size: 14px; }
 .rulebar .rbtn:hover { background: var(--accent); color: #fff; }
+.tutbtn { display: block; width: 100%; margin-top: 10px; padding: 12px; font-size: 17px; font-weight: 700; border: 2px dashed var(--gold); color: #7a5f12; background: #fffaf0; }
+.tutbtn:hover { background: var(--gold); color: #fff; }
+.tutbtn small { display: block; font-size: 12px; font-weight: 400; }
+#coach { background: #fffaf0; border: 2px solid var(--gold); border-radius: 10px; padding: 10px; font-size: 13px; line-height: 1.4; }
+#coach .ch { font-weight: 700; color: #7a5f12; margin-bottom: 4px; display: flex; justify-content: space-between; gap: 8px; }
+#coach .ch small { font-weight: 400; color: var(--muted); }
+#coach .cw { margin-top: 6px; color: #b3261e; font-weight: 600; }
+#coach.warn { animation: coachshake .4s; }
+@keyframes coachshake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.tut-hi { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 10px; animation: tutpulse 1.4s ease-in-out infinite; }
+@keyframes tutpulse { 50% { outline-color: rgba(176, 138, 30, .25); } }
