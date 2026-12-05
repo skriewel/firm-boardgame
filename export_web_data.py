@@ -10,6 +10,7 @@ from pathlib import Path
 
 import build_cards as B
 import expansion as X
+import booster as BO
 import i18n_de as T
 
 OUT = Path(__file__).parent / "web" / "data.js"
@@ -82,6 +83,17 @@ def export_expansion():
     )
 
 
+def export_booster():
+    """Mini expansion 'Hotfix' (booster.py): awards and events; target agreements and mottos for the two modules."""
+    return dict(
+        version=BO.VERSION,
+        awards=[dict(art=art(a[0]), name=a[0], nameDe=a[1], cond=a[2], condDe=a[3], booster=True) for a in BO.AWARDS],
+        events=[dict(art=art(e[0]), name=e[0], nameDe=e[1], effect=e[2], effectDe=e[3], booster=True) for e in BO.EVENTS],
+        objectives=[dict(art=art(o[0]), name=o[0], nameDe=o[1], cond=o[2], condDe=o[3], stars=o[4], key=o[5], booster=True) for o in BO.OBJECTIVES],
+        mottos=[dict(art=art(m[0]), name=m[0], nameDe=m[1], rule=m[2], ruleDe=m[3], key=m[4], booster=True) for m in BO.MOTTOS],
+    )
+
+
 RULES_OUT = OUT.parent / "rules"
 
 
@@ -95,7 +107,9 @@ def copy_rules():
         old.unlink()
     for src, dst in ((f"rules_v{B.VERSION}.html", "rules_en.html"), (f"rules_v{B.VERSION}_de.html", "rules_de.html"),
                      (f"rules_change-request_E{exp}_de.html", "rules_change-request_de.html"),
-                     (f"rules_change-request_E{exp}_en.html", "rules_change-request_en.html")):
+                     (f"rules_change-request_E{exp}_en.html", "rules_change-request_en.html"),
+                     (f"rules_hotfix_H{BO.VERSION}_de.html", "rules_hotfix_de.html"),
+                     (f"rules_hotfix_H{BO.VERSION}_en.html", "rules_hotfix_en.html")):
         if not (here / src).exists():
             print(f"warning: {src} missing (run make_rules_pdf.py / make_expansion.py first)")
             continue
@@ -129,6 +143,7 @@ def main():
         core=dict(art=art(B.CORE[0]), name=B.CORE[0], nameDe=B.CORE[1], icons=B.CORE[2], text=B.CORE[3]),
         roleLabelDe=T.ROLE_LABEL,
         exp=export_expansion(),
+        booster=export_booster(),
     )
     OUT.parent.mkdir(exist_ok=True)
     copy_art()

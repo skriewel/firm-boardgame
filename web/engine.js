@@ -1,4 +1,4 @@
-// Ship It! / Raus damit! — game engine (rules v0.11 + optional expansion 'Change Request' E0.5) with AI players.
+// Ship It! / Raus damit! — game engine (rules v0.11 + optional expansion 'Change Request' E0.5 + mini expansion 'Hotfix' H0.1) with AI players.
 // The engine is UI-agnostic: every human decision goes through `this.ui` (see ui.js).
 "use strict";
 
@@ -40,13 +40,17 @@ class Game {
     // Guided tutorial (tutorial.js): 2 players, base game only, fixed cards and scripted steps.
     this.tut = options.tutorial && window.ShipItTutorial ? window.ShipItTutorial.create() : null;
     if (this.tut) options = {};
-    this.opt = { exp: !!options.exp, objectives: !!options.objectives, motto: options.motto || null };
+    this.opt = { exp: !!options.exp, objectives: !!options.objectives, motto: options.motto || null, booster: !!options.booster };
+    const H = D.booster || {}; // mini expansion "Hotfix": awards + events; objectives/mottos join the two modules
+    const HB = this.opt.booster && D.booster ? H : { awards: [], events: [], objectives: [], mottos: [] };
+    this.hb = HB;
     if (nPlayers > 4) this.opt.exp = true; // 5 players need the expansion's roles and customers
     this.motto = null;
     if (this.opt.motto && X.mottos) {
+      const pool = X.mottos.concat(HB.mottos);
       this.motto = this.opt.motto === "random"
-        ? X.mottos[Math.floor(this.rnd() * X.mottos.length)]
-        : X.mottos.find((m) => m.key === this.opt.motto) || null;
+        ? pool[Math.floor(this.rnd() * pool.length)]
+        : X.mottos.concat(H.mottos || []).find((m) => m.key === this.opt.motto) || null;
     }
     this.mk = this.motto ? this.motto.key : null;
     this.actionsBase = nPlayers === 2 ? 4 : 3;
@@ -55,8 +59,8 @@ class Game {
     this.cdeck = this.shuffle(D.customers.concat(this.opt.exp ? X.customers : []).map((c) => ({
       ...c, sectorsArr: icons(c.sectors), techArr: icons(c.tech), appeared: null, availFrom: null,
     })));
-    this.events = this.shuffle(D.events.concat(this.opt.exp ? X.events : []));
-    this.awards = this.shuffle(D.awards.concat(this.opt.exp ? X.awards : [])).slice(0, this.mk === "awards4" ? 4 : 3);
+    this.events = this.shuffle(D.events.concat(this.opt.exp ? X.events : [], HB.events));
+    this.awards = this.shuffle(D.awards.concat(this.opt.exp ? X.awards : [], HB.awards)).slice(0, this.mk === "awards4" ? 4 : 3);
     this.market = [];
     this.q = 0;
     this.quarter = null;
@@ -142,7 +146,8 @@ class Game {
   anyPending() { return this.players.some((p) => p.repo.some((r) => r.pending)); }
   handLimit(p) { return (this.mk === "hand5" ? 5 : 7) + (p.roleKey === "Admin" ? 2 : 0); }
   hireCost(p, c) {
-    return Math.max(0, c.cost - (p.roleKey === "Admin" ? 1 : 0)) + (this.event && this.event.name === "Skills Shortage" ? 1 : 0);
+    return Math.max(0, c.cost - (p.roleKey === "Admin" ? 1 : 0) - (this.mk === "hirecut" ? 1 : 0) - (this.event && this.event.name === "Back from Parental Leave" ? 1 : 0))
+      + (this.event && this.event.name === "Skills Shortage" ? 1 : 0);
   }
   // v0.10: upgrade an employee to a hand card of the same role with equal or higher hire cost.
   // Pay the difference, min. 1; Administration: its −1 applies, min. 0. Skills Shortage: +1.
@@ -194,9 +199,16 @@ class Game {
       case "types4": return new Set(cs.map((c) => c.c.type)).size >= 4;
       case "tools3": return this.tools(p) >= 3;
       case "maint6": return sum(cs, (c) => c.c.maint) >= 6;
+      // mini expansion "Hotfix"
+      case "teamval": return this.teamValue(p) >= 5;
+      case "fibre2": return cs.filter((c) => c.c.sectorsArr.includes("📡")).length >= 2;
+      case "early2": return (p.activeQ2 || 0) >= 2;
+      case "closed2": return (p.closed || 0) >= 2;
       default: return false;
     }
   }
+  teamValue(p) { return sum(p.team.filter((e) => !e.isRole), (e) => e.card.cost); }
+  marketSize() { return this.n + (this.mk === "market3" ? 3 : 2); }
   refreshUses(e) { e.uses = e.name === "After-Hours Hotfixer" ? 2 : 1; }
 
   // ---------------------------------------------------------------- payments & prompts
@@ -280,7 +292,7 @@ class Game {
     this.log(`${T("This year's awards", "Auszeichnungen dieses Jahres")}: <b>${this.awards.map((a) => N(a)).join("</b>, <b>")}</b>.`);
   }
   async dealObjectives() {
-    const objs = this.shuffle(D.exp.objectives.slice());
+    const objs = this.shuffle(D.exp.objectives.concat(this.hb.objectives));
     for (const p of this.players) {
       const offer = objs.splice(0, 2);
       p.objOffer = offer;
@@ -336,7 +348,7 @@ class Game {
   // surplus cards are shuffled back into the customer deck.
   openingMarket() {
     const core = (c) => c.sectorsArr.every((s) => s === "⚡" || s === "💧");
-    const need = 2, size = this.n + 2, drawn = [];
+    const need = 2, size = this.marketSize(), drawn = [];
     while (this.cdeck.length && drawn.filter(core).length < need) drawn.push(this.cdeck.pop());
     if (drawn.length <= size) { for (const c of drawn.reverse()) this.cdeck.push(c); return; }
     const ok = drawn.filter(core).slice(0, need);
@@ -349,7 +361,7 @@ class Game {
       `Startmarkt: ${back.length} ${back.length === 1 ? "Kundenkarte" : "Kundenkarten"} zurückgemischt, damit 2 Verträge zum BIS-Kern (⚡ 💧) passen.`), "dim");
   }
   refill(appearQ) {
-    while (this.market.length < this.n + 2 && this.cdeck.length) this.reveal(appearQ);
+    while (this.market.length < this.marketSize() && this.cdeck.length) this.reveal(appearQ);
   }
   reveal(appearQ) {
     const c = this.cdeck.pop();
@@ -407,6 +419,8 @@ class Game {
           this.log(T(`${this.pname(p)}: the tree assessment paid off — +1★ ("Told you so").`, `${this.pname(p)}: Die Baumbewertung hat sich gelohnt — +1★ („Hab ich doch gesagt“).`), "good");
         } else this.takeTickets(p, 1, N(this.event));
       } else if (ev === "New Org Chart" && p.hand.length) await this.pay(p, 1, null, T("the org chart workshop", "den Organigramm-Workshop"));
+      else if (ev === "Budget Cut" && p.hand.length >= 6) await this.pay(p, 2, null, T("the budget cut", "die Budgetkürzung"));
+      else if (ev === "Customer Advisory Board" && p.contracts.some((c) => c.active)) this.give(p, 1, N(this.event));
     }
     if (ev === "License Audit") {
       const m = Math.max(...this.players.map((p) => p.contracts.length));
@@ -494,8 +508,9 @@ class Game {
     if (p.roleKey === "Standard Dev") cost -= 1;
     if (e.name === "Data Model Architect" && c.dm) cost = 0;
     if (e.name === "App Developer" && c.biconsArr.includes("📱")) cost -= 1;
+    cost = Math.max(0, cost) + (this.event && this.event.name === "Feature Freeze" ? 1 : 0);
     if (this.hackathonFree(p)) cost = 0;
-    return Math.max(0, cost);
+    return cost;
   }
   hackathonFree(p) { return !!(this.event && this.event.name === "Hackathon" && !p.hackUsed); }
   // Product Management: the card brings an icon that a market contract requires more often than the product provides it.
@@ -739,18 +754,19 @@ class Game {
   async doBook(p, emp) {
     if (emp) this.exhaust(p, emp);
     this.log(T(`${this.pname(p)} <b>books hours</b>${emp ? ` (billable: ${emp.label})` : ""}.`, `${this.pname(p)} <b>bucht Stunden</b>${emp ? ` (abrechenbar: ${emp.label})` : ""}.`));
-    this.give(p, emp ? 2 : 1, T("booked hours", "gebuchte Stunden"));
+    this.give(p, emp ? (this.mk === "billable3" ? 3 : 2) : 1, T("booked hours", "gebuchte Stunden"));
   }
 
   async doClose(p, e, target, free = false) {
     const n = Math.min(target.tickets, this.closeAmount(p, e));
     if (free) {
-      const snap = { t: target.tickets, s: p.stars, u: e.uses, x: e.exhausted };
-      this.undoable(p, () => { target.tickets = snap.t; p.stars = snap.s; e.uses = snap.u; e.exhausted = snap.x; p.freeClose = true; });
+      const snap = { t: target.tickets, s: p.stars, u: e.uses, x: e.exhausted, c: p.closed || 0 };
+      this.undoable(p, () => { target.tickets = snap.t; p.stars = snap.s; e.uses = snap.u; e.exhausted = snap.x; p.closed = snap.c; p.freeClose = true; });
       p.freeClose = false;
     }
     this.exhaust(p, e);
     target.tickets -= n;
+    p.closed = (p.closed || 0) + n; // Hotfix objective "Firefighting" (tally sheet)
     this.log(T(`${this.pname(p)} <b>closes</b> ${n} 🎫${target !== p ? ` of ${this.pname(target)}` : ""} with ${e.label}${free ? " (free, once per quarter)" : ""}.`, `${this.pname(p)} <b>schließt</b> ${n} 🎫${target !== p ? ` von ${this.pname(target)}` : ""} mit ${e.label}${free ? " (frei, 1× pro Quartal)" : ""}.`), "good");
     if (p.roleKey === "Support" && n) { p.stars += n; this.log(T(`Support role: +${n}★.`, `Rolle Support: +${n}★.`), "good"); }
     if (e.name === "Hotline Hero" && target !== p && n) { p.stars += 1; this.log(`${e.label}: +1★.`, "good"); }
@@ -929,6 +945,7 @@ class Game {
         this.log(T(`${c.name} misses its funding deadline and leaves the market.`, `${c.nameDe} verpasst die Förderfrist und verlässt den Markt.`), "dim");
       }
     }
+    if (this.q === 2) for (const p of this.players) p.activeQ2 = p.contracts.filter((c) => c.active).length; // Hotfix "Early Bird"
     if (this.q < 4) {
       this.refill(this.q + 1);
       const min = Math.min(...this.players.map((p) => this.tableStars(p)));
@@ -963,6 +980,8 @@ class Game {
       case "Customer Variety": return new Set(cs.map((c) => c.c.type)).size;
       case "Maintenance Champion": return sum(cs.filter((c) => c.active), (c) => c.c.maint);
       case "Lean Organisation": return cs.length ? -(p.team.length - 1) : -99;
+      case "Most Valuable Team": return this.teamValue(p);
+      case "Fibre Pioneer": return cs.filter((c) => c.active && c.c.sectorsArr.includes("📡")).length;
       default: return 0;
     }
   }
@@ -983,7 +1002,7 @@ class Game {
     const res = this.players.map((p) => {
       const active = p.contracts.filter((c) => c.active);
       return {
-        p, contracts: sum(active, (c) => c.c.stars + (this.mk === "heat" && c.c.sectorsArr.includes("♨") ? 1 : 0)), presale: -3 * p.contracts.filter((c) => !c.active).length,
+        p, contracts: sum(active, (c) => c.c.stars + (this.mk === "heat" && c.c.sectorsArr.includes("♨") ? 1 : 0) + (this.mk === "iface" && c.c.techArr.includes("🔌") ? 1 : 0)), presale: -3 * p.contracts.filter((c) => !c.active).length,
         repo: sum(p.repo, (r) => this.repoStars(p, r)), tokens: p.stars, awards: 0,
         hand: Math.floor(p.hand.length / (p.roleKey === "Admin" ? 2 : 3)),
         role: p.roleKey === "Consultant" ? Math.floor(active.filter((c) => c.tools === 0).length / 3) : 0,
@@ -1094,7 +1113,7 @@ class Game {
       opts.push([v + noise(), a]);
     }
     const billable = this.ready(p).filter((e) => e.role === "Project Dev" || e.role === "Consultant");
-    opts.push([(p.roleKey === "Admin" ? 0.6 : 0.45) * (billable.length ? 2 : 1) + Math.max(0, 4 - p.hand.length) * 0.25 + noise(), { type: "book", emp: billable[0] || null }]);
+    opts.push([(p.roleKey === "Admin" ? 0.6 : 0.45) * (billable.length ? (this.mk === "billable3" ? 3 : 2) : 1) + Math.max(0, 4 - p.hand.length) * 0.25 + noise(), { type: "book", emp: billable[0] || null }]);
     const qa = this.qaCard(p), qaT = this.qaTargets(p);
     if (qa && qaT.length) opts.push([1.6 + noise(), { type: "qa", emp: qa, target: qaT.reduce((a, b) => (b.contracts.length > a.contracts.length ? b : a)) }]);
     const sup = this.ready(p, "Support");

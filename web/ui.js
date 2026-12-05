@@ -436,17 +436,19 @@
   }
   function readOptions() {
     const m = $("#opt-motto").value;
-    return { exp: $("#opt-exp").checked, objectives: $("#opt-obj").checked, motto: m === "off" ? null : m };
+    return { exp: $("#opt-exp").checked, objectives: $("#opt-obj").checked, motto: m === "off" ? null : m, booster: $("#opt-hotfix").checked };
   }
   function initOptions() {
     const X = D.exp;
     const sel = $("#opt-motto");
     sel.innerHTML = `<option value="off">${T("Off", "Aus")}</option><option value="random">${T("Random", "Zufällig")}</option>`
-      + X.mottos.map((m) => `<option value="${m.key}">${esc(N(m))} — ${esc(N(m, "rule"))}</option>`).join("");
+      + X.mottos.map((m) => `<option value="${m.key}">${esc(N(m))} — ${esc(N(m, "rule"))}</option>`).join("")
+      + ((D.booster && D.booster.mottos) || []).map((m) => `<option value="${m.key}">${esc(N(m))} (Hotfix) — ${esc(N(m, "rule"))}</option>`).join("");
     let saved = {};
     try { saved = JSON.parse(localStorage.getItem(OPT_KEY) || "{}") || {}; } catch (e) { /* ignore */ }
     $("#opt-exp").checked = !!saved.exp;
     $("#opt-obj").checked = !!saved.objectives;
+    $("#opt-hotfix").checked = !!saved.booster;
     sel.value = saved.motto && [...sel.options].some((o) => o.value === saved.motto) ? saved.motto : "off";
     // 5 players only with the expansion's new cards (the base game's 10 roles / 30 customers are not enough)
     // not "disabled": a disabled button gets no hover, and its tooltip explains why it is off

@@ -2709,5 +2709,140 @@ window.GAME_DATA = {
     "key": "heat"
    }
   ]
+ },
+ "booster": {
+  "version": "0.1",
+  "awards": [
+   {
+    "art": "art/most-valuable-team.svg",
+    "name": "Most Valuable Team",
+    "nameDe": "Wertvollstes Team",
+    "cond": "Highest team value: total printed hire cost of your employees (role card not counted).",
+    "condDe": "Höchster Teamwert: Summe der aufgedruckten Einstellungskosten deiner Mitarbeiter (ohne Rollenkarte).",
+    "booster": true
+   },
+   {
+    "art": "art/fibre-pioneer.svg",
+    "name": "Fibre Pioneer",
+    "nameDe": "Glasfaser-Pionier",
+    "cond": "Most active contracts with 📡.",
+    "condDe": "Die meisten aktiven Verträge mit 📡.",
+    "booster": true
+   }
+  ],
+  "events": [
+   {
+    "art": "art/budget-cut.svg",
+    "name": "Budget Cut",
+    "nameDe": "Budgetkürzung",
+    "effect": "Each player with 6 or more cards in hand discards 2. (\"Please save 10% by Friday.\")",
+    "effectDe": "Wer 6 oder mehr Handkarten hat, wirft 2 ab. („Bitte bis Freitag 10 % einsparen.“)",
+    "booster": true
+   },
+   {
+    "art": "art/back-from-parental-leave.svg",
+    "name": "Back from Parental Leave",
+    "nameDe": "Zurück aus der Elternzeit",
+    "effect": "This quarter, hiring costs 1 less (min. 0). (\"What did I miss? Oh. Everything.\")",
+    "effectDe": "In diesem Quartal kostet Einstellen 1 weniger (min. 0). („Was hab ich verpasst? Ach so. Alles.“)",
+    "booster": true
+   },
+   {
+    "art": "art/customer-advisory-board.svg",
+    "name": "Customer Advisory Board",
+    "nameDe": "Kundenbeirat",
+    "effect": "Each player with at least 1 active contract draws 1 card. (The customers want features. All of them. By Q3.)",
+    "effectDe": "Wer mindestens 1 aktiven Vertrag hat, zieht 1 Karte. (Die Kunden wünschen sich Features. Alle. Bis Q3.)",
+    "booster": true
+   },
+   {
+    "art": "art/feature-freeze.svg",
+    "name": "Feature Freeze",
+    "nameDe": "Feature-Freeze",
+    "effect": "This quarter, shipping costs +1. (Only bugfixes now. Officially.)",
+    "effectDe": "In diesem Quartal kostet Entwickeln +1. (Ab jetzt nur noch Bugfixes. Offiziell.)",
+    "booster": true
+   }
+  ],
+  "objectives": [
+   {
+    "art": "art/valuable-team.svg",
+    "name": "Valuable Team",
+    "nameDe": "Wertvolles Team",
+    "cond": "Team value at least 5 (total printed hire cost of your employees, role card not counted).",
+    "condDe": "Teamwert mindestens 5 (Summe der aufgedruckten Einstellungskosten deiner Mitarbeiter, ohne Rollenkarte).",
+    "stars": 3,
+    "key": "teamval",
+    "booster": true
+   },
+   {
+    "art": "art/fibre-offensive.svg",
+    "name": "Fibre Offensive",
+    "nameDe": "Glasfaser-Offensive",
+    "cond": "At least 2 active contracts with 📡.",
+    "condDe": "Mindestens 2 aktive Verträge mit 📡.",
+    "stars": 4,
+    "key": "fibre2",
+    "booster": true
+   },
+   {
+    "art": "art/early-bird.svg",
+    "name": "Early Bird",
+    "nameDe": "Früher Vogel",
+    "cond": "At least 2 active contracts at the end of Q2. Reveal this card at the end of the Q2 Review if met.",
+    "condDe": "Mindestens 2 aktive Verträge am Ende von Q2. Erfüllt? Dann deckst du die Karte am Ende des Q2-Reviews auf.",
+    "stars": 4,
+    "key": "early2",
+    "booster": true
+   },
+   {
+    "art": "art/firefighting.svg",
+    "name": "Firefighting",
+    "nameDe": "Feuerwehreinsatz",
+    "cond": "You closed at least 2 🎫 during the game (tally sheet).",
+    "condDe": "Du hast im Spiel mindestens 2 🎫 geschlossen (Strichliste).",
+    "stars": 4,
+    "key": "closed2",
+    "booster": true
+   }
+  ],
+  "mottos": [
+   {
+    "art": "art/staffing-year.svg",
+    "name": "Staffing Year",
+    "nameDe": "Personaljahr",
+    "rule": "Hiring costs 1 less (min. 0).",
+    "ruleDe": "Einstellen kostet 1 weniger (min. 0).",
+    "key": "hirecut",
+    "booster": true
+   },
+   {
+    "art": "art/billing-year.svg",
+    "name": "Billing Year",
+    "nameDe": "Abrechnungsjahr",
+    "rule": "Booking billable hours draws 3 cards instead of 2.",
+    "ruleDe": "Abrechenbare Stunden bringen 3 Karten statt 2.",
+    "key": "billable3",
+    "booster": true
+   },
+   {
+    "art": "art/customer-year.svg",
+    "name": "Customer Year",
+    "nameDe": "Kundenjahr",
+    "rule": "The market holds players + 3 contracts.",
+    "ruleDe": "Im Markt liegen Personenzahl + 3 Verträge.",
+    "key": "market3",
+    "booster": true
+   },
+   {
+    "art": "art/year-of-interfaces.svg",
+    "name": "Year of Interfaces",
+    "nameDe": "Jahr der Schnittstellen",
+    "rule": "At game end, each active contract with 🔌 scores +1★.",
+    "ruleDe": "Bei Spielende bringt jeder aktive Vertrag mit 🔌 +1★.",
+    "key": "iface",
+    "booster": true
+   }
+  ]
  }
 };

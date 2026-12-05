@@ -12,6 +12,7 @@ from collections import Counter
 
 import build_cards as B
 import expansion as X
+import booster as BO
 
 SECT, TECH = "⚡🔥💧♨📡", "🗺📊🔌📱"
 ALL_ICONS = SECT + TECH
@@ -131,11 +132,11 @@ BOOSTER_EVENTS = {
 
 
 class Game:
-    def __init__(self, seed, n_players=2, verbose=True, exp=False, objectives=False, motto=None):
+    def __init__(self, seed, n_players=2, verbose=True, exp=False, objectives=False, motto=None, booster=False):
         self.rng = random.Random(seed)
         self.exp = exp
         if motto == "random":
-            motto = self.rng.choice(X.MOTTOS)[4]
+            motto = self.rng.choice(list(X.MOTTOS) + (BO.MOTTOS if booster else []))[4]
         self.motto = motto
         self.seed, self.verbose = seed, verbose
         self.log_lines = []
@@ -148,9 +149,13 @@ class Game:
         self.rng.shuffle(self.cdeck)
         self.events = [Obj(name=e[0], effect=e[2]) for e in B.EVENTS + (X.EXP_EVENTS if exp else [])]
         self.events += [Obj(name=k, effect=BOOSTER_EVENTS[k]) for k in VARIANT["booster_events"]]
+        if booster:  # mini expansion "Hotfix" (booster.py)
+            self.events += [Obj(name=e[0], effect=e[2]) for e in BO.EVENTS]
         self.rng.shuffle(self.events)
         awards = list(B.AWARDS) + ([a[:3] for a in X.EXP_AWARDS] if exp else [])
         awards += [(k, BOOSTER_AWARDS[k][0], BOOSTER_AWARDS[k][1]) for k in VARIANT["booster_awards"]]
+        if booster:
+            awards += [a[:3] for a in BO.AWARDS]
         if VARIANT["team_award_extra"]:
             awards.append(("Most Valuable Team", "Wertvollstes Team", "Highest total hire cost of your employees."))
         self.rng.shuffle(awards)
@@ -192,6 +197,8 @@ class Game:
         if objectives:
             objs = list(X.OBJECTIVES)
             objs += [(BOOSTER_OBJS[k][0], BOOSTER_OBJS[k][1], "", "", BOOSTER_OBJS[k][2], k) for k in VARIANT["booster_objs"]]
+            if booster:
+                objs += list(BO.OBJECTIVES)
             if VARIANT["team_obj_extra"]:
                 objs.append(("Valuable Team", "Wertvolles Team", "Team value at least 5.", "Teamwert mindestens 5.", 3, "teamval"))
             self.rng.shuffle(objs)
@@ -1030,6 +1037,9 @@ class Game:
                 self.market.remove(c)
                 self.log(f"  - {c.name} misses its funding deadline and leaves the market.")
         self.refill(self.q + 1)
+        if self.q == 2:
+            for p in self.players:
+                p.active_q2 = sum(1 for c in p.contracts if c.active)
         self.start = (self.start + 1) % self.n
         if VARIANT["catchup_all"]:
             score = lambda p: sum(c.c.stars for c in p.contracts if c.active) + sum(r.card.stars for r in p.repo)
@@ -1093,9 +1103,10 @@ class Game:
             "dm2": sum(r.card.dm for r in p.repo) >= 2,
             "teamval": self.team_value(p) >= VARIANT["team_obj_min"],
             "closed3": getattr(p, "closed", 0) >= VARIANT.get("obj_closed_min", 2),
+            "closed2": getattr(p, "closed", 0) >= 2,
             "fibre2": sum("📡" in c.c.sectors for c in cs) >= 2,
             "q4two": p.sold_q[4] >= VARIANT.get("obj_q4_min", 2),
-            "early2": sum(1 for c in cs if c.q_sold <= 2) >= VARIANT.get("obj_early_min", 2),
+            "early2": getattr(p, "active_q2", 0) >= VARIANT.get("obj_early_min", 2),
             "team3": self.team_value(p) >= VARIANT["team_obj_min"] if VARIANT["team_obj"] == "value" else len(p.team) - 1 >= 3,
             "big1": any(c.c.stars >= 7 for c in cs),
             "if4": sum(c.c.tech.count("🔌") for c in cs) >= 4,
@@ -1248,6 +1259,7 @@ def main():
     ap.add_argument("--players", type=int, default=2)
     ap.add_argument("--exp", action="store_true")
     ap.add_argument("--objectives", action="store_true")
+    ap.add_argument("--booster", action="store_true", help="mini expansion 'Hotfix' (booster.py): awards, events; objectives/mottos with --objectives/--motto")
     ap.add_argument("--motto", default=None)
     ap.add_argument("--no-final-retro", action="store_true", help="no hand limit after the Q4 review (all hand cards score)")
     ap.add_argument("--projdev-sector", action="store_true", help="test: Project Devs cover missing sectors for 2 🔧 each")
@@ -1263,7 +1275,7 @@ def main():
         assert k in VARIANT, k
         VARIANT[k] = ast.literal_eval(v)
     VARIANT["no_final_retro"] = args.no_final_retro
-    gkw = dict(exp=args.exp, objectives=args.objectives, motto=args.motto)
+    gkw = dict(exp=args.exp, objectives=args.objectives, motto=args.motto, booster=args.booster)
     if args.batch:
         tot, roles_win, roles_play, seat_win = Counter(), Counter(), Counter(), Counter()
         scores, margins = [], []
@@ -1299,7 +1311,7 @@ def main():
             print(f"  {r}: {roles_win[r] / roles_play[r]:.0%} ({roles_play[r]} plays)")
         if args.objectives:
             print("objectives (kept / met):")
-            for o in X.OBJECTIVES:
+            for o in list(X.OBJECTIVES) + (BO.OBJECTIVES if args.booster else []):
                 kept, met = tot[f"obj_kept_{o[5]}"], tot[f"obj_met_{o[5]}"]
                 print(f"  {o[0]}: met {met / max(kept, 1):.0%} of {kept} kept")
         return
