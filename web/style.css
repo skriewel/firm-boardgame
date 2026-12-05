@@ -212,7 +212,7 @@ html[lang="de"] .l-en, html:not([lang="de"]) .l-de { display: none !important; }
   padding: 6px 9px; border-radius: 6px; box-shadow: 0 4px 14px #0003; pointer-events: none; opacity: 0; transition: opacity .1s; left: -999px; top: -999px; }
 #tip.show { opacity: 1; }
 #tip.art { max-width: min(420px, 90vw); padding: 5px; }  /* full card illustration on hover */
-#tip.art img { display: block; width: min(410px, calc(90vw - 10px)); height: auto; border-radius: 4px; }
+#tip.art > img { display: block; width: min(410px, calc(90vw - 10px)); height: auto; border-radius: 4px; }
 #tip.art div { padding: 5px 4px 1px; }
 
 .pc:disabled, .pc.off { opacity: .4; cursor: not-allowed; }

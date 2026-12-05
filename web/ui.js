@@ -495,10 +495,10 @@
     const text = img ? (img.closest("[data-tip]") || {}).dataset?.tip || "" : el && el.dataset.tip;
     if (!el || (!img && !text)) { tipEl.classList.remove("show", "art"); return; }
     if (img) {
-      tipEl.innerHTML = `<img src="${img.getAttribute("src")}" alt="">${text ? `<div>${esc(text)}</div>` : ""}`;
+      tipEl.innerHTML = `<img src="${img.getAttribute("src")}" alt="">${text ? `<div>${tag(text)}</div>` : ""}`;
       tipEl.classList.add("art");
     } else {
-      tipEl.textContent = text;
+      tipEl.innerHTML = tag(text);  // escaped; [Action]/[Free] become the small black tags
       tipEl.classList.remove("art");
     }
     tipEl.classList.add("show");
