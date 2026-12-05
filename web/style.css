@@ -222,8 +222,8 @@ html[lang="de"] .l-en, html:not([lang="de"]) .l-de { display: none !important; }
 
 /* Card head: long role names (STANDARDENTWICKLER) + several skill icons don't fit in one row.
    Keep icons together and let them wrap to a second, right-aligned row instead of spilling out of the card. */
-.main .top { flex-wrap: wrap; row-gap: 0; }
-.main .role { flex: 1 0 auto; max-width: calc(100% - 27px); line-height: 1.05; }
+.main .top { flex-wrap: nowrap; }  /* skills stay in the header; long roles break at the soft hyphen (STANDARD-/ENTWICKLER) */
+.main .role { flex: 1 1 auto; min-width: 0; line-height: 1.05; hyphens: manual; overflow-wrap: normal; }
 .main .skills { flex: none; white-space: nowrap; margin-left: auto; line-height: 1.1; }
 
 /* v0.10 playtest feedback: sector icons on orange square plates, tech icons on blue round plates */
