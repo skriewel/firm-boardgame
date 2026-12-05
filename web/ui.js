@@ -211,7 +211,8 @@
     },
     customerCard(con, extra = "") {
       const g = UI.game;
-      const locked = g && g.q < (con.availFrom || 0);
+      // only committee customers are ever locked (before Q1 every card would otherwise look "from Q1")
+      const locked = g && con.kw.includes("Committee") && g.q < (con.availFrom || 0);
       return `<div class="card cust ${locked ? "locked" : ""}" style="--c:${TYPE_COLOR[con.type]}" data-con="${con.id}" data-tip="${esc(kwTitle(con))}">
         <div class="chead">${esc(typeName(con))}</div>
         <div class="nm">${esc(N(con))}</div>${pic(con)}
