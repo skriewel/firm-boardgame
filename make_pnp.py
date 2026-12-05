@@ -13,6 +13,7 @@ from pathlib import Path
 
 import build_cards as B
 import card_backs as CB
+import icons as IC
 import i18n_de as D
 
 HERE = Path(__file__).parent
@@ -397,7 +398,7 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
 def write_doc(title, body, stem, extra_css=""):
     doc = f"<!doctype html><html><head><meta charset='utf-8'><title>{title}</title><style>{CSS}{CB.CSS}{extra_css}</style></head><body>{''.join(body)}</body></html>"
     out_html, out_pdf = HERE / f"{stem}.html", HERE / f"{stem}.pdf"
-    out_html.write_text(doc, encoding="utf-8")
+    out_html.write_text(IC.apply(doc), encoding="utf-8")
     print_pdf(out_html, out_pdf)
     print(f"wrote {out_html.name} and {out_pdf.name} ({len(body)} pages)")
 

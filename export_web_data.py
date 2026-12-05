@@ -102,7 +102,7 @@ def copy_rules():
         html = (here / src).read_text(encoding="utf-8")
         for img in set(re.findall(r'src="cover/([^"]+)"', html)):
             shutil.copyfile(here / "cover" / img, RULES_OUT / img)
-        (RULES_OUT / dst).write_text(html.replace('src="cover/', 'src="'), encoding="utf-8")
+        (RULES_OUT / dst).write_text(html.replace('src="cover/', 'src="').replace('src="icons/', 'src="../icons/'), encoding="utf-8")
 
 
 def main():

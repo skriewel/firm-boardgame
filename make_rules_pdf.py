@@ -156,7 +156,7 @@ Bottom strip = feature or module (⚙ ship cost, ★ points, 🧬 data-model cha
 
     out_html = HERE / f"rules_v{B.VERSION}{suf}.html"
     out_pdf = HERE / f"rules_v{B.VERSION}{suf}.pdf"
-    out_html.write_text(doc, encoding="utf-8")
+    out_html.write_text(P.IC.apply(doc), encoding="utf-8")
     P.print_pdf(out_html, out_pdf)
     print("wrote", out_pdf.name)
 

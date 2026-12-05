@@ -244,3 +244,6 @@ html[lang="de"] .l-en, html:not([lang="de"]) .l-de { display: none !important; }
 @keyframes coachshake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 .tut-hi { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 10px; animation: tutpulse 1.4s ease-in-out infinite; }
 @keyframes tutpulse { 50% { outline-color: rgba(176, 138, 30, .25); } }
+
+/* drawn icons replacing the emoji (ui.js ICON_FILE, files from icons.py) */
+img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline-block; object-fit: contain; pointer-events: none; }

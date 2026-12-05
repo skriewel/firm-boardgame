@@ -90,6 +90,8 @@ body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1d1d1d; }
 .card.back::before { display: none; }
 .card.back svg { width: 100%; height: 100%; display: block; }
 .card.back.empty { background: none; }
+
+img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline-block; object-fit: contain; }
 </style></head><body><section class="page cover"><h1>Raus damit!</h1><h2>Print &amp; Play — v0.11 (Testprototyp)</h2>
 <ul>
 <li>66 Hauptkarten (oben Mitarbeiter / unten Feature oder Modul) — Seiten 2–9</li>
@@ -99,21 +101,21 @@ body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1d1d1d; }
 </ul>
 <p>Auf A4 in <b>100 % / tatsächlicher Größe</b> drucken. Die Karten sind 63 × 88 mm (Standardgröße): an den gestrichelten Linien
 ausschneiden und zur Stabilität mit einer alten Karte in eine Hülle stecken. Die Karten-IDs (unten rechts) entsprechen <code>cards_v0.11.xlsx</code>.</p>
-<p>Hauptkarten: oben <b>Einstellungskosten</b> (Kreis), Rolle, Fähigkeiten. Unterer Streifen: <b>⚙ Entwicklungskosten</b>, ★ Punkte, 🧬 Datenmodelländerung.</p>
+<p>Hauptkarten: oben <b>Einstellungskosten</b> (Kreis), Rolle, Fähigkeiten. Unterer Streifen: <b><img class="ic" src="icons/ship-cost.png" alt="⚙"> Entwicklungskosten</b>, <img class="ic" src="icons/victory-point.png" alt="★"> Punkte, <img class="ic" src="icons/data-model-change.png" alt="🧬"> Datenmodelländerung.</p>
 <p>Regeln: <code>rules_v0.11_de.pdf</code>.</p><p><b>Duplex-Version:</b> Auf jeden Kartenbogen folgt seine Rückseite. Beidseitig drucken, <b>an der langen Kante wenden</b>.
 Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern = Rollen, Ereignisse, Auszeichnungen, Quartale, BIS-Kern und Spielhilfen.</p></section><section class="page"><div class="sheet">
 <div class="card main" style="--c:#2f6fb5">
   <div class="top">
     <div class="cost" title="Hire cost">1</div>
     <div class="role">STANDARDENTWICKLER</div>
-    <div class="skills"><span class="chip tec"><span class="gl">🗺</span></span></div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span></div>
   </div>
   <div class="name" style="font-size:10.5pt">Junior-Entwickler</div>
   <div class="art pic"><img src="art_print/junior-developer.jpg" alt=""></div>
   <div class="ability"></div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">📱</span></span></span>
-      <span class="ship" title="Ship cost">⚙2</span><span class="stars">★2</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">2</span></div>
     <div class="bname" style="font-size:7.2pt">Augmented Reality (nur in der Demo)</div>
     
   </div>
@@ -123,14 +125,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="top">
     <div class="cost" title="Hire cost">1</div>
     <div class="role">STANDARDENTWICKLER</div>
-    <div class="skills"><span class="chip tec"><span class="gl">📊</span></span></div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span></div>
   </div>
   <div class="name" style="font-size:10.5pt">Junior-Entwickler</div>
   <div class="art pic"><img src="art_print/junior-developer.jpg" alt=""></div>
   <div class="ability"></div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">🔌</span></span></span>
-      <span class="ship" title="Ship cost">⚙1</span><span class="stars">★1</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">1</span></div>
     <div class="bname" style="font-size:8.5pt">Massendatenimport</div>
     
   </div>
@@ -140,14 +142,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="top">
     <div class="cost" title="Hire cost">1</div>
     <div class="role">STANDARDENTWICKLER</div>
-    <div class="skills"><span class="chip tec"><span class="gl">🔌</span></span></div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span></div>
   </div>
   <div class="name" style="font-size:10.5pt">Junior-Entwickler</div>
   <div class="art pic"><img src="art_print/junior-developer.jpg" alt=""></div>
   <div class="ability"></div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">📊</span></span></span>
-      <span class="ship" title="Ship cost">⚙2</span><span class="stars">★2</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">2</span></div>
     <div class="bname" style="font-size:8.5pt">Workflow-Engine</div>
     
   </div>
@@ -157,14 +159,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="top">
     <div class="cost" title="Hire cost">1</div>
     <div class="role">STANDARDENTWICKLER</div>
-    <div class="skills"><span class="chip tec"><span class="gl">📱</span></span></div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></div>
   </div>
   <div class="name" style="font-size:10.5pt">Junior-Entwickler</div>
   <div class="art pic"><img src="art_print/junior-developer.jpg" alt=""></div>
   <div class="ability"></div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">📊</span></span><span class="chip tec"><span class="gl">🗺</span></span></span>
-      <span class="ship" title="Ship cost">⚙2</span><span class="stars">★2</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">2</span></div>
     <div class="bname" style="font-size:8.5pt">Hausanschlussprozess</div>
     
   </div>
@@ -174,14 +176,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="top">
     <div class="cost" title="Hire cost">3</div>
     <div class="role">STANDARDENTWICKLER</div>
-    <div class="skills"><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">📊</span></span></div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span></div>
   </div>
   <div class="name" style="font-size:10.5pt">Senior-Entwickler</div>
   <div class="art pic"><img src="art_print/senior-developer.jpg" alt=""></div>
   <div class="ability"></div>
   <div class="bottom module">
-    <div class="brow"><span class="btype">MODUL</span><span class="bicons"><span class="chip sec"><span class="gl">📡</span></span></span>
-      <span class="ship" title="Ship cost">⚙2</span><span class="stars">★3</span></div>
+    <div class="brow"><span class="btype">MODUL</span><span class="bicons"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-telecom.png" alt="📡"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">3</span></div>
     <div class="bname" style="font-size:8.5pt">Fachmodul Glasfaser</div>
     
   </div>
@@ -191,14 +193,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="top">
     <div class="cost" title="Hire cost">3</div>
     <div class="role">STANDARDENTWICKLER</div>
-    <div class="skills"><span class="chip tec"><span class="gl">🔌</span></span><span class="chip tec"><span class="gl">📱</span></span></div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></div>
   </div>
   <div class="name" style="font-size:10.5pt">Senior-Entwickler</div>
   <div class="art pic"><img src="art_print/senior-developer.jpg" alt=""></div>
   <div class="ability"></div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">🔌</span></span> 🧬</span>
-      <span class="ship" title="Ship cost">⚙1</span><span class="stars">★2</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span> <img class="ic" src="icons/data-model-change.png" alt="🧬"></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">2</span></div>
     <div class="bname" style="font-size:8.5pt">Datenbank-Upgrade</div>
     
   </div>
@@ -208,14 +210,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="top">
     <div class="cost" title="Hire cost">3</div>
     <div class="role">STANDARDENTWICKLER</div>
-    <div class="skills"><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">🔌</span></span></div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span></div>
   </div>
   <div class="name" style="font-size:10.5pt">Senior-Entwickler</div>
   <div class="art pic"><img src="art_print/senior-developer.jpg" alt=""></div>
   <div class="ability"></div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">📱</span></span></span>
-      <span class="ship" title="Ship cost">⚙0</span><span class="stars">★0</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">0</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">0</span></div>
     <div class="bname" style="font-size:8.5pt">Tablet-Modus</div>
     <div class="flavor">Die Buttons sind jetzt größer.</div>
   </div>
@@ -225,14 +227,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="top">
     <div class="cost" title="Hire cost">3</div>
     <div class="role">STANDARDENTWICKLER</div>
-    <div class="skills"><span class="chip tec"><span class="gl">📊</span></span><span class="chip tec"><span class="gl">📱</span></span></div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></div>
   </div>
   <div class="name" style="font-size:10.5pt">Senior-Entwickler</div>
   <div class="art pic"><img src="art_print/senior-developer.jpg" alt=""></div>
   <div class="ability"></div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">📊</span></span> 🧬</span>
-      <span class="ship" title="Ship cost">⚙2</span><span class="stars">★3</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span> <img class="ic" src="icons/data-model-change.png" alt="🧬"></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">3</span></div>
     <div class="bname" style="font-size:7.2pt">Neues Betriebsmittel-Datenmodell</div>
     
   </div>
@@ -242,14 +244,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="top">
     <div class="cost" title="Hire cost">3</div>
     <div class="role">STANDARDENTWICKLER</div>
-    <div class="skills"><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">📊</span></span></div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span></div>
   </div>
   <div class="name" style="font-size:10.5pt">Datenmodell-Architektin</div>
   <div class="art pic"><img src="art_print/data-model-architect.jpg" alt=""></div>
-  <div class="ability">🧬-Karten zu entwickeln kostet 0.</div>
+  <div class="ability"><img class="ic" src="icons/data-model-change.png" alt="🧬">-Karten zu entwickeln kostet 0.</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">🗺</span></span></span>
-      <span class="ship" title="Ship cost">⚙1</span><span class="stars">★1</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">1</span></div>
     <div class="bname" style="font-size:8.5pt">Web-Auskunft</div>
     
   </div>
@@ -403,14 +405,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="top">
     <div class="cost" title="Hire cost">3</div>
     <div class="role">STANDARDENTWICKLER</div>
-    <div class="skills"><span class="chip tec"><span class="gl">📊</span></span><span class="chip tec"><span class="gl">🔌</span></span></div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span></div>
   </div>
   <div class="name" style="font-size:10.5pt">Datenmodell-Architektin</div>
   <div class="art pic"><img src="art_print/data-model-architect.jpg" alt=""></div>
-  <div class="ability">🧬-Karten zu entwickeln kostet 0.</div>
+  <div class="ability"><img class="ic" src="icons/data-model-change.png" alt="🧬">-Karten zu entwickeln kostet 0.</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">🔌</span></span><span class="chip tec"><span class="gl">🗺</span></span></span>
-      <span class="ship" title="Ship cost">⚙2</span><span class="stars">★2</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">2</span></div>
     <div class="bname" style="font-size:8.5pt">Kartendienste (WMS/WFS)</div>
     
   </div>
@@ -420,14 +422,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="top">
     <div class="cost" title="Hire cost">4</div>
     <div class="role">STANDARDENTWICKLER</div>
-    <div class="skills"><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">📊</span></span><span class="chip tec"><span class="gl">🔌</span></span><span class="chip tec"><span class="gl">📱</span></span></div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></div>
   </div>
   <div class="name" style="font-size:7.6pt">Der Kollege, der das alte Datenmodell versteht</div>
   <div class="art pic"><img src="art_print/the-colleague-who-understands-the-old-data-model.jpg" alt=""></div>
-  <div class="ability">Unabwerbbar. Du nimmst keine 🎫 durch Datenmodell-Upgrades.</div>
+  <div class="ability">Unabwerbbar. Du nimmst keine <img class="ic" src="icons/ticket.png" alt="🎫"> durch Datenmodell-Upgrades.</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">🔌</span></span><span class="chip tec"><span class="gl">📊</span></span></span>
-      <span class="ship" title="Ship cost">⚙2</span><span class="stars">★2</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">2</span></div>
     <div class="bname" style="font-size:8.5pt">Smart Grid</div>
     <div class="flavor">Strom, nur schlauer. Angeblich.</div>
   </div>
@@ -437,14 +439,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="top">
     <div class="cost" title="Hire cost">0</div>
     <div class="role">STANDARDENTWICKLER</div>
-    <div class="skills"><span class="chip tec"><span class="gl">📱</span></span></div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></div>
   </div>
   <div class="name" style="font-size:10.5pt">Werkstudent</div>
   <div class="art pic"><img src="art_print/working-student.jpg" alt=""></div>
   <div class="ability">Nach dem Einsatz abwerfen (Semesterende).</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">📊</span></span></span>
-      <span class="ship" title="Ship cost">⚙1</span><span class="stars">★2</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">2</span></div>
     <div class="bname" style="font-size:7.2pt">KI-gestützt (eigentlich ein IF)</div>
     
   </div>
@@ -454,14 +456,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="top">
     <div class="cost" title="Hire cost">0</div>
     <div class="role">STANDARDENTWICKLER</div>
-    <div class="skills"><span class="chip tec"><span class="gl">🗺</span></span></div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span></div>
   </div>
   <div class="name" style="font-size:10.5pt">Werkstudent</div>
   <div class="art pic"><img src="art_print/working-student.jpg" alt=""></div>
   <div class="ability">Nach dem Einsatz abwerfen (Semesterende).</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">📊</span></span></span>
-      <span class="ship" title="Ship cost">⚙1</span><span class="stars">★1</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">1</span></div>
     <div class="bname" style="font-size:8.5pt">Excel-Import</div>
     <div class="flavor">Jetzt mit 37 neuen Fehlermeldungen.</div>
   </div>
@@ -471,14 +473,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="top">
     <div class="cost" title="Hire cost">2</div>
     <div class="role">STANDARDENTWICKLER</div>
-    <div class="skills"><span class="chip tec"><span class="gl">📱</span></span></div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></div>
   </div>
   <div class="name" style="font-size:10.5pt">App-Entwicklerin</div>
   <div class="art pic"><img src="art_print/app-developer.jpg" alt=""></div>
-  <div class="ability">📱-Karten kosten dich beim Entwickeln 1 weniger.</div>
+  <div class="ability"><img class="ic" src="icons/tech-mobile.png" alt="📱">-Karten kosten dich beim Entwickeln 1 weniger.</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">🗺</span></span> 🧬</span>
-      <span class="ship" title="Ship cost">⚙2</span><span class="stars">★3</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span> <img class="ic" src="icons/data-model-change.png" alt="🧬"></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">3</span></div>
     <div class="bname" style="font-size:8.5pt">Topologieprüfung</div>
     <div class="flavor">40.000 Fehler gefunden. In den Demodaten.</div>
   </div>
@@ -488,14 +490,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="top">
     <div class="cost" title="Hire cost">2</div>
     <div class="role">STANDARDENTWICKLER</div>
-    <div class="skills"><span class="chip tec"><span class="gl">📱</span></span></div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></div>
   </div>
   <div class="name" style="font-size:10.5pt">App-Entwicklerin</div>
   <div class="art pic"><img src="art_print/app-developer.jpg" alt=""></div>
-  <div class="ability">📱-Karten kosten dich beim Entwickeln 1 weniger.</div>
+  <div class="ability"><img class="ic" src="icons/tech-mobile.png" alt="📱">-Karten kosten dich beim Entwickeln 1 weniger.</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">🗺</span></span></span>
-      <span class="ship" title="Ship cost">⚙1</span><span class="stars">★1</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">1</span></div>
     <div class="bname" style="font-size:8.5pt">Schemapläne</div>
     
   </div>
@@ -505,14 +507,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="top">
     <div class="cost" title="Hire cost">2</div>
     <div class="role">PROJEKTENTWICKLER</div>
-    <div class="skills"><span class="chip tec"><span class="gl">🗺</span></span></div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span></div>
   </div>
   <div class="name" style="font-size:10.5pt">Projektentwickler</div>
   <div class="art pic"><img src="art_print/project-developer.jpg" alt=""></div>
   <div class="ability"></div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">📱</span></span></span>
-      <span class="ship" title="Ship cost">⚙1</span><span class="stars">★1</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">1</span></div>
     <div class="bname" style="font-size:8.5pt">Schadensmeldung</div>
     
   </div>
@@ -522,14 +524,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="top">
     <div class="cost" title="Hire cost">2</div>
     <div class="role">PROJEKTENTWICKLER</div>
-    <div class="skills"><span class="chip tec"><span class="gl">📊</span></span></div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span></div>
   </div>
   <div class="name" style="font-size:10.5pt">Projektentwickler</div>
   <div class="art pic"><img src="art_print/project-developer.jpg" alt=""></div>
   <div class="ability"></div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">📊</span></span></span>
-      <span class="ship" title="Ship cost">⚙1</span><span class="stars">★2</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">2</span></div>
     <div class="bname" style="font-size:8.5pt">Instandhaltungsplanung</div>
     
   </div>
@@ -539,14 +541,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="top">
     <div class="cost" title="Hire cost">2</div>
     <div class="role">PROJEKTENTWICKLER</div>
-    <div class="skills"><span class="chip tec"><span class="gl">🔌</span></span></div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span></div>
   </div>
   <div class="name" style="font-size:10.5pt">Projektentwickler</div>
   <div class="art pic"><img src="art_print/project-developer.jpg" alt=""></div>
   <div class="ability"></div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">🔌</span></span> 🧬</span>
-      <span class="ship" title="Ship cost">⚙2</span><span class="stars">★3</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span> <img class="ic" src="icons/data-model-change.png" alt="🧬"></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">3</span></div>
     <div class="bname" style="font-size:8.5pt">Standard-Austauschformat</div>
     <div class="flavor">Version 2 des Standards. Die Kunden nutzen Version 1.</div>
   </div>
@@ -700,14 +702,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="top">
     <div class="cost" title="Hire cost">2</div>
     <div class="role">PROJEKTENTWICKLER</div>
-    <div class="skills"><span class="chip tec"><span class="gl">📱</span></span></div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></div>
   </div>
   <div class="name" style="font-size:10.5pt">Projektentwickler</div>
   <div class="art pic"><img src="art_print/project-developer.jpg" alt=""></div>
   <div class="ability"></div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">🔌</span></span></span>
-      <span class="ship" title="Ship cost">⚙1</span><span class="stars">★1</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">1</span></div>
     <div class="bname" style="font-size:8.5pt">Webhook</div>
     <div class="flavor">Niemand weiß, wer ihn aufruft.</div>
   </div>
@@ -717,14 +719,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="top">
     <div class="cost" title="Hire cost">2</div>
     <div class="role">PROJEKTENTWICKLER</div>
-    <div class="skills"><span class="chip tec"><span class="gl">🔌</span></span></div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span></div>
   </div>
   <div class="name" style="font-size:10.5pt">Projektentwickler</div>
   <div class="art pic"><img src="art_print/project-developer.jpg" alt=""></div>
   <div class="ability"></div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">📱</span></span><span class="chip tec"><span class="gl">🔌</span></span></span>
-      <span class="ship" title="Ship cost">⚙2</span><span class="stars">★2</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">2</span></div>
     <div class="bname" style="font-size:8.5pt">Störungsmanagement</div>
     
   </div>
@@ -734,14 +736,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="top">
     <div class="cost" title="Hire cost">3</div>
     <div class="role">PROJEKTENTWICKLER</div>
-    <div class="skills"><span class="chip tec"><span class="gl">🔌</span></span></div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span></div>
   </div>
   <div class="name" style="font-size:8.9pt">Schnittstellenspezialistin</div>
   <div class="art pic"><img src="art_print/interface-specialist.jpg" alt=""></div>
-  <div class="ability">Deckt bis zu 2 🔌 ab (je 1 🔧).</div>
+  <div class="ability">Deckt bis zu 2 <img class="ic" src="icons/tech-interfaces.png" alt="🔌"> ab (je 1 <img class="ic" src="icons/customizing.png" alt="🔧">).</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">🗺</span></span> 🧬</span>
-      <span class="ship" title="Ship cost">⚙1</span><span class="stars">★3</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span> <img class="ic" src="icons/data-model-change.png" alt="🧬"></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">3</span></div>
     <div class="bname" style="font-size:8.5pt">Neuer Symbolkatalog</div>
     <div class="flavor">Der Hydrant ist jetzt blau. Überall.</div>
   </div>
@@ -751,14 +753,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="top">
     <div class="cost" title="Hire cost">3</div>
     <div class="role">PROJEKTENTWICKLER</div>
-    <div class="skills"><span class="chip tec"><span class="gl">🔌</span></span></div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span></div>
   </div>
   <div class="name" style="font-size:8.9pt">Schnittstellenspezialistin</div>
   <div class="art pic"><img src="art_print/interface-specialist.jpg" alt=""></div>
-  <div class="ability">Deckt bis zu 2 🔌 ab (je 1 🔧).</div>
+  <div class="ability">Deckt bis zu 2 <img class="ic" src="icons/tech-interfaces.png" alt="🔌"> ab (je 1 <img class="ic" src="icons/customizing.png" alt="🔧">).</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">📊</span></span></span>
-      <span class="ship" title="Ship cost">⚙0</span><span class="stars">★0</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">0</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">0</span></div>
     <div class="bname" style="font-size:8.5pt">Excel-Export</div>
     <div class="flavor">Meistgewünschtes Feature seit 1998.</div>
   </div>
@@ -768,14 +770,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="top">
     <div class="cost" title="Hire cost">3</div>
     <div class="role">PROJEKTENTWICKLER</div>
-    <div class="skills"><span class="chip tec"><span class="gl">🔌</span></span></div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span></div>
   </div>
   <div class="name" style="font-size:8.9pt">Schnittstellenspezialistin</div>
   <div class="art pic"><img src="art_print/interface-specialist.jpg" alt=""></div>
-  <div class="ability">Deckt bis zu 2 🔌 ab (je 1 🔧).</div>
+  <div class="ability">Deckt bis zu 2 <img class="ic" src="icons/tech-interfaces.png" alt="🔌"> ab (je 1 <img class="ic" src="icons/customizing.png" alt="🔧">).</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">🗺</span></span></span>
-      <span class="ship" title="Ship cost">⚙1</span><span class="stars">★1</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">1</span></div>
     <div class="bname" style="font-size:8.5pt">Ebenenverwaltung</div>
     
   </div>
@@ -785,14 +787,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="top">
     <div class="cost" title="Hire cost">2</div>
     <div class="role">PROJEKTENTWICKLER</div>
-    <div class="skills"><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">📊</span></span><span class="chip tec"><span class="gl">🔌</span></span><span class="chip tec"><span class="gl">📱</span></span></div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></div>
   </div>
   <div class="name" style="font-size:10.5pt">Skriptzauberer</div>
   <div class="art pic"><img src="art_print/script-wizard.jpg" alt=""></div>
-  <div class="ability">Deckt jedes Technik-Symbol ab, aber nimm 1 🎫 (quick &amp; dirty).</div>
+  <div class="ability">Deckt jedes Technik-Symbol ab, aber nimm 1 <img class="ic" src="icons/ticket.png" alt="🎫"> (quick &amp; dirty).</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">🔌</span></span></span>
-      <span class="ship" title="Ship cost">⚙1</span><span class="stars">★1</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">1</span></div>
     <div class="bname" style="font-size:8.5pt">CSV-Import-Assistent</div>
     <div class="flavor">Semikolon oder Komma? Ja.</div>
   </div>
@@ -802,14 +804,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="top">
     <div class="cost" title="Hire cost">2</div>
     <div class="role">PROJEKTENTWICKLER</div>
-    <div class="skills"><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">📊</span></span><span class="chip tec"><span class="gl">🔌</span></span><span class="chip tec"><span class="gl">📱</span></span></div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></div>
   </div>
   <div class="name" style="font-size:10.5pt">Skriptzauberer</div>
   <div class="art pic"><img src="art_print/script-wizard.jpg" alt=""></div>
-  <div class="ability">Deckt jedes Technik-Symbol ab, aber nimm 1 🎫 (quick &amp; dirty).</div>
+  <div class="ability">Deckt jedes Technik-Symbol ab, aber nimm 1 <img class="ic" src="icons/ticket.png" alt="🎫"> (quick &amp; dirty).</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">🔌</span></span><span class="chip tec"><span class="gl">📊</span></span></span>
-      <span class="ship" title="Ship cost">⚙2</span><span class="stars">★2</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">2</span></div>
     <div class="bname" style="font-size:8.5pt">Kundenportal</div>
     
   </div>
@@ -819,14 +821,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="top">
     <div class="cost" title="Hire cost">1</div>
     <div class="role">PROJEKTENTWICKLER</div>
-    <div class="skills"><span class="chip tec"><span class="gl">🗺</span></span></div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span></div>
   </div>
   <div class="name" style="font-size:10.5pt">Azubi Geoinformatik</div>
   <div class="art pic"><img src="art_print/gis-apprentice.jpg" alt=""></div>
   <div class="ability"></div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">📱</span></span></span>
-      <span class="ship" title="Ship cost">⚙2</span><span class="stars">★2</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">2</span></div>
     <div class="bname" style="font-size:8.5pt">Offlinemodus</div>
     <div class="flavor">Ignoriert das Ereignis „Funkloch“.</div>
   </div>
@@ -836,14 +838,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="top">
     <div class="cost" title="Hire cost">1</div>
     <div class="role">PROJEKTENTWICKLER</div>
-    <div class="skills"><span class="chip tec"><span class="gl">🗺</span></span></div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span></div>
   </div>
   <div class="name" style="font-size:10.5pt">Azubi Geoinformatik</div>
   <div class="art pic"><img src="art_print/gis-apprentice.jpg" alt=""></div>
   <div class="ability"></div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">📱</span></span></span>
-      <span class="ship" title="Ship cost">⚙1</span><span class="stars">★1</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">1</span></div>
     <div class="bname" style="font-size:8.5pt">Routenplanung</div>
     
   </div>
@@ -997,14 +999,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="top">
     <div class="cost" title="Hire cost">3</div>
     <div class="role">PROJEKTENTWICKLER</div>
-    <div class="skills"><span class="chip tec"><span class="gl">🔌</span></span><span class="chip tec"><span class="gl">📱</span></span></div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></div>
   </div>
   <div class="name" style="font-size:10.5pt">Der Feierabend-Hotfixer</div>
   <div class="art pic"><img src="art_print/after-hours-hotfixer.jpg" alt=""></div>
   <div class="ability"><b class=tag>FREI</b> Zweimal pro Quartal einsetzbar.</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">🔌</span></span><span class="chip tec"><span class="gl">📊</span></span></span>
-      <span class="ship" title="Ship cost">⚙2</span><span class="stars">★2</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">2</span></div>
     <div class="bname" style="font-size:8.5pt">Abrechnungsschnittstelle</div>
     
   </div>
@@ -1014,14 +1016,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="top">
     <div class="cost" title="Hire cost">2</div>
     <div class="role">BERATER</div>
-    <div class="skills"><span class="chip tec"><span class="gl">🗺</span></span></div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span></div>
   </div>
   <div class="name" style="font-size:10.5pt">Berater</div>
   <div class="art pic"><img src="art_print/consultant.jpg" alt=""></div>
   <div class="ability"></div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">📊</span></span></span>
-      <span class="ship" title="Ship cost">⚙1</span><span class="stars">★1</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">1</span></div>
     <div class="bname" style="font-size:8.5pt">Reporting-Dashboard</div>
     <div class="flavor">Wird täglich nach Excel exportiert.</div>
   </div>
@@ -1031,14 +1033,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="top">
     <div class="cost" title="Hire cost">2</div>
     <div class="role">BERATER</div>
-    <div class="skills"><span class="chip tec"><span class="gl">📊</span></span></div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span></div>
   </div>
   <div class="name" style="font-size:10.5pt">Berater</div>
   <div class="art pic"><img src="art_print/consultant.jpg" alt=""></div>
   <div class="ability"></div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">📱</span></span><span class="chip tec"><span class="gl">📊</span></span></span>
-      <span class="ship" title="Ship cost">⚙2</span><span class="stars">★2</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">2</span></div>
     <div class="bname" style="font-size:8.5pt">Baustellenmanagement</div>
     
   </div>
@@ -1048,14 +1050,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="top">
     <div class="cost" title="Hire cost">2</div>
     <div class="role">BERATER</div>
-    <div class="skills"><span class="chip tec"><span class="gl">📱</span></span></div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></div>
   </div>
   <div class="name" style="font-size:10.5pt">Berater</div>
   <div class="art pic"><img src="art_print/consultant.jpg" alt=""></div>
   <div class="ability"></div>
   <div class="bottom module">
-    <div class="brow"><span class="btype">MODUL</span><span class="bicons"><span class="chip sec"><span class="gl">♨</span></span></span>
-      <span class="ship" title="Ship cost">⚙2</span><span class="stars">★3</span></div>
+    <div class="brow"><span class="btype">MODUL</span><span class="bicons"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-heat.png" alt="♨"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">3</span></div>
     <div class="bname" style="font-size:8.5pt">Fachmodul Fernwärme</div>
     
   </div>
@@ -1065,14 +1067,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="top">
     <div class="cost" title="Hire cost">2</div>
     <div class="role">BERATER</div>
-    <div class="skills"><span class="chip tec"><span class="gl">📊</span></span></div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span></div>
   </div>
   <div class="name" style="font-size:10.5pt">Berater</div>
   <div class="art pic"><img src="art_print/consultant.jpg" alt=""></div>
   <div class="ability"></div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">🔌</span></span></span>
-      <span class="ship" title="Ship cost">⚙0</span><span class="stars">★0</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">0</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">0</span></div>
     <div class="bname" style="font-size:8.5pt">Shapefile per E-Mail</div>
     <div class="flavor">Anhang zu groß.</div>
   </div>
@@ -1082,14 +1084,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="top">
     <div class="cost" title="Hire cost">3</div>
     <div class="role">BERATER</div>
-    <div class="skills"><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">📊</span></span></div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span></div>
   </div>
   <div class="name" style="font-size:10.5pt">Senior-Beraterin</div>
   <div class="art pic"><img src="art_print/senior-consultant.jpg" alt=""></div>
   <div class="ability"></div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">🗺</span></span></span>
-      <span class="ship" title="Ship cost">⚙0</span><span class="stars">★0</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">0</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">0</span></div>
     <div class="bname" style="font-size:8.5pt">Dark Mode für Karten</div>
     
   </div>
@@ -1099,14 +1101,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="top">
     <div class="cost" title="Hire cost">3</div>
     <div class="role">BERATER</div>
-    <div class="skills"><span class="chip tec"><span class="gl">📊</span></span><span class="chip tec"><span class="gl">📱</span></span></div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></div>
   </div>
   <div class="name" style="font-size:10.5pt">Senior-Beraterin</div>
   <div class="art pic"><img src="art_print/senior-consultant.jpg" alt=""></div>
   <div class="ability"></div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">📱</span></span></span>
-      <span class="ship" title="Ship cost">⚙1</span><span class="stars">★1</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">1</span></div>
     <div class="bname" style="font-size:8.5pt">Fotodokumentation</div>
     <div class="flavor">Hauptsächlich Fotos von Daumen.</div>
   </div>
@@ -1116,14 +1118,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="top">
     <div class="cost" title="Hire cost">3</div>
     <div class="role">BERATER</div>
-    <div class="skills"><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">📱</span></span></div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></div>
   </div>
   <div class="name" style="font-size:10.5pt">Senior-Beraterin</div>
   <div class="art pic"><img src="art_print/senior-consultant.jpg" alt=""></div>
   <div class="ability"></div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">🗺</span></span></span>
-      <span class="ship" title="Ship cost">⚙0</span><span class="stars">★1</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">0</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">1</span></div>
     <div class="bname" style="font-size:8.5pt">Plotten in A0</div>
     <div class="flavor">Dem Plotter ist das Cyan ausgegangen.</div>
   </div>
@@ -1133,14 +1135,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="top">
     <div class="cost" title="Hire cost">2</div>
     <div class="role">BERATER</div>
-    <div class="skills"><span class="chip tec"><span class="gl">📱</span></span></div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></div>
   </div>
   <div class="name" style="font-size:10.5pt">Außendienst-Berater</div>
   <div class="art pic"><img src="art_print/field-service-consultant.jpg" alt=""></div>
-  <div class="ability">+1 Karte, wenn er 📱 abdeckt.</div>
+  <div class="ability">+1 Karte, wenn er <img class="ic" src="icons/tech-mobile.png" alt="📱"> abdeckt.</div>
   <div class="bottom module">
-    <div class="brow"><span class="btype">MODUL</span><span class="bicons"><span class="chip sec"><span class="gl">🔥</span></span></span>
-      <span class="ship" title="Ship cost">⚙2</span><span class="stars">★3</span></div>
+    <div class="brow"><span class="btype">MODUL</span><span class="bicons"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-gas.png" alt="🔥"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">3</span></div>
     <div class="bname" style="font-size:8.5pt">Fachmodul Gas</div>
     
   </div>
@@ -1294,14 +1296,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="top">
     <div class="cost" title="Hire cost">2</div>
     <div class="role">BERATER</div>
-    <div class="skills"><span class="chip tec"><span class="gl">📱</span></span></div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></div>
   </div>
   <div class="name" style="font-size:10.5pt">Außendienst-Berater</div>
   <div class="art pic"><img src="art_print/field-service-consultant.jpg" alt=""></div>
-  <div class="ability">+1 Karte, wenn er 📱 abdeckt.</div>
+  <div class="ability">+1 Karte, wenn er <img class="ic" src="icons/tech-mobile.png" alt="📱"> abdeckt.</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">📱</span></span></span>
-      <span class="ship" title="Ship cost">⚙2</span><span class="stars">★2</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">2</span></div>
     <div class="bname" style="font-size:8.5pt">Leitungsauskunft</div>
     <div class="flavor">Für Baggerfahrer. Idealerweise vor dem Graben.</div>
   </div>
@@ -1311,14 +1313,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="top">
     <div class="cost" title="Hire cost">4</div>
     <div class="role">BERATER</div>
-    <div class="skills"><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">📊</span></span><span class="chip tec"><span class="gl">📱</span></span></div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></div>
   </div>
   <div class="name" style="font-size:10.5pt">Branchenkennerin</div>
   <div class="art pic"><img src="art_print/industry-expert.jpg" alt=""></div>
   <div class="ability">Kann zusätzlich 1 fehlendes Sparten-Symbol abdecken.</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">📊</span></span></span>
-      <span class="ship" title="Ship cost">⚙1</span><span class="stars">★1</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">1</span></div>
     <div class="bname" style="font-size:8.5pt">Vertragsverwaltung</div>
     
   </div>
@@ -1334,8 +1336,8 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="art pic"><img src="art_print/sales-rep.jpg" alt=""></div>
   <div class="ability">Beim Verkauf: +2 Karten.</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">📱</span></span></span>
-      <span class="ship" title="Ship cost">⚙1</span><span class="stars">★1</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">1</span></div>
     <div class="bname" style="font-size:7.2pt">Offline-Sync (klappt meistens)</div>
     
   </div>
@@ -1351,8 +1353,8 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="art pic"><img src="art_print/sales-rep.jpg" alt=""></div>
   <div class="ability">Beim Verkauf: +2 Karten.</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">📊</span></span></span>
-      <span class="ship" title="Ship cost">⚙1</span><span class="stars">★1</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">1</span></div>
     <div class="bname" style="font-size:8.5pt">Kostenstellenrechnung</div>
     
   </div>
@@ -1368,8 +1370,8 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="art pic"><img src="art_print/sales-rep.jpg" alt=""></div>
   <div class="ability">Beim Verkauf: +2 Karten.</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">📱</span></span></span>
-      <span class="ship" title="Ship cost">⚙1</span><span class="stars">★1</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">1</span></div>
     <div class="bname" style="font-size:8.5pt">Prüfprotokolle</div>
     
   </div>
@@ -1385,8 +1387,8 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="art pic"><img src="art_print/sales-rep.jpg" alt=""></div>
   <div class="ability">Beim Verkauf: +2 Karten.</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">🔌</span></span></span>
-      <span class="ship" title="Ship cost">⚙2</span><span class="stars">★2</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">2</span></div>
     <div class="bname" style="font-size:8.5pt">Leitsystem-Anbindung</div>
     
   </div>
@@ -1402,8 +1404,8 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="art pic"><img src="art_print/sales-rep.jpg" alt=""></div>
   <div class="ability">Beim Verkauf: +2 Karten.</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">🗺</span></span></span>
-      <span class="ship" title="Ship cost">⚙1</span><span class="stars">★2</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">2</span></div>
     <div class="bname" style="font-size:8.5pt">Koordinatentransformation</div>
     <div class="flavor">Jetzt nur noch 0 km daneben.</div>
   </div>
@@ -1417,10 +1419,10 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   </div>
   <div class="name" style="font-size:10.5pt">Key-Account-Managerin</div>
   <div class="art pic"><img src="art_print/key-account-manager.jpg" alt=""></div>
-  <div class="ability">Beim Verkauf: +1 Karte; +1★, wenn der Vertrag ★4+ hat.</div>
+  <div class="ability">Beim Verkauf: +1 Karte; +1<img class="ic" src="icons/victory-point.png" alt="★">, wenn der Vertrag <img class="ic" src="icons/victory-point.png" alt="★">4+ hat.</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">📱</span></span> 🧬</span>
-      <span class="ship" title="Ship cost">⚙2</span><span class="stars">★3</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span> <img class="ic" src="icons/data-model-change.png" alt="🧬"></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">3</span></div>
     <div class="bname" style="font-size:8.5pt">Mobiles Datenmodell</div>
     
   </div>
@@ -1434,10 +1436,10 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   </div>
   <div class="name" style="font-size:10.5pt">Key-Account-Managerin</div>
   <div class="art pic"><img src="art_print/key-account-manager.jpg" alt=""></div>
-  <div class="ability">Beim Verkauf: +1 Karte; +1★, wenn der Vertrag ★4+ hat.</div>
+  <div class="ability">Beim Verkauf: +1 Karte; +1<img class="ic" src="icons/victory-point.png" alt="★">, wenn der Vertrag <img class="ic" src="icons/victory-point.png" alt="★">4+ hat.</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">📱</span></span></span>
-      <span class="ship" title="Ship cost">⚙1</span><span class="stars">★2</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">2</span></div>
     <div class="bname" style="font-size:8.5pt">Außendienst-App</div>
     
   </div>
@@ -1595,10 +1597,10 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   </div>
   <div class="name" style="font-size:10.5pt">Key-Account-Managerin</div>
   <div class="art pic"><img src="art_print/key-account-manager.jpg" alt=""></div>
-  <div class="ability">Beim Verkauf: +1 Karte; +1★, wenn der Vertrag ★4+ hat.</div>
+  <div class="ability">Beim Verkauf: +1 Karte; +1<img class="ic" src="icons/victory-point.png" alt="★">, wenn der Vertrag <img class="ic" src="icons/victory-point.png" alt="★">4+ hat.</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">🔌</span></span></span>
-      <span class="ship" title="Ship cost">⚙1</span><span class="stars">★1</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">1</span></div>
     <div class="bname" style="font-size:8.5pt">Single Sign-On</div>
     
   </div>
@@ -1614,8 +1616,8 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="art pic"><img src="art_print/trade-fair-booth-hero.jpg" alt=""></div>
   <div class="ability"><b class=tag>AKTION</b> Sieh dir die obersten 3 Kundenkarten an, lege 1 davon in den Markt.</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">📊</span></span> 🧬</span>
-      <span class="ship" title="Ship cost">⚙1</span><span class="stars">★3</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span> <img class="ic" src="icons/data-model-change.png" alt="🧬"></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">3</span></div>
     <div class="bname" style="font-size:8.5pt">Historisierung</div>
     <div class="flavor">Wie sah das Netz 2011 aus? Jetzt weißt du&#x27;s.</div>
   </div>
@@ -1631,8 +1633,8 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="art pic"><img src="art_print/trade-fair-booth-hero.jpg" alt=""></div>
   <div class="ability"><b class=tag>AKTION</b> Sieh dir die obersten 3 Kundenkarten an, lege 1 davon in den Markt.</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">📱</span></span></span>
-      <span class="ship" title="Ship cost">⚙0</span><span class="stars">★1</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">0</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">1</span></div>
     <div class="bname" style="font-size:8.5pt">Push-Benachrichtigungen</div>
     
   </div>
@@ -1648,8 +1650,8 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="art pic"><img src="art_print/pre-sales-demo-magician.jpg" alt=""></div>
   <div class="ability">Beim Verkauf: ausstehende Karten gelten als veröffentlicht.</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">🗺</span></span></span>
-      <span class="ship" title="Ship cost">⚙2</span><span class="stars">★2</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">2</span></div>
     <div class="bname" style="font-size:7.2pt">Papierpläne von 1973 digitalisieren</div>
     <div class="flavor">Der Kaffeefleck ist jetzt ein Schieber.</div>
   </div>
@@ -1663,10 +1665,10 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   </div>
   <div class="name" style="font-size:10.5pt">Support-Mitarbeiter</div>
   <div class="art pic"><img src="art_print/support-agent.jpg" alt=""></div>
-  <div class="ability">Schließe 1 🎫.</div>
+  <div class="ability">Schließe 1 <img class="ic" src="icons/ticket.png" alt="🎫">.</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">📱</span></span><span class="chip tec"><span class="gl">🗺</span></span></span>
-      <span class="ship" title="Ship cost">⚙2</span><span class="stars">★2</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">2</span></div>
     <div class="bname" style="font-size:8.5pt">GPS-Einmessung</div>
     
   </div>
@@ -1680,10 +1682,10 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   </div>
   <div class="name" style="font-size:10.5pt">Support-Mitarbeiter</div>
   <div class="art pic"><img src="art_print/support-agent.jpg" alt=""></div>
-  <div class="ability">Schließe 1 🎫.</div>
+  <div class="ability">Schließe 1 <img class="ic" src="icons/ticket.png" alt="🎫">.</div>
   <div class="bottom module">
-    <div class="brow"><span class="btype">MODUL</span><span class="bicons"><span class="chip sec"><span class="gl">🔥</span></span></span>
-      <span class="ship" title="Ship cost">⚙2</span><span class="stars">★3</span></div>
+    <div class="brow"><span class="btype">MODUL</span><span class="bicons"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-gas.png" alt="🔥"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">3</span></div>
     <div class="bname" style="font-size:8.5pt">Fachmodul Gas</div>
     
   </div>
@@ -1697,10 +1699,10 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   </div>
   <div class="name" style="font-size:10.5pt">Support-Mitarbeiter</div>
   <div class="art pic"><img src="art_print/support-agent.jpg" alt=""></div>
-  <div class="ability">Schließe 1 🎫.</div>
+  <div class="ability">Schließe 1 <img class="ic" src="icons/ticket.png" alt="🎫">.</div>
   <div class="bottom module">
-    <div class="brow"><span class="btype">MODUL</span><span class="bicons"><span class="chip sec"><span class="gl">🔥</span></span></span>
-      <span class="ship" title="Ship cost">⚙2</span><span class="stars">★3</span></div>
+    <div class="brow"><span class="btype">MODUL</span><span class="bicons"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-gas.png" alt="🔥"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">3</span></div>
     <div class="bname" style="font-size:8.5pt">Fachmodul Gas</div>
     
   </div>
@@ -1714,10 +1716,10 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   </div>
   <div class="name" style="font-size:10.5pt">Support-Mitarbeiter</div>
   <div class="art pic"><img src="art_print/support-agent.jpg" alt=""></div>
-  <div class="ability">Schließe 1 🎫.</div>
+  <div class="ability">Schließe 1 <img class="ic" src="icons/ticket.png" alt="🎫">.</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">📊</span></span></span>
-      <span class="ship" title="Ship cost">⚙1</span><span class="stars">★2</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">2</span></div>
     <div class="bname" style="font-size:8.5pt">Regulierungsbericht</div>
     <div class="flavor">Das Format ändert sich jährlich.</div>
   </div>
@@ -1731,10 +1733,10 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   </div>
   <div class="name" style="font-size:10.5pt">Support-Mitarbeiter</div>
   <div class="art pic"><img src="art_print/support-agent.jpg" alt=""></div>
-  <div class="ability">Schließe 1 🎫.</div>
+  <div class="ability">Schließe 1 <img class="ic" src="icons/ticket.png" alt="🎫">.</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">🔌</span></span></span>
-      <span class="ship" title="Ship cost">⚙1</span><span class="stars">★1</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">1</span></div>
     <div class="bname" style="font-size:7.2pt">Schnittstelle zum anderen System</div>
     
   </div>
@@ -1892,10 +1894,10 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   </div>
   <div class="name" style="font-size:10.5pt">2nd-Level-Support</div>
   <div class="art pic"><img src="art_print/2nd-level-support.jpg" alt=""></div>
-  <div class="ability">Schließe 2 🎫.</div>
+  <div class="ability">Schließe 2 <img class="ic" src="icons/ticket.png" alt="🎫">.</div>
   <div class="bottom module">
-    <div class="brow"><span class="btype">MODUL</span><span class="bicons"><span class="chip sec"><span class="gl">♨</span></span></span>
-      <span class="ship" title="Ship cost">⚙2</span><span class="stars">★3</span></div>
+    <div class="brow"><span class="btype">MODUL</span><span class="bicons"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-heat.png" alt="♨"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">3</span></div>
     <div class="bname" style="font-size:8.5pt">Fachmodul Fernwärme</div>
     
   </div>
@@ -1909,10 +1911,10 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   </div>
   <div class="name" style="font-size:10.5pt">2nd-Level-Support</div>
   <div class="art pic"><img src="art_print/2nd-level-support.jpg" alt=""></div>
-  <div class="ability">Schließe 2 🎫.</div>
+  <div class="ability">Schließe 2 <img class="ic" src="icons/ticket.png" alt="🎫">.</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">🔌</span></span></span>
-      <span class="ship" title="Ship cost">⚙1</span><span class="stars">★2</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">2</span></div>
     <div class="bname" style="font-size:8.5pt">ERP-Schnittstelle</div>
     
   </div>
@@ -1926,10 +1928,10 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   </div>
   <div class="name" style="font-size:10.5pt">2nd-Level-Support</div>
   <div class="art pic"><img src="art_print/2nd-level-support.jpg" alt=""></div>
-  <div class="ability">Schließe 2 🎫.</div>
+  <div class="ability">Schließe 2 <img class="ic" src="icons/ticket.png" alt="🎫">.</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">📱</span></span></span>
-      <span class="ship" title="Ship cost">⚙1</span><span class="stars">★1</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">1</span></div>
     <div class="bname" style="font-size:8.5pt">Barcode-Scanner</div>
     
   </div>
@@ -1943,10 +1945,10 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   </div>
   <div class="name" style="font-size:10.5pt">Hotline-Heldin</div>
   <div class="art pic"><img src="art_print/hotline-hero.jpg" alt=""></div>
-  <div class="ability">Schließe 1 🎫 von irgendwem; +1★, wenn es nicht deins ist.</div>
+  <div class="ability">Schließe 1 <img class="ic" src="icons/ticket.png" alt="🎫"> von irgendwem; +1<img class="ic" src="icons/victory-point.png" alt="★">, wenn es nicht deins ist.</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">🔌</span></span><span class="chip tec"><span class="gl">🔌</span></span></span>
-      <span class="ship" title="Ship cost">⚙2</span><span class="stars">★2</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">2</span></div>
     <div class="bname" style="font-size:7.2pt">Schnittstelle zur Schnittstelle</div>
     
   </div>
@@ -1960,10 +1962,10 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   </div>
   <div class="name" style="font-size:10.5pt">Hotline-Heldin</div>
   <div class="art pic"><img src="art_print/hotline-hero.jpg" alt=""></div>
-  <div class="ability">Schließe 1 🎫 von irgendwem; +1★, wenn es nicht deins ist.</div>
+  <div class="ability">Schließe 1 <img class="ic" src="icons/ticket.png" alt="🎫"> von irgendwem; +1<img class="ic" src="icons/victory-point.png" alt="★">, wenn es nicht deins ist.</div>
   <div class="bottom module">
-    <div class="brow"><span class="btype">MODUL</span><span class="bicons"><span class="chip sec"><span class="gl">📡</span></span></span>
-      <span class="ship" title="Ship cost">⚙2</span><span class="stars">★3</span></div>
+    <div class="brow"><span class="btype">MODUL</span><span class="bicons"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-telecom.png" alt="📡"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">3</span></div>
     <div class="bname" style="font-size:8.5pt">Fachmodul Glasfaser</div>
     
   </div>
@@ -1979,8 +1981,8 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="art pic"><img src="art_print/the-person-who-still-has-the-confluence-password.jpg" alt=""></div>
   <div class="ability"><b class=tag>AKTION</b> Sieh dir die obersten 3 Karten des Hauptstapels an, nimm 1.</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">🔌</span></span> 🧬</span>
-      <span class="ship" title="Ship cost">⚙2</span><span class="stars">★4</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span> <img class="ic" src="icons/data-model-change.png" alt="🧬"></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">4</span></div>
     <div class="bname" style="font-size:8.5pt">Cloud-Version</div>
     <div class="flavor">Der Computer von jemand anderem.</div>
   </div>
@@ -1996,8 +1998,8 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="art pic"><img src="art_print/project-manager.jpg" alt=""></div>
   <div class="ability"><b class=tag>FREI</b> Erschöpfen: mach einen anderen deiner Mitarbeiter bereit.</div>
   <div class="bottom module">
-    <div class="brow"><span class="btype">MODUL</span><span class="bicons"><span class="chip sec"><span class="gl">📡</span></span></span>
-      <span class="ship" title="Ship cost">⚙2</span><span class="stars">★2</span></div>
+    <div class="brow"><span class="btype">MODUL</span><span class="bicons"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-telecom.png" alt="📡"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">2</span></div>
     <div class="bname" style="font-size:8.5pt">5G-Ausbau</div>
     <div class="flavor">Netzabdeckungskarte nicht enthalten.</div>
   </div>
@@ -2013,8 +2015,8 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="art pic"><img src="art_print/project-manager.jpg" alt=""></div>
   <div class="ability"><b class=tag>FREI</b> Erschöpfen: mach einen anderen deiner Mitarbeiter bereit.</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">📱</span></span><span class="chip tec"><span class="gl">📊</span></span></span>
-      <span class="ship" title="Ship cost">⚙2</span><span class="stars">★2</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">2</span></div>
     <div class="bname" style="font-size:8.5pt">Arbeitsaufträge</div>
     
   </div>
@@ -2030,8 +2032,8 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="art pic"><img src="art_print/project-manager.jpg" alt=""></div>
   <div class="ability"><b class=tag>FREI</b> Erschöpfen: mach einen anderen deiner Mitarbeiter bereit.</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">🗺</span></span></span>
-      <span class="ship" title="Ship cost">⚙1</span><span class="stars">★2</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">2</span></div>
     <div class="bname" style="font-size:8.5pt">Netzverfolgung</div>
     
   </div>
@@ -2191,8 +2193,8 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="art pic"><img src="art_print/project-manager.jpg" alt=""></div>
   <div class="ability"><b class=tag>FREI</b> Erschöpfen: mach einen anderen deiner Mitarbeiter bereit.</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">🔌</span></span></span>
-      <span class="ship" title="Ship cost">⚙1</span><span class="stars">★1</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">1</span></div>
     <div class="bname" style="font-size:8.5pt">REST-API</div>
     
   </div>
@@ -2208,8 +2210,8 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="art pic"><img src="art_print/scrum-master.jpg" alt=""></div>
   <div class="ability"><b class=tag>FREI</b> Erschöpfen: mach einen anderen Mitarbeiter bereit (keinen Projektleiter).</div>
   <div class="bottom module">
-    <div class="brow"><span class="btype">MODUL</span><span class="bicons"><span class="chip sec"><span class="gl">♨</span></span></span>
-      <span class="ship" title="Ship cost">⚙2</span><span class="stars">★3</span></div>
+    <div class="brow"><span class="btype">MODUL</span><span class="bicons"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-heat.png" alt="♨"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">3</span></div>
     <div class="bname" style="font-size:8.5pt">Fachmodul Fernwärme</div>
     
   </div>
@@ -2223,10 +2225,10 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   </div>
   <div class="name" style="font-size:10.5pt">Gantt-Künstlerin</div>
   <div class="art pic"><img src="art_print/gantt-artist.jpg" alt=""></div>
-  <div class="ability">Bei der Migration: ignoriere bis zu 2 deiner 🔧.</div>
+  <div class="ability">Bei der Migration: ignoriere bis zu 2 deiner <img class="ic" src="icons/customizing.png" alt="🔧">.</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl">🗺</span></span></span>
-      <span class="ship" title="Ship cost">⚙2</span><span class="stars">★2</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="icons/victory-point.png" alt="★">2</span></div>
     <div class="bname" style="font-size:8.5pt">3D-Ansicht</div>
     <div class="flavor">Keiner nutzt sie. Der Vertrieb liebt sie.</div>
   </div>
@@ -2284,14 +2286,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="chead">KUNDE · KLEINES STADTWERK</div>
   <div class="name" style="font-size:8.9pt">Stadtwerke Hintertupfingen</div>
   <div class="pic cpic"><img src="art_print/municipal-utility-hintertupfingen.jpg" alt=""></div>
-  <div class="req"><div class="sect"><span class="chip sec"><span class="gl">⚡</span></span></div><div class="tech"><span class="chip tec"><span class="gl">🗺</span></span></div></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-electricity.png" alt="⚡"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span></div></div>
   <div class="cfoot">
     <table class="stats">
       <tr><td>Lizenzgebühr</td><td>1 Karte</td></tr>
-      <tr><td>Projekterlös</td><td>2 / 🔧</td></tr>
+      <tr><td>Projekterlös</td><td>2 / <img class="ic" src="icons/customizing.png" alt="🔧"></td></tr>
       <tr><td>Wartung</td><td>1 / Quartal</td></tr>
     </table>
-    <div class="frow"><div class="bigstar">★3</div><div class="kw"><div>Kann man nicht mal eben…? Nimm +1 🔧 (ohne Erlös).</div></div></div>
+    <div class="frow"><div class="bigstar"><img class="ic" src="icons/victory-point.png" alt="★">3</div><div class="kw"><div>Kann man nicht mal eben…? Nimm +1 <img class="ic" src="icons/customizing.png" alt="🔧"> (ohne Erlös).</div></div></div>
   </div>
   <div class="id">C01</div>
 </div>
@@ -2299,14 +2301,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="chead">KUNDE · KLEINES STADTWERK</div>
   <div class="name" style="font-size:8.9pt">Stadtwerke Kleinkleckersdorf</div>
   <div class="pic cpic"><img src="art_print/municipal-utility-kleinkleckersdorf.jpg" alt=""></div>
-  <div class="req"><div class="sect"><span class="chip sec"><span class="gl">⚡</span></span><span class="chip sec"><span class="gl">💧</span></span></div><div class="tech"><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">📊</span></span></div></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-electricity.png" alt="⚡"></span></span><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-water.png" alt="💧"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span></div></div>
   <div class="cfoot">
     <table class="stats">
       <tr><td>Lizenzgebühr</td><td>2 Karten</td></tr>
-      <tr><td>Projekterlös</td><td>2 / 🔧</td></tr>
+      <tr><td>Projekterlös</td><td>2 / <img class="ic" src="icons/customizing.png" alt="🔧"></td></tr>
       <tr><td>Wartung</td><td>1 / Quartal</td></tr>
     </table>
-    <div class="frow"><div class="bigstar">★4</div><div class="kw"></div></div>
+    <div class="frow"><div class="bigstar"><img class="ic" src="icons/victory-point.png" alt="★">4</div><div class="kw"></div></div>
   </div>
   <div class="id">C02</div>
 </div>
@@ -2314,14 +2316,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="chead">KUNDE · KLEINES STADTWERK</div>
   <div class="name" style="font-size:10.5pt">Stadtwerke Schilda</div>
   <div class="pic cpic"><img src="art_print/municipal-utility-schilda.jpg" alt=""></div>
-  <div class="req"><div class="sect"><span class="chip sec"><span class="gl">⚡</span></span><span class="chip sec"><span class="gl">🔥</span></span><span class="chip sec"><span class="gl">💧</span></span></div><div class="tech"><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">📊</span></span><span class="chip tec"><span class="gl">📊</span></span></div></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-electricity.png" alt="⚡"></span></span><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-gas.png" alt="🔥"></span></span><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-water.png" alt="💧"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span></div></div>
   <div class="cfoot">
     <table class="stats">
       <tr><td>Lizenzgebühr</td><td>2 Karten</td></tr>
-      <tr><td>Projekterlös</td><td>2 / 🔧</td></tr>
+      <tr><td>Projekterlös</td><td>2 / <img class="ic" src="icons/customizing.png" alt="🔧"></td></tr>
       <tr><td>Wartung</td><td>1 / Quartal</td></tr>
     </table>
-    <div class="frow"><div class="bigstar">★5</div><div class="kw"><div>Wie das Altsystem: mind. 1 🔧 nötig.</div></div></div>
+    <div class="frow"><div class="bigstar"><img class="ic" src="icons/victory-point.png" alt="★">5</div><div class="kw"><div>Wie das Altsystem: mind. 1 <img class="ic" src="icons/customizing.png" alt="🔧"> nötig.</div></div></div>
   </div>
   <div class="id">C03</div>
 </div>
@@ -2329,14 +2331,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="chead">KUNDE · KLEINES STADTWERK</div>
   <div class="name" style="font-size:8.9pt">Stadtwerke Wolkenkuckucksheim</div>
   <div class="pic cpic"><img src="art_print/municipal-utility-wolkenkuckucksheim.jpg" alt=""></div>
-  <div class="req"><div class="sect"><span class="chip sec"><span class="gl">⚡</span></span><span class="chip sec"><span class="gl">♨</span></span></div><div class="tech"><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">📱</span></span></div></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-electricity.png" alt="⚡"></span></span><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-heat.png" alt="♨"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></div></div>
   <div class="cfoot">
     <table class="stats">
       <tr><td>Lizenzgebühr</td><td>2 Karten</td></tr>
-      <tr><td>Projekterlös</td><td>2 / 🔧</td></tr>
+      <tr><td>Projekterlös</td><td>2 / <img class="ic" src="icons/customizing.png" alt="🔧"></td></tr>
       <tr><td>Wartung</td><td>1 / Quartal</td></tr>
     </table>
-    <div class="frow"><div class="bigstar">★4</div><div class="kw"></div></div>
+    <div class="frow"><div class="bigstar"><img class="ic" src="icons/victory-point.png" alt="★">4</div><div class="kw"></div></div>
   </div>
   <div class="id">C04</div>
 </div>
@@ -2344,14 +2346,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="chead">KUNDE · KLEINES STADTWERK</div>
   <div class="name" style="font-size:10.5pt">Stadtwerke Bad Irgendwo</div>
   <div class="pic cpic"><img src="art_print/municipal-utility-bad-irgendwo.jpg" alt=""></div>
-  <div class="req"><div class="sect"><span class="chip sec"><span class="gl">🔥</span></span><span class="chip sec"><span class="gl">💧</span></span></div><div class="tech"><span class="chip tec"><span class="gl">🗺</span></span></div></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-gas.png" alt="🔥"></span></span><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-water.png" alt="💧"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span></div></div>
   <div class="cfoot">
     <table class="stats">
       <tr><td>Lizenzgebühr</td><td>1 Karte</td></tr>
-      <tr><td>Projekterlös</td><td>2 / 🔧</td></tr>
+      <tr><td>Projekterlös</td><td>2 / <img class="ic" src="icons/customizing.png" alt="🔧"></td></tr>
       <tr><td>Wartung</td><td>1 / Quartal</td></tr>
     </table>
-    <div class="frow"><div class="bigstar">★3</div><div class="kw"><div>Kann man nicht mal eben…? Nimm +1 🔧 (ohne Erlös).</div></div></div>
+    <div class="frow"><div class="bigstar"><img class="ic" src="icons/victory-point.png" alt="★">3</div><div class="kw"><div>Kann man nicht mal eben…? Nimm +1 <img class="ic" src="icons/customizing.png" alt="🔧"> (ohne Erlös).</div></div></div>
   </div>
   <div class="id">C05</div>
 </div>
@@ -2359,14 +2361,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="chead">KUNDE · KLEINES STADTWERK</div>
   <div class="name" style="font-size:10.5pt">Stadtwerke Oberunterdorf</div>
   <div class="pic cpic"><img src="art_print/municipal-utility-oberunterdorf.jpg" alt=""></div>
-  <div class="req"><div class="sect"><span class="chip sec"><span class="gl">⚡</span></span><span class="chip sec"><span class="gl">🔥</span></span><span class="chip sec"><span class="gl">💧</span></span><span class="chip sec"><span class="gl">♨</span></span></div><div class="tech"><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">📊</span></span><span class="chip tec"><span class="gl">📱</span></span></div></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-electricity.png" alt="⚡"></span></span><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-gas.png" alt="🔥"></span></span><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-water.png" alt="💧"></span></span><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-heat.png" alt="♨"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></div></div>
   <div class="cfoot">
     <table class="stats">
       <tr><td>Lizenzgebühr</td><td>3 Karten</td></tr>
-      <tr><td>Projekterlös</td><td>2 / 🔧</td></tr>
+      <tr><td>Projekterlös</td><td>2 / <img class="ic" src="icons/customizing.png" alt="🔧"></td></tr>
       <tr><td>Wartung</td><td>2 / Quartal</td></tr>
     </table>
-    <div class="frow"><div class="bigstar">★7</div><div class="kw"><div>Will alles.</div></div></div>
+    <div class="frow"><div class="bigstar"><img class="ic" src="icons/victory-point.png" alt="★">7</div><div class="kw"><div>Will alles.</div></div></div>
   </div>
   <div class="id">C06</div>
 </div>
@@ -2374,14 +2376,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="chead">KUNDE · REGIONALVERSORGER</div>
   <div class="name" style="font-size:8.9pt">Regionaler Stromversorger</div>
   <div class="pic cpic"><img src="art_print/regional-electricity-supplier.jpg" alt=""></div>
-  <div class="req"><div class="sect"><span class="chip sec"><span class="gl">⚡</span></span></div><div class="tech"><span class="chip tec"><span class="gl">📊</span></span><span class="chip tec"><span class="gl">🔌</span></span></div></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-electricity.png" alt="⚡"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span></div></div>
   <div class="cfoot">
     <table class="stats">
       <tr><td>Lizenzgebühr</td><td>2 Karten</td></tr>
-      <tr><td>Projekterlös</td><td>2 / 🔧</td></tr>
+      <tr><td>Projekterlös</td><td>2 / <img class="ic" src="icons/customizing.png" alt="🔧"></td></tr>
       <tr><td>Wartung</td><td>1 / Quartal</td></tr>
     </table>
-    <div class="frow"><div class="bigstar">★4</div><div class="kw"></div></div>
+    <div class="frow"><div class="bigstar"><img class="ic" src="icons/victory-point.png" alt="★">4</div><div class="kw"></div></div>
   </div>
   <div class="id">C07</div>
 </div>
@@ -2389,14 +2391,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="chead">KUNDE · REGIONALVERSORGER</div>
   <div class="name" style="font-size:10.5pt">Regionales Gasnetz</div>
   <div class="pic cpic"><img src="art_print/regional-gas-network.jpg" alt=""></div>
-  <div class="req"><div class="sect"><span class="chip sec"><span class="gl">🔥</span></span></div><div class="tech"><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">🔌</span></span></div></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-gas.png" alt="🔥"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span></div></div>
   <div class="cfoot">
     <table class="stats">
       <tr><td>Lizenzgebühr</td><td>2 Karten</td></tr>
-      <tr><td>Projekterlös</td><td>2 / 🔧</td></tr>
+      <tr><td>Projekterlös</td><td>2 / <img class="ic" src="icons/customizing.png" alt="🔧"></td></tr>
       <tr><td>Wartung</td><td>1 / Quartal</td></tr>
     </table>
-    <div class="frow"><div class="bigstar">★4</div><div class="kw"></div></div>
+    <div class="frow"><div class="bigstar"><img class="ic" src="icons/victory-point.png" alt="★">4</div><div class="kw"></div></div>
   </div>
   <div class="id">C08</div>
 </div>
@@ -2404,14 +2406,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="chead">KUNDE · REGIONALVERSORGER</div>
   <div class="name" style="font-size:10.5pt">Fernwärmeversorger</div>
   <div class="pic cpic"><img src="art_print/district-heating-provider.jpg" alt=""></div>
-  <div class="req"><div class="sect"><span class="chip sec"><span class="gl">♨</span></span></div><div class="tech"><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">📊</span></span></div></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-heat.png" alt="♨"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span></div></div>
   <div class="cfoot">
     <table class="stats">
       <tr><td>Lizenzgebühr</td><td>2 Karten</td></tr>
-      <tr><td>Projekterlös</td><td>2 / 🔧</td></tr>
+      <tr><td>Projekterlös</td><td>2 / <img class="ic" src="icons/customizing.png" alt="🔧"></td></tr>
       <tr><td>Wartung</td><td>1 / Quartal</td></tr>
     </table>
-    <div class="frow"><div class="bigstar">★4</div><div class="kw"></div></div>
+    <div class="frow"><div class="bigstar"><img class="ic" src="icons/victory-point.png" alt="★">4</div><div class="kw"></div></div>
   </div>
   <div class="id">C09</div>
 </div></div></section><section class="page"><div class="sheet"><div class="card back"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 880" preserveAspectRatio="none">
@@ -2581,14 +2583,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="chead">KUNDE · REGIONALVERSORGER</div>
   <div class="name" style="font-size:8.9pt">Regionaler Wasserversorger</div>
   <div class="pic cpic"><img src="art_print/regional-water-supplier.jpg" alt=""></div>
-  <div class="req"><div class="sect"><span class="chip sec"><span class="gl">💧</span></span></div><div class="tech"><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">📱</span></span></div></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-water.png" alt="💧"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></div></div>
   <div class="cfoot">
     <table class="stats">
       <tr><td>Lizenzgebühr</td><td>2 Karten</td></tr>
-      <tr><td>Projekterlös</td><td>2 / 🔧</td></tr>
+      <tr><td>Projekterlös</td><td>2 / <img class="ic" src="icons/customizing.png" alt="🔧"></td></tr>
       <tr><td>Wartung</td><td>1 / Quartal</td></tr>
     </table>
-    <div class="frow"><div class="bigstar">★4</div><div class="kw"></div></div>
+    <div class="frow"><div class="bigstar"><img class="ic" src="icons/victory-point.png" alt="★">4</div><div class="kw"></div></div>
   </div>
   <div class="id">C10</div>
 </div>
@@ -2596,14 +2598,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="chead">KUNDE · REGIONALVERSORGER</div>
   <div class="name" style="font-size:10.5pt">Regionaler Querverbund</div>
   <div class="pic cpic"><img src="art_print/regional-multi-utility.jpg" alt=""></div>
-  <div class="req"><div class="sect"><span class="chip sec"><span class="gl">⚡</span></span><span class="chip sec"><span class="gl">🔥</span></span></div><div class="tech"><span class="chip tec"><span class="gl">📊</span></span><span class="chip tec"><span class="gl">📊</span></span><span class="chip tec"><span class="gl">🔌</span></span><span class="chip tec"><span class="gl">📱</span></span></div></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-electricity.png" alt="⚡"></span></span><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-gas.png" alt="🔥"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></div></div>
   <div class="cfoot">
     <table class="stats">
       <tr><td>Lizenzgebühr</td><td>3 Karten</td></tr>
-      <tr><td>Projekterlös</td><td>2 / 🔧</td></tr>
+      <tr><td>Projekterlös</td><td>2 / <img class="ic" src="icons/customizing.png" alt="🔧"></td></tr>
       <tr><td>Wartung</td><td>2 / Quartal</td></tr>
     </table>
-    <div class="frow"><div class="bigstar">★6</div><div class="kw"></div></div>
+    <div class="frow"><div class="bigstar"><img class="ic" src="icons/victory-point.png" alt="★">6</div><div class="kw"></div></div>
   </div>
   <div class="id">C11</div>
 </div>
@@ -2611,14 +2613,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="chead">KUNDE · BUNDESWEITER NETZBETREIBER</div>
   <div class="name" style="font-size:8.9pt">Bundesweiter Stromnetzbetreiber</div>
   <div class="pic cpic"><img src="art_print/national-power-grid-operator.jpg" alt=""></div>
-  <div class="req"><div class="sect"><span class="chip sec"><span class="gl">⚡</span></span></div><div class="tech"><span class="chip tec"><span class="gl">🔌</span></span><span class="chip tec"><span class="gl">🔌</span></span><span class="chip tec"><span class="gl">📱</span></span><span class="chip tec"><span class="gl">📱</span></span></div></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-electricity.png" alt="⚡"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></div></div>
   <div class="cfoot">
     <table class="stats">
       <tr><td>Lizenzgebühr</td><td>4 Karten</td></tr>
-      <tr><td>Projekterlös</td><td>3 / 🔧</td></tr>
+      <tr><td>Projekterlös</td><td>3 / <img class="ic" src="icons/customizing.png" alt="🔧"></td></tr>
       <tr><td>Wartung</td><td>2 / Quartal</td></tr>
     </table>
-    <div class="frow"><div class="bigstar">★7</div><div class="kw"><div>Bundesweit: jedes 🔧 kostet bei der Migration doppelt.</div></div></div>
+    <div class="frow"><div class="bigstar"><img class="ic" src="icons/victory-point.png" alt="★">7</div><div class="kw"><div>Bundesweit: jedes <img class="ic" src="icons/customizing.png" alt="🔧"> kostet bei der Migration doppelt.</div></div></div>
   </div>
   <div class="id">C12</div>
 </div>
@@ -2626,14 +2628,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="chead">KUNDE · BUNDESWEITER NETZBETREIBER</div>
   <div class="name" style="font-size:8.9pt">Bundesweiter Gasnetzbetreiber</div>
   <div class="pic cpic"><img src="art_print/national-gas-transmission-operator.jpg" alt=""></div>
-  <div class="req"><div class="sect"><span class="chip sec"><span class="gl">🔥</span></span></div><div class="tech"><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">📊</span></span><span class="chip tec"><span class="gl">🔌</span></span></div></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-gas.png" alt="🔥"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span></div></div>
   <div class="cfoot">
     <table class="stats">
       <tr><td>Lizenzgebühr</td><td>4 Karten</td></tr>
-      <tr><td>Projekterlös</td><td>3 / 🔧</td></tr>
+      <tr><td>Projekterlös</td><td>3 / <img class="ic" src="icons/customizing.png" alt="🔧"></td></tr>
       <tr><td>Wartung</td><td>2 / Quartal</td></tr>
     </table>
-    <div class="frow"><div class="bigstar">★7</div><div class="kw"><div>Bundesweit: jedes 🔧 kostet bei der Migration doppelt.</div></div></div>
+    <div class="frow"><div class="bigstar"><img class="ic" src="icons/victory-point.png" alt="★">7</div><div class="kw"><div>Bundesweit: jedes <img class="ic" src="icons/customizing.png" alt="🔧"> kostet bei der Migration doppelt.</div></div></div>
   </div>
   <div class="id">C13</div>
 </div>
@@ -2641,14 +2643,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="chead">KUNDE · BUNDESWEITER NETZBETREIBER</div>
   <div class="name" style="font-size:8.9pt">Bundesweiter Wasserkonzern</div>
   <div class="pic cpic"><img src="art_print/national-water-group.jpg" alt=""></div>
-  <div class="req"><div class="sect"><span class="chip sec"><span class="gl">💧</span></span></div><div class="tech"><span class="chip tec"><span class="gl">📊</span></span><span class="chip tec"><span class="gl">📊</span></span><span class="chip tec"><span class="gl">🔌</span></span><span class="chip tec"><span class="gl">📱</span></span></div></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-water.png" alt="💧"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></div></div>
   <div class="cfoot">
     <table class="stats">
       <tr><td>Lizenzgebühr</td><td>4 Karten</td></tr>
-      <tr><td>Projekterlös</td><td>3 / 🔧</td></tr>
+      <tr><td>Projekterlös</td><td>3 / <img class="ic" src="icons/customizing.png" alt="🔧"></td></tr>
       <tr><td>Wartung</td><td>2 / Quartal</td></tr>
     </table>
-    <div class="frow"><div class="bigstar">★7</div><div class="kw"><div>Bundesweit: jedes 🔧 kostet bei der Migration doppelt.</div></div></div>
+    <div class="frow"><div class="bigstar"><img class="ic" src="icons/victory-point.png" alt="★">7</div><div class="kw"><div>Bundesweit: jedes <img class="ic" src="icons/customizing.png" alt="🔧"> kostet bei der Migration doppelt.</div></div></div>
   </div>
   <div class="id">C14</div>
 </div>
@@ -2656,14 +2658,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="chead">KUNDE · GLASFASER-STARTUP</div>
   <div class="name" style="font-size:8.9pt">Glasfaser-Startup „GlasFix“</div>
   <div class="pic cpic"><img src="art_print/fibre-startup-glasfix.jpg" alt=""></div>
-  <div class="req"><div class="sect"><span class="chip sec"><span class="gl">📡</span></span></div><div class="tech"><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">📱</span></span></div></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-telecom.png" alt="📡"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></div></div>
   <div class="cfoot">
     <table class="stats">
       <tr><td>Lizenzgebühr</td><td>0 Karten</td></tr>
-      <tr><td>Projekterlös</td><td>3 / 🔧</td></tr>
+      <tr><td>Projekterlös</td><td>3 / <img class="ic" src="icons/customizing.png" alt="🔧"></td></tr>
       <tr><td>Wartung</td><td>0 / Quartal</td></tr>
     </table>
-    <div class="frow"><div class="bigstar">★6</div><div class="kw"><div>Zahlt in Anteilen.</div><div>Förderfrist: wird in der Retro seines Quartals abgeworfen.</div></div></div>
+    <div class="frow"><div class="bigstar"><img class="ic" src="icons/victory-point.png" alt="★">6</div><div class="kw"><div>Zahlt in Anteilen.</div><div>Förderfrist: wird in der Retro seines Quartals abgeworfen.</div></div></div>
   </div>
   <div class="id">C15</div>
 </div>
@@ -2671,14 +2673,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="chead">KUNDE · GLASFASER-STARTUP</div>
   <div class="name" style="font-size:8.9pt">Glasfaser-Ausbau Landkreis</div>
   <div class="pic cpic"><img src="art_print/county-fibre-rollout.jpg" alt=""></div>
-  <div class="req"><div class="sect"><span class="chip sec"><span class="gl">📡</span></span></div><div class="tech"><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">📊</span></span></div></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-telecom.png" alt="📡"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span></div></div>
   <div class="cfoot">
     <table class="stats">
       <tr><td>Lizenzgebühr</td><td>2 Karten</td></tr>
-      <tr><td>Projekterlös</td><td>3 / 🔧</td></tr>
+      <tr><td>Projekterlös</td><td>3 / <img class="ic" src="icons/customizing.png" alt="🔧"></td></tr>
       <tr><td>Wartung</td><td>1 / Quartal</td></tr>
     </table>
-    <div class="frow"><div class="bigstar">★4</div><div class="kw"><div>Förderfrist: wird in der Retro seines Quartals abgeworfen.</div></div></div>
+    <div class="frow"><div class="bigstar"><img class="ic" src="icons/victory-point.png" alt="★">4</div><div class="kw"><div>Förderfrist: wird in der Retro seines Quartals abgeworfen.</div></div></div>
   </div>
   <div class="id">C16</div>
 </div>
@@ -2686,14 +2688,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="chead">KUNDE · GLASFASER-STARTUP</div>
   <div class="name" style="font-size:10.5pt">Glasfaser-Genossenschaft</div>
   <div class="pic cpic"><img src="art_print/fibre-cooperative.jpg" alt=""></div>
-  <div class="req"><div class="sect"><span class="chip sec"><span class="gl">📡</span></span></div><div class="tech"><span class="chip tec"><span class="gl">🗺</span></span></div></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-telecom.png" alt="📡"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span></div></div>
   <div class="cfoot">
     <table class="stats">
       <tr><td>Lizenzgebühr</td><td>1 Karte</td></tr>
-      <tr><td>Projekterlös</td><td>2 / 🔧</td></tr>
+      <tr><td>Projekterlös</td><td>2 / <img class="ic" src="icons/customizing.png" alt="🔧"></td></tr>
       <tr><td>Wartung</td><td>1 / Quartal</td></tr>
     </table>
-    <div class="frow"><div class="bigstar">★3</div><div class="kw"></div></div>
+    <div class="frow"><div class="bigstar"><img class="ic" src="icons/victory-point.png" alt="★">3</div><div class="kw"></div></div>
   </div>
   <div class="id">C17</div>
 </div>
@@ -2701,14 +2703,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="chead">KUNDE · GLASFASER-STARTUP</div>
   <div class="name" style="font-size:7.6pt">Glasfaser-Startup „Lichtgeschwindigkeit“</div>
   <div class="pic cpic"><img src="art_print/fibre-startup-lichtgeschwindigkeit.jpg" alt=""></div>
-  <div class="req"><div class="sect"><span class="chip sec"><span class="gl">📡</span></span></div><div class="tech"><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">🔌</span></span><span class="chip tec"><span class="gl">📱</span></span><span class="chip tec"><span class="gl">📱</span></span></div></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-telecom.png" alt="📡"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></div></div>
   <div class="cfoot">
     <table class="stats">
       <tr><td>Lizenzgebühr</td><td>2 Karten</td></tr>
-      <tr><td>Projekterlös</td><td>3 / 🔧</td></tr>
+      <tr><td>Projekterlös</td><td>3 / <img class="ic" src="icons/customizing.png" alt="🔧"></td></tr>
       <tr><td>Wartung</td><td>1 / Quartal</td></tr>
     </table>
-    <div class="frow"><div class="bigstar">★5</div><div class="kw"><div>Förderfrist: wird in der Retro seines Quartals abgeworfen.</div></div></div>
+    <div class="frow"><div class="bigstar"><img class="ic" src="icons/victory-point.png" alt="★">5</div><div class="kw"><div>Förderfrist: wird in der Retro seines Quartals abgeworfen.</div></div></div>
   </div>
   <div class="id">C18</div>
 </div></div></section><section class="page"><div class="sheet"><div class="card back"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 880" preserveAspectRatio="none">
@@ -2878,14 +2880,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="chead">KUNDE · ABWASSERVERBAND</div>
   <div class="name" style="font-size:8.9pt">Abwasserzweckverband Mittelland</div>
   <div class="pic cpic"><img src="art_print/wastewater-association-mittelland.jpg" alt=""></div>
-  <div class="req"><div class="sect"><span class="chip sec"><span class="gl">💧</span></span></div><div class="tech"><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">📊</span></span></div></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-water.png" alt="💧"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span></div></div>
   <div class="cfoot">
     <table class="stats">
       <tr><td>Lizenzgebühr</td><td>2 Karten</td></tr>
-      <tr><td>Projekterlös</td><td>2 / 🔧</td></tr>
+      <tr><td>Projekterlös</td><td>2 / <img class="ic" src="icons/customizing.png" alt="🔧"></td></tr>
       <tr><td>Wartung</td><td>1 / Quartal</td></tr>
     </table>
-    <div class="frow"><div class="bigstar">★4</div><div class="kw"><div>Gremium: kommt quer in den Markt, erst ab nächstem Quartal nehmbar.</div></div></div>
+    <div class="frow"><div class="bigstar"><img class="ic" src="icons/victory-point.png" alt="★">4</div><div class="kw"><div>Gremium: kommt quer in den Markt, erst ab nächstem Quartal nehmbar.</div></div></div>
   </div>
   <div class="id">C19</div>
 </div>
@@ -2893,14 +2895,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="chead">KUNDE · ABWASSERVERBAND</div>
   <div class="name" style="font-size:8.9pt">Abwasserzweckverband Unterland</div>
   <div class="pic cpic"><img src="art_print/wastewater-association-unterland.jpg" alt=""></div>
-  <div class="req"><div class="sect"><span class="chip sec"><span class="gl">💧</span></span></div><div class="tech"><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">📱</span></span></div></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-water.png" alt="💧"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></div></div>
   <div class="cfoot">
     <table class="stats">
       <tr><td>Lizenzgebühr</td><td>2 Karten</td></tr>
-      <tr><td>Projekterlös</td><td>2 / 🔧</td></tr>
+      <tr><td>Projekterlös</td><td>2 / <img class="ic" src="icons/customizing.png" alt="🔧"></td></tr>
       <tr><td>Wartung</td><td>1 / Quartal</td></tr>
     </table>
-    <div class="frow"><div class="bigstar">★4</div><div class="kw"><div>Gremium: kommt quer in den Markt, erst ab nächstem Quartal nehmbar.</div></div></div>
+    <div class="frow"><div class="bigstar"><img class="ic" src="icons/victory-point.png" alt="★">4</div><div class="kw"><div>Gremium: kommt quer in den Markt, erst ab nächstem Quartal nehmbar.</div></div></div>
   </div>
   <div class="id">C20</div>
 </div>
@@ -2908,14 +2910,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="chead">KUNDE · ABWASSERVERBAND</div>
   <div class="name" style="font-size:8.9pt">Wasser- und Abwasserverband</div>
   <div class="pic cpic"><img src="art_print/water-wastewater-board.jpg" alt=""></div>
-  <div class="req"><div class="sect"><span class="chip sec"><span class="gl">💧</span></span></div><div class="tech"><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">📊</span></span><span class="chip tec"><span class="gl">📱</span></span></div></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-water.png" alt="💧"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></div></div>
   <div class="cfoot">
     <table class="stats">
       <tr><td>Lizenzgebühr</td><td>3 Karten</td></tr>
-      <tr><td>Projekterlös</td><td>2 / 🔧</td></tr>
+      <tr><td>Projekterlös</td><td>2 / <img class="ic" src="icons/customizing.png" alt="🔧"></td></tr>
       <tr><td>Wartung</td><td>1 / Quartal</td></tr>
     </table>
-    <div class="frow"><div class="bigstar">★5</div><div class="kw"><div>Gremium: kommt quer in den Markt, erst ab nächstem Quartal nehmbar.</div></div></div>
+    <div class="frow"><div class="bigstar"><img class="ic" src="icons/victory-point.png" alt="★">5</div><div class="kw"><div>Gremium: kommt quer in den Markt, erst ab nächstem Quartal nehmbar.</div></div></div>
   </div>
   <div class="id">C21</div>
 </div>
@@ -2923,14 +2925,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="chead">KUNDE · TELKO-RIESE</div>
   <div class="name" style="font-size:10.5pt">Telko-Riese</div>
   <div class="pic cpic"><img src="art_print/telecom-giant.jpg" alt=""></div>
-  <div class="req"><div class="sect"><span class="chip sec"><span class="gl">📡</span></span></div><div class="tech"><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">🔌</span></span><span class="chip tec"><span class="gl">📱</span></span><span class="chip tec"><span class="gl">📱</span></span></div></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-telecom.png" alt="📡"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></div></div>
   <div class="cfoot">
     <table class="stats">
       <tr><td>Lizenzgebühr</td><td>4 Karten</td></tr>
-      <tr><td>Projekterlös</td><td>3 / 🔧</td></tr>
+      <tr><td>Projekterlös</td><td>3 / <img class="ic" src="icons/customizing.png" alt="🔧"></td></tr>
       <tr><td>Wartung</td><td>2 / Quartal</td></tr>
     </table>
-    <div class="frow"><div class="bigstar">★8</div><div class="kw"><div>Ausschreibung: wirf zusätzlich so viele Karten ab, wie Personen mitspielen.</div></div></div>
+    <div class="frow"><div class="bigstar"><img class="ic" src="icons/victory-point.png" alt="★">8</div><div class="kw"><div>Ausschreibung: wirf zusätzlich so viele Karten ab, wie Personen mitspielen.</div></div></div>
   </div>
   <div class="id">C22</div>
 </div>
@@ -2938,14 +2940,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="chead">KUNDE · TELKO-RIESE</div>
   <div class="name" style="font-size:8.9pt">Telekommunikationskonzern</div>
   <div class="pic cpic"><img src="art_print/telecom-group.jpg" alt=""></div>
-  <div class="req"><div class="sect"><span class="chip sec"><span class="gl">📡</span></span></div><div class="tech"><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">📊</span></span><span class="chip tec"><span class="gl">📊</span></span><span class="chip tec"><span class="gl">🔌</span></span><span class="chip tec"><span class="gl">📱</span></span></div></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-telecom.png" alt="📡"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></div></div>
   <div class="cfoot">
     <table class="stats">
       <tr><td>Lizenzgebühr</td><td>4 Karten</td></tr>
-      <tr><td>Projekterlös</td><td>3 / 🔧</td></tr>
+      <tr><td>Projekterlös</td><td>3 / <img class="ic" src="icons/customizing.png" alt="🔧"></td></tr>
       <tr><td>Wartung</td><td>2 / Quartal</td></tr>
     </table>
-    <div class="frow"><div class="bigstar">★8</div><div class="kw"><div>Ausschreibung: wirf zusätzlich so viele Karten ab, wie Personen mitspielen.</div></div></div>
+    <div class="frow"><div class="bigstar"><img class="ic" src="icons/victory-point.png" alt="★">8</div><div class="kw"><div>Ausschreibung: wirf zusätzlich so viele Karten ab, wie Personen mitspielen.</div></div></div>
   </div>
   <div class="id">C23</div>
 </div>
@@ -2953,14 +2955,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="chead">KUNDE · REGIONALVERSORGER</div>
   <div class="name" style="font-size:10.5pt">Landkreis-Verbund</div>
   <div class="pic cpic"><img src="art_print/county-consortium.jpg" alt=""></div>
-  <div class="req"><div class="sect"><span class="chip sec"><span class="gl">⚡</span></span><span class="chip sec"><span class="gl">💧</span></span><span class="chip sec"><span class="gl">📡</span></span></div><div class="tech"><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">📊</span></span></div></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-electricity.png" alt="⚡"></span></span><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-water.png" alt="💧"></span></span><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-telecom.png" alt="📡"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span></div></div>
   <div class="cfoot">
     <table class="stats">
       <tr><td>Lizenzgebühr</td><td>3 Karten</td></tr>
-      <tr><td>Projekterlös</td><td>2 / 🔧</td></tr>
+      <tr><td>Projekterlös</td><td>2 / <img class="ic" src="icons/customizing.png" alt="🔧"></td></tr>
       <tr><td>Wartung</td><td>1 / Quartal</td></tr>
     </table>
-    <div class="frow"><div class="bigstar">★6</div><div class="kw"><div>Gremium: kommt quer in den Markt, erst ab nächstem Quartal nehmbar.</div></div></div>
+    <div class="frow"><div class="bigstar"><img class="ic" src="icons/victory-point.png" alt="★">6</div><div class="kw"><div>Gremium: kommt quer in den Markt, erst ab nächstem Quartal nehmbar.</div></div></div>
   </div>
   <div class="id">C24</div>
 </div>
@@ -2968,14 +2970,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="chead">KUNDE · KLEINES STADTWERK</div>
   <div class="name" style="font-size:10.5pt">Stadtwerke Krähwinkel</div>
   <div class="pic cpic"><img src="art_print/municipal-utility-kr-hwinkel.jpg" alt=""></div>
-  <div class="req"><div class="sect"><span class="chip sec"><span class="gl">⚡</span></span><span class="chip sec"><span class="gl">💧</span></span></div><div class="tech"><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">📱</span></span></div></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-electricity.png" alt="⚡"></span></span><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-water.png" alt="💧"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></div></div>
   <div class="cfoot">
     <table class="stats">
       <tr><td>Lizenzgebühr</td><td>1 Karte</td></tr>
-      <tr><td>Projekterlös</td><td>2 / 🔧</td></tr>
+      <tr><td>Projekterlös</td><td>2 / <img class="ic" src="icons/customizing.png" alt="🔧"></td></tr>
       <tr><td>Wartung</td><td>1 / Quartal</td></tr>
     </table>
-    <div class="frow"><div class="bigstar">★3</div><div class="kw"><div>Kann man nicht mal eben…? Nimm +1 🔧 (ohne Erlös).</div></div></div>
+    <div class="frow"><div class="bigstar"><img class="ic" src="icons/victory-point.png" alt="★">3</div><div class="kw"><div>Kann man nicht mal eben…? Nimm +1 <img class="ic" src="icons/customizing.png" alt="🔧"> (ohne Erlös).</div></div></div>
   </div>
   <div class="id">C25</div>
 </div>
@@ -2983,14 +2985,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="chead">KUNDE · REGIONALVERSORGER</div>
   <div class="name" style="font-size:8.9pt">Gas- und Wärmegenossenschaft</div>
   <div class="pic cpic"><img src="art_print/gas-heat-cooperative.jpg" alt=""></div>
-  <div class="req"><div class="sect"><span class="chip sec"><span class="gl">🔥</span></span><span class="chip sec"><span class="gl">♨</span></span></div><div class="tech"><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">📊</span></span></div></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-gas.png" alt="🔥"></span></span><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-heat.png" alt="♨"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span></div></div>
   <div class="cfoot">
     <table class="stats">
       <tr><td>Lizenzgebühr</td><td>2 Karten</td></tr>
-      <tr><td>Projekterlös</td><td>2 / 🔧</td></tr>
+      <tr><td>Projekterlös</td><td>2 / <img class="ic" src="icons/customizing.png" alt="🔧"></td></tr>
       <tr><td>Wartung</td><td>1 / Quartal</td></tr>
     </table>
-    <div class="frow"><div class="bigstar">★5</div><div class="kw"></div></div>
+    <div class="frow"><div class="bigstar"><img class="ic" src="icons/victory-point.png" alt="★">5</div><div class="kw"></div></div>
   </div>
   <div class="id">C26</div>
 </div>
@@ -2998,14 +3000,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="chead">KUNDE · REGIONALVERSORGER</div>
   <div class="name" style="font-size:7.6pt">Regionaler Strom- und Glasfaserversorger</div>
   <div class="pic cpic"><img src="art_print/regional-power-fibre-supplier.jpg" alt=""></div>
-  <div class="req"><div class="sect"><span class="chip sec"><span class="gl">⚡</span></span><span class="chip sec"><span class="gl">📡</span></span></div><div class="tech"><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">📊</span></span><span class="chip tec"><span class="gl">📊</span></span><span class="chip tec"><span class="gl">🔌</span></span></div></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-electricity.png" alt="⚡"></span></span><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-telecom.png" alt="📡"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span></div></div>
   <div class="cfoot">
     <table class="stats">
       <tr><td>Lizenzgebühr</td><td>3 Karten</td></tr>
-      <tr><td>Projekterlös</td><td>2 / 🔧</td></tr>
+      <tr><td>Projekterlös</td><td>2 / <img class="ic" src="icons/customizing.png" alt="🔧"></td></tr>
       <tr><td>Wartung</td><td>1 / Quartal</td></tr>
     </table>
-    <div class="frow"><div class="bigstar">★5</div><div class="kw"></div></div>
+    <div class="frow"><div class="bigstar"><img class="ic" src="icons/victory-point.png" alt="★">5</div><div class="kw"></div></div>
   </div>
   <div class="id">C27</div>
 </div></div></section><section class="page"><div class="sheet"><div class="card back"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 880" preserveAspectRatio="none">
@@ -3175,14 +3177,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="chead">KUNDE · ABWASSERVERBAND</div>
   <div class="name" style="font-size:8.9pt">Abwasserzweckverband Oberland</div>
   <div class="pic cpic"><img src="art_print/wastewater-association-oberland.jpg" alt=""></div>
-  <div class="req"><div class="sect"><span class="chip sec"><span class="gl">💧</span></span></div><div class="tech"><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">📊</span></span></div></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-water.png" alt="💧"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span></div></div>
   <div class="cfoot">
     <table class="stats">
       <tr><td>Lizenzgebühr</td><td>2 Karten</td></tr>
-      <tr><td>Projekterlös</td><td>2 / 🔧</td></tr>
+      <tr><td>Projekterlös</td><td>2 / <img class="ic" src="icons/customizing.png" alt="🔧"></td></tr>
       <tr><td>Wartung</td><td>1 / Quartal</td></tr>
     </table>
-    <div class="frow"><div class="bigstar">★4</div><div class="kw"><div>Gremium: kommt quer in den Markt, erst ab nächstem Quartal nehmbar.</div></div></div>
+    <div class="frow"><div class="bigstar"><img class="ic" src="icons/victory-point.png" alt="★">4</div><div class="kw"><div>Gremium: kommt quer in den Markt, erst ab nächstem Quartal nehmbar.</div></div></div>
   </div>
   <div class="id">C28</div>
 </div>
@@ -3190,14 +3192,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="chead">KUNDE · TELKO-RIESE</div>
   <div class="name" style="font-size:10.5pt">Funkturmbetreiber</div>
   <div class="pic cpic"><img src="art_print/radio-tower-operator.jpg" alt=""></div>
-  <div class="req"><div class="sect"><span class="chip sec"><span class="gl">📡</span></span></div><div class="tech"><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">🔌</span></span><span class="chip tec"><span class="gl">📱</span></span><span class="chip tec"><span class="gl">📱</span></span></div></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-telecom.png" alt="📡"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></div></div>
   <div class="cfoot">
     <table class="stats">
       <tr><td>Lizenzgebühr</td><td>3 Karten</td></tr>
-      <tr><td>Projekterlös</td><td>3 / 🔧</td></tr>
+      <tr><td>Projekterlös</td><td>3 / <img class="ic" src="icons/customizing.png" alt="🔧"></td></tr>
       <tr><td>Wartung</td><td>1 / Quartal</td></tr>
     </table>
-    <div class="frow"><div class="bigstar">★5</div><div class="kw"></div></div>
+    <div class="frow"><div class="bigstar"><img class="ic" src="icons/victory-point.png" alt="★">5</div><div class="kw"></div></div>
   </div>
   <div class="id">C29</div>
 </div>
@@ -3205,14 +3207,14 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="chead">KUNDE · BUNDESWEITER NETZBETREIBER</div>
   <div class="name" style="font-size:10.5pt">Großstadtwerke</div>
   <div class="pic cpic"><img src="art_print/big-city-utility.jpg" alt=""></div>
-  <div class="req"><div class="sect"><span class="chip sec"><span class="gl">⚡</span></span><span class="chip sec"><span class="gl">🔥</span></span><span class="chip sec"><span class="gl">💧</span></span><span class="chip sec"><span class="gl">♨</span></span></div><div class="tech"><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">📊</span></span><span class="chip tec"><span class="gl">📊</span></span><span class="chip tec"><span class="gl">🔌</span></span><span class="chip tec"><span class="gl">📱</span></span></div></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-electricity.png" alt="⚡"></span></span><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-gas.png" alt="🔥"></span></span><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-water.png" alt="💧"></span></span><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-heat.png" alt="♨"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-mobile.png" alt="📱"></span></span></div></div>
   <div class="cfoot">
     <table class="stats">
       <tr><td>Lizenzgebühr</td><td>4 Karten</td></tr>
-      <tr><td>Projekterlös</td><td>3 / 🔧</td></tr>
+      <tr><td>Projekterlös</td><td>3 / <img class="ic" src="icons/customizing.png" alt="🔧"></td></tr>
       <tr><td>Wartung</td><td>2 / Quartal</td></tr>
     </table>
-    <div class="frow"><div class="bigstar">★9</div><div class="kw"><div>Ausschreibung: wirf zusätzlich so viele Karten ab, wie Personen mitspielen.</div><div>Bundesweit: jedes 🔧 kostet bei der Migration doppelt.</div></div></div>
+    <div class="frow"><div class="bigstar"><img class="ic" src="icons/victory-point.png" alt="★">9</div><div class="kw"><div>Ausschreibung: wirf zusätzlich so viele Karten ab, wie Personen mitspielen.</div><div>Bundesweit: jedes <img class="ic" src="icons/customizing.png" alt="🔧"> kostet bei der Migration doppelt.</div></div></div>
   </div>
   <div class="id">C30</div>
 </div></div></section><section class="page"><div class="sheet"><div class="card back"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 880" preserveAspectRatio="none">
@@ -3273,7 +3275,7 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
 <div class="card simple" style="--c:#2f6fb5">
   <div class="chead">ROLLE · STANDARDENTWICKLER</div>
   <div class="name" style="font-size:11.0pt">Standardentwicklung</div>
-  <div class="body"><p>Zählt als <b>Standardentwickler</b> mit den Fähigkeiten 🗺📊🔌📱.</p><p>Entwickeln kostet dich 1 weniger (min. 0). +1★ für jede 2. Karte, die du entwickelst.</p></div>
+  <div class="body"><p>Zählt als <b>Standardentwickler</b> mit den Fähigkeiten <img class="ic" src="icons/tech-gis.png" alt="🗺"><img class="ic" src="icons/tech-business-app.png" alt="📊"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"><img class="ic" src="icons/tech-mobile.png" alt="📱">.</p><p>Entwickeln kostet dich 1 weniger (min. 0). +1<img class="ic" src="icons/victory-point.png" alt="★"> für jede 2. Karte, die du entwickelst.</p></div>
   <div class="pic spic withfoot"><img src="art_print/standard-development.jpg" alt=""></div>
   <div class="flavor foot">„Nicht im Standard. Wird es auch nie.“</div>
   <div class="id">R1</div>
@@ -3281,7 +3283,7 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
 <div class="card simple" style="--c:#c0562b">
   <div class="chead">ROLLE · PROJEKTENTWICKLER</div>
   <div class="name" style="font-size:11.0pt">Projektentwicklung</div>
-  <div class="body"><p>Zählt als <b>Projektentwickler</b> mit den Fähigkeiten 🗺📊🔌📱.</p><p>Deine Projektentwickler dürfen auch eine fehlende Sparte abdecken: je Sparte 2 🔧. Bei Datenmodell-Upgrades zählen deine 🔧 nur einfach.</p></div>
+  <div class="body"><p>Zählt als <b>Projektentwickler</b> mit den Fähigkeiten <img class="ic" src="icons/tech-gis.png" alt="🗺"><img class="ic" src="icons/tech-business-app.png" alt="📊"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"><img class="ic" src="icons/tech-mobile.png" alt="📱">.</p><p>Deine Projektentwickler dürfen auch eine fehlende Sparte abdecken: je Sparte 2 <img class="ic" src="icons/customizing.png" alt="🔧">. Bei Datenmodell-Upgrades zählen deine <img class="ic" src="icons/customizing.png" alt="🔧"> nur einfach.</p></div>
   <div class="pic spic withfoot"><img src="art_print/project-development.jpg" alt=""></div>
   <div class="flavor foot">„Nur ein kleines Skript…“</div>
   <div class="id">R2</div>
@@ -3289,7 +3291,7 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
 <div class="card simple" style="--c:#b5892f">
   <div class="chead">ROLLE · VERTRIEBLER</div>
   <div class="name" style="font-size:11.0pt">Vertrieb</div>
-  <div class="body"><p>Zählt als <b>Vertriebler</b> mit den Fähigkeiten 🗺📊🔌📱.</p><p>Darf Verträge nehmen, denen 1 Sparte fehlt (max. 1 gleichzeitig): quer hinlegen; sie zahlen und zählen erst, wenn das Modul veröffentlicht ist. Fehlt es bei Spielende noch: −3★. Deine Rollenkarte gibt beim Verkauf +1 Karte.</p></div>
+  <div class="body"><p>Zählt als <b>Vertriebler</b> mit den Fähigkeiten <img class="ic" src="icons/tech-gis.png" alt="🗺"><img class="ic" src="icons/tech-business-app.png" alt="📊"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"><img class="ic" src="icons/tech-mobile.png" alt="📱">.</p><p>Darf Verträge nehmen, denen 1 Sparte fehlt (max. 1 gleichzeitig): quer hinlegen; sie zahlen und zählen erst, wenn das Modul veröffentlicht ist. Fehlt es bei Spielende noch: −3<img class="ic" src="icons/victory-point.png" alt="★">. Deine Rollenkarte gibt beim Verkauf +1 Karte.</p></div>
   <div class="pic spic withfoot"><img src="art_print/sales.jpg" alt=""></div>
   <div class="flavor foot">„Laut Roadmap kommt das in Q3.“</div>
   <div class="id">R3</div>
@@ -3297,7 +3299,7 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
 <div class="card simple" style="--c:#2c8a5a">
   <div class="chead">ROLLE · BERATER</div>
   <div class="name" style="font-size:11.0pt">Beratung</div>
-  <div class="body"><p>Zählt als <b>Berater</b> mit den Fähigkeiten 🗺📊🔌📱.</p><p>Deine Rollenkarte deckt bis zu 2 Technik-Symbole ohne 🔧 ab (nicht 🔌; nur Symbole, die BIS schon hat). Spielende: +1★ je 3 deiner Verträge ohne 🔧.</p></div>
+  <div class="body"><p>Zählt als <b>Berater</b> mit den Fähigkeiten <img class="ic" src="icons/tech-gis.png" alt="🗺"><img class="ic" src="icons/tech-business-app.png" alt="📊"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"><img class="ic" src="icons/tech-mobile.png" alt="📱">.</p><p>Deine Rollenkarte deckt bis zu 2 Technik-Symbole ohne <img class="ic" src="icons/customizing.png" alt="🔧"> ab (nicht <img class="ic" src="icons/tech-interfaces.png" alt="🔌">; nur Symbole, die BIS schon hat). Spielende: +1<img class="ic" src="icons/victory-point.png" alt="★"> je 3 deiner Verträge ohne <img class="ic" src="icons/customizing.png" alt="🔧">.</p></div>
   <div class="pic spic withfoot"><img src="art_print/consulting.jpg" alt=""></div>
   <div class="flavor foot">„Das ist alles konfigurierbar!“</div>
   <div class="id">R4</div>
@@ -3305,7 +3307,7 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
 <div class="card simple" style="--c:#5b6470">
   <div class="chead">ROLLE · PROJEKTLEITER</div>
   <div class="name" style="font-size:11.0pt">Projektleitung</div>
-  <div class="body"><p>Zählt als <b>Projektleiter</b> mit den Fähigkeiten 🗺📊🔌📱.</p><p><b class=tag>FREI</b> Einmal pro Quartal: mach 1 Mitarbeiter bereit. Bei der Migration: ignoriere bis zu 2 deiner 🔧.</p></div>
+  <div class="body"><p>Zählt als <b>Projektleiter</b> mit den Fähigkeiten <img class="ic" src="icons/tech-gis.png" alt="🗺"><img class="ic" src="icons/tech-business-app.png" alt="📊"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"><img class="ic" src="icons/tech-mobile.png" alt="📱">.</p><p><b class=tag>FREI</b> Einmal pro Quartal: mach 1 Mitarbeiter bereit. Bei der Migration: ignoriere bis zu 2 deiner <img class="ic" src="icons/customizing.png" alt="🔧">.</p></div>
   <div class="pic spic withfoot"><img src="art_print/project-management.jpg" alt=""></div>
   <div class="flavor foot">„Der Go-live wird verschoben, nicht verpasst.“</div>
   <div class="id">R5</div>
@@ -3313,7 +3315,7 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
 <div class="card simple" style="--c:#7b4fa8">
   <div class="chead">ROLLE · SUPPORTLER</div>
   <div class="name" style="font-size:11.0pt">Support</div>
-  <div class="body"><p>Zählt als <b>Supportler</b> mit den Fähigkeiten 🗺📊🔌📱.</p><p>Jeder deiner Verträge zahlt +1 Wartung. Deine Supportler schließen +1 🎫; +1★ je 🎫, das du schließt.</p></div>
+  <div class="body"><p>Zählt als <b>Supportler</b> mit den Fähigkeiten <img class="ic" src="icons/tech-gis.png" alt="🗺"><img class="ic" src="icons/tech-business-app.png" alt="📊"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"><img class="ic" src="icons/tech-mobile.png" alt="📱">.</p><p>Jeder deiner Verträge zahlt +1 Wartung. Deine Supportler schließen +1 <img class="ic" src="icons/ticket.png" alt="🎫">; +1<img class="ic" src="icons/victory-point.png" alt="★"> je <img class="ic" src="icons/ticket.png" alt="🎫">, das du schließt.</p></div>
   <div class="pic spic withfoot"><img src="art_print/support.jpg" alt=""></div>
   <div class="flavor foot">„Haben Sie es schon mal mit Aus- und Einschalten versucht?“</div>
   <div class="id">R6</div>
@@ -3329,7 +3331,7 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
 <div class="card simple" style="--c:#a33b3b">
   <div class="chead">EREIGNIS</div>
   <div class="name" style="font-size:11.0pt">Bagger findet Leitung</div>
-  <div class="body"><p>Die Karte lag 2 m daneben. Wer einen 🗺-Vertrag hat, wirft 1 Karte ab oder nimmt 1 🎫.</p></div>
+  <div class="body"><p>Die Karte lag 2 m daneben. Wer einen <img class="ic" src="icons/tech-gis.png" alt="🗺">-Vertrag hat, wirft 1 Karte ab oder nimmt 1 <img class="ic" src="icons/ticket.png" alt="🎫">.</p></div>
   <div class="pic spic"><img src="art_print/excavator-finds-the-cable.jpg" alt=""></div>
   
   <div class="id">E02</div>
@@ -3337,7 +3339,7 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
 <div class="card simple" style="--c:#a33b3b">
   <div class="chead">EREIGNIS</div>
   <div class="name" style="font-size:9.3pt">Falsches Koordinatensystem</div>
-  <div class="body"><p>Alles liegt 200 km daneben. Dreht die zuletzt veröffentlichte 🗺-Karte verdeckt um. Wer will, repariert sie (Aktion + einen Standardentwickler erschöpfen): wieder aufdecken, +1★.</p></div>
+  <div class="body"><p>Alles liegt 200 km daneben. Dreht die zuletzt veröffentlichte <img class="ic" src="icons/tech-gis.png" alt="🗺">-Karte verdeckt um. Wer will, repariert sie (Aktion + einen Standardentwickler erschöpfen): wieder aufdecken, +1<img class="ic" src="icons/victory-point.png" alt="★">.</p></div>
   <div class="pic spic"><img src="art_print/wrong-coordinate-system.jpg" alt=""></div>
   
   <div class="id">E03</div>
@@ -3453,7 +3455,7 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
 <div class="card simple" style="--c:#a33b3b">
   <div class="chead">EREIGNIS</div>
   <div class="name" style="font-size:11.0pt">Neue Verordnung</div>
-  <div class="body"><p>In diesem Quartal verlangt jeder Vertrag +1 📊.</p></div>
+  <div class="body"><p>In diesem Quartal verlangt jeder Vertrag +1 <img class="ic" src="icons/tech-business-app.png" alt="📊">.</p></div>
   <div class="pic spic"><img src="art_print/new-regulation.jpg" alt=""></div>
   
   <div class="id">E04</div>
@@ -3461,7 +3463,7 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
 <div class="card simple" style="--c:#a33b3b">
   <div class="chead">EREIGNIS</div>
   <div class="name" style="font-size:11.0pt">Förderfrist</div>
-  <div class="body"><p>In diesem Quartal genommene 📡-Verträge: Projekterlös +2.</p></div>
+  <div class="body"><p>In diesem Quartal genommene <img class="ic" src="icons/sector-telecom.png" alt="📡">-Verträge: Projekterlös +2.</p></div>
   <div class="pic spic"><img src="art_print/funding-deadline.jpg" alt=""></div>
   
   <div class="id">E05</div>
@@ -3469,7 +3471,7 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
 <div class="card simple" style="--c:#a33b3b">
   <div class="chead">EREIGNIS</div>
   <div class="name" style="font-size:9.3pt">Update während der Kundendemo</div>
-  <div class="body"><p>Wer in diesem Quartal als Erstes verkauft, nimmt 1 🎫.</p></div>
+  <div class="body"><p>Wer in diesem Quartal als Erstes verkauft, nimmt 1 <img class="ic" src="icons/ticket.png" alt="🎫">.</p></div>
   <div class="pic spic"><img src="art_print/update-during-the-customer-demo.jpg" alt=""></div>
   
   <div class="id">E06</div>
@@ -3477,7 +3479,7 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
 <div class="card simple" style="--c:#a33b3b">
   <div class="chead">EREIGNIS</div>
   <div class="name" style="font-size:11.0pt">Merge-Konflikt</div>
-  <div class="body"><p>Im Review: Haben 2+ Personen in diesem Quartal entwickelt, nimmt jede davon 1 🎫.</p></div>
+  <div class="body"><p>Im Review: Haben 2+ Personen in diesem Quartal entwickelt, nimmt jede davon 1 <img class="ic" src="icons/ticket.png" alt="🎫">.</p></div>
   <div class="pic spic"><img src="art_print/merge-conflict.jpg" alt=""></div>
   
   <div class="id">E07</div>
@@ -3493,7 +3495,7 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
 <div class="card simple" style="--c:#a33b3b">
   <div class="chead">EREIGNIS</div>
   <div class="name" style="font-size:11.0pt">Funkloch</div>
-  <div class="body"><p>In diesem Quartal zählt 📱 im Produkt nicht, außer „Offlinemodus“ ist veröffentlicht.</p></div>
+  <div class="body"><p>In diesem Quartal zählt <img class="ic" src="icons/tech-mobile.png" alt="📱"> im Produkt nicht, außer „Offlinemodus“ ist veröffentlicht.</p></div>
   <div class="pic spic"><img src="art_print/dead-zone.jpg" alt=""></div>
   
   <div class="id">E09</div>
@@ -3501,7 +3503,7 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
 <div class="card simple" style="--c:#a33b3b">
   <div class="chead">EREIGNIS</div>
   <div class="name" style="font-size:11.0pt">Ticketsystem-Migration</div>
-  <div class="body"><p>Wer 3+ 🎫 hat, entfernt 1. (Bei der Migration verloren gegangen.)</p></div>
+  <div class="body"><p>Wer 3+ <img class="ic" src="icons/ticket.png" alt="🎫"> hat, entfernt 1. (Bei der Migration verloren gegangen.)</p></div>
   <div class="pic spic"><img src="art_print/ticket-system-migration.jpg" alt=""></div>
   
   <div class="id">E10</div>
@@ -3517,7 +3519,7 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
 <div class="card simple" style="--c:#a33b3b">
   <div class="chead">EREIGNIS</div>
   <div class="name" style="font-size:11.0pt">Monatsabschluss</div>
-  <div class="body"><p>Endlich Stunden gebucht: Alle ziehen 1 Karte je 🔧 auf ihren Verträgen.</p></div>
+  <div class="body"><p>Endlich Stunden gebucht: Alle ziehen 1 Karte je <img class="ic" src="icons/customizing.png" alt="🔧"> auf ihren Verträgen.</p></div>
   <div class="pic spic"><img src="art_print/month-end-close.jpg" alt=""></div>
   
   <div class="id">E12</div>
@@ -3633,7 +3635,7 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
 <div class="card simple" style="--c:#b08a1e">
   <div class="chead">AUSZEICHNUNG · MITARBEITER DES JAHRES</div>
   <div class="name" style="font-size:11.0pt">Featurekönig</div>
-  <div class="body"><p>Die meisten Karten im Repository.</p><p class=small>Sieg 3★ · Gleichstand je 1★ · ein Wert von 0 gewinnt nie (außer Ticketheld).</p></div>
+  <div class="body"><p>Die meisten Karten im Repository.</p><p class=small>Sieg 3<img class="ic" src="icons/victory-point.png" alt="★"> · Gleichstand je 1<img class="ic" src="icons/victory-point.png" alt="★"> · ein Wert von 0 gewinnt nie (außer Ticketheld).</p></div>
   <div class="pic spic"><img src="art_print/feature-king.jpg" alt=""></div>
   
   <div class="id">A1</div>
@@ -3641,7 +3643,7 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
 <div class="card simple" style="--c:#b08a1e">
   <div class="chead">AUSZEICHNUNG · MITARBEITER DES JAHRES</div>
   <div class="name" style="font-size:11.0pt">Ticketheld</div>
-  <div class="body"><p>Die wenigsten 🎫.</p><p class=small>Sieg 3★ · Gleichstand je 1★ · ein Wert von 0 gewinnt nie (außer Ticketheld).</p></div>
+  <div class="body"><p>Die wenigsten <img class="ic" src="icons/ticket.png" alt="🎫">.</p><p class=small>Sieg 3<img class="ic" src="icons/victory-point.png" alt="★"> · Gleichstand je 1<img class="ic" src="icons/victory-point.png" alt="★"> · ein Wert von 0 gewinnt nie (außer Ticketheld).</p></div>
   <div class="pic spic"><img src="art_print/ticket-hero.jpg" alt=""></div>
   
   <div class="id">A2</div>
@@ -3649,7 +3651,7 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
 <div class="card simple" style="--c:#b08a1e">
   <div class="chead">AUSZEICHNUNG · MITARBEITER DES JAHRES</div>
   <div class="name" style="font-size:11.0pt">Kundenliebling</div>
-  <div class="body"><p>Die meisten Verträge.</p><p class=small>Sieg 3★ · Gleichstand je 1★ · ein Wert von 0 gewinnt nie (außer Ticketheld).</p></div>
+  <div class="body"><p>Die meisten Verträge.</p><p class=small>Sieg 3<img class="ic" src="icons/victory-point.png" alt="★"> · Gleichstand je 1<img class="ic" src="icons/victory-point.png" alt="★"> · ein Wert von 0 gewinnt nie (außer Ticketheld).</p></div>
   <div class="pic spic"><img src="art_print/customer-darling.jpg" alt=""></div>
   
   <div class="id">A3</div>
@@ -3657,7 +3659,7 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
 <div class="card simple" style="--c:#b08a1e">
   <div class="chead">AUSZEICHNUNG · MITARBEITER DES JAHRES</div>
   <div class="name" style="font-size:11.0pt">Stadtwerke-Flüsterer</div>
-  <div class="body"><p>Die meisten Verträge mit kleinen Stadtwerken.</p><p class=small>Sieg 3★ · Gleichstand je 1★ · ein Wert von 0 gewinnt nie (außer Ticketheld).</p></div>
+  <div class="body"><p>Die meisten Verträge mit kleinen Stadtwerken.</p><p class=small>Sieg 3<img class="ic" src="icons/victory-point.png" alt="★"> · Gleichstand je 1<img class="ic" src="icons/victory-point.png" alt="★"> · ein Wert von 0 gewinnt nie (außer Ticketheld).</p></div>
   <div class="pic spic"><img src="art_print/municipal-whisperer.jpg" alt=""></div>
   
   <div class="id">A4</div>
@@ -3665,7 +3667,7 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
 <div class="card simple" style="--c:#b08a1e">
   <div class="chead">AUSZEICHNUNG · MITARBEITER DES JAHRES</div>
   <div class="name" style="font-size:11.0pt">Schnittstellenpapst</div>
-  <div class="body"><p>Die meisten 🔌, die deine Verträge verlangen.</p><p class=small>Sieg 3★ · Gleichstand je 1★ · ein Wert von 0 gewinnt nie (außer Ticketheld).</p></div>
+  <div class="body"><p>Die meisten <img class="ic" src="icons/tech-interfaces.png" alt="🔌">, die deine Verträge verlangen.</p><p class=small>Sieg 3<img class="ic" src="icons/victory-point.png" alt="★"> · Gleichstand je 1<img class="ic" src="icons/victory-point.png" alt="★"> · ein Wert von 0 gewinnt nie (außer Ticketheld).</p></div>
   <div class="pic spic"><img src="art_print/interface-pope.jpg" alt=""></div>
   
   <div class="id">A5</div>
@@ -3673,7 +3675,7 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
 <div class="card simple" style="--c:#b08a1e">
   <div class="chead">AUSZEICHNUNG · MITARBEITER DES JAHRES</div>
   <div class="name" style="font-size:11.0pt">Customizing-Künstler</div>
-  <div class="body"><p>Die meisten 🔧 auf deinen Verträgen.</p><p class=small>Sieg 3★ · Gleichstand je 1★ · ein Wert von 0 gewinnt nie (außer Ticketheld).</p></div>
+  <div class="body"><p>Die meisten <img class="ic" src="icons/customizing.png" alt="🔧"> auf deinen Verträgen.</p><p class=small>Sieg 3<img class="ic" src="icons/victory-point.png" alt="★"> · Gleichstand je 1<img class="ic" src="icons/victory-point.png" alt="★"> · ein Wert von 0 gewinnt nie (außer Ticketheld).</p></div>
   <div class="pic spic"><img src="art_print/customizing-artist.jpg" alt=""></div>
   
   <div class="id">A6</div>
@@ -3681,7 +3683,7 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
 <div class="card simple" style="--c:#b08a1e">
   <div class="chead">AUSZEICHNUNG · MITARBEITER DES JAHRES</div>
   <div class="name" style="font-size:11.0pt">Reiner Standard</div>
-  <div class="body"><p>Die meisten Verträge ohne 🔧.</p><p class=small>Sieg 3★ · Gleichstand je 1★ · ein Wert von 0 gewinnt nie (außer Ticketheld).</p></div>
+  <div class="body"><p>Die meisten Verträge ohne <img class="ic" src="icons/customizing.png" alt="🔧">.</p><p class=small>Sieg 3<img class="ic" src="icons/victory-point.png" alt="★"> · Gleichstand je 1<img class="ic" src="icons/victory-point.png" alt="★"> · ein Wert von 0 gewinnt nie (außer Ticketheld).</p></div>
   <div class="pic spic"><img src="art_print/pure-standard.jpg" alt=""></div>
   
   <div class="id">A7</div>
@@ -3689,7 +3691,7 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
 <div class="card simple" style="--c:#b08a1e">
   <div class="chead">AUSZEICHNUNG · MITARBEITER DES JAHRES</div>
   <div class="name" style="font-size:11.0pt">Flächendeckend</div>
-  <div class="body"><p>Verträge in den meisten verschiedenen Sparten.</p><p class=small>Sieg 3★ · Gleichstand je 1★ · ein Wert von 0 gewinnt nie (außer Ticketheld).</p></div>
+  <div class="body"><p>Verträge in den meisten verschiedenen Sparten.</p><p class=small>Sieg 3<img class="ic" src="icons/victory-point.png" alt="★"> · Gleichstand je 1<img class="ic" src="icons/victory-point.png" alt="★"> · ein Wert von 0 gewinnt nie (außer Ticketheld).</p></div>
   <div class="pic spic"><img src="art_print/full-coverage.jpg" alt=""></div>
   
   <div class="id">A8</div>
@@ -3697,7 +3699,7 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
 <div class="card simple" style="--c:#b08a1e">
   <div class="chead">AUSZEICHNUNG · MITARBEITER DES JAHRES</div>
   <div class="name" style="font-size:11.0pt">Teamplayer</div>
-  <div class="body"><p>Die meisten Mitarbeiter.</p><p class=small>Sieg 3★ · Gleichstand je 1★ · ein Wert von 0 gewinnt nie (außer Ticketheld).</p></div>
+  <div class="body"><p>Die meisten Mitarbeiter.</p><p class=small>Sieg 3<img class="ic" src="icons/victory-point.png" alt="★"> · Gleichstand je 1<img class="ic" src="icons/victory-point.png" alt="★"> · ein Wert von 0 gewinnt nie (außer Ticketheld).</p></div>
   <div class="pic spic"><img src="art_print/team-player.jpg" alt=""></div>
   
   <div class="id">A9</div>
@@ -3837,7 +3839,7 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
 <div class="card simple" style="--c:#2c3e50">
   <div class="chead">QUARTAL</div>
   <div class="name" style="font-size:11.0pt">Q4 — Jahresendrallye</div>
-  <div class="body"><p>Projekterlös +1 je 🔧. Jedes in diesem Quartal platzierte 🔧 bringt zusätzlich 1 🎫 (Go-live am 23.12.). Die Migration kann in diesem Quartal nur mit 🎫 bezahlt werden. Deckt 2 zusätzliche Verträge im Markt auf.</p></div>
+  <div class="body"><p>Projekterlös +1 je <img class="ic" src="icons/customizing.png" alt="🔧">. Jedes in diesem Quartal platzierte <img class="ic" src="icons/customizing.png" alt="🔧"> bringt zusätzlich 1 <img class="ic" src="icons/ticket.png" alt="🎫"> (Go-live am 23.12.). Die Migration kann in diesem Quartal nur mit <img class="ic" src="icons/ticket.png" alt="🎫"> bezahlt werden. Deckt 2 zusätzliche Verträge im Markt auf.</p></div>
   <div class="pic spic"><img src="art_print/q4-year-end-rally.jpg" alt=""></div>
   
   <div class="id">Q4</div>
@@ -3845,7 +3847,7 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
 <div class="card simple" style="--c:#1f3864">
   <div class="chead">GEMEINSAMES PRODUKT</div>
   <div class="name" style="font-size:11.0pt">BIS-Kern</div>
-  <div class="body"><div class=coreicons><span class="chip sec"><span class="gl">⚡</span></span><span class="chip sec"><span class="gl">💧</span></span><span class="chip tec"><span class="gl">🗺</span></span><span class="chip tec"><span class="gl">📊</span></span></div><p>Von Anfang an Teil von BIS. Gehört niemandem.</p></div>
+  <div class="body"><div class=coreicons><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-electricity.png" alt="⚡"></span></span><span class="chip sec"><span class="gl"><img class="ic" src="icons/sector-water.png" alt="💧"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="icons/tech-business-app.png" alt="📊"></span></span></div><p>Von Anfang an Teil von BIS. Gehört niemandem.</p></div>
   
   <div class="flavor foot">Version 1.0, vor Ewigkeiten veröffentlicht.</div>
   <div class="id">CORE</div>
@@ -3856,8 +3858,8 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="body"><ol class=aid>
 <li><b>Standup:</b> Quartalskarte, Ereignis.</li>
 <li><b>Sprint:</b> reihum je 1 Aktion, bis alle 3 hatten (zu zweit: 4).
- <br>Einstellen/Befördern · Entwickeln · Verkaufen · Stunden buchen (1 / abrechenbar 2) · 🎫 schließen · Standardisieren · Fähigkeit<br>1× pro Quartal: 🎫 frei schließen (ohne Aktion)</li>
-<li><b>Review:</b> Release + Migration (1 Karte oder 🎫 je 🔧; 🧬 verdoppelt + je 1 🎫) · Wartung kassieren · Eskalation (4+ 🎫: −1 Aktion) · Retro (bereitmachen, Hand 7, Markt auffüllen, wenigste ★ beginnt)</li></ol></div>
+ <br>Einstellen/Befördern · Entwickeln · Verkaufen · Stunden buchen (1 / abrechenbar 2) · <img class="ic" src="icons/ticket.png" alt="🎫"> schließen · Standardisieren · Fähigkeit<br>1× pro Quartal: <img class="ic" src="icons/ticket.png" alt="🎫"> frei schließen (ohne Aktion)</li>
+<li><b>Review:</b> Release + Migration (1 Karte oder <img class="ic" src="icons/ticket.png" alt="🎫"> je <img class="ic" src="icons/customizing.png" alt="🔧">; <img class="ic" src="icons/data-model-change.png" alt="🧬"> verdoppelt + je 1 <img class="ic" src="icons/ticket.png" alt="🎫">) · Wartung kassieren · Eskalation (4+ <img class="ic" src="icons/ticket.png" alt="🎫">: −1 Aktion) · Retro (bereitmachen, Hand 7, Markt auffüllen, wenigste <img class="ic" src="icons/victory-point.png" alt="★"> beginnt)</li></ol></div>
   
   
   <div class="id">AID1</div>
@@ -3868,8 +3870,8 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="body"><ol class=aid>
 <li><b>Standup:</b> Quartalskarte, Ereignis.</li>
 <li><b>Sprint:</b> reihum je 1 Aktion, bis alle 3 hatten (zu zweit: 4).
- <br>Einstellen/Befördern · Entwickeln · Verkaufen · Stunden buchen (1 / abrechenbar 2) · 🎫 schließen · Standardisieren · Fähigkeit<br>1× pro Quartal: 🎫 frei schließen (ohne Aktion)</li>
-<li><b>Review:</b> Release + Migration (1 Karte oder 🎫 je 🔧; 🧬 verdoppelt + je 1 🎫) · Wartung kassieren · Eskalation (4+ 🎫: −1 Aktion) · Retro (bereitmachen, Hand 7, Markt auffüllen, wenigste ★ beginnt)</li></ol></div>
+ <br>Einstellen/Befördern · Entwickeln · Verkaufen · Stunden buchen (1 / abrechenbar 2) · <img class="ic" src="icons/ticket.png" alt="🎫"> schließen · Standardisieren · Fähigkeit<br>1× pro Quartal: <img class="ic" src="icons/ticket.png" alt="🎫"> frei schließen (ohne Aktion)</li>
+<li><b>Review:</b> Release + Migration (1 Karte oder <img class="ic" src="icons/ticket.png" alt="🎫"> je <img class="ic" src="icons/customizing.png" alt="🔧">; <img class="ic" src="icons/data-model-change.png" alt="🧬"> verdoppelt + je 1 <img class="ic" src="icons/ticket.png" alt="🎫">) · Wartung kassieren · Eskalation (4+ <img class="ic" src="icons/ticket.png" alt="🎫">: −1 Aktion) · Retro (bereitmachen, Hand 7, Markt auffüllen, wenigste <img class="ic" src="icons/victory-point.png" alt="★"> beginnt)</li></ol></div>
   
   
   <div class="id">AID2</div>
@@ -3880,8 +3882,8 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="body"><ol class=aid>
 <li><b>Standup:</b> Quartalskarte, Ereignis.</li>
 <li><b>Sprint:</b> reihum je 1 Aktion, bis alle 3 hatten (zu zweit: 4).
- <br>Einstellen/Befördern · Entwickeln · Verkaufen · Stunden buchen (1 / abrechenbar 2) · 🎫 schließen · Standardisieren · Fähigkeit<br>1× pro Quartal: 🎫 frei schließen (ohne Aktion)</li>
-<li><b>Review:</b> Release + Migration (1 Karte oder 🎫 je 🔧; 🧬 verdoppelt + je 1 🎫) · Wartung kassieren · Eskalation (4+ 🎫: −1 Aktion) · Retro (bereitmachen, Hand 7, Markt auffüllen, wenigste ★ beginnt)</li></ol></div>
+ <br>Einstellen/Befördern · Entwickeln · Verkaufen · Stunden buchen (1 / abrechenbar 2) · <img class="ic" src="icons/ticket.png" alt="🎫"> schließen · Standardisieren · Fähigkeit<br>1× pro Quartal: <img class="ic" src="icons/ticket.png" alt="🎫"> frei schließen (ohne Aktion)</li>
+<li><b>Review:</b> Release + Migration (1 Karte oder <img class="ic" src="icons/ticket.png" alt="🎫"> je <img class="ic" src="icons/customizing.png" alt="🔧">; <img class="ic" src="icons/data-model-change.png" alt="🧬"> verdoppelt + je 1 <img class="ic" src="icons/ticket.png" alt="🎫">) · Wartung kassieren · Eskalation (4+ <img class="ic" src="icons/ticket.png" alt="🎫">: −1 Aktion) · Retro (bereitmachen, Hand 7, Markt auffüllen, wenigste <img class="ic" src="icons/victory-point.png" alt="★"> beginnt)</li></ol></div>
   
   
   <div class="id">AID3</div>
@@ -3892,8 +3894,8 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
   <div class="body"><ol class=aid>
 <li><b>Standup:</b> Quartalskarte, Ereignis.</li>
 <li><b>Sprint:</b> reihum je 1 Aktion, bis alle 3 hatten (zu zweit: 4).
- <br>Einstellen/Befördern · Entwickeln · Verkaufen · Stunden buchen (1 / abrechenbar 2) · 🎫 schließen · Standardisieren · Fähigkeit<br>1× pro Quartal: 🎫 frei schließen (ohne Aktion)</li>
-<li><b>Review:</b> Release + Migration (1 Karte oder 🎫 je 🔧; 🧬 verdoppelt + je 1 🎫) · Wartung kassieren · Eskalation (4+ 🎫: −1 Aktion) · Retro (bereitmachen, Hand 7, Markt auffüllen, wenigste ★ beginnt)</li></ol></div>
+ <br>Einstellen/Befördern · Entwickeln · Verkaufen · Stunden buchen (1 / abrechenbar 2) · <img class="ic" src="icons/ticket.png" alt="🎫"> schließen · Standardisieren · Fähigkeit<br>1× pro Quartal: <img class="ic" src="icons/ticket.png" alt="🎫"> frei schließen (ohne Aktion)</li>
+<li><b>Review:</b> Release + Migration (1 Karte oder <img class="ic" src="icons/ticket.png" alt="🎫"> je <img class="ic" src="icons/customizing.png" alt="🔧">; <img class="ic" src="icons/data-model-change.png" alt="🧬"> verdoppelt + je 1 <img class="ic" src="icons/ticket.png" alt="🎫">) · Wartung kassieren · Eskalation (4+ <img class="ic" src="icons/ticket.png" alt="🎫">: −1 Aktion) · Retro (bereitmachen, Hand 7, Markt auffüllen, wenigste <img class="ic" src="icons/victory-point.png" alt="★"> beginnt)</li></ol></div>
   
   
   <div class="id">AID4</div>
@@ -4005,6 +4007,6 @@ Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern
 <g transform="translate(315 440)">
   <polygon points="0.0,-110.0 29.4,-32.5 112.2,-28.5 47.6,23.5 69.4,103.5 0.0,58.0 -69.4,103.5 -47.6,23.5 -112.2,-28.5 -29.4,-32.5" fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>
 </g>
-</svg></div></div></section><section class="page tokens"><h2>Marker — ausschneiden (oder Münzen/Perlen nehmen)</h2><div class="tokgrid"><div class="tok tk">🎫</div><div class="tok tk">🎫</div><div class="tok tk">🎫</div><div class="tok tk">🎫</div><div class="tok tk">🎫</div><div class="tok tk">🎫</div><div class="tok tk">🎫</div><div class="tok tk">🎫</div><div class="tok tk">🎫</div><div class="tok tk">🎫</div><div class="tok tk">🎫</div><div class="tok tk">🎫</div><div class="tok tk">🎫</div><div class="tok tk">🎫</div><div class="tok tk">🎫</div><div class="tok tk">🎫</div><div class="tok tk">🎫</div><div class="tok tk">🎫</div><div class="tok tk">🎫</div><div class="tok tk">🎫</div><div class="tok tk">🎫</div><div class="tok tk">🎫</div><div class="tok tk">🎫</div><div class="tok tk">🎫</div><div class="tok tk">🎫</div><div class="tok tk">🎫</div><div class="tok tk">🎫</div><div class="tok tk">🎫</div><div class="tok tk">🎫</div><div class="tok tk">🎫</div><div class="tok wr">🔧</div><div class="tok wr">🔧</div><div class="tok wr">🔧</div><div class="tok wr">🔧</div><div class="tok wr">🔧</div><div class="tok wr">🔧</div><div class="tok wr">🔧</div><div class="tok wr">🔧</div><div class="tok wr">🔧</div><div class="tok wr">🔧</div><div class="tok wr">🔧</div><div class="tok wr">🔧</div><div class="tok wr">🔧</div><div class="tok wr">🔧</div><div class="tok wr">🔧</div><div class="tok wr">🔧</div><div class="tok wr">🔧</div><div class="tok wr">🔧</div><div class="tok wr">🔧</div><div class="tok wr">🔧</div><div class="tok s1">★1</div><div class="tok s1">★1</div><div class="tok s1">★1</div><div class="tok s1">★1</div><div class="tok s1">★1</div><div class="tok s1">★1</div><div class="tok s1">★1</div><div class="tok s1">★1</div><div class="tok s1">★1</div><div class="tok s1">★1</div><div class="tok s1">★1</div><div class="tok s1">★1</div><div class="tok s1">★1</div><div class="tok s1">★1</div><div class="tok s1">★1</div><div class="tok s1">★1</div><div class="tok s1">★1</div><div class="tok s1">★1</div><div class="tok s1">★1</div><div class="tok s1">★1</div><div class="tok s1">★1</div><div class="tok s1">★1</div><div class="tok s1">★1</div><div class="tok s1">★1</div><div class="tok s1">★1</div><div class="tok s3">★3</div><div class="tok s3">★3</div><div class="tok s3">★3</div><div class="tok s3">★3</div><div class="tok s3">★3</div><div class="tok s3">★3</div><div class="tok s3">★3</div><div class="tok s3">★3</div><div class="tok s3">★3</div><div class="tok s3">★3</div></div></section><section class="page score"><h1>Raus damit! — Jahresabschluss</h1>
-<table class=pad><tr><th>Person / Rolle</th><td></td><td></td><td></td><td></td></tr><tr><th>Verträge (aktive ★)</th><td></td><td></td><td></td><td></td></tr><tr><th>Presales noch quer (je −3)</th><td></td><td></td><td></td><td></td></tr><tr><th>Repository (★; doppelte Module und Features 1★)</th><td></td><td></td><td></td><td></td></tr><tr><th>★-Marker</th><td></td><td></td><td></td><td></td></tr><tr><th>Auszeichnung 1</th><td></td><td></td><td></td><td></td></tr><tr><th>Auszeichnung 2</th><td></td><td></td><td></td><td></td></tr><tr><th>Auszeichnung 3</th><td></td><td></td><td></td><td></td></tr><tr><th>Hand: 1★ je 3 Karten</th><td></td><td></td><td></td><td></td></tr><tr><th>Rollenbonus (Beratung)</th><td></td><td></td><td></td><td></td></tr><tr><th>🎫 (je −1)</th><td></td><td></td><td></td><td></td></tr><tr><th>SUMME</th><td></td><td></td><td></td><td></td></tr></table><table class=pad><tr><th>Person / Rolle</th><td></td><td></td><td></td><td></td></tr><tr><th>Verträge (aktive ★)</th><td></td><td></td><td></td><td></td></tr><tr><th>Presales noch quer (je −3)</th><td></td><td></td><td></td><td></td></tr><tr><th>Repository (★; doppelte Module und Features 1★)</th><td></td><td></td><td></td><td></td></tr><tr><th>★-Marker</th><td></td><td></td><td></td><td></td></tr><tr><th>Auszeichnung 1</th><td></td><td></td><td></td><td></td></tr><tr><th>Auszeichnung 2</th><td></td><td></td><td></td><td></td></tr><tr><th>Auszeichnung 3</th><td></td><td></td><td></td><td></td></tr><tr><th>Hand: 1★ je 3 Karten</th><td></td><td></td><td></td><td></td></tr><tr><th>Rollenbonus (Beratung)</th><td></td><td></td><td></td><td></td></tr><tr><th>🎫 (je −1)</th><td></td><td></td><td></td><td></td></tr><tr><th>SUMME</th><td></td><td></td><td></td><td></td></tr></table>
-<p class=small>Gleichstand: wenigste 🎫, dann meiste Handkarten. Variante Insolvenz: zusammen 12+ (zu zweit) / 20+ (zu dritt) / 25+ (zu viert) 🎫.</p></section></body></html>
+</svg></div></div></section><section class="page tokens"><h2>Marker — ausschneiden (oder Münzen/Perlen nehmen)</h2><div class="tokgrid"><div class="tok tk"><img class="ic" src="icons/ticket.png" alt="🎫"></div><div class="tok tk"><img class="ic" src="icons/ticket.png" alt="🎫"></div><div class="tok tk"><img class="ic" src="icons/ticket.png" alt="🎫"></div><div class="tok tk"><img class="ic" src="icons/ticket.png" alt="🎫"></div><div class="tok tk"><img class="ic" src="icons/ticket.png" alt="🎫"></div><div class="tok tk"><img class="ic" src="icons/ticket.png" alt="🎫"></div><div class="tok tk"><img class="ic" src="icons/ticket.png" alt="🎫"></div><div class="tok tk"><img class="ic" src="icons/ticket.png" alt="🎫"></div><div class="tok tk"><img class="ic" src="icons/ticket.png" alt="🎫"></div><div class="tok tk"><img class="ic" src="icons/ticket.png" alt="🎫"></div><div class="tok tk"><img class="ic" src="icons/ticket.png" alt="🎫"></div><div class="tok tk"><img class="ic" src="icons/ticket.png" alt="🎫"></div><div class="tok tk"><img class="ic" src="icons/ticket.png" alt="🎫"></div><div class="tok tk"><img class="ic" src="icons/ticket.png" alt="🎫"></div><div class="tok tk"><img class="ic" src="icons/ticket.png" alt="🎫"></div><div class="tok tk"><img class="ic" src="icons/ticket.png" alt="🎫"></div><div class="tok tk"><img class="ic" src="icons/ticket.png" alt="🎫"></div><div class="tok tk"><img class="ic" src="icons/ticket.png" alt="🎫"></div><div class="tok tk"><img class="ic" src="icons/ticket.png" alt="🎫"></div><div class="tok tk"><img class="ic" src="icons/ticket.png" alt="🎫"></div><div class="tok tk"><img class="ic" src="icons/ticket.png" alt="🎫"></div><div class="tok tk"><img class="ic" src="icons/ticket.png" alt="🎫"></div><div class="tok tk"><img class="ic" src="icons/ticket.png" alt="🎫"></div><div class="tok tk"><img class="ic" src="icons/ticket.png" alt="🎫"></div><div class="tok tk"><img class="ic" src="icons/ticket.png" alt="🎫"></div><div class="tok tk"><img class="ic" src="icons/ticket.png" alt="🎫"></div><div class="tok tk"><img class="ic" src="icons/ticket.png" alt="🎫"></div><div class="tok tk"><img class="ic" src="icons/ticket.png" alt="🎫"></div><div class="tok tk"><img class="ic" src="icons/ticket.png" alt="🎫"></div><div class="tok tk"><img class="ic" src="icons/ticket.png" alt="🎫"></div><div class="tok wr"><img class="ic" src="icons/customizing.png" alt="🔧"></div><div class="tok wr"><img class="ic" src="icons/customizing.png" alt="🔧"></div><div class="tok wr"><img class="ic" src="icons/customizing.png" alt="🔧"></div><div class="tok wr"><img class="ic" src="icons/customizing.png" alt="🔧"></div><div class="tok wr"><img class="ic" src="icons/customizing.png" alt="🔧"></div><div class="tok wr"><img class="ic" src="icons/customizing.png" alt="🔧"></div><div class="tok wr"><img class="ic" src="icons/customizing.png" alt="🔧"></div><div class="tok wr"><img class="ic" src="icons/customizing.png" alt="🔧"></div><div class="tok wr"><img class="ic" src="icons/customizing.png" alt="🔧"></div><div class="tok wr"><img class="ic" src="icons/customizing.png" alt="🔧"></div><div class="tok wr"><img class="ic" src="icons/customizing.png" alt="🔧"></div><div class="tok wr"><img class="ic" src="icons/customizing.png" alt="🔧"></div><div class="tok wr"><img class="ic" src="icons/customizing.png" alt="🔧"></div><div class="tok wr"><img class="ic" src="icons/customizing.png" alt="🔧"></div><div class="tok wr"><img class="ic" src="icons/customizing.png" alt="🔧"></div><div class="tok wr"><img class="ic" src="icons/customizing.png" alt="🔧"></div><div class="tok wr"><img class="ic" src="icons/customizing.png" alt="🔧"></div><div class="tok wr"><img class="ic" src="icons/customizing.png" alt="🔧"></div><div class="tok wr"><img class="ic" src="icons/customizing.png" alt="🔧"></div><div class="tok wr"><img class="ic" src="icons/customizing.png" alt="🔧"></div><div class="tok s1"><img class="ic" src="icons/victory-point.png" alt="★">1</div><div class="tok s1"><img class="ic" src="icons/victory-point.png" alt="★">1</div><div class="tok s1"><img class="ic" src="icons/victory-point.png" alt="★">1</div><div class="tok s1"><img class="ic" src="icons/victory-point.png" alt="★">1</div><div class="tok s1"><img class="ic" src="icons/victory-point.png" alt="★">1</div><div class="tok s1"><img class="ic" src="icons/victory-point.png" alt="★">1</div><div class="tok s1"><img class="ic" src="icons/victory-point.png" alt="★">1</div><div class="tok s1"><img class="ic" src="icons/victory-point.png" alt="★">1</div><div class="tok s1"><img class="ic" src="icons/victory-point.png" alt="★">1</div><div class="tok s1"><img class="ic" src="icons/victory-point.png" alt="★">1</div><div class="tok s1"><img class="ic" src="icons/victory-point.png" alt="★">1</div><div class="tok s1"><img class="ic" src="icons/victory-point.png" alt="★">1</div><div class="tok s1"><img class="ic" src="icons/victory-point.png" alt="★">1</div><div class="tok s1"><img class="ic" src="icons/victory-point.png" alt="★">1</div><div class="tok s1"><img class="ic" src="icons/victory-point.png" alt="★">1</div><div class="tok s1"><img class="ic" src="icons/victory-point.png" alt="★">1</div><div class="tok s1"><img class="ic" src="icons/victory-point.png" alt="★">1</div><div class="tok s1"><img class="ic" src="icons/victory-point.png" alt="★">1</div><div class="tok s1"><img class="ic" src="icons/victory-point.png" alt="★">1</div><div class="tok s1"><img class="ic" src="icons/victory-point.png" alt="★">1</div><div class="tok s1"><img class="ic" src="icons/victory-point.png" alt="★">1</div><div class="tok s1"><img class="ic" src="icons/victory-point.png" alt="★">1</div><div class="tok s1"><img class="ic" src="icons/victory-point.png" alt="★">1</div><div class="tok s1"><img class="ic" src="icons/victory-point.png" alt="★">1</div><div class="tok s1"><img class="ic" src="icons/victory-point.png" alt="★">1</div><div class="tok s3"><img class="ic" src="icons/victory-point.png" alt="★">3</div><div class="tok s3"><img class="ic" src="icons/victory-point.png" alt="★">3</div><div class="tok s3"><img class="ic" src="icons/victory-point.png" alt="★">3</div><div class="tok s3"><img class="ic" src="icons/victory-point.png" alt="★">3</div><div class="tok s3"><img class="ic" src="icons/victory-point.png" alt="★">3</div><div class="tok s3"><img class="ic" src="icons/victory-point.png" alt="★">3</div><div class="tok s3"><img class="ic" src="icons/victory-point.png" alt="★">3</div><div class="tok s3"><img class="ic" src="icons/victory-point.png" alt="★">3</div><div class="tok s3"><img class="ic" src="icons/victory-point.png" alt="★">3</div><div class="tok s3"><img class="ic" src="icons/victory-point.png" alt="★">3</div></div></section><section class="page score"><h1>Raus damit! — Jahresabschluss</h1>
+<table class=pad><tr><th>Person / Rolle</th><td></td><td></td><td></td><td></td></tr><tr><th>Verträge (aktive <img class="ic" src="icons/victory-point.png" alt="★">)</th><td></td><td></td><td></td><td></td></tr><tr><th>Presales noch quer (je −3)</th><td></td><td></td><td></td><td></td></tr><tr><th>Repository (<img class="ic" src="icons/victory-point.png" alt="★">; doppelte Module und Features 1<img class="ic" src="icons/victory-point.png" alt="★">)</th><td></td><td></td><td></td><td></td></tr><tr><th><img class="ic" src="icons/victory-point.png" alt="★">-Marker</th><td></td><td></td><td></td><td></td></tr><tr><th>Auszeichnung 1</th><td></td><td></td><td></td><td></td></tr><tr><th>Auszeichnung 2</th><td></td><td></td><td></td><td></td></tr><tr><th>Auszeichnung 3</th><td></td><td></td><td></td><td></td></tr><tr><th>Hand: 1<img class="ic" src="icons/victory-point.png" alt="★"> je 3 Karten</th><td></td><td></td><td></td><td></td></tr><tr><th>Rollenbonus (Beratung)</th><td></td><td></td><td></td><td></td></tr><tr><th><img class="ic" src="icons/ticket.png" alt="🎫"> (je −1)</th><td></td><td></td><td></td><td></td></tr><tr><th>SUMME</th><td></td><td></td><td></td><td></td></tr></table><table class=pad><tr><th>Person / Rolle</th><td></td><td></td><td></td><td></td></tr><tr><th>Verträge (aktive <img class="ic" src="icons/victory-point.png" alt="★">)</th><td></td><td></td><td></td><td></td></tr><tr><th>Presales noch quer (je −3)</th><td></td><td></td><td></td><td></td></tr><tr><th>Repository (<img class="ic" src="icons/victory-point.png" alt="★">; doppelte Module und Features 1<img class="ic" src="icons/victory-point.png" alt="★">)</th><td></td><td></td><td></td><td></td></tr><tr><th><img class="ic" src="icons/victory-point.png" alt="★">-Marker</th><td></td><td></td><td></td><td></td></tr><tr><th>Auszeichnung 1</th><td></td><td></td><td></td><td></td></tr><tr><th>Auszeichnung 2</th><td></td><td></td><td></td><td></td></tr><tr><th>Auszeichnung 3</th><td></td><td></td><td></td><td></td></tr><tr><th>Hand: 1<img class="ic" src="icons/victory-point.png" alt="★"> je 3 Karten</th><td></td><td></td><td></td><td></td></tr><tr><th>Rollenbonus (Beratung)</th><td></td><td></td><td></td><td></td></tr><tr><th><img class="ic" src="icons/ticket.png" alt="🎫"> (je −1)</th><td></td><td></td><td></td><td></td></tr><tr><th>SUMME</th><td></td><td></td><td></td><td></td></tr></table>
+<p class=small>Gleichstand: wenigste <img class="ic" src="icons/ticket.png" alt="🎫">, dann meiste Handkarten. Variante Insolvenz: zusammen 12+ (zu zweit) / 20+ (zu dritt) / 25+ (zu viert) <img class="ic" src="icons/ticket.png" alt="🎫">.</p></section></body></html>

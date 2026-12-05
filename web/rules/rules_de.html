@@ -22,6 +22,7 @@ body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1d1d1d; }
              color: #bbb; font-size: 6pt; display: flex; align-items: center; justify-content: center; }
 .main .art.pic { height: 22mm; background: none; padding: 0; }
 .pic svg { width: 100%; height: 100%; display: block; border-radius: 1.5mm; }
+.pic img { width: 100%; height: 100%; display: block; border-radius: 1.5mm; object-fit: cover; object-position: 50% 30%; }
 /* customer: art grows into the free space; payouts, keywords and ★ sit in a tinted footer on the bottom edge */
 .card.cust { display: flex; flex-direction: column; }
 .cpic { flex: 1 1 0; min-height: 10mm; margin-top: 1.2mm; }
@@ -41,6 +42,9 @@ body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1d1d1d; }
 /* sector vs tech plates (v0.10 playtest feedback) */
 .chip { display: inline-flex; align-items: center; justify-content: center; width: 1.32em; height: 1.32em;
         margin: 0 0.06em; line-height: 1; vertical-align: middle; }
+/* the emoji glyph is scaled down inside its plate: wide glyphs (🗺, 📡) stuck out of the circle and sat off-centre */
+.chip .gl { font-size: 0.74em; line-height: 1; display: block; text-align: center; letter-spacing: 0; }  /* the rows' letter-spacing added space after the glyph and pushed it left */
+.chip.sec .gl { font-size: 0.86em; }  /* square plates have room for a bigger glyph */
 .chip.sec { background: #fde3bf; border: 0.35mm solid #c47a1c; border-radius: 0.22em; }
 .chip.tec { background: #e2edfb; border: 0.35mm solid #4f7fbf; border-radius: 50%; }
 .cust .sect .chip, .coreicons .chip { margin: 0 0.12em; }
@@ -52,7 +56,7 @@ body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1d1d1d; }
 /* customer */
 .chead { font-size: 6pt; font-weight: 700; color: #fff; background: var(--c); margin: -0.4mm -0.6mm 0; padding: 0.8mm 1.5mm; border-radius: 1.5mm; }
 .cust .req { margin: 1.2mm 0 1.2mm; text-align: center; }
-.cust .sect { font-size: 17pt; letter-spacing: 1mm; }
+.cust .sect { font-size: 14pt; letter-spacing: 1mm; margin-bottom: 0.8mm; }  /* same plate height as the tech circles */
 .cust .tech { font-size: 14pt; letter-spacing: 0.6mm; }
 .stats { width: 100%; font-size: 7.5pt; border-collapse: collapse; }
 .stats td { padding: 0.4mm 0; border-bottom: 0.2mm solid #ddd; }
@@ -123,14 +127,16 @@ em { color: #444; }
 .coverpage { page-break-after: always; }
 .coverpage img { display: block; width: 176mm; height: 176mm; border-radius: 3mm; margin: 0 0 8mm; }
 .coverpage .cover { border-bottom: none; }
+
+img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline-block; object-fit: contain; }
 </style></head><body><div class="coverpage"><img src="cover_v0.11_de.png" alt=""><div class="cover"><h1>Raus damit!</h1>
 <div class="sub">Spielregeln v0.11 · Testprototyp · 2–4 Personen · 20–45 Min.</div></div></div><p><em>Ein kompetitives Kartenspiel für 2–4 Kolleginnen und Kollegen bei FIRMA. 20–45 Minuten. Alter: alle, die schon mal ein Ticket angelegt haben.</em></p>
 <hr />
 <h2>1. Thema &amp; Ziel</h2>
 <p>Ihr arbeitet alle bei <strong>FIRMA</strong>, dem Hersteller von <strong>BIS</strong> — einem Betriebsinformationssystem mit eingebautem GIS und jeder Menge Fachmodulen für Versorger, Netzbetreiber und Telekommunikationsanbieter.</p>
 <p>Alle wollen dasselbe: <strong>Mitarbeiter des Jahres</strong> werden. Über ein Geschäftsjahr (4 Quartale) stellt ihr Kolleginnen und Kollegen ein, entwickelt Features für das <strong>gemeinsame Produkt BIS</strong>, gewinnt Kunden und customized das Produkt notfalls so lange, bis es dem Standard kaum noch ähnelt.</p>
-<p>Der Haken: <strong>Jedes quartalsweise Service Release macht Customizings kaputt</strong>, und Datenmodell-Upgrades machen <em>alles</em> kaputt. Wer die meisten Customizings hat, sammelt die meisten <strong>Jira-Tickets</strong> 🎫.</p>
-<p>Wer nach Q4 die meisten ★ hat, gewinnt.</p>
+<p>Der Haken: <strong>Jedes quartalsweise Service Release macht Customizings kaputt</strong>, und Datenmodell-Upgrades machen <em>alles</em> kaputt. Wer die meisten Customizings hat, sammelt die meisten <strong>Jira-Tickets</strong> <img class="ic" src="../icons/ticket.png" alt="🎫">.</p>
+<p>Wer nach Q4 die meisten <img class="ic" src="../icons/victory-point.png" alt="★"> hat, gewinnt.</p>
 <p><em>Berufsbezeichnungen auf den Karten (Berater, Projektleiter …) sind für alle Geschlechter gemeint.</em></p>
 <hr />
 <h2>2. Spielmaterial</h2>
@@ -179,17 +185,17 @@ em { color: #444; }
 <td>3 pro Partie</td>
 </tr>
 <tr>
-<td>🎫 Ticket-Marker</td>
+<td><img class="ic" src="../icons/ticket.png" alt="🎫"> Ticket-Marker</td>
 <td>30</td>
 <td>Bugs, Eskalationen, technische Schulden</td>
 </tr>
 <tr>
-<td>🔧 Customizing-Marker</td>
+<td><img class="ic" src="../icons/customizing.png" alt="🔧"> Customizing-Marker</td>
 <td>20</td>
 <td>Werden auf Verträge gelegt</td>
 </tr>
 <tr>
-<td>★-Marker</td>
+<td><img class="ic" src="../icons/victory-point.png" alt="★">-Marker</td>
 <td>25× „1“, 10× „3“</td>
 <td>Punkte während des Spiels</td>
 </tr>
@@ -210,27 +216,27 @@ em { color: #444; }
 </thead>
 <tbody>
 <tr>
-<td>⚡ 🔥 💧 ♨ 📡</td>
+<td><img class="ic" src="../icons/sector-electricity.png" alt="⚡"> <img class="ic" src="../icons/sector-gas.png" alt="🔥"> <img class="ic" src="../icons/sector-water.png" alt="💧"> <img class="ic" src="../icons/sector-heat.png" alt="♨"> <img class="ic" src="../icons/sector-telecom.png" alt="📡"></td>
 <td><strong>Sparten / Fachmodule:</strong> Strom, Gas, Wasser/Abwasser, Fernwärme, Telekommunikation/Glasfaser</td>
 </tr>
 <tr>
-<td>🗺 📊 🔌 📱</td>
+<td><img class="ic" src="../icons/tech-gis.png" alt="🗺"> <img class="ic" src="../icons/tech-business-app.png" alt="📊"> <img class="ic" src="../icons/tech-interfaces.png" alt="🔌"> <img class="ic" src="../icons/tech-mobile.png" alt="📱"></td>
 <td><strong>Technik:</strong> GIS/Karte, Fachanwendung, Schnittstellen, Außendienst/Mobil</td>
 </tr>
 <tr>
-<td>🧬</td>
+<td><img class="ic" src="../icons/data-model-change.png" alt="🧬"></td>
 <td>Datenmodelländerung (löst beim Release ein Datenmodell-Upgrade aus)</td>
 </tr>
 <tr>
-<td>🔧</td>
+<td><img class="ic" src="../icons/customizing.png" alt="🔧"></td>
 <td>Customizing</td>
 </tr>
 <tr>
-<td>🎫</td>
-<td>Ticket (−1★ bei Spielende)</td>
+<td><img class="ic" src="../icons/ticket.png" alt="🎫"></td>
+<td>Ticket (−1<img class="ic" src="../icons/victory-point.png" alt="★"> bei Spielende)</td>
 </tr>
 <tr>
-<td>★</td>
+<td><img class="ic" src="../icons/victory-point.png" alt="★"></td>
 <td>Punkte</td>
 </tr>
 <tr>
@@ -249,12 +255,11 @@ em { color: #444; }
     <div class="skills">&nbsp;</div>
   </div>
   <div class="name" style="font-size:10.5pt">Messestand-Held</div>
-  <div class="art pic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 100" preserveAspectRatio="xMidYMid slice"><rect width="260" height="100" fill="#f4efe6"/><rect x="0" y="84" width="260" height="16" fill="#9aa3ad"/><rect x="150" y="6" width="104" height="22" fill="#2f6fb5" stroke="#1d1d1d" stroke-width="2"/><text x="202" y="22" font-family="Segoe UI, Arial" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">BIS</text><rect x="150" y="56" width="104" height="30" fill="#fff" stroke="#1d1d1d" stroke-width="2"/><rect x="158" y="50" width="3" height="10" fill="#c0392b" transform="rotate(-10 159 55)"/><rect x="166" y="50" width="3" height="10" fill="#2f6fb5" transform="rotate(-5 167 55)"/><rect x="174" y="50" width="3" height="10" fill="#2c8a5a" transform="rotate(0 175 55)"/><rect x="182" y="50" width="3" height="10" fill="#f2c14e" transform="rotate(5 183 55)"/><rect x="190" y="50" width="3" height="10" fill="#c0392b" transform="rotate(10 191 55)"/><circle cx="204" cy="52" r="4" fill="#f2c14e" stroke="#1d1d1d"/><circle cx="213" cy="52" r="4" fill="#e57373" stroke="#1d1d1d"/><circle cx="222" cy="52" r="4" fill="#7fc8a9" stroke="#1d1d1d"/><circle cx="231" cy="52" r="4" fill="#8ab4f8" stroke="#1d1d1d"/><circle cx="240" cy="52" r="4" fill="#c9a0e8" stroke="#1d1d1d"/><rect x="120" y="14" width="22" height="70" fill="#fff" stroke="#1d1d1d" stroke-width="1.5"/><rect x="120" y="14" width="22" height="12" fill="#b5892f"/><path d="M131 40 l1.7999999999999998 3.9000000000000004 4.199999999999999 0.6000000000000001 -3.0 3.0 0.72 4.199999999999999 -3.7199999999999998 -1.98 -3.7199999999999998 1.98 0.72 -4.199999999999999 -3.0 -3.0 4.199999999999999 -0.6000000000000001z" fill="#f2c14e"/><rect x="116" y="84" width="30" height="3" fill="#1d1d1d"/><path d="M45 100 L48 66 Q70 52 92 66 L95 100Z" fill="#b5892f" stroke="#1d1d1d" stroke-width="2"/><circle cx="70" cy="40" r="12" fill="#f6d7bd" stroke="#1d1d1d" stroke-width="2"/><path d="M58 38 L60 25 L65 30 L69 23 L73 30 L78 24 L80 32 L83 37 Q70 30 58 38Z" fill="#d9a94a"/><circle cx="69" cy="41" r="1.5" fill="#1d1d1d"/><circle cx="77" cy="41" r="1.5" fill="#1d1d1d"/><path d="M68 45 Q73 52 78 45Z" fill="#fff" stroke="#1d1d1d" stroke-width="1.3"/><path d="M86 70 Q99.0 52.0 112 46" stroke="#b5892f" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="112" cy="46" r="3.6" fill="#f6d7bd" stroke="#1d1d1d" stroke-width="1.3"/><path d="M54 70 Q42.0 59.0 30 60" stroke="#b5892f" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="30" cy="60" r="3.6" fill="#f6d7bd" stroke="#1d1d1d" stroke-width="1.3"/><path d="M20 56 L40 56 L38 80 L22 80Z" fill="#fff" stroke="#1d1d1d" stroke-width="1.5"/><path d="M24 56 q6 -8 12 0" fill="none" stroke="#1d1d1d" stroke-width="1.3"/><text x="30" y="72" font-family="Segoe UI, Arial" font-size="8" font-weight="700" fill="#b5892f" text-anchor="middle">★</text><path d="M112 46 L114 32" stroke="#1d1d1d" stroke-width="1.3"/><path d="M114 23 l1.5 3.25 3.5 0.5 -2.5 2.5 0.6 3.5 -3.1 -1.6500000000000001 -3.1 1.6500000000000001 0.6 -3.5 -2.5 -2.5 3.5 -0.5z" fill="#e57373"/></svg>
-</div>
+  <div class="art pic"><img src="art_print/trade-fair-booth-hero.jpg" alt=""></div>
   <div class="ability"><b class=tag>AKTION</b> Sieh dir die obersten 3 Kundenkarten an, lege 1 davon in den Markt.</div>
   <div class="bottom ">
-    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec">📊</span> 🧬</span>
-      <span class="ship" title="Ship cost">⚙1</span><span class="stars">★3</span></div>
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="../icons/tech-business-app.png" alt="📊"></span></span> <img class="ic" src="../icons/data-model-change.png" alt="🧬"></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="../icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="../icons/victory-point.png" alt="★">3</span></div>
     <div class="bname" style="font-size:8.5pt">Historisierung</div>
     <div class="flavor">Wie sah das Netz 2011 aus? Jetzt weißt du&#x27;s.</div>
   </div>
@@ -263,22 +268,21 @@ em { color: #444; }
 <div class="card cust" style="--c:#26324a">
   <div class="chead">KUNDE · BUNDESWEITER NETZBETREIBER</div>
   <div class="name" style="font-size:8.9pt">Bundesweiter Stromnetzbetreiber</div>
-  <div class="pic cpic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 100" preserveAspectRatio="xMidYMid slice"><rect width="190" height="100" fill="#cfe3f3"/><path d="M0 60 L30 30 L55 52 L90 18 L125 50 L150 30 L190 58 V100 H0Z" fill="#a8b8c8"/><path d="M90 18 L98 26 L84 26Z M30 30 L36 36 L24 36Z" fill="#fff"/><path d="M0 80 Q50 66 100 76 Q150 66 190 74 V100 H0Z" fill="#9cc98a"/><path d="M0 94 Q90 86 190 92 V100 H0Z" fill="#7fb36d"/><g stroke="#5b6470" stroke-width="1.5" fill="none"><path d="M14 96 L20 42 L26 96 M16 77.1 H24 M18 58.2 H22 M11 48 H29"/></g><g stroke="#5b6470" stroke-width="1.5" fill="none"><path d="M64 86 L70 48 L76 86 M66 72.7 H74 M68 59.400000000000006 H72 M61 54 H79"/></g><g stroke="#5b6470" stroke-width="1.5" fill="none"><path d="M104 80 L110 54 L116 80 M106 70.9 H114 M108 61.8 H112 M101 60 H119"/></g><g stroke="#5b6470" stroke-width="1.5" fill="none"><path d="M134 76 L140 58 L146 76 M136 69.7 H144 M138 63.4 H142 M131 64 H149"/></g><g stroke="#5b6470" stroke-width="1.5" fill="none"><path d="M154 74 L160 62 L166 74 M156 69.8 H164 M158 65.6 H162 M151 68 H169"/></g><path d="M11 48 Q36.0 59 61 54 Q81.0 63 101 58 Q116.0 67 131 62 Q141.0 69 151 64 Q170.5 71 190 66" stroke="#5b6470" stroke-width="0.8" fill="none"/><path d="M29 48 Q54.0 59 79 54 Q99.0 63 119 58 Q134.0 67 149 62 Q159.0 69 169 64" stroke="#5b6470" stroke-width="0.8" fill="none"/></svg>
-</div>
-  <div class="req"><div class="sect"><span class="chip sec">⚡</span></div><div class="tech"><span class="chip tec">🔌</span><span class="chip tec">🔌</span><span class="chip tec">📱</span><span class="chip tec">📱</span></div></div>
+  <div class="pic cpic"><img src="art_print/national-power-grid-operator.jpg" alt=""></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="../icons/sector-electricity.png" alt="⚡"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="../icons/tech-interfaces.png" alt="🔌"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="../icons/tech-interfaces.png" alt="🔌"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="../icons/tech-mobile.png" alt="📱"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="../icons/tech-mobile.png" alt="📱"></span></span></div></div>
   <div class="cfoot">
     <table class="stats">
       <tr><td>Lizenzgebühr</td><td>4 Karten</td></tr>
-      <tr><td>Projekterlös</td><td>3 / 🔧</td></tr>
+      <tr><td>Projekterlös</td><td>3 / <img class="ic" src="../icons/customizing.png" alt="🔧"></td></tr>
       <tr><td>Wartung</td><td>2 / Quartal</td></tr>
     </table>
-    <div class="frow"><div class="bigstar">★7</div><div class="kw"><div>Bundesweit: jedes 🔧 kostet bei der Migration doppelt.</div></div></div>
+    <div class="frow"><div class="bigstar"><img class="ic" src="../icons/victory-point.png" alt="★">7</div><div class="kw"><div>Bundesweit: jedes <img class="ic" src="../icons/customizing.png" alt="🔧"> kostet bei der Migration doppelt.</div></div></div>
   </div>
   <div class="id">C12</div>
 </div></div>
 <div class="demo-legend"><b>Links:</b> Hauptkarte. Oben = Mitarbeiter (Einstellungskosten im Kreis, Rolle, Fähigkeiten, Sonderfähigkeit).
-Unterer Streifen = Feature oder Modul (⚙ Entwicklungskosten, ★ Punkte, 🧬 Datenmodelländerung).<br>
-<b>Rechts:</b> Kundenkarte. Benötigte Sparten (obere Reihe) und Technik-Symbole, Erlöse, Stichwörter, ★-Wert.</div></div>
+Unterer Streifen = Feature oder Modul (<img class="ic" src="../icons/ship-cost.png" alt="⚙"> Entwicklungskosten, <img class="ic" src="../icons/victory-point.png" alt="★"> Punkte, <img class="ic" src="../icons/data-model-change.png" alt="🧬"> Datenmodelländerung).<br>
+<b>Rechts:</b> Kundenkarte. Benötigte Sparten (obere Reihe) und Technik-Symbole, Erlöse, Stichwörter, <img class="ic" src="../icons/victory-point.png" alt="★">-Wert.</div></div>
 <p>Jede Karte des Hauptstapels kann auf <strong>eine</strong> von drei Arten genutzt werden:</p>
 <ol>
 <li><strong>Einstellen</strong> — offen in dein <strong>Team</strong> legen, als Mitarbeiter (Einstellungskosten zahlen).</li>
@@ -290,14 +294,14 @@ Unterer Streifen = Feature oder Modul (⚙ Entwicklungskosten, ★ Punkte, 🧬 
 <hr />
 <h2>3. Aufbau</h2>
 <ol>
-<li>Legt den <strong>BIS-Kern</strong> in die Tischmitte. Er liefert ⚡ 💧 🗺 📊.</li>
+<li>Legt den <strong>BIS-Kern</strong> in die Tischmitte. Er liefert <img class="ic" src="../icons/sector-electricity.png" alt="⚡"> <img class="ic" src="../icons/sector-water.png" alt="💧"> <img class="ic" src="../icons/tech-gis.png" alt="🗺"> <img class="ic" src="../icons/tech-business-app.png" alt="📊">.</li>
 <li>Mischt die Rollenkarten.<ul>
 <li><strong>2–3 Personen:</strong> Alle erhalten <strong>2</strong>; behalte 1 und lege die andere verdeckt zurück.</li>
 <li><strong>4 Personen:</strong> Alle erhalten <strong>1</strong>, dazu werden <strong>2</strong> offen ausgelegt. In umgekehrter Sitzreihenfolge (die letzte Person zuerst) darf jede ihre Rolle gegen eine offene tauschen.</li>
 </ul>
 </li>
 <li>Mischt den Hauptstapel und gebt allen <strong>5 Karten</strong>.</li>
-<li>Mischt den Kundenstapel und bildet den <strong>Markt</strong> aus <strong>Personenzahl + 2</strong> Verträgen. Deckt dazu Kundenkarten einzeln auf, bis <strong>mindestens 2 Verträge nur ⚡ und/oder 💧 verlangen</strong> (die Sparten im BIS-Kern).<ul>
+<li>Mischt den Kundenstapel und bildet den <strong>Markt</strong> aus <strong>Personenzahl + 2</strong> Verträgen. Deckt dazu Kundenkarten einzeln auf, bis <strong>mindestens 2 Verträge nur <img class="ic" src="../icons/sector-electricity.png" alt="⚡"> und/oder <img class="ic" src="../icons/sector-water.png" alt="💧"> verlangen</strong> (die Sparten im BIS-Kern).<ul>
 <li>Der Markt besteht aus diesen 2 Verträgen plus den zuerst aufgedeckten anderen, insgesamt Personenzahl + 2. Wurden weniger aufgedeckt, füllt vom Stapel auf.</li>
 <li>Mischt alle übrigen aufgedeckten Karten zurück in den Kundenstapel.</li>
 </ul>
@@ -310,9 +314,9 @@ Unterer Streifen = Feature oder Modul (⚙ Entwicklungskosten, ★ Punkte, 🧬 
 <div class="area">
 <div class="row"><span class="lab">Team</span><span class="c role">Rollenkarte</span><span class="c">Mitarbeiter</span><span class="c">Mitarbeiter</span><span class="c ghost">… max. 5</span></div>
 <div class="row"><span class="lab">Repository</span><span class="c feat">Feature</span><span class="c feat">Feature</span><span class="c feat side">Modul (ausstehend)</span></div>
-<div class="row"><span class="lab">Kunden</span><span class="c cust">Vertrag 🔧</span><span class="c cust">Vertrag</span></div>
+<div class="row"><span class="lab">Kunden</span><span class="c cust">Vertrag <img class="ic" src="../icons/customizing.png" alt="🔧"></span><span class="c cust">Vertrag</span></div>
 <div class="note">Dein Repository ist <b>dein Teil des gemeinsamen Produkts BIS</b>. Ausstehende Karten liegen bis zum nächsten Service Release quer.</div></div>
-<p><strong>BIS gehört allen:</strong> Das Produkt besteht aus dem BIS-Kern plus <strong>allen veröffentlichten Features und Modulen in den Repositorys aller Personen</strong>. Alle dürfen alles verkaufen, was im Produkt steckt. Die ★ auf einer Feature-Karte gehören aber der Person, die sie entwickelt hat.</p>
+<p><strong>BIS gehört allen:</strong> Das Produkt besteht aus dem BIS-Kern plus <strong>allen veröffentlichten Features und Modulen in den Repositorys aller Personen</strong>. Alle dürfen alles verkaufen, was im Produkt steckt. Die <img class="ic" src="../icons/victory-point.png" alt="★"> auf einer Feature-Karte gehören aber der Person, die sie entwickelt hat.</p>
 <hr />
 <h2>4. Ein Quartal (Runde)</h2>
 <p>Jedes Quartal hat 3 Phasen.</p>
@@ -323,7 +327,7 @@ Unterer Streifen = Feature oder Modul (⚙ Entwicklungskosten, ★ Punkte, 🧬 
 </ol>
 <h3>4.2 Sprint</h3>
 <p>Beginnend mit der Startperson macht reihum im Uhrzeigersinn jede <strong>1 Aktion</strong>, bis alle <strong>3 Aktionen</strong> gemacht haben. (Zu zweit: je 4 Aktionen.)</p>
-<p>Für die meisten Aktionen musst du einen Mitarbeiter <strong>erschöpfen ⟳</strong>: Drehe ihn quer. Ein erschöpfter Mitarbeiter kann bis zur Retro nicht wieder eingesetzt werden. Deine <strong>Rollenkarte ist ebenfalls ein Mitarbeiter</strong> ihrer Rolle, mit allen vier Technik-Fähigkeiten 🗺 📊 🔌 📱.</p>
+<p>Für die meisten Aktionen musst du einen Mitarbeiter <strong>erschöpfen ⟳</strong>: Drehe ihn quer. Ein erschöpfter Mitarbeiter kann bis zur Retro nicht wieder eingesetzt werden. Deine <strong>Rollenkarte ist ebenfalls ein Mitarbeiter</strong> ihrer Rolle, mit allen vier Technik-Fähigkeiten <img class="ic" src="../icons/tech-gis.png" alt="🗺"> <img class="ic" src="../icons/tech-business-app.png" alt="📊"> <img class="ic" src="../icons/tech-interfaces.png" alt="🔌"> <img class="ic" src="../icons/tech-mobile.png" alt="📱">.</p>
 <h4>Aktionen</h4>
 <h5>A. Einstellen</h5>
 <p>Lege eine Karte aus deiner Hand in dein Team und zahle ihre Einstellungskosten. Höchstens 5 Mitarbeiter (ohne Rollenkarte). Du darfst einen entlassen (abwerfen), um Platz zu schaffen.</p>
@@ -334,26 +338,26 @@ Unterer Streifen = Feature oder Modul (⚙ Entwicklungskosten, ★ Punkte, 🧬 
 <p>Nimm einen Vertrag aus dem Markt. Voraussetzungen:</p>
 <ul>
 <li><strong>Sparten:</strong> Jedes Sparten-Symbol auf dem Vertrag muss im veröffentlichten Produkt vorhanden sein. <em>(Keine Ausnahmen, außer durch Sonderfähigkeiten und die Rolle Projektentwicklung.)</em></li>
-<li><strong>Technik:</strong> Jedes Technik-Symbol muss abgedeckt sein. Symbole werden gezählt: 📊📊 braucht zwei 📊 im Produkt. Fehlende Technik-Symbole können abgedeckt werden (Sparten-Symbole nicht, siehe oben):<ul>
-<li><strong>Berater</strong> (ohne 🔧): Erschöpfe einen Berater mit dieser Fähigkeit → deckt 1 Technik-Symbol ab, <strong>das BIS schon mindestens einmal hat</strong> (also ein weiteres Exemplar). <em>Berater können kein 🔌 abdecken und kein Symbol, das BIS noch gar nicht hat.</em> („Konfigurieren lässt sich nur, was schon da ist.“)</li>
-<li><strong>Projektentwickler</strong> (mit 🔧): Erschöpfe einen Projektentwickler mit dieser Fähigkeit → deckt 1 Technik-Symbol ab, lege <strong>1 🔧</strong> auf den Vertrag.</li>
+<li><strong>Technik:</strong> Jedes Technik-Symbol muss abgedeckt sein. Symbole werden gezählt: <img class="ic" src="../icons/tech-business-app.png" alt="📊"><img class="ic" src="../icons/tech-business-app.png" alt="📊"> braucht zwei <img class="ic" src="../icons/tech-business-app.png" alt="📊"> im Produkt. Fehlende Technik-Symbole können abgedeckt werden (Sparten-Symbole nicht, siehe oben):<ul>
+<li><strong>Berater</strong> (ohne <img class="ic" src="../icons/customizing.png" alt="🔧">): Erschöpfe einen Berater mit dieser Fähigkeit → deckt 1 Technik-Symbol ab, <strong>das BIS schon mindestens einmal hat</strong> (also ein weiteres Exemplar). <em>Berater können kein <img class="ic" src="../icons/tech-interfaces.png" alt="🔌"> abdecken und kein Symbol, das BIS noch gar nicht hat.</em> („Konfigurieren lässt sich nur, was schon da ist.“)</li>
+<li><strong>Projektentwickler</strong> (mit <img class="ic" src="../icons/customizing.png" alt="🔧">): Erschöpfe einen Projektentwickler mit dieser Fähigkeit → deckt 1 Technik-Symbol ab, lege <strong>1 <img class="ic" src="../icons/customizing.png" alt="🔧"></strong> auf den Vertrag.</li>
 </ul>
 </li>
 </ul>
 <p>Dann wird bezahlt:</p>
 <ul>
 <li>Ziehe so viele Karten, wie die <strong>Lizenzgebühr</strong> des Vertrags angibt.</li>
-<li>Liegt mindestens ein 🔧 darauf: Ziehe zusätzlich <strong>Projekterlös × Anzahl 🔧</strong>.</li>
+<li>Liegt mindestens ein <img class="ic" src="../icons/customizing.png" alt="🔧"> darauf: Ziehe zusätzlich <strong>Projekterlös × Anzahl <img class="ic" src="../icons/customizing.png" alt="🔧"></strong>.</li>
 </ul>
 <p>Lege den Vertrag in deinen Kundenbereich. Der Markt wird erst in der Retro aufgefüllt.</p>
 <p>Beim Verkaufen darfst du beliebig viele <strong>Vertriebler</strong> erschöpfen, um ihre Boni zu nutzen.</p>
 <h5>D. Stunden buchen</h5>
 <p>Ziehe <strong>1 Karte</strong>. Erschöpfst du dabei einen Projektentwickler oder Berater („abrechenbar!“), ziehst du stattdessen <strong>2</strong>.</p>
 <h5>E. Tickets schließen</h5>
-<p>Erschöpfe einen <strong>Supportler</strong> und entferne so viele 🎫 von dir, wie er angibt.</p>
-<p><em>Einmal pro Quartal frei:</em> Du darfst <strong>einmal pro Quartal Tickets schließen, ohne dafür eine Aktion auszugeben</strong>, jederzeit in deinem Zug. Erschöpfe wie üblich einen Supportler; alle Fähigkeiten gelten (z. B. bei der Support-Rolle +1 🎫 und +1★ je 🎫). („Schnell zwischen zwei Meetings gefixt.“)</p>
+<p>Erschöpfe einen <strong>Supportler</strong> und entferne so viele <img class="ic" src="../icons/ticket.png" alt="🎫"> von dir, wie er angibt.</p>
+<p><em>Einmal pro Quartal frei:</em> Du darfst <strong>einmal pro Quartal Tickets schließen, ohne dafür eine Aktion auszugeben</strong>, jederzeit in deinem Zug. Erschöpfe wie üblich einen Supportler; alle Fähigkeiten gelten (z. B. bei der Support-Rolle +1 <img class="ic" src="../icons/ticket.png" alt="🎫"> und +1<img class="ic" src="../icons/victory-point.png" alt="★"> je <img class="ic" src="../icons/ticket.png" alt="🎫">). („Schnell zwischen zwei Meetings gefixt.“)</p>
 <h5>F. Standardisieren (in den Standard überführen)</h5>
-<p>Erschöpfe einen <strong>Standardentwickler</strong> und zahle 1 Karte: Entferne <strong>1 🔧</strong> von einem beliebigen Vertrag, deinem oder dem einer anderen Person. Du erhältst <strong>1★</strong>.</p>
+<p>Erschöpfe einen <strong>Standardentwickler</strong> und zahle 1 Karte: Entferne <strong>1 <img class="ic" src="../icons/customizing.png" alt="🔧"></strong> von einem beliebigen Vertrag, deinem oder dem einer anderen Person. Du erhältst <strong>1<img class="ic" src="../icons/victory-point.png" alt="★"></strong>.</p>
 <h5>G. Fähigkeit einsetzen</h5>
 <p>Manche Mitarbeiter haben eine Fähigkeit mit <strong><b class=tag>AKTION</b></strong>. Erschöpfe sie, um sie einzusetzen.</p>
 <p><strong>Freie Fähigkeiten</strong> (mit <strong><b class=tag>FREI</b></strong> markiert, z. B. bei Projektleitern) kannst du jederzeit in deinem Zug einsetzen; sie kosten keine Aktion. Dasselbe gilt für das freie Ticketschließen einmal pro Quartal (Aktion E).</p>
@@ -364,20 +368,20 @@ Unterer Streifen = Feature oder Modul (⚙ Entwicklungskosten, ★ Punkte, 🧬 
 <li>
 <p><strong>Service Release.</strong> Gibt es ausstehende Karten, dreht ihr sie alle aufrecht: Ab jetzt sind sie Teil von BIS.</p>
 <ul>
-<li><strong>Doppelte Module:</strong> Ein Modul, dessen Sparte beim Release schon in BIS vorhanden war, zählt bei Spielende nur <strong>1★</strong>. Dreht es zur Erinnerung um 180°. Werden zwei Module derselben Sparte zusammen veröffentlicht, zählt das zuerst entwickelte voll.</li>
-<li><strong>Doppelte Features</strong> („Ein drittes braucht keiner“): Ein Feature, dessen Technik-Symbole beim Release <strong>alle schon mindestens zweimal in BIS</strong> vorhanden sind, zählt ebenfalls nur <strong>1★</strong>. Dreht es auch um 180°. Beispiel: BIS hat 📱📱 (aus zwei veröffentlichten Features). Ein neues 📱-Feature ist doppelt. Ein neues 📱🔌-Feature ist es nicht, wenn BIS erst ein 🔌 hat. Bei gemeinsamem Release gilt die Reihenfolge der Entwicklung. Features mit 0★ oder 1★ sind nicht betroffen.</li>
+<li><strong>Doppelte Module:</strong> Ein Modul, dessen Sparte beim Release schon in BIS vorhanden war, zählt bei Spielende nur <strong>1<img class="ic" src="../icons/victory-point.png" alt="★"></strong>. Dreht es zur Erinnerung um 180°. Werden zwei Module derselben Sparte zusammen veröffentlicht, zählt das zuerst entwickelte voll.</li>
+<li><strong>Doppelte Features</strong> („Ein drittes braucht keiner“): Ein Feature, dessen Technik-Symbole beim Release <strong>alle schon mindestens zweimal in BIS</strong> vorhanden sind, zählt ebenfalls nur <strong>1<img class="ic" src="../icons/victory-point.png" alt="★"></strong>. Dreht es auch um 180°. Beispiel: BIS hat <img class="ic" src="../icons/tech-mobile.png" alt="📱"><img class="ic" src="../icons/tech-mobile.png" alt="📱"> (aus zwei veröffentlichten Features). Ein neues <img class="ic" src="../icons/tech-mobile.png" alt="📱">-Feature ist doppelt. Ein neues <img class="ic" src="../icons/tech-mobile.png" alt="📱"><img class="ic" src="../icons/tech-interfaces.png" alt="🔌">-Feature ist es nicht, wenn BIS erst ein <img class="ic" src="../icons/tech-interfaces.png" alt="🔌"> hat. Bei gemeinsamem Release gilt die Reihenfolge der Entwicklung. Features mit 0<img class="ic" src="../icons/victory-point.png" alt="★"> oder 1<img class="ic" src="../icons/victory-point.png" alt="★"> sind nicht betroffen.</li>
 </ul>
 <p>Dann die <strong>Migration</strong>:</p>
 <ul>
 <li>
-<p>Für jedes 🔧, das du hast: <strong>Zahle 1 Karte oder nimm 1 🎫</strong> (deine Wahl, je Marker). <strong>In Q4 kann die Migration nur mit 🎫 bezahlt werden.</strong>
-    Bundesweite Kunden: Jedes 🔧 kostet <strong>2</strong> Karten oder 2 🎫.</p>
+<p>Für jedes <img class="ic" src="../icons/customizing.png" alt="🔧">, das du hast: <strong>Zahle 1 Karte oder nimm 1 <img class="ic" src="../icons/ticket.png" alt="🎫"></strong> (deine Wahl, je Marker). <strong>In Q4 kann die Migration nur mit <img class="ic" src="../icons/ticket.png" alt="🎫"> bezahlt werden.</strong>
+    Bundesweite Kunden: Jedes <img class="ic" src="../icons/customizing.png" alt="🔧"> kostet <strong>2</strong> Karten oder 2 <img class="ic" src="../icons/ticket.png" alt="🎫">.</p>
 </li>
 <li>
-<p><strong>Datenmodell-Upgrade:</strong> Enthielt das Release <strong>mindestens eine 🧬</strong>-Karte (egal wie viele):</p>
+<p><strong>Datenmodell-Upgrade:</strong> Enthielt das Release <strong>mindestens eine <img class="ic" src="../icons/data-model-change.png" alt="🧬"></strong>-Karte (egal wie viele):</p>
 <ul>
-<li>kostet jedes 🔧 diesmal <strong>doppelt</strong>, und</li>
-<li>alle, die mindestens 1 Vertrag haben, nehmen <strong>1 🎫</strong> (Migrationsskripte).</li>
+<li>kostet jedes <img class="ic" src="../icons/customizing.png" alt="🔧"> diesmal <strong>doppelt</strong>, und</li>
+<li>alle, die mindestens 1 Vertrag haben, nehmen <strong>1 <img class="ic" src="../icons/ticket.png" alt="🎫"></strong> (Migrationsskripte).</li>
 </ul>
 </li>
 </ul>
@@ -386,12 +390,12 @@ Unterer Streifen = Feature oder Modul (⚙ Entwicklungskosten, ★ Punkte, 🧬 
 <li>
 <p><strong>Einnahmen.</strong> Jeder Vertrag zahlt seinen <strong>Wartungswert</strong> in Karten.</p>
 </li>
-<li><strong>Eskalation.</strong> Wer <strong>4+ 🎫</strong> hat, bekommt im nächsten Quartal <strong>1 Aktion weniger</strong>.</li>
+<li><strong>Eskalation.</strong> Wer <strong>4+ <img class="ic" src="../icons/ticket.png" alt="🎫"></strong> hat, bekommt im nächsten Quartal <strong>1 Aktion weniger</strong>.</li>
 <li><strong>Retro.</strong><ul>
 <li>Macht alle erschöpften Mitarbeiter wieder bereit.</li>
 <li>Werft auf <strong>7 Handkarten</strong> ab.</li>
 <li>Füllt den Markt wieder auf Personenzahl + 2 Verträge auf.</li>
-<li><strong>Neue Startperson:</strong> Wer die wenigsten ★ auf dem Tisch hat (aufgedruckte ★ auf den eigenen aktiven Verträgen + Repository-Karten), beginnt das nächste Quartal. Gleichstand: Von den Gleichstehenden beginnt, wer im Uhrzeigersinn am weitesten von der bisherigen Startperson entfernt sitzt.</li>
+<li><strong>Neue Startperson:</strong> Wer die wenigsten <img class="ic" src="../icons/victory-point.png" alt="★"> auf dem Tisch hat (aufgedruckte <img class="ic" src="../icons/victory-point.png" alt="★"> auf den eigenen aktiven Verträgen + Repository-Karten), beginnt das nächste Quartal. Gleichstand: Von den Gleichstehenden beginnt, wer im Uhrzeigersinn am weitesten von der bisherigen Startperson entfernt sitzt.</li>
 </ul>
 </li>
 </ol>
@@ -420,7 +424,7 @@ Unterer Streifen = Feature oder Modul (⚙ Entwicklungskosten, ★ Punkte, 🧬 
 </tr>
 <tr>
 <td><strong>Q4 — Jahresendrallye</strong></td>
-<td>Projekterlös +1 je 🔧 (die Kunden müssen ihr Budget ausgeben). Jedes in diesem Quartal platzierte 🔧 bringt der platzierenden Person zusätzlich 1 🎫 (Go-live am 23.12.). Die Migration kann nur mit 🎫 bezahlt werden. Deckt <strong>2 zusätzliche Verträge</strong> im Markt auf.</td>
+<td>Projekterlös +1 je <img class="ic" src="../icons/customizing.png" alt="🔧"> (die Kunden müssen ihr Budget ausgeben). Jedes in diesem Quartal platzierte <img class="ic" src="../icons/customizing.png" alt="🔧"> bringt der platzierenden Person zusätzlich 1 <img class="ic" src="../icons/ticket.png" alt="🎫"> (Go-live am 23.12.). Die Migration kann nur mit <img class="ic" src="../icons/ticket.png" alt="🎫"> bezahlt werden. Deckt <strong>2 zusätzliche Verträge</strong> im Markt auf.</td>
 </tr>
 </tbody>
 </table>
@@ -436,11 +440,11 @@ Unterer Streifen = Feature oder Modul (⚙ Entwicklungskosten, ★ Punkte, 🧬 
 <tbody>
 <tr>
 <td><strong>Kann man nicht mal eben…?</strong></td>
-<td>Beim Nehmen kommt 1 🔧 darauf, auch bei einem reinen Lizenzgeschäft (ohne Erlös dafür).</td>
+<td>Beim Nehmen kommt 1 <img class="ic" src="../icons/customizing.png" alt="🔧"> darauf, auch bei einem reinen Lizenzgeschäft (ohne Erlös dafür).</td>
 </tr>
 <tr>
 <td><strong>Wie das Altsystem</strong></td>
-<td>Muss mit mindestens 1 🔧 genommen werden.</td>
+<td>Muss mit mindestens 1 <img class="ic" src="../icons/customizing.png" alt="🔧"> genommen werden.</td>
 </tr>
 <tr>
 <td><strong>Gremium</strong></td>
@@ -456,11 +460,11 @@ Unterer Streifen = Feature oder Modul (⚙ Entwicklungskosten, ★ Punkte, 🧬 
 </tr>
 <tr>
 <td><strong>Bundesweit</strong></td>
-<td>Jedes 🔧 kostet bei der Migration doppelt.</td>
+<td>Jedes <img class="ic" src="../icons/customizing.png" alt="🔧"> kostet bei der Migration doppelt.</td>
 </tr>
 <tr>
 <td><strong>Zahlt in Anteilen</strong></td>
-<td>Keine Lizenzgebühr; dafür mehr ★.</td>
+<td>Keine Lizenzgebühr; dafür mehr <img class="ic" src="../icons/victory-point.png" alt="★">.</td>
 </tr>
 </tbody>
 </table>
@@ -471,24 +475,24 @@ Unterer Streifen = Feature oder Modul (⚙ Entwicklungskosten, ★ Punkte, 🧬 
 <thead>
 <tr>
 <th>Quelle</th>
-<th>★</th>
+<th><img class="ic" src="../icons/victory-point.png" alt="★"></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Verträge (aufgedruckte ★)</td>
+<td>Verträge (aufgedruckte <img class="ic" src="../icons/victory-point.png" alt="★">)</td>
 <td>+</td>
 </tr>
 <tr>
-<td>Features &amp; Module <strong>in deinem Repository</strong> (aufgedruckte ★; doppelte Module und Features 1★)</td>
+<td>Features &amp; Module <strong>in deinem Repository</strong> (aufgedruckte <img class="ic" src="../icons/victory-point.png" alt="★">; doppelte Module und Features 1<img class="ic" src="../icons/victory-point.png" alt="★">)</td>
 <td>+</td>
 </tr>
 <tr>
-<td>★-Marker</td>
+<td><img class="ic" src="../icons/victory-point.png" alt="★">-Marker</td>
 <td>+</td>
 </tr>
 <tr>
-<td>Auszeichnungen: Sieg <strong>3★</strong> (Gleichstand: alle Gleichstehenden <strong>1★</strong>). Mit einem Wert von 0 gewinnt niemand eine Auszeichnung, außer Ticketheld</td>
+<td>Auszeichnungen: Sieg <strong>3<img class="ic" src="../icons/victory-point.png" alt="★"></strong> (Gleichstand: alle Gleichstehenden <strong>1<img class="ic" src="../icons/victory-point.png" alt="★"></strong>). Mit einem Wert von 0 gewinnt niemand eine Auszeichnung, außer Ticketheld</td>
 <td>+</td>
 </tr>
 <tr>
@@ -496,22 +500,22 @@ Unterer Streifen = Feature oder Modul (⚙ Entwicklungskosten, ★ Punkte, 🧬 
 <td>+1</td>
 </tr>
 <tr>
-<td>Rollenbonus (Beratung: je 3 Verträge ohne 🔧)</td>
+<td>Rollenbonus (Beratung: je 3 Verträge ohne <img class="ic" src="../icons/customizing.png" alt="🔧">)</td>
 <td>+1</td>
 </tr>
 <tr>
-<td>Jedes 🎫</td>
+<td>Jedes <img class="ic" src="../icons/ticket.png" alt="🎫"></td>
 <td>−1</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Gleichstand:</strong> die wenigsten 🎫, dann die meisten Handkarten.</p>
+<p><strong>Gleichstand:</strong> die wenigsten <img class="ic" src="../icons/ticket.png" alt="🎫">, dann die meisten Handkarten.</p>
 <p>Wer gewinnt, wird <strong>Mitarbeiter des Jahres</strong>. Alle anderen bekommen eine Tasse.</p>
 <h3>Variante: Insolvenz</h3>
-<p>Haben alle zusammen bei Spielende zu viele 🎫 (<strong>zu zweit 12+, zu dritt 20+, zu viert 25+</strong>), geht FIRMA pleite. Dann gewinnt nur, wer die wenigsten 🎫 hat („Ich hab's ja immer gesagt“).</p>
+<p>Haben alle zusammen bei Spielende zu viele <img class="ic" src="../icons/ticket.png" alt="🎫"> (<strong>zu zweit 12+, zu dritt 20+, zu viert 25+</strong>), geht FIRMA pleite. Dann gewinnt nur, wer die wenigsten <img class="ic" src="../icons/ticket.png" alt="🎫"> hat („Ich hab's ja immer gesagt“).</p>
 <hr />
 <div class="keep"><h2 class="newpage">8. Rollen (Kurzübersicht)</h2>
-<p>Deine Rollenkarte ist ein Mitarbeiter ihrer Rolle mit allen vier Technik-Fähigkeiten 🗺 📊 🔌 📱.</p>
+<p>Deine Rollenkarte ist ein Mitarbeiter ihrer Rolle mit allen vier Technik-Fähigkeiten <img class="ic" src="../icons/tech-gis.png" alt="🗺"> <img class="ic" src="../icons/tech-business-app.png" alt="📊"> <img class="ic" src="../icons/tech-interfaces.png" alt="🔌"> <img class="ic" src="../icons/tech-mobile.png" alt="📱">.</p>
 <table>
 <thead>
 <tr>
@@ -522,27 +526,27 @@ Unterer Streifen = Feature oder Modul (⚙ Entwicklungskosten, ★ Punkte, 🧬 
 <tbody>
 <tr>
 <td><strong>Standardentwicklung</strong></td>
-<td>Entwickeln kostet dich 1 weniger (min. 0). <strong>+1★ für jede 2. Karte, die du entwickelst</strong> (nimm bei deiner 2., 4., 6. … Entwicklung einen ★-Marker).</td>
+<td>Entwickeln kostet dich 1 weniger (min. 0). <strong>+1<img class="ic" src="../icons/victory-point.png" alt="★"> für jede 2. Karte, die du entwickelst</strong> (nimm bei deiner 2., 4., 6. … Entwicklung einen <img class="ic" src="../icons/victory-point.png" alt="★">-Marker).</td>
 </tr>
 <tr>
 <td><strong>Projektentwicklung</strong></td>
-<td><strong>Deine Projektentwickler dürfen auch eine fehlende Sparte abdecken:</strong> Erschöpfe je fehlender Sparte einen Projektentwickler (beliebige Fähigkeit; nicht die Schnittstellenspezialistin) und lege <strong>2 🔧</strong> auf den Vertrag. Bei Datenmodell-Upgrades zählen deine 🔧 nur <strong>einfach</strong> (nicht doppelt).</td>
+<td><strong>Deine Projektentwickler dürfen auch eine fehlende Sparte abdecken:</strong> Erschöpfe je fehlender Sparte einen Projektentwickler (beliebige Fähigkeit; nicht die Schnittstellenspezialistin) und lege <strong>2 <img class="ic" src="../icons/customizing.png" alt="🔧"></strong> auf den Vertrag. Bei Datenmodell-Upgrades zählen deine <img class="ic" src="../icons/customizing.png" alt="🔧"> nur <strong>einfach</strong> (nicht doppelt).</td>
 </tr>
 <tr>
 <td><strong>Vertrieb</strong></td>
-<td>Darf Verträge nehmen, denen 1 Sparte fehlt, <strong>höchstens 1 solchen Vertrag gleichzeitig</strong>. Lege ihn quer: Er zahlt und zählt erst, wenn das Modul veröffentlicht ist. Fehlt es bei Spielende noch: −3★. Beim Verkaufen gibt deine Rollenkarte <strong>+1 Karte</strong> (Vertriebler-Karten: +2).</td>
+<td>Darf Verträge nehmen, denen 1 Sparte fehlt, <strong>höchstens 1 solchen Vertrag gleichzeitig</strong>. Lege ihn quer: Er zahlt und zählt erst, wenn das Modul veröffentlicht ist. Fehlt es bei Spielende noch: −3<img class="ic" src="../icons/victory-point.png" alt="★">. Beim Verkaufen gibt deine Rollenkarte <strong>+1 Karte</strong> (Vertriebler-Karten: +2).</td>
 </tr>
 <tr>
 <td><strong>Beratung</strong></td>
-<td>Deine Rollenkarte deckt bis zu 2 Technik-Symbole ohne 🔧 ab (nicht 🔌; nur Symbole, die BIS schon hat). <strong>Spielende: +1★ je 3 deiner Verträge ohne 🔧</strong> („Das ist alles konfigurierbar!“).</td>
+<td>Deine Rollenkarte deckt bis zu 2 Technik-Symbole ohne <img class="ic" src="../icons/customizing.png" alt="🔧"> ab (nicht <img class="ic" src="../icons/tech-interfaces.png" alt="🔌">; nur Symbole, die BIS schon hat). <strong>Spielende: +1<img class="ic" src="../icons/victory-point.png" alt="★"> je 3 deiner Verträge ohne <img class="ic" src="../icons/customizing.png" alt="🔧"></strong> („Das ist alles konfigurierbar!“).</td>
 </tr>
 <tr>
 <td><strong>Projektleitung</strong></td>
-<td><b class=tag>FREI</b> Einmal pro Quartal: Mach 1 Mitarbeiter bereit. Bei der Migration: Ignoriere bis zu 2 deiner 🔧.</td>
+<td><b class=tag>FREI</b> Einmal pro Quartal: Mach 1 Mitarbeiter bereit. Bei der Migration: Ignoriere bis zu 2 deiner <img class="ic" src="../icons/customizing.png" alt="🔧">.</td>
 </tr>
 <tr>
 <td><strong>Support</strong></td>
-<td>Jeder deiner Verträge zahlt +1 Wartung. Deine Supportler schließen +1 🎫; +1★ je 🎫, das du schließt.</td>
+<td>Jeder deiner Verträge zahlt +1 Wartung. Deine Supportler schließen +1 <img class="ic" src="../icons/ticket.png" alt="🎫">; +1<img class="ic" src="../icons/victory-point.png" alt="★"> je <img class="ic" src="../icons/ticket.png" alt="🎫">, das du schließt.</td>
 </tr>
 </tbody>
 </table></div></body></html>
