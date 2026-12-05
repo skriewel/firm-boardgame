@@ -1,4 +1,4 @@
-"""Player-facing rules PDF from rules_v<VERSION>.md (drops the status note and the design changelog).
+"""Player-facing rules PDF from rules_v<VERSION>.md (design history lives in design_notes.md, not in the rules).
 
 python make_rules_pdf.py            -> rules_v<VERSION>.pdf     (from rules_v<VERSION>.md)
 python make_rules_pdf.py --lang de  -> rules_v<VERSION>_de.pdf  (from rules_v<VERSION>_de.md, German sample cards)
@@ -41,7 +41,8 @@ def md_to_html(md):
 def tags(body, de):
     """[Free]/[Action] markers -> styled tags."""
     return (body.replace("[Free]", f"<b class=tag>{'FREI' if de else 'FREE'}</b>")
-                .replace("[Action]", f"<b class=tag>{'AKTION' if de else 'ACTION'}</b>"))
+                .replace("[Action]", f"<b class=tag>{'AKTION' if de else 'ACTION'}</b>")
+                .replace("[Aktion]", "<b class=tag>AKTION</b>").replace("[Frei]", "<b class=tag>FREI</b>"))
 
 
 def cover_page(img, title_html):
@@ -59,15 +60,15 @@ def keep_together(body):
 
 CSS = P.CSS.replace("@page { size: A4; margin: 0; }", "") + """
 @page { size: A4; margin: 16mm 17mm 18mm; }
-body { font-size: 10pt; line-height: 1.45; }
+body { font-size: 10.5pt; line-height: 1.5; color: #1d2433; }
 .cover { padding: 0; margin-bottom: 4mm; border-bottom: 1mm solid #1f3864; }
 .cover h1 { font-size: 28pt; margin: 0; color: #1f3864; }
 .cover .sub { font-size: 12pt; color: #555; margin: 1mm 0 3mm; }
 h2 { font-size: 15pt; color: #1f3864; border-bottom: 0.4mm solid #c9d3e3; padding-bottom: 1mm; margin: 6mm 0 2.5mm; }
 h2.newpage { page-break-before: always; margin-top: 0; }
 h3 { font-size: 11.5pt; color: #2f6fb5; margin: 4mm 0 1.5mm; }
-h4 { font-size: 10.5pt; margin: 3mm 0 1mm; }
-h5 { font-size: 10pt; margin: 2.5mm 0 0.5mm; color: #1f3864; }
+h4 { font-size: 11pt; margin: 4.5mm 0 1.2mm; color: #1f3864; }
+h5 { font-size: 10.5pt; margin: 4.5mm 0 1.2mm; color: #fff; background: #2f6fb5; display: table; padding: 0.4mm 2.5mm; border-radius: 1.5mm; }
 h2, h3, h4, h5 { break-after: avoid; page-break-after: avoid; }
 p { margin: 0 0 2mm; }
 ul, ol { margin: 0 0 2mm; padding-left: 6mm; }
@@ -77,7 +78,12 @@ th { background: #1f3864; color: #fff; text-align: left; padding: 1.2mm 2mm; }
 td { border-bottom: 0.25mm solid #d5d9e0; padding: 1.2mm 2mm; vertical-align: top; }
 tr:nth-child(even) td { background: #f6f8fb; }
 hr { display: none; }
-blockquote { margin: 2mm 0; padding: 2mm 4mm; background: #fff8e1; border-left: 1mm solid #e0b84a; }
+/* examples: "> **Beispiel:** ..." in the Markdown -> tinted box with rounded corners, italic */
+blockquote { margin: 2.5mm 0 4mm; padding: 2.8mm 4.5mm; background: #e8f1fb; border: none; border-radius: 3mm;
+  font-style: italic; color: #1f3350; page-break-inside: avoid; break-inside: avoid; }
+blockquote p { margin: 0 0 1.6mm; } blockquote p:last-child { margin-bottom: 0; }
+blockquote strong:first-child { color: #2f6fb5; }
+blockquote em { font-style: normal; }
 em { color: #444; }
 .tag { background: #1d1d1d; color: #fff; font-size: 7pt; padding: 0 1mm; border-radius: 0.8mm; }
 .demo { display: flex; gap: 5mm; align-items: center; margin: 2mm 0 4mm; page-break-inside: avoid; }
@@ -107,8 +113,6 @@ def build(lang):
     P.LANG = lang
     suf = "_de" if de else ""
     md = (HERE / f"rules_v{B.VERSION}{suf}.md").read_text(encoding="utf-8")
-    md = md.split("\n## 9. Changelog")[0]                       # design notes are not for players
-    md = re.sub(r"\n> \*\*Status:\*\*.*?\n", "\n", md)            # internal status line
     body = md_to_html(md)
 
     # Replace the two ASCII diagrams with real card renders / a styled play area.
@@ -145,12 +149,12 @@ Bottom strip = feature or module (⚙ ship cost, ★ points, 🧬 data-model cha
 
     if de:
         cover = f"""<div class="cover"><h1>Raus damit!</h1>
-<div class="sub">Spielregeln v{B.VERSION} · Testprototyp · 2–4 Personen · 20–45 Min.</div></div>"""
-        doc_title = f"Raus damit! Regeln v{B.VERSION}"
+<div class="sub">Spielregeln · 2–4 Personen · 20–45 Min.</div></div>"""
+        doc_title = "Raus damit! Spielregeln"
     else:
         cover = f"""<div class="cover"><h1>Ship It! / Raus damit!</h1>
-<div class="sub">Rules v{B.VERSION} · playtest prototype · 2–4 players · 20–45 min</div></div>"""
-        doc_title = f"Ship It! Rules v{B.VERSION}"
+<div class="sub">Rules · 2–4 players · 20–45 min</div></div>"""
+        doc_title = "Ship It! Rules"
     cover = cover_page(f"cover/cover_v{B.VERSION}_{lang}.png", cover)
     doc = f"<!doctype html><html lang='{lang}'><head><meta charset='utf-8'><title>{doc_title}</title><style>{CSS}</style></head><body>{cover}{body}</body></html>"
 

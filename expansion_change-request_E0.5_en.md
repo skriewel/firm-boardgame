@@ -1,8 +1,8 @@
-# Ship It! — Change Request (expansion, draft E0.5)
+# Ship It! — Change Request (expansion)
 
 *New colleagues, new customers.*
 
-*For the base game from rules v0.11. Card data: `expansion.py`, balance test: `python simulate.py --batch 3000 --players 3 --exp [--objectives] [--motto random]`. English version of `expansion_change-request_E0.5_de.md`; the full balance history is in the German file only.*
+*Requires the base game. With the expansion 2–5 players.*
 
 ## Idea
 
@@ -14,7 +14,7 @@ The expansion consists of a **core pack** that you simply shuffle in, and two **
 |---|---|---|
 | Core pack | 4 roles, 10 customers, 11 events, 7 awards | always, simply into the base game's decks |
 | Module Target Agreements | 13 secret goals | optional |
-| Module Year Motto | 7 year mottos | optional, deliberately changes the balance |
+| Module Year Motto | 7 year mottos | optional, deliberately changes the feel of the game |
 
 That's 52 cards in total (32 in the core pack, 20 in the modules), plus 10 extra ticket tokens. **With Change Request you can also play with 5 players** (see section 8).
 
@@ -45,6 +45,14 @@ As in the base game, each role card is an employee with all four tech skills �
 - **Administration** builds up staff cheaply and hoards money ("provisions").
 - **Product Management** ships what the market is asking for right now and is rewarded for every roadmap delivered.
 
+> **Example QA / Testing:** Ben has shipped a feature that still lies sideways (pending) in his repository. You exhaust your QA role card as an action and test it: Ben takes 1 🎫, you gain 1★.
+
+> **Example Technical Project Lead:** a contract needs 🗺 📱 📱, but BIS has no 📱. You use a Project Dev with 📱: it covers the first 📱 (1 🔧) and, thanks to your role, the second one too, without another 🔧. Only 1 🔧 instead of 2 goes on the contract.
+
+> **Example Administration:** a Senior Developer (hire cost 3) costs you only 2 cards. Upgrading a Junior Developer (1) to a Senior Developer (3) costs you 3 − 1 − 1 = 1 card.
+
+> **Example Product Management:** a contract in the market needs 🔌🔌; BIS has only one 🔌. You ship a feature with 🔌 and immediately gain 1★ ("Roadmap delivered").
+
 ---
 
 ## 3. New customers
@@ -64,7 +72,9 @@ Two new customer types, two more municipal utilities and two regional suppliers.
 | Heat Transition Cooperative | Regional supplier | ♨ | 🗺📊 | 1 | 3 | 1 | 4 | Funding deadline |
 | Municipal Data Centre South | IT service provider | 💧♨ | 🔌🔌📱 | 2 | 2 | 3 | 5 | Partner |
 
-**Oak & Partners and Criss & Cross require no sector.** Plumb & Sons surveys for the fibre roll-out and therefore needs 📡. Contracts without a sector need no new rule: "every sector icon must be in the product" is met with zero icons. They can be sold early and liven up Q1. Together with the event "User Conference", Q1 sales rise by 30–65% in the simulation.
+**Oak & Partners and Criss & Cross require no sector.** Plumb & Sons surveys for the fibre roll-out and therefore needs 📡. Contracts without a sector need no new rule: "every sector icon must be in the product" is met with zero icons. They can be sold early and liven up Q1.
+
+> **Example:** right in Q1, Planning Office Criss & Cross (🗺📊, no sector) is in the market. BIS Core provides 🗺 and 📊, so you can sell it at once and draw 1 card license fee.
 
 You know "Like the old system" and "Funding deadline" from the base game.
 
@@ -142,15 +152,15 @@ The score pad gets an extra row "Target agreement".
 
 **Setup:** Reveal 1 year motto. Its rule applies for the whole game.
 
-| Year motto | Rule | Effect in the simulation (3 players) |
+| Year motto | Rule | Feel |
 |---|---|---|
-| **Year of the Cloud** | BIS Core also provides 🔌. | More Q1 sales (1.4 instead of 1.2). Consulting benefits clearly (44%). |
-| **New Management** | Reveal 4 awards instead of 3. | Hardly any shift. |
-| **Austerity Year** | Hand limit 5 instead of 7. | Slightly fewer points (22 instead of 24). |
-| **Growth Year** | Everyone starts with 7 cards instead of 5. | Slightly more points (26). |
-| **Agile Transformation** | In Q1, everyone has 1 extra action. | More Q1 sales, balanced. |
-| **Certification Year** | At game end, each 🎫 costs 2★ instead of 1★. | Harsh: avg. 19 points, Project Development drops to 22%. For people who like it tense. |
-| **Year of the Heat Transition** | At game end, each ♨ contract scores +1★. | Slightly more points (25), hardly any shift. |
+| **Year of the Cloud** | BIS Core also provides 🔌. | Faster start; Consulting benefits clearly. |
+| **New Management** | Reveal 4 awards instead of 3. | More goals, hardly different. |
+| **Austerity Year** | Hand limit 5 instead of 7. | Tighter, slightly fewer points. |
+| **Growth Year** | Everyone starts with 7 cards instead of 5. | More generous, slightly more points. |
+| **Agile Transformation** | In Q1, everyone has 1 extra action. | Faster start. |
+| **Certification Year** | At game end, each 🎫 costs 2★ instead of 1★. | Harsh, especially with lots of customizing. For people who like it tense. |
+| **Year of the Heat Transition** | At game end, each ♨ contract scores +1★. | District heating customers are worth more. |
 
 ---
 
@@ -164,24 +174,4 @@ With Change Request the maximum player count rises to **5 players**. Everything 
 - **Ticket tokens:** Add the 10 extra 🎫 from the print & play (40 in total). With 5 players, often more than 30 tickets are out at the same time.
 - **Insolvency variant:** With 5 players, FIRM goes bankrupt at **30+ 🎫** combined.
 - **Expansion only:** The base game's 30 customer cards aren't always enough for 5 players. So always play with Change Request at 5.
-- **Game length:** Expect **up to about 60 minutes**. Four others play between your turns; this hasn't been tested at the table yet.
-
----
-
-## 9. Balance (simulation, greedy AI)
-
-### E0.4 → E0.5 (update for base game v0.11)
-
-Base game v0.11 introduces the **free ticket close**: once per quarter, closing tickets costs no action (exhaust a Support employee as usual; all abilities apply). The expansion cards are unchanged. 2,000 games each with the core pack, without optional modules:
-
-| Role win rates (fair: 50 / 33 / 25 / 20 %) | 2 players | 3 players | 4 players | 5 players |
-|---|---|---|---|---|
-| E0.4 with base game v0.10 | 46–56% | 29–40% | 20–28% | 16–26% |
-| **E0.5 with base game v0.11** | **46–57%** | **29–39%** | **21–31%** | **14–25%** |
-| Support role (v0.10 → v0.11) | 53 → 50% | 32 → 33% | 27 → 29% | 22 → 25% |
-
-Support employees are now hired much more often (0.8–1.2 per game instead of 0.1–0.2) and pay off for every role. Average score / winning margin: 28.4/7.5 (2), 23.6/5.5 (3), 23.8/4.9 (4), 23.3/4.6 (5); 🎫 at game end 4.8–5.1 per player (before: 5.2–5.5).
-
-**Still open (E0.5):** With 5 players, Support, Project Development and Sales are at 25%, Product Management at 14%. With 3 players, Project Development leads with 39%.
-
-Earlier balance notes (E0.1–E0.4): see `expansion_change-request_E0.5_de.md`.
+- **Game length:** Expect **up to about 60 minutes**.

@@ -1,4 +1,4 @@
-<!doctype html><html lang='en'><head><meta charset='utf-8'><title>Ship It! Change Request rules E0.5</title><style>
+<!doctype html><html lang='en'><head><meta charset='utf-8'><title>Ship It! Change Request rules</title><style>
 
 * { box-sizing: border-box; }
 body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1d1d1d; }
@@ -87,15 +87,15 @@ body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1d1d1d; }
 .cover li { margin-bottom: 2mm; }
 
 @page { size: A4; margin: 16mm 17mm 18mm; }
-body { font-size: 10pt; line-height: 1.45; }
+body { font-size: 10.5pt; line-height: 1.5; color: #1d2433; }
 .cover { padding: 0; margin-bottom: 4mm; border-bottom: 1mm solid #1f3864; }
 .cover h1 { font-size: 28pt; margin: 0; color: #1f3864; }
 .cover .sub { font-size: 12pt; color: #555; margin: 1mm 0 3mm; }
 h2 { font-size: 15pt; color: #1f3864; border-bottom: 0.4mm solid #c9d3e3; padding-bottom: 1mm; margin: 6mm 0 2.5mm; }
 h2.newpage { page-break-before: always; margin-top: 0; }
 h3 { font-size: 11.5pt; color: #2f6fb5; margin: 4mm 0 1.5mm; }
-h4 { font-size: 10.5pt; margin: 3mm 0 1mm; }
-h5 { font-size: 10pt; margin: 2.5mm 0 0.5mm; color: #1f3864; }
+h4 { font-size: 11pt; margin: 4.5mm 0 1.2mm; color: #1f3864; }
+h5 { font-size: 10.5pt; margin: 4.5mm 0 1.2mm; color: #fff; background: #2f6fb5; display: table; padding: 0.4mm 2.5mm; border-radius: 1.5mm; }
 h2, h3, h4, h5 { break-after: avoid; page-break-after: avoid; }
 p { margin: 0 0 2mm; }
 ul, ol { margin: 0 0 2mm; padding-left: 6mm; }
@@ -105,7 +105,12 @@ th { background: #1f3864; color: #fff; text-align: left; padding: 1.2mm 2mm; }
 td { border-bottom: 0.25mm solid #d5d9e0; padding: 1.2mm 2mm; vertical-align: top; }
 tr:nth-child(even) td { background: #f6f8fb; }
 hr { display: none; }
-blockquote { margin: 2mm 0; padding: 2mm 4mm; background: #fff8e1; border-left: 1mm solid #e0b84a; }
+/* examples: "> **Beispiel:** ..." in the Markdown -> tinted box with rounded corners, italic */
+blockquote { margin: 2.5mm 0 4mm; padding: 2.8mm 4.5mm; background: #e8f1fb; border: none; border-radius: 3mm;
+  font-style: italic; color: #1f3350; page-break-inside: avoid; break-inside: avoid; }
+blockquote p { margin: 0 0 1.6mm; } blockquote p:last-child { margin-bottom: 0; }
+blockquote strong:first-child { color: #2f6fb5; }
+blockquote em { font-style: normal; }
 em { color: #444; }
 .tag { background: #1d1d1d; color: #fff; font-size: 7pt; padding: 0 1mm; border-radius: 0.8mm; }
 .demo { display: flex; gap: 5mm; align-items: center; margin: 2mm 0 4mm; page-break-inside: avoid; }
@@ -140,8 +145,8 @@ em { color: #444; }
 
 img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline-block; object-fit: contain; }
 </style></head><body><div class="coverpage"><img src="cover/cover_E0.5_en.png" alt=""><div class="cover"><h1>Ship It! — Change Request</h1>
-<div class="sub">The expansion · New colleagues, new customers · Rules E0.5 · playtest prototype · for base game v0.11</div></div></div><p><em>New colleagues, new customers.</em></p>
-<p><em>For the base game from rules v0.11. With the expansion 2–5 players.</em></p>
+<div class="sub">The expansion · New colleagues, new customers · 2–5 players · base game required</div></div></div><p><em>New colleagues, new customers.</em></p>
+<p><em>Requires the base game. With the expansion 2–5 players.</em></p>
 <h2>Idea</h2>
 <p>The expansion brings <strong>more variety, but no new rules</strong>. Everything a new card does is printed on the card itself and uses icons, actions and terms from the base game. The <strong>main deck stays unchanged</strong>: the new roles count as existing employee types, so the mix (e.g. 15 Standard Devs) is preserved.</p>
 <p>The expansion consists of a <strong>core pack</strong> that you simply shuffle in, and two <strong>optional modules</strong>.</p>
@@ -167,7 +172,7 @@ img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline
 <tr>
 <td>Module Year Motto</td>
 <td>7 year mottos</td>
-<td>optional, deliberately changes the balance</td>
+<td>optional, deliberately changes the feel of the game</td>
 </tr>
 </tbody>
 </table>
@@ -257,6 +262,12 @@ img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline
 <li><strong>Administration</strong> builds up staff cheaply and hoards money ("provisions").</li>
 <li><strong>Product Management</strong> ships what the market is asking for right now and is rewarded for every roadmap delivered.</li>
 </ul>
+<blockquote>
+<p><strong>Example QA / Testing:</strong> Ben has shipped a feature that still lies sideways (pending) in his repository. You exhaust your QA role card as an action and test it: Ben takes 1 <img class="ic" src="icons/ticket.png" alt="🎫">, you gain 1<img class="ic" src="icons/victory-point.png" alt="★">.</p>
+<p><strong>Example Technical Project Lead:</strong> a contract needs <img class="ic" src="icons/tech-gis.png" alt="🗺"> <img class="ic" src="icons/tech-mobile.png" alt="📱"> <img class="ic" src="icons/tech-mobile.png" alt="📱">, but BIS has no <img class="ic" src="icons/tech-mobile.png" alt="📱">. You use a Project Dev with <img class="ic" src="icons/tech-mobile.png" alt="📱">: it covers the first <img class="ic" src="icons/tech-mobile.png" alt="📱"> (1 <img class="ic" src="icons/customizing.png" alt="🔧">) and, thanks to your role, the second one too, without another <img class="ic" src="icons/customizing.png" alt="🔧">. Only 1 <img class="ic" src="icons/customizing.png" alt="🔧"> instead of 2 goes on the contract.</p>
+<p><strong>Example Administration:</strong> a Senior Developer (hire cost 3) costs you only 2 cards. Upgrading a Junior Developer (1) to a Senior Developer (3) costs you 3 − 1 − 1 = 1 card.</p>
+<p><strong>Example Product Management:</strong> a contract in the market needs <img class="ic" src="icons/tech-interfaces.png" alt="🔌"><img class="ic" src="icons/tech-interfaces.png" alt="🔌">; BIS has only one <img class="ic" src="icons/tech-interfaces.png" alt="🔌">. You ship a feature with <img class="ic" src="icons/tech-interfaces.png" alt="🔌"> and immediately gain 1<img class="ic" src="icons/victory-point.png" alt="★"> ("Roadmap delivered").</p>
+</blockquote>
 <hr />
 <div class="keep"><h2>3. New customers</h2>
 <p>Two new customer types, two more municipal utilities and two regional suppliers.</p>
@@ -432,7 +443,10 @@ img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline
   </div>
   <div class="id">XC06</div>
 </div></div></div>
-<p><strong>Oak &amp; Partners and Criss &amp; Cross require no sector.</strong> Plumb &amp; Sons surveys for the fibre roll-out and therefore needs <img class="ic" src="icons/sector-telecom.png" alt="📡">. Contracts without a sector need no new rule: "every sector icon must be in the product" is met with zero icons. They can be sold early and liven up Q1. Together with the event "User Conference", Q1 sales rise by 30–65% in the simulation.</p>
+<p><strong>Oak &amp; Partners and Criss &amp; Cross require no sector.</strong> Plumb &amp; Sons surveys for the fibre roll-out and therefore needs <img class="ic" src="icons/sector-telecom.png" alt="📡">. Contracts without a sector need no new rule: "every sector icon must be in the product" is met with zero icons. They can be sold early and liven up Q1.</p>
+<blockquote>
+<p><strong>Example:</strong> right in Q1, Planning Office Criss &amp; Cross (<img class="ic" src="icons/tech-gis.png" alt="🗺"><img class="ic" src="icons/tech-business-app.png" alt="📊">, no sector) is in the market. BIS Core provides <img class="ic" src="icons/tech-gis.png" alt="🗺"> and <img class="ic" src="icons/tech-business-app.png" alt="📊">, so you can sell it at once and draw 1 card license fee.</p>
+</blockquote>
 <p>You know "Like the old system" and "Funding deadline" from the base game.</p>
 <p><strong>New keywords</strong> (the text is printed on the card):</p>
 <table>
@@ -647,44 +661,44 @@ img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline
 <tr>
 <th>Year motto</th>
 <th>Rule</th>
-<th>Effect in the simulation (3 players)</th>
+<th>Feel</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Year of the Cloud</strong></td>
 <td>BIS Core also provides <img class="ic" src="icons/tech-interfaces.png" alt="🔌">.</td>
-<td>More Q1 sales (1.4 instead of 1.2). Consulting benefits clearly (44%).</td>
+<td>Faster start; Consulting benefits clearly.</td>
 </tr>
 <tr>
 <td><strong>New Management</strong></td>
 <td>Reveal 4 awards instead of 3.</td>
-<td>Hardly any shift.</td>
+<td>More goals, hardly different.</td>
 </tr>
 <tr>
 <td><strong>Austerity Year</strong></td>
 <td>Hand limit 5 instead of 7.</td>
-<td>Slightly fewer points (22 instead of 24).</td>
+<td>Tighter, slightly fewer points.</td>
 </tr>
 <tr>
 <td><strong>Growth Year</strong></td>
 <td>Everyone starts with 7 cards instead of 5.</td>
-<td>Slightly more points (26).</td>
+<td>More generous, slightly more points.</td>
 </tr>
 <tr>
 <td><strong>Agile Transformation</strong></td>
 <td>In Q1, everyone has 1 extra action.</td>
-<td>More Q1 sales, balanced.</td>
+<td>Faster start.</td>
 </tr>
 <tr>
 <td><strong>Certification Year</strong></td>
 <td>At game end, each <img class="ic" src="icons/ticket.png" alt="🎫"> costs 2<img class="ic" src="icons/victory-point.png" alt="★"> instead of 1<img class="ic" src="icons/victory-point.png" alt="★">.</td>
-<td>Harsh: avg. 19 points, Project Development drops to 22%. For people who like it tense.</td>
+<td>Harsh, especially with lots of customizing. For people who like it tense.</td>
 </tr>
 <tr>
 <td><strong>Year of the Heat Transition</strong></td>
 <td>At game end, each <img class="ic" src="icons/sector-heat.png" alt="♨"> contract scores +1<img class="ic" src="icons/victory-point.png" alt="★">.</td>
-<td>Slightly more points (25), hardly any shift.</td>
+<td>District heating customers are worth more.</td>
 </tr>
 </tbody>
 </table>
@@ -698,5 +712,5 @@ img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline
 <li><strong>Ticket tokens:</strong> Add the 10 extra <img class="ic" src="icons/ticket.png" alt="🎫"> from the print &amp; play (40 in total). With 5 players, often more than 30 tickets are out at the same time.</li>
 <li><strong>Insolvency variant:</strong> With 5 players, FIRM goes bankrupt at <strong>30+ <img class="ic" src="icons/ticket.png" alt="🎫"></strong> combined.</li>
 <li><strong>Expansion only:</strong> The base game's 30 customer cards aren't always enough for 5 players. So always play with Change Request at 5.</li>
-<li><strong>Game length:</strong> Expect <strong>up to about 60 minutes</strong>. Four others play between your turns; this hasn't been tested at the table yet.</li>
+<li><strong>Game length:</strong> Expect <strong>up to about 60 minutes</strong>.</li>
 </ul></body></html>

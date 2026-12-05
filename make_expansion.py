@@ -170,18 +170,18 @@ def build_pnp(lang):
 
 # ---------------------------------------------------------------- rules
 RULES_TEXT = {
-    "de": dict(base_line="\n*Für das Grundspiel ab Regeln v0.11. Mit Erweiterung 2–5 Personen.*\n",
+    "de": dict(
                roles="2. Neue Rollen", customers="3. Neue Kunden", newpage="<h2>6. Optionales Modul",
                demo=("Ingenieurbüro Eiche & Partner", "Kommunaler IT-Dienstleister", "Stadtwerke Posemuckel"),
                title="Raus damit! — Change Request",
-               sub="Die Erweiterung · Neue Kolleg:innen, neue Kunden · Regeln E{exp} · Testprototyp · für Grundspiel v0.11",
-               doc="Raus damit! Change Request Regeln E{exp}"),
-    "en": dict(base_line="\n*For the base game from rules v0.11. With the expansion 2–5 players.*\n",
+               sub="Die Erweiterung · Neue Kolleg:innen, neue Kunden · 2–5 Personen · nur mit dem Grundspiel",
+               doc="Raus damit! Change Request Spielregeln"),
+    "en": dict(
                roles="2. New roles", customers="3. New customers", newpage="<h2>6. Optional module",
                demo=("Engineering Firm Oak & Partners", "Municipal IT Service Provider", "Municipal Utility Posemuckel"),
                title="Ship It! — Change Request",
-               sub="The expansion · New colleagues, new customers · Rules E{exp} · playtest prototype · for base game v0.11",
-               doc="Ship It! Change Request rules E{exp}"),
+               sub="The expansion · New colleagues, new customers · 2–5 players · base game required",
+               doc="Ship It! Change Request rules"),
 }
 
 
@@ -189,8 +189,6 @@ def build_rules(lang):
     T = RULES_TEXT[lang]
     P.LANG = lang
     md = (HERE / f"expansion_{NAME}_E{EXP}_{lang}.md").read_text(encoding="utf-8")
-    md = md.split("\n## 9. Balance")[0].rstrip().rstrip("-").rstrip()          # design notes are not for players
-    md = re.sub(r"\n\*(?:Für das Grundspiel ab Regeln|For the base game from rules) v0\.\d+\..*?\*\n", T["base_line"], md)
     body = R.md_to_html(md)
 
     def after_table(body, heading, html_block):

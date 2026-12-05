@@ -1,8 +1,8 @@
-# Raus damit! — Change Request (Erweiterung, Entwurf E0.5)
+# Raus damit! — Change Request (Erweiterung)
 
 *Neue Kolleg:innen, neue Kunden.*
 
-*Für das Grundspiel ab Regeln v0.11. Kartendaten: `expansion.py`, Balance-Test: `python simulate.py --batch 3000 --players 3 --exp [--objectives] [--motto random]`.*
+*Nur zusammen mit dem Grundspiel spielbar. Mit Erweiterung 2–5 Personen.*
 
 ## Idee
 
@@ -14,7 +14,7 @@ Die Erweiterung besteht aus einem **Kernpaket**, das ihr einfach einmischt, und 
 |---|---|---|
 | Kernpaket | 4 Rollen, 10 Kunden, 11 Ereignisse, 7 Auszeichnungen | immer, einfach zu den Stapeln des Grundspiels |
 | Modul Zielvereinbarungen | 13 geheime Ziele | optional |
-| Modul Jahresmotto | 7 Jahresmottos | optional, verändert die Balance absichtlich |
+| Modul Jahresmotto | 7 Jahresmottos | optional, verändert das Spielgefühl bewusst |
 
 Insgesamt sind das 52 Karten (32 im Kernpaket, 20 in den Modulen), dazu 10 zusätzliche Ticket-Marker. **Mit Change Request könnt ihr auch zu fünft spielen** (siehe Abschnitt 8).
 
@@ -45,6 +45,14 @@ Jede Rollenkarte ist, wie im Grundspiel, ein Mitarbeiter mit allen vier Technik-
 - **Verwaltung** baut Personal günstig auf und hortet Geld („Rückstellungen“).
 - **Produktmanagement** entwickelt das, was der Markt gerade verlangt, und wird für jede erfüllte Roadmap belohnt.
 
+> **Beispiel QS / Test:** Ben hat ein Feature entwickelt, das noch quer (ausstehend) in seinem Repository liegt. Du erschöpfst deine QS-Rollenkarte als Aktion und testest es: Ben nimmt 1 🎫, du nimmst dir 1★.
+
+> **Beispiel Technische Projektleitung:** Ein Vertrag verlangt 🗺 📱 📱, BIS hat aber kein 📱. Du setzt einen Projektentwickler mit 📱 ein: Er deckt das erste 📱 ab (1 🔧) und dank deiner Rolle auch das zweite, ohne weiteres 🔧. Statt 2 🔧 liegt nur 1 🔧 auf dem Vertrag.
+
+> **Beispiel Verwaltung:** Ein Senior-Entwickler (Einstellungskosten 3) kostet dich nur 2 Karten. Beförderst du einen Junior-Entwickler (1) zum Senior-Entwickler (3), zahlst du 3 − 1 − 1 = 1 Karte.
+
+> **Beispiel Produktmanagement:** Im Markt liegt ein Vertrag, der 🔌🔌 verlangt; BIS hat erst ein 🔌. Du entwickelst ein Feature mit 🔌 und nimmst dir sofort 1★ („Roadmap erfüllt“).
+
 ---
 
 ## 3. Neue Kunden
@@ -64,7 +72,9 @@ Zwei neue Kundentypen, zwei weitere Stadtwerke und zwei Regionalversorger.
 | Wärmewende eG | Regionalversorger | ♨ | 🗺📊 | 1 | 3 | 1 | 4 | Förderfrist |
 | Kommunales Rechenzentrum Süd | IT-Dienstleister | 💧♨ | 🔌🔌📱 | 2 | 2 | 3 | 5 | Partnerbetrieb |
 
-**Eiche & Partner und Kreuz & Quer verlangen keine Sparte.** Lot & Söhne vermisst für den Glasfaserausbau und braucht deshalb 📡. Für Verträge ohne Sparte braucht es keine neue Regel: „Alle Sparten-Symbole müssen im Produkt sein“ ist bei null Symbolen erfüllt. Sie sind früh verkaufbar und beleben Q1. Zusammen mit dem Ereignis „Anwendertreffen“ steigt die Zahl der Verkäufe in Q1 in der Simulation um 30–65 %.
+**Eiche & Partner und Kreuz & Quer verlangen keine Sparte.** Lot & Söhne vermisst für den Glasfaserausbau und braucht deshalb 📡. Für Verträge ohne Sparte braucht es keine neue Regel: „Alle Sparten-Symbole müssen im Produkt sein“ ist bei null Symbolen erfüllt. Sie sind früh verkaufbar und beleben Q1.
+
+> **Beispiel:** Gleich in Q1 liegt Planungsbüro Kreuz & Quer (🗺📊, keine Sparte) im Markt. Der BIS-Kern liefert 🗺 und 📊, also kannst du den Vertrag sofort verkaufen und ziehst 1 Karte Lizenzgebühr.
 
 „Wie das Altsystem“ und „Förderfrist“ kennt ihr aus dem Grundspiel.
 
@@ -142,15 +152,15 @@ Auf dem Wertungsblock kommt eine Zeile „Zielvereinbarung“ dazu.
 
 **Aufbau:** Deckt 1 Jahresmotto auf. Seine Regel gilt für die ganze Partie.
 
-| Jahresmotto | Regel | Wirkung in der Simulation (3 Personen) |
+| Jahresmotto | Regel | Spielgefühl |
 |---|---|---|
-| **Jahr der Cloud** | Der BIS-Kern liefert zusätzlich 🔌. | Mehr Verkäufe in Q1 (1,4 statt 1,2). Beratung profitiert deutlich (44 %). |
-| **Neue Geschäftsführung** | Deckt 4 Auszeichnungen statt 3 auf. | Kaum Verschiebung. |
-| **Sparjahr** | Handlimit 5 statt 7. | Etwas weniger Punkte (22 statt 24). |
-| **Wachstumsjahr** | Alle starten mit 7 statt 5 Karten. | Etwas mehr Punkte (26). |
-| **Agile Transformation** | In Q1 haben alle 1 Aktion mehr. | Mehr Verkäufe in Q1, ausgeglichen. |
-| **Zertifizierungsjahr** | Bei Spielende kostet jedes 🎫 2★ statt 1★. | Hart: Ø 19 Punkte, Projektentwicklung fällt auf 22 %. Für Leute, die es spannend mögen. |
-| **Jahr der Wärmewende** | Bei Spielende bringt jeder ♨-Vertrag +1★. | Etwas mehr Punkte (25), kaum Verschiebung. |
+| **Jahr der Cloud** | Der BIS-Kern liefert zusätzlich 🔌. | Schnellerer Start; die Beratung profitiert deutlich. |
+| **Neue Geschäftsführung** | Deckt 4 Auszeichnungen statt 3 auf. | Mehr Ziele, kaum anders. |
+| **Sparjahr** | Handlimit 5 statt 7. | Knapper, etwas weniger Punkte. |
+| **Wachstumsjahr** | Alle starten mit 7 statt 5 Karten. | Großzügiger, etwas mehr Punkte. |
+| **Agile Transformation** | In Q1 haben alle 1 Aktion mehr. | Schnellerer Start. |
+| **Zertifizierungsjahr** | Bei Spielende kostet jedes 🎫 2★ statt 1★. | Hart, besonders für viele Customizings. Für Leute, die es spannend mögen. |
+| **Jahr der Wärmewende** | Bei Spielende bringt jeder ♨-Vertrag +1★. | Fernwärme-Kunden lohnen sich mehr. |
 
 ---
 
@@ -164,106 +174,4 @@ Mit Change Request steigt die maximale Spielerzahl auf **5 Personen**. Es gilt a
 - **Ticket-Marker:** Legt die 10 zusätzlichen 🎫 aus dem Print & Play dazu (40 insgesamt). Zu fünft liegen oft mehr als 30 Tickets gleichzeitig aus.
 - **Variante Insolvenz:** Zu fünft geht FIRMA bei **30+ 🎫** zusammen pleite.
 - **Nur mit Erweiterung:** Die 30 Kundenkarten des Grundspiels reichen zu fünft nicht immer. Spielt zu fünft deshalb immer mit Change Request.
-- **Spieldauer:** Rechnet mit **bis etwa 60 Minuten**. Zwischen deinen Zügen spielen vier andere; das ist noch nicht am Tisch getestet.
-
----
-
-## 9. Balance (Simulation, gierige KI)
-
-### E0.4 → E0.5 (Anpassung an Grundspiel v0.11)
-
-Das Grundspiel v0.11 führt das **freie Ticketschließen** ein: Einmal pro Quartal kostet Tickets schließen keine Aktion (Supportler erschöpfen wie üblich, alle Fähigkeiten gelten). Die Erweiterungskarten bleiben unverändert. Je 2.000 Partien mit Kernpaket, ohne optionale Module:
-
-| Gewinnquoten der Rollen (fair: 50 / 33 / 25 / 20 %) | 2 Personen | 3 Personen | 4 Personen | 5 Personen |
-|---|---|---|---|---|
-| E0.4 mit Grundspiel v0.10 | 46–56 % | 29–40 % | 20–28 % | 16–26 % |
-| **E0.5 mit Grundspiel v0.11** | **46–57 %** | **29–39 %** | **21–31 %** | **14–25 %** |
-| Support-Rolle (v0.10 → v0.11) | 53 → 50 % | 32 → 33 % | 27 → 29 % | 22 → 25 % |
-
-Supportler werden jetzt deutlich häufiger eingestellt (0,8–1,2 pro Partie statt 0,1–0,2) und lohnen sich für alle Rollen. Durchschnitt/Siegabstand: 28,4/7,5 (2), 23,6/5,5 (3), 23,8/4,9 (4), 23,3/4,6 (5); 🎫 am Ende 4,8–5,1 pro Person (vorher 5,2–5,5).
-
-**Noch offen (E0.5):** Zu fünft liegen Support, Projektentwicklung und Vertrieb bei 25 %, Produktmanagement bei 14 %. Zu dritt führt die Projektentwicklung mit 39 %.
-
-### E0.3 → E0.4 (Anpassung an Grundspiel v0.10)
-
-Das Grundspiel v0.10 führt das **Befördern** ein: einen Mitarbeiter durch eine Handkarte derselben Art mit gleichen oder höheren Einstellungskosten ersetzen und nur die Differenz zahlen (mindestens 1). Für die Erweiterung ändern sich zwei Texte: Bei der **Verwaltung** gilt der Rabatt von 1 auch beim Befördern (Differenz − 1, mindestens 0), und **Fachkräftemangel** verteuert auch das Befördern um 1. Je 1.500 Partien mit Kernpaket, ohne optionale Module:
-
-| Rollen-Siegquote | 2 Personen | 3 Personen | 4 Personen | 5 Personen |
-|---|---|---|---|---|
-| fair wäre | 50 % | 33 % | 25 % | 20 % |
-| E0.3 mit Grundspiel v0.9 (nachgerechnet) | 43–57 % | 31–37 % | 23–30 % | 15–26 % |
-| **E0.4 mit Grundspiel v0.10** | **46–56 %** | **29–40 %** | **20–28 %** | **16–26 %** |
-| Verwaltung | 50 → 52 % | 37 → 33 % | 27 → 24 % | 17 → 20 % |
-| Projektentwicklung | 57 → 52 % | 35 → 40 % | 30 → 28 % | 23 → 24 % |
-
-Die KI befördert selten (etwa 0,2-mal pro Partie), die Verschiebungen liegen im Rauschen der Simulation. Auch die Verwaltung, die am billigsten befördert, wird dadurch nicht stärker.
-
-**Noch offen (E0.4):** Zu dritt liegt die Projektentwicklung mit 40 % vorn, zu viert die Projektleitung mit 20 % hinten. Zu zweit liegt die Technische Projektleitung bei 56 %.
-
-### E0.2 → E0.3 (Anpassung an Grundspiel v0.9)
-
-Die Karten der Erweiterung bleiben unverändert. Das Grundspiel v0.9 streicht die Nutzungswertung („Genutzte Features“) wieder und ersetzt sie durch **doppelte Features** beim Release. Außerdem gibt die Rollenkarte Vertrieb +1 Karte beim Verkauf, und die Projektentwicklung bekommt keine Zusatzkarte mehr je 🔧. Je 1.500 Partien mit Kernpaket, ohne optionale Module:
-
-| Rollen-Siegquote | 2 Personen | 3 Personen | 4 Personen | 5 Personen |
-|---|---|---|---|---|
-| fair wäre | 50 % | 33 % | 25 % | 20 % |
-| E0.2 mit Grundspiel v0.8 | 43–55 % | 28–41 % | 22–29 % | 16–24 % |
-| **E0.3 mit Grundspiel v0.9** | **43–57 %** | **31–37 %** | **20–30 %** | **15–26 %** |
-| Projektentwicklung | 52 → 57 % | 38 → 35 % | 28 → 30 % | 21 → 23 % |
-| Vertrieb | 43 → 43 % | 35 → 31 % | 22 → 28 % | 22 → 24 % |
-| Beratung | 52 → 52 % | 41 → 35 % | 23 → 23 % | 18 → 21 % |
-
-**Noch offen (E0.3):** Zu zweit liegen Projektentwicklung (57 %) und Technische Projektleitung (55 %) vorn, der Vertrieb hinten (43 %). Zu viert ist QS mit 20 % schwach, zu fünft Produktmanagement mit 15 %. Die Spanne zu dritt ist enger als mit E0.2.
-
-### E0.1 → E0.2 (Anpassung an Grundspiel v0.8)
-
-Mit den Regeln v0.8 (Berater decken nur Symbole ab, die BIS schon hat; doppelter Technik-Bedarf großer Kunden; Nutzungswertung) wurden Projektentwickler wichtiger. Die beiden Rollen, die von ihnen leben, waren mit E0.1 zu stark, QS zu schwach. Je 1.000 Partien mit Kernpaket, ohne optionale Module:
-
-| Rollen-Siegquote | 2 Personen | 3 Personen | 4 Personen | 5 Personen |
-|---|---|---|---|---|
-| E0.1 mit Grundspiel v0.8 | 41–59 % | 27–44 % | 22–31 % | 16–24 % |
-| **E0.2** | **41–56 %** | **29–38 %** | **21–29 %** | **17–23 %** |
-| Technische Projektleitung E0.1 → E0.2 | 59 → 56 % | 44 → 36 % | 27 → 21 % | 23 → 18 % |
-| QS / Test E0.1 → E0.2 | 41 → 46 % | 28 → 33 % | 22 → 22 % | 17 → 17 % |
-
-**Änderungen**
-- **QS / Test** darf jetzt auch einen **Vertrag mit 🔧** einer anderen Person testen, nicht nur eine ausstehende Karte. Das gibt QS mehr Ziele und bremst die Customizing-Rollen.
-- **Technische Projektleitung:** Bei der Migration kosten ihre 🔧 insgesamt höchstens **4** statt 3.
-
-**Getestet, aber nicht übernommen:** QS +1 Karte je Test (kaum Wirkung), Technische Projektleitung deckt nur 1 zusätzliches Symbol pro Verkauf statt pro Projektentwickler (kaum Wirkung), Projekterlös von Dingenskirchen 3 statt 4 (keine Wirkung). Keiner der neuen Kunden allein ist für die Stärke der Projektentwicklung verantwortlich.
-
-**Noch offen (E0.2):** Projektentwicklung liegt mit Erweiterung zu dritt bei 38 % und zu viert bei 29 % (Grundspiel v0.8: 36 % / 27 %). Vertrieb zu zweit bei 41 %. Beides sind Rollen des Grundspiels.
-
-### E0.1 (Grundspiel v0.6)
-
-Je 3.000 Partien mit Kernpaket, ohne optionale Module. Fair wären 50 / 33 / 25 / 20 %.
-
-| Kennzahl | 2 Personen | 3 Personen | 4 Personen | 5 Personen |
-|---|---|---|---|---|
-| Siegquoten der Rollen | 45–56 % | 27–41 % | 22–30 % | 16–24 % |
-| Grundspiel v0.6 zum Vergleich | 45–53 % | 30–35 % | 21–30 % | – |
-| Sitzplätze | 52 / 48 | 34 / 29 / 37 | 26 / 22 / 26 / 26 | 21 / 17 / 18 / 21 / 22 |
-| Vertrieb / Beratung | 45 / 56 % | 33 / 39–41 % | 24 / 30 % | 24 / 22 % |
-| QS / Test | 46 % | 27 % | 23 % | 17 % |
-| Technische Projektleitung | 55 % | 32 % | 26 % | 19 % |
-| Verwaltung | 52 % | 33 % | 24 % | 18 % |
-| Produktmanagement | 48 % | 33 % | 22 % | 14–16 % |
-| Verkäufe in Q1 (v0.6 → E0.1) | 0,7 → 1,1 | 1,0 → 1,3 | 1,3 → 1,7 | – → 2,1 |
-| 🎫 pro Partie (alle) | 11,2 | 16,4 | 23,0 | 28,5 |
-| Kundenkarten übrig bei Spielende | 27,5 | 23,8 | 18,2 | 13,0 (Grundspiel allein: 4,5, in 6 % der Partien leer) |
-
-**Was beim Testen geändert wurde**
-- **QS** war im ersten Entwurf („einmal pro Release automatisch 1 🎫 verteilen und 1★ nehmen, dazu Schutz vor Datenmodell-Upgrades“) mit 53–67 % Siegquote viel zu stark. Jetzt kostet der Test eine Aktion, und der Schutz ist gestrichen.
-- **Vertrieb und Beratung** lagen zu zweit bei 41 % und 56 %. Der Hauptgrund waren die Auszeichnungen: Drei von fünf belohnten das Repository, also Entwickeln statt Verkaufen. „Modulsammler“ und „Datenmodellierer“ wurden durch „Lizenzkönig“ und „Kundenvielfalt“ ersetzt. Zusätzlich braucht Lot & Söhne jetzt 📡 und Dingenskirchen 🔥♨ statt ⚡🔥, damit es weniger mühelose Lizenzgeschäfte für die Beratung und mehr Ziele für Presales des Vertriebs gibt. Ergebnis zu zweit: Vertrieb 45 %, Beratung 53 %, genau wie im Grundspiel.
-- **Produktmanagement** griff im ersten Entwurf („Symbol, das noch nicht im Produkt ist“) zu selten und gewann zu viert nur 21 %. Jetzt zählt jedes Symbol, von dem ein Vertrag mehr verlangt, als das Produkt hat. +2★ oder eine Zusatzkarte machten die Rolle zu zweit und zu dritt zu stark (bis 58 %).
-- **QS** mit zusätzlicher Karte pro Test wurde getestet und brachte keinen messbaren Unterschied.
-- **Zielvereinbarungen:** Mehrere Schwellen wurden angepasst. „Liquidität“ (Handkarten) war fast immer erfüllt und flog raus. „Reiner Standard“ verstärkte die Beratung doppelt und wurde durch „Release-Takt“ ersetzt. Die KI verfolgt die Ziele nicht gezielt. Trotzdem erfüllt sie die meisten zufällig in 15–50 % der Partien, mit Menschen wird es mehr.
-
-**Noch offen**
-- **Fünf Personen:** Produktmanagement ist zu fünft mit 14–16 % zu schwach (fair: 20 %). Stärkere Fassungen der Rolle wären zu zweit und zu dritt zu stark. Außerdem ist die Spieldauer zu fünft ungetestet.
-- **Beratung zu dritt (39–41 %)** liegt seit den 10 zusätzlichen Karten etwas über fair. Keine einzelne neue Karte ist die Ursache; ohne Produktmanagement im Spiel sind es 38 %.
-- **Tickets:** Seit den 10 zusätzlichen Karten fallen pro Partie rund 2 🎫 mehr an (Partnerbetrieb, Hackathon). Zu viert lagen schon vorher in jeder zehnten Partie zeitweise mehr als 30 🎫 aus; jetzt eher öfter.
-- **Vertrieb zu zweit (45 %)** liegt wie im Grundspiel leicht unter fair. Ohne Änderung am Grundspiel ist hier nicht mehr herauszuholen.
-- **Breite Kundenbasis** gibt es jetzt als Zielvereinbarung (geheim, 4 Typen) und ähnlich als Auszeichnung „Kundenvielfalt“ (offen, die meisten Typen). Das funktioniert, ist aber doppelt. Falls es beim Spielen stört, ersetzt die Zielvereinbarung.
-- **QS** wird von der KI selten genutzt (0,4–0,8 Tests pro Partie). Menschen werden das gezielter tun. Das sollte der Papiertest zeigen.
-- **Projektleitung** liegt mit Zielvereinbarungen zu viert bei 23 %. Thematisch passt ihre Migrationsfähigkeit eigentlich besser zur Technischen Projektleitung. Das ist ein Kandidat für eine spätere Überarbeitung des Grundspiels.
+- **Spieldauer:** Rechnet mit **bis etwa 60 Minuten**.

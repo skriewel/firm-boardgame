@@ -1,4 +1,4 @@
-<!doctype html><html lang='de'><head><meta charset='utf-8'><title>Raus damit! Change Request Regeln E0.5</title><style>
+<!doctype html><html lang='de'><head><meta charset='utf-8'><title>Raus damit! Change Request Spielregeln</title><style>
 
 * { box-sizing: border-box; }
 body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1d1d1d; }
@@ -87,15 +87,15 @@ body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1d1d1d; }
 .cover li { margin-bottom: 2mm; }
 
 @page { size: A4; margin: 16mm 17mm 18mm; }
-body { font-size: 10pt; line-height: 1.45; }
+body { font-size: 10.5pt; line-height: 1.5; color: #1d2433; }
 .cover { padding: 0; margin-bottom: 4mm; border-bottom: 1mm solid #1f3864; }
 .cover h1 { font-size: 28pt; margin: 0; color: #1f3864; }
 .cover .sub { font-size: 12pt; color: #555; margin: 1mm 0 3mm; }
 h2 { font-size: 15pt; color: #1f3864; border-bottom: 0.4mm solid #c9d3e3; padding-bottom: 1mm; margin: 6mm 0 2.5mm; }
 h2.newpage { page-break-before: always; margin-top: 0; }
 h3 { font-size: 11.5pt; color: #2f6fb5; margin: 4mm 0 1.5mm; }
-h4 { font-size: 10.5pt; margin: 3mm 0 1mm; }
-h5 { font-size: 10pt; margin: 2.5mm 0 0.5mm; color: #1f3864; }
+h4 { font-size: 11pt; margin: 4.5mm 0 1.2mm; color: #1f3864; }
+h5 { font-size: 10.5pt; margin: 4.5mm 0 1.2mm; color: #fff; background: #2f6fb5; display: table; padding: 0.4mm 2.5mm; border-radius: 1.5mm; }
 h2, h3, h4, h5 { break-after: avoid; page-break-after: avoid; }
 p { margin: 0 0 2mm; }
 ul, ol { margin: 0 0 2mm; padding-left: 6mm; }
@@ -105,7 +105,12 @@ th { background: #1f3864; color: #fff; text-align: left; padding: 1.2mm 2mm; }
 td { border-bottom: 0.25mm solid #d5d9e0; padding: 1.2mm 2mm; vertical-align: top; }
 tr:nth-child(even) td { background: #f6f8fb; }
 hr { display: none; }
-blockquote { margin: 2mm 0; padding: 2mm 4mm; background: #fff8e1; border-left: 1mm solid #e0b84a; }
+/* examples: "> **Beispiel:** ..." in the Markdown -> tinted box with rounded corners, italic */
+blockquote { margin: 2.5mm 0 4mm; padding: 2.8mm 4.5mm; background: #e8f1fb; border: none; border-radius: 3mm;
+  font-style: italic; color: #1f3350; page-break-inside: avoid; break-inside: avoid; }
+blockquote p { margin: 0 0 1.6mm; } blockquote p:last-child { margin-bottom: 0; }
+blockquote strong:first-child { color: #2f6fb5; }
+blockquote em { font-style: normal; }
 em { color: #444; }
 .tag { background: #1d1d1d; color: #fff; font-size: 7pt; padding: 0 1mm; border-radius: 0.8mm; }
 .demo { display: flex; gap: 5mm; align-items: center; margin: 2mm 0 4mm; page-break-inside: avoid; }
@@ -140,8 +145,8 @@ em { color: #444; }
 
 img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline-block; object-fit: contain; }
 </style></head><body><div class="coverpage"><img src="cover/cover_E0.5_de.png" alt=""><div class="cover"><h1>Raus damit! — Change Request</h1>
-<div class="sub">Die Erweiterung · Neue Kolleg:innen, neue Kunden · Regeln E0.5 · Testprototyp · für Grundspiel v0.11</div></div></div><p><em>Neue Kolleg:innen, neue Kunden.</em></p>
-<p><em>Für das Grundspiel ab Regeln v0.11. Mit Erweiterung 2–5 Personen.</em></p>
+<div class="sub">Die Erweiterung · Neue Kolleg:innen, neue Kunden · 2–5 Personen · nur mit dem Grundspiel</div></div></div><p><em>Neue Kolleg:innen, neue Kunden.</em></p>
+<p><em>Nur zusammen mit dem Grundspiel spielbar. Mit Erweiterung 2–5 Personen.</em></p>
 <h2>Idee</h2>
 <p>Die Erweiterung bringt <strong>mehr Abwechslung, aber keine neuen Regeln</strong>. Alles, was eine neue Karte tut, steht auf der Karte selbst und nutzt Symbole, Aktionen und Begriffe aus dem Grundspiel. Der <strong>Hauptstapel bleibt unverändert</strong>: Die neuen Rollen zählen als bestehende Mitarbeitertypen, so bleibt die Verteilung (z. B. 15 Standardentwickler) erhalten.</p>
 <p>Die Erweiterung besteht aus einem <strong>Kernpaket</strong>, das ihr einfach einmischt, und zwei <strong>optionalen Modulen</strong>.</p>
@@ -167,7 +172,7 @@ img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline
 <tr>
 <td>Modul Jahresmotto</td>
 <td>7 Jahresmottos</td>
-<td>optional, verändert die Balance absichtlich</td>
+<td>optional, verändert das Spielgefühl bewusst</td>
 </tr>
 </tbody>
 </table>
@@ -195,7 +200,7 @@ img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline
 <tr>
 <td><strong>QS / Test</strong></td>
 <td>Supportler</td>
-<td><strong>[Aktion]</strong> Erschöpfe deine Rollenkarte: Teste eine ausstehende Karte oder einen Vertrag mit <img class="ic" src="icons/customizing.png" alt="🔧"> einer anderen Person. Sie nimmt 1 <img class="ic" src="icons/ticket.png" alt="🎫">, du nimmst dir 1<img class="ic" src="icons/victory-point.png" alt="★"> („Bug gefunden“).</td>
+<td><strong><b class=tag>AKTION</b></strong> Erschöpfe deine Rollenkarte: Teste eine ausstehende Karte oder einen Vertrag mit <img class="ic" src="icons/customizing.png" alt="🔧"> einer anderen Person. Sie nimmt 1 <img class="ic" src="icons/ticket.png" alt="🎫">, du nimmst dir 1<img class="ic" src="icons/victory-point.png" alt="★"> („Bug gefunden“).</td>
 <td>„Läuft bei mir“ ist kein Testergebnis.</td>
 </tr>
 <tr>
@@ -257,6 +262,12 @@ img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline
 <li><strong>Verwaltung</strong> baut Personal günstig auf und hortet Geld („Rückstellungen“).</li>
 <li><strong>Produktmanagement</strong> entwickelt das, was der Markt gerade verlangt, und wird für jede erfüllte Roadmap belohnt.</li>
 </ul>
+<blockquote>
+<p><strong>Beispiel QS / Test:</strong> Ben hat ein Feature entwickelt, das noch quer (ausstehend) in seinem Repository liegt. Du erschöpfst deine QS-Rollenkarte als Aktion und testest es: Ben nimmt 1 <img class="ic" src="icons/ticket.png" alt="🎫">, du nimmst dir 1<img class="ic" src="icons/victory-point.png" alt="★">.</p>
+<p><strong>Beispiel Technische Projektleitung:</strong> Ein Vertrag verlangt <img class="ic" src="icons/tech-gis.png" alt="🗺"> <img class="ic" src="icons/tech-mobile.png" alt="📱"> <img class="ic" src="icons/tech-mobile.png" alt="📱">, BIS hat aber kein <img class="ic" src="icons/tech-mobile.png" alt="📱">. Du setzt einen Projektentwickler mit <img class="ic" src="icons/tech-mobile.png" alt="📱"> ein: Er deckt das erste <img class="ic" src="icons/tech-mobile.png" alt="📱"> ab (1 <img class="ic" src="icons/customizing.png" alt="🔧">) und dank deiner Rolle auch das zweite, ohne weiteres <img class="ic" src="icons/customizing.png" alt="🔧">. Statt 2 <img class="ic" src="icons/customizing.png" alt="🔧"> liegt nur 1 <img class="ic" src="icons/customizing.png" alt="🔧"> auf dem Vertrag.</p>
+<p><strong>Beispiel Verwaltung:</strong> Ein Senior-Entwickler (Einstellungskosten 3) kostet dich nur 2 Karten. Beförderst du einen Junior-Entwickler (1) zum Senior-Entwickler (3), zahlst du 3 − 1 − 1 = 1 Karte.</p>
+<p><strong>Beispiel Produktmanagement:</strong> Im Markt liegt ein Vertrag, der <img class="ic" src="icons/tech-interfaces.png" alt="🔌"><img class="ic" src="icons/tech-interfaces.png" alt="🔌"> verlangt; BIS hat erst ein <img class="ic" src="icons/tech-interfaces.png" alt="🔌">. Du entwickelst ein Feature mit <img class="ic" src="icons/tech-interfaces.png" alt="🔌"> und nimmst dir sofort 1<img class="ic" src="icons/victory-point.png" alt="★"> („Roadmap erfüllt“).</p>
+</blockquote>
 <hr />
 <div class="keep"><h2>3. Neue Kunden</h2>
 <p>Zwei neue Kundentypen, zwei weitere Stadtwerke und zwei Regionalversorger.</p>
@@ -432,7 +443,10 @@ img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline
   </div>
   <div class="id">XC06</div>
 </div></div></div>
-<p><strong>Eiche &amp; Partner und Kreuz &amp; Quer verlangen keine Sparte.</strong> Lot &amp; Söhne vermisst für den Glasfaserausbau und braucht deshalb <img class="ic" src="icons/sector-telecom.png" alt="📡">. Für Verträge ohne Sparte braucht es keine neue Regel: „Alle Sparten-Symbole müssen im Produkt sein“ ist bei null Symbolen erfüllt. Sie sind früh verkaufbar und beleben Q1. Zusammen mit dem Ereignis „Anwendertreffen“ steigt die Zahl der Verkäufe in Q1 in der Simulation um 30–65 %.</p>
+<p><strong>Eiche &amp; Partner und Kreuz &amp; Quer verlangen keine Sparte.</strong> Lot &amp; Söhne vermisst für den Glasfaserausbau und braucht deshalb <img class="ic" src="icons/sector-telecom.png" alt="📡">. Für Verträge ohne Sparte braucht es keine neue Regel: „Alle Sparten-Symbole müssen im Produkt sein“ ist bei null Symbolen erfüllt. Sie sind früh verkaufbar und beleben Q1.</p>
+<blockquote>
+<p><strong>Beispiel:</strong> Gleich in Q1 liegt Planungsbüro Kreuz &amp; Quer (<img class="ic" src="icons/tech-gis.png" alt="🗺"><img class="ic" src="icons/tech-business-app.png" alt="📊">, keine Sparte) im Markt. Der BIS-Kern liefert <img class="ic" src="icons/tech-gis.png" alt="🗺"> und <img class="ic" src="icons/tech-business-app.png" alt="📊">, also kannst du den Vertrag sofort verkaufen und ziehst 1 Karte Lizenzgebühr.</p>
+</blockquote>
 <p>„Wie das Altsystem“ und „Förderfrist“ kennt ihr aus dem Grundspiel.</p>
 <p><strong>Neue Stichwörter</strong> (der Text steht auf der Karte):</p>
 <table>
@@ -647,44 +661,44 @@ img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline
 <tr>
 <th>Jahresmotto</th>
 <th>Regel</th>
-<th>Wirkung in der Simulation (3 Personen)</th>
+<th>Spielgefühl</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Jahr der Cloud</strong></td>
 <td>Der BIS-Kern liefert zusätzlich <img class="ic" src="icons/tech-interfaces.png" alt="🔌">.</td>
-<td>Mehr Verkäufe in Q1 (1,4 statt 1,2). Beratung profitiert deutlich (44 %).</td>
+<td>Schnellerer Start; die Beratung profitiert deutlich.</td>
 </tr>
 <tr>
 <td><strong>Neue Geschäftsführung</strong></td>
 <td>Deckt 4 Auszeichnungen statt 3 auf.</td>
-<td>Kaum Verschiebung.</td>
+<td>Mehr Ziele, kaum anders.</td>
 </tr>
 <tr>
 <td><strong>Sparjahr</strong></td>
 <td>Handlimit 5 statt 7.</td>
-<td>Etwas weniger Punkte (22 statt 24).</td>
+<td>Knapper, etwas weniger Punkte.</td>
 </tr>
 <tr>
 <td><strong>Wachstumsjahr</strong></td>
 <td>Alle starten mit 7 statt 5 Karten.</td>
-<td>Etwas mehr Punkte (26).</td>
+<td>Großzügiger, etwas mehr Punkte.</td>
 </tr>
 <tr>
 <td><strong>Agile Transformation</strong></td>
 <td>In Q1 haben alle 1 Aktion mehr.</td>
-<td>Mehr Verkäufe in Q1, ausgeglichen.</td>
+<td>Schnellerer Start.</td>
 </tr>
 <tr>
 <td><strong>Zertifizierungsjahr</strong></td>
 <td>Bei Spielende kostet jedes <img class="ic" src="icons/ticket.png" alt="🎫"> 2<img class="ic" src="icons/victory-point.png" alt="★"> statt 1<img class="ic" src="icons/victory-point.png" alt="★">.</td>
-<td>Hart: Ø 19 Punkte, Projektentwicklung fällt auf 22 %. Für Leute, die es spannend mögen.</td>
+<td>Hart, besonders für viele Customizings. Für Leute, die es spannend mögen.</td>
 </tr>
 <tr>
 <td><strong>Jahr der Wärmewende</strong></td>
 <td>Bei Spielende bringt jeder <img class="ic" src="icons/sector-heat.png" alt="♨">-Vertrag +1<img class="ic" src="icons/victory-point.png" alt="★">.</td>
-<td>Etwas mehr Punkte (25), kaum Verschiebung.</td>
+<td>Fernwärme-Kunden lohnen sich mehr.</td>
 </tr>
 </tbody>
 </table>
@@ -698,5 +712,5 @@ img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline
 <li><strong>Ticket-Marker:</strong> Legt die 10 zusätzlichen <img class="ic" src="icons/ticket.png" alt="🎫"> aus dem Print &amp; Play dazu (40 insgesamt). Zu fünft liegen oft mehr als 30 Tickets gleichzeitig aus.</li>
 <li><strong>Variante Insolvenz:</strong> Zu fünft geht FIRMA bei <strong>30+ <img class="ic" src="icons/ticket.png" alt="🎫"></strong> zusammen pleite.</li>
 <li><strong>Nur mit Erweiterung:</strong> Die 30 Kundenkarten des Grundspiels reichen zu fünft nicht immer. Spielt zu fünft deshalb immer mit Change Request.</li>
-<li><strong>Spieldauer:</strong> Rechnet mit <strong>bis etwa 60 Minuten</strong>. Zwischen deinen Zügen spielen vier andere; das ist noch nicht am Tisch getestet.</li>
+<li><strong>Spieldauer:</strong> Rechnet mit <strong>bis etwa 60 Minuten</strong>.</li>
 </ul></body></html>
