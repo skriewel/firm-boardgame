@@ -156,8 +156,16 @@ def build_pnp(lang):
     out_html, out_pdf = HERE / f"pnp_{NAME}_E{EXP}_{lang}.html", HERE / f"pnp_{NAME}_E{EXP}_{lang}.pdf"
     out_html.write_text(doc, encoding="utf-8")
     P.print_pdf(out_html, out_pdf)
-    P.LANG = "de"
     print(f"wrote {out_pdf.name} ({len(body)} pages)")
+    # duplex version with card backs (same backs as the base game, so the cards mix into its decks)
+    cards = rc + ea + cc + om
+    kinds = ["special"] * len(rc + ea) + ["cust"] * len(cc) + ["special"] * len(om)
+    dcover = cover.replace("<h3>", P.L(P.DUPLEX_EN, P.DUPLEX_DE).replace("roles, events, awards, quarters, BIS Core and player aids",
+                                                                       "roles, events, awards, target agreements and mottos")
+                           .replace("Rollen, Ereignisse, Auszeichnungen, Quartale, BIS-Kern und Spielhilfen",
+                                    "Rollen, Ereignisse, Auszeichnungen, Zielvereinbarungen und Mottos") + "<h3>", 1)
+    P.write_doc(title, [dcover] + P.CB.duplex_pages(cards, kinds) + [score_page()], f"pnp_{NAME}_E{EXP}_{lang}_duplex", EXTRA_CSS)
+    P.LANG = "de"
 
 
 # ---------------------------------------------------------------- rules

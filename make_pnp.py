@@ -12,6 +12,7 @@ import subprocess
 from pathlib import Path
 
 import build_cards as B
+import card_backs as CB
 import i18n_de as D
 
 HERE = Path(__file__).parent
@@ -370,10 +371,25 @@ ausschneiden und zur Stabilität mit einer alten Karte in eine Hülle stecken. D
 and sleeve them in front of an old card for stiffness. Card IDs (bottom right) match <code>cards_v{B.VERSION}.xlsx</code>.</p>
 <p>Main deck icons: top = <b>hire cost</b> (circle), role, skills. Bottom strip = <b>⚙ ship cost</b>, ★ points, 🧬 data-model change.</p>
 <p>Rules: <code>rules_v{B.VERSION}.md</code>.</p></section>"""
+    title = f"{L('Ship It!', 'Raus damit!')} PnP v{B.VERSION}"
     body = [cover] + sheets(mc) + sheets(cc) + sheets(oc) + [tokens_page(), score_page()]
-    doc = f"<!doctype html><html><head><meta charset='utf-8'><title>{L('Ship It!', 'Raus damit!')} PnP v{B.VERSION}</title><style>{CSS}</style></head><body>{''.join(body)}</body></html>"
-    out_html = HERE / f"pnp_v{B.VERSION}{suffix()}.html"
-    out_pdf = HERE / f"pnp_v{B.VERSION}{suffix()}.pdf"
+    write_doc(title, body, f"pnp_v{B.VERSION}{suffix()}")
+    # duplex version: every card sheet is followed by its (mirrored) back sheet
+    dcover = cover.replace("</section>", L(DUPLEX_EN, DUPLEX_DE) + "</section>", 1)
+    dbody = ([dcover] + CB.duplex_pages(mc, ["main"] * len(mc)) + CB.duplex_pages(cc, ["cust"] * len(cc))
+             + CB.duplex_pages(oc, ["special"] * len(oc)) + [tokens_page(), score_page()])
+    write_doc(title, dbody, f"pnp_v{B.VERSION}{suffix()}_duplex")
+
+
+DUPLEX_EN = """<p><b>Duplex version:</b> every card sheet is followed by its backs. Print double-sided, <b>flip on the long edge</b>.
+Backs: blue rocket = main deck, green skyline = customers, red star = roles, events, awards, quarters, BIS Core and player aids.</p>"""
+DUPLEX_DE = """<p><b>Duplex-Version:</b> Auf jeden Kartenbogen folgt seine Rückseite. Beidseitig drucken, <b>an der langen Kante wenden</b>.
+Rückseiten: blaue Rakete = Hauptstapel, grüne Silhouette = Kunden, roter Stern = Rollen, Ereignisse, Auszeichnungen, Quartale, BIS-Kern und Spielhilfen.</p>"""
+
+
+def write_doc(title, body, stem, extra_css=""):
+    doc = f"<!doctype html><html><head><meta charset='utf-8'><title>{title}</title><style>{CSS}{CB.CSS}{extra_css}</style></head><body>{''.join(body)}</body></html>"
+    out_html, out_pdf = HERE / f"{stem}.html", HERE / f"{stem}.pdf"
     out_html.write_text(doc, encoding="utf-8")
     print_pdf(out_html, out_pdf)
     print(f"wrote {out_html.name} and {out_pdf.name} ({len(body)} pages)")
