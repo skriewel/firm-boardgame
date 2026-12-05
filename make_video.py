@@ -1,8 +1,9 @@
 """Rules explainer video (German) for 'Raus damit!'.
 
-python make_video.py  -> regelvideo_v<VERSION>_de.mp4 (+ .srt)
+python make_video.py  -> regelvideo_v<VERSION>_E<EXP>_de.mp4 (+ .srt, _skript.md): base game + expansion "Change Request"
 
-Each scene is a 1920x1080 HTML graphic built from the real card renders (make_pnp, German) that
+Each scene is a 1920x1080 HTML graphic built from the real card renders (make_pnp / make_expansion, German, with
+card art from art_print/, drawn icons from icons/ and the covers from cover/) that
 reveals step by step; each step has one narration line (Azure AI Speech, multilingual voice "Seraphina", English words tagged) that is also
 burned in as a caption. Needs: Microsoft Edge (Playwright channel "msedge"), imageio-ffmpeg, an Azure Speech key.
 Intermediate files go to video_build/.
@@ -17,12 +18,14 @@ import imageio_ffmpeg
 from playwright.sync_api import sync_playwright
 
 import build_cards as B
+import icons as IC
+import make_expansion as XP  # also sets make_pnp to German
 import make_pnp as P
 
 P.LANG = "de"
 HERE = Path(__file__).parent
 WORK = HERE / "video_build"
-OUT = HERE / f"regelvideo_v{B.VERSION}_de.mp4"
+OUT = HERE / f"regelvideo_v{B.VERSION}_E{XP.EXP}_de.mp4"
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 VOICE = "de-DE-SeraphinaMultilingualNeural"  # Azure AI Speech neural voice (key/region from AZURE_SPEECH_KEY / AZURE_SPEECH_REGION)
 FPS = 25
@@ -30,6 +33,7 @@ FPS = 25
 MAIN, CUST, OTHER = P.main_cards(), P.customer_cards(), P.other_cards()
 ROLE_CARDS, EVENT_CARDS, AWARD_CARDS = OTHER[0:6], OTHER[6:18], OTHER[18:27]
 QUARTER_CARDS, CORE_CARD = OTHER[27:31], OTHER[31]
+X_ROLES, X_CUST, X_EA, X_OM = XP.role_cards(), XP.customer_cards(), XP.event_award_cards(), XP.objective_motto_cards()
 
 # Pronunciation, checked by ear with the user (captions keep the normal spelling):
 # - English words are marked English, so the multilingual voice says them natively.
@@ -44,6 +48,7 @@ PRON = [
     (r"\bService Release\b", "en", "service release"),
     (r"\bCustomizings\b", "en", "customizings"), (r"\bCustomizing\b", "en", "customizing"),
     (r"\bJira\b", "en", "Jira"),
+    (r"\bChange Request\b", "en", "change request"),
     (r"\bBIS\b", "sub", "Biss"), (r"\bGIS\b", "sub", "Giss"),
 ]
 RATE = "+25%"  # speaking rate
@@ -128,21 +133,21 @@ def find(cards, text):
 # oN = visible only in step N, hN = highlighted in step N.
 def scenes():
     demo = MAIN[46]
-    water = find(CUST, "Regionaler Wasserversorger")
+    verband = find(CUST, "Wasser- und Abwasserverband")
     S = []
 
     S.append(("", f"""
 <div class="title">
-  <div class="fan">{card(MAIN[5], 1.6, 'r1')}{card(water, 1.6, 'r2')}{card(ROLE_CARDS[1], 1.6, 'r3')}</div>
+  <img class="vcover big" src="cover/cover_v{B.VERSION}_de.png" alt="">
   <div class="ttext"><h1>Raus damit!</h1><p>Die Spielregeln in wenigen Minuten</p>
-  <p class="small">Ein Kartenspiel für 2–4 Personen · 20–45 Minuten</p></div>
+  <p class="small">Grundspiel v{B.VERSION} · mit Erweiterung Change Request E{XP.EXP}</p></div>
 </div>""", ["Willkommen bei Raus damit! Dem Kartenspiel über den ganz normalen Wahnsinn in einer Softwarefirma. "
-            "In wenigen Minuten erklären wir dir die Regeln."]))
+            "In wenigen Minuten erklären wir dir die Regeln, und am Ende die Erweiterung Change Request."]))
 
     S.append(("Thema & Ziel", f"""
 <div class="col center">
   <div class="row big s1"><div class="pill">🏢 FIRMA</div><div class="arrow">entwickelt</div>
-     <div class="pill blue">BIS</div><div class="arrow">für</div><div class="pill">⚡ 🔥 💧 ♨ 📡</div></div>
+     <div class="pill blue">BIS</div><div class="arrow">für</div><div class="pill">{P.chips('⚡🔥💧♨📡')}</div></div>
   <div class="row big s2">{''.join(f'<div class="q">Q{i}</div>' for i in range(1, 5))}<div class="arrow">➜</div>
      <div class="pill gold">🏆 Mitarbeiter des Jahres</div></div>
   <div class="row big s3"><div class="pill">Service Release</div><div class="arrow">➜</div><div class="pill">🔧 kaputt</div>
@@ -176,19 +181,19 @@ def scenes():
     ]))
 
     def icon_row(items):
-        return "".join(f'<div class="ic"><div>{i}</div><span>{t}</span></div>' for i, t in items)
+        return "".join(f'<div class="itile"><div>{i}</div><span>{t}</span></div>' for i, t in items)
     S.append(("Symbole", f"""
 <div class="col center gap">
-  <div class="icrow s1"><div class="lab">Sparten</div>{icon_row([('⚡', 'Strom'), ('🔥', 'Gas'), ('💧', 'Wasser'), ('♨', 'Fernwärme'), ('📡', 'Telko')])}</div>
-  <div class="icrow s2"><div class="lab">Technik</div>{icon_row([('🗺', 'GIS'), ('📊', 'Fachanwendung'), ('🔌', 'Schnittstellen'), ('📱', 'Außendienst')])}</div>
+  <div class="icrow s1"><div class="lab">Sparten</div>{icon_row([(P.chips('⚡'), 'Strom'), (P.chips('🔥'), 'Gas'), (P.chips('💧'), 'Wasser'), (P.chips('♨'), 'Fernwärme'), (P.chips('📡'), 'Telko')])}</div>
+  <div class="icrow s2"><div class="lab">Technik</div>{icon_row([(P.chips('🗺'), 'GIS'), (P.chips('📊'), 'Fachanwendung'), (P.chips('🔌'), 'Schnittstellen'), (P.chips('📱'), 'Außendienst')])}</div>
   <div class="icrow s3"><div class="lab">Sonstiges</div>{icon_row([('🧬', 'Datenmodell'), ('🔧', 'Customizing'), ('🎫', 'Ticket'), ('★', 'Punkte')])}</div>
 </div>""", [
-        "Es gibt fünf Sparten: Strom, Gas, Wasser, Fernwärme und Telekommunikation.",
-        "Dazu vier Technikbereiche: GIS, Fachanwendung, Schnittstellen und Außendienst.",
+        "Es gibt fünf Sparten: Strom, Gas, Wasser, Fernwärme und Telekommunikation. Auf den Karten stehen sie auf orangen Quadraten.",
+        "Dazu vier Technikbereiche, auf blauen Kreisen: GIS, Fachanwendung, Schnittstellen und Außendienst.",
         "Außerdem: Datenmodelländerungen, Customizings, Tickets und natürlich Sterne.",
     ]))
 
-    # v0.7 setup: at least 2 market contracts need only ⚡ and/or 💧 (Kleinkleckersdorf, Regionaler Stromversorger).
+    # Setup: at least 2 market contracts need only ⚡ and/or 💧 (Kleinkleckersdorf, Regionaler Stromversorger).
     market = "".join(card(CUST[i], 0.82, "h4" if i in (1, 6) else "") for i in (1, 2, 6, 7, 16))
     hand = "".join(card(c, 0.82, "hand") for c in MAIN[10:15])
     S.append(("Aufbau", f"""
@@ -209,8 +214,8 @@ def scenes():
         "Und drei Auszeichnungen zeigen, in welchen Kategorien es dieses Jahr Extrapunkte gibt.",
     ]))
 
-    def repo(name, chips):
-        return (f'<div class="repo"><b>{name}</b>' + "".join(f'<span class="chip">{c}</span>' for c in chips) + "</div>")
+    def repo(name, icons):
+        return f'<div class="repo"><b>{name}</b>' + "".join(f'<span class="rchip">{P.chips(c)}</span>' for c in icons) + "</div>"
     S.append(("Deine Spielfläche", f"""
 <div class="row gap">
   <div class="area o1 big">
@@ -247,52 +252,60 @@ def scenes():
         "Auch deine Rollenkarte zählt als Mitarbeiter.",
     ]))
 
-    acts = [("👋", "Einstellen", "Karte ins Team, Kosten zahlen"), ("⚙", "Entwickeln", "Standardentwickler baut Feature"),
+    acts = [("👋", "Einstellen", "ins Team legen oder befördern"), ("⚙", "Entwickeln", "Standardentwickler baut Feature"),
             ("🤝", "Verkaufen", "Vertrag aus dem Markt nehmen"), ("⏱", "Stunden buchen", "1 Karte, abrechenbar 2"),
-            ("🎫", "Tickets schließen", "Supportler entfernt 🎫"), ("🧹", "Standardisieren", "−1 🔧 irgendwo, +1★"),
+            ("🎫", "Tickets schließen", "1× pro Quartal ohne Aktion"), ("🧹", "Standardisieren", "−1 🔧 irgendwo, +1★"),
             ("✨", "Fähigkeit / Passen", "AKTION-Fähigkeit oder nichts")]
     tiles = "".join(f'<div class="tile h{i}"><div>{ic}</div><b>{n}</b><span>{t}</span></div>' for i, (ic, n, t) in enumerate(acts, 1))
     S.append(("Aktionen", f'<div class="tiles">{tiles}</div>', [
-        "Die Aktionen. Einstellen: Du legst eine Karte ins Team und zahlst ihre Kosten. Höchstens fünf Mitarbeiter.",
+        "Die Aktionen. Einstellen: Du legst eine Karte ins Team und zahlst ihre Kosten. Höchstens fünf Mitarbeiter. "
+        "Du kannst auch befördern: Ein teurerer Mitarbeiter derselben Art ersetzt einen aus deinem Team, "
+        "und du zahlst nur die Differenz, mindestens eine Karte.",
         "Entwickeln: Ein Standardentwickler mit passender Fähigkeit baut das Feature. Du zahlst die Kosten, "
         "und die Karte liegt quer bis zum nächsten Release.",
         "Verkaufen: Du nimmst einen Vertrag aus dem Markt. Dazu gleich ein Beispiel.",
         "Stunden buchen: Du ziehst eine Karte. Setzt du dafür einen Projektentwickler oder Berater ein, sind es zwei, "
         "denn deren Stunden sind abrechenbar.",
-        "Tickets schließen: Ein Supportler entfernt deine Tickets.",
+        "Tickets schließen: Ein Supportler entfernt deine Tickets. Einmal pro Quartal geht das sogar, ohne eine Aktion auszugeben.",
         "Standardisieren: Ein Standardentwickler entfernt ein Customizing von irgendeinem Vertrag, gegen eine Karte. Das bringt einen Stern.",
         "Außerdem kannst du eine Sonderfähigkeit mit dem Wort Aktion nutzen, oder passen.",
     ]))
 
     S.append(("Verkaufen: ein Beispiel", f"""
 <div class="row gap">
-  {card(water, 2.0)}
-  <div class="col left gap">
-    <div class="check s2"><span>💧</span> Sparte im Produkt? <b class="ok">✔ BIS-Kern</b></div>
-    <div class="check s2"><span>🗺</span> Technik im Produkt? <b class="ok">✔ BIS-Kern</b></div>
-    <div class="check s2"><span>📱</span> Technik im Produkt? <b class="no">✘ fehlt</b></div>
-    <div class="opt s3 h3"><b>Berater</b> deckt 📱 ab → sauber, ohne 🔧</div>
-    <div class="opt s4 h4"><b>Projektentwickler</b> deckt 📱 ab → <b>+1 🔧</b>: sofort Projekterlös, später Ärger</div>
-    <div class="opt s5 h5 gold">💰 Lizenzgebühr + Projekterlös je 🔧 · jedes Quartal Wartung · am Ende ★</div>
+  {card(verband, 1.6)}
+  <div class="col left gap tightcol">
+    <div class="check s2">{P.chips('💧')} Sparte <b class="ok">✔ BIS-Kern</b></div>
+    <div class="check s2">{P.chips('🗺📊')} Technik <b class="ok">✔ BIS-Kern</b></div>
+    <div class="check s2">{P.chips('🗺')} zweites GIS <b class="no">✘ BIS hat nur eins</b></div>
+    <div class="check s2">{P.chips('📱')} Außendienst <b class="no">✘ BIS hat keins</b></div>
+    <div class="opt s3 h3"><b>Berater</b> deckt das zweite {P.chips('🗺')} ab → ohne 🔧<br><small>nur Symbole, die BIS schon hat · nie {P.chips('🔌')}</small></div>
+    <div class="opt s4 h4"><b>Projektentwickler</b> deckt {P.chips('📱')} ab → <b>+1 🔧</b></div>
+    <div class="opt s5 h5 gold">💰 3 Lizenzgebühr + 2 Projekterlös = <b>5 Karten</b> · dann jedes Quartal Wartung · am Ende ★</div>
   </div>
 </div>""", [
-        "Ein Beispiel: Der regionale Wasserversorger will Wasser, GIS und Außendienst.",
-        "Jede Sparte muss im Produkt sein. Wasser liefert der BIS-Kern, GIS auch. Aber Außendienst fehlt noch.",
-        "Fehlende Technik kann ein Berater abdecken. Das ist sauber, ohne Customizing. Nur Schnittstellen kann ein Berater nicht.",
-        "Oder ein Projektentwickler programmiert es. Dann kommt ein Customizing auf den Vertrag. "
+        "Ein Beispiel: Der Wasser- und Abwasserverband will Wasser, zweimal GIS, Fachanwendung und Außendienst. "
+        "Im Produkt steckt bisher nur der BIS-Kern.",
+        "Jede Sparte muss im Produkt sein, und Wasser ist da. GIS und Fachanwendung liefert der Kern auch. "
+        "Es fehlen aber ein zweites GIS und der Außendienst.",
+        "Fehlende Technik können Mitarbeiter abdecken. Für das zweite GIS setzt du einen Berater ein. "
+        "Er konfiguriert nur, was BIS schon hat, und Schnittstellen nie.",
+        "Außendienst hat BIS noch gar nicht. Den muss ein Projektentwickler programmieren, und auf den Vertrag kommt ein Customizing. "
         "Das bringt sofort Projekterlös, aber bei jedem Release Ärger.",
-        "Bezahlt wirst du in Karten: die Lizenzgebühr, plus den Projekterlös für jedes Customizing. "
-        "Außerdem zahlt der Vertrag jedes Quartal Wartung und bringt am Ende seine Sterne.",
+        "Du ziehst drei Karten Lizenzgebühr plus zwei Karten Projekterlös, also fünf. Danach zahlt der Vertrag jedes Quartal Wartung "
+        "und bringt am Ende seine Sterne. Weil hier ein Gremium entscheidet, ist dieser Kunde allerdings erst ein Quartal nach dem Aufdecken zu haben.",
     ]))
 
-    rv = [("🚀", "Service Release", "Quer liegende Features aufrichten: jetzt Teil von BIS"),
+    rv = [("🚀", "Service Release", "Ausstehende Karten aufrichten · Doppeltes nur 1★"),
           ("🔧", "Migration", "Je 🔧: 1 Karte zahlen oder 1 🎫 nehmen"),
           ("🧬", "Datenmodell-Upgrade", "🧬 im Release: jedes 🔧 doppelt, alle mit Verträgen +1 🎫"),
           ("💰", "Einnahmen & Eskalation", "Wartung kassieren · ab 4 🎫: nächstes Quartal −1 Aktion"),
           ("🔄", "Retro", "Bereitmachen · Hand auf 7 · Markt auffüllen · wenigste ★ beginnt")]
     rows = "".join(f'<div class="rv s{i} h{i}"><span>{ic}</span><b>{n}</b><em>{t}</em></div>' for i, (ic, n, t) in enumerate(rv, 1))
     S.append(("Review", f'<div class="col left gap">{rows}</div>', [
-        "Im Review passiert zuerst das Service Release. Alle quer liegenden Features werden aufgerichtet und sind ab jetzt Teil von BIS.",
+        "Im Review passiert zuerst das Service Release. Alle quer liegenden Features werden aufgerichtet und sind ab jetzt Teil von BIS. "
+        "Doppeltes lohnt sich nicht: Ein Fachmodul für eine Sparte, die es schon gibt, zählt am Ende nur einen Stern. "
+        "Ebenso ein Feature, dessen Technik BIS schon zweimal hat.",
         "Dann kommt die Migration. Für jedes deiner Customizings zahlst du eine Karte oder nimmst ein Ticket.",
         "War eine Datenmodelländerung im Release, wird es teuer: Jedes Customizing kostet doppelt, "
         "und alle, die Verträge haben, nehmen ein Ticket.",
@@ -309,7 +322,7 @@ def scenes():
         "mehr Projekterlös und mehr Verträge. Aber jedes neue Customizing bringt ein Ticket, und migriert wird nur noch mit Tickets.",
     ]))
 
-    sc = [("Verträge (★)", "+", 1), ("Features & Module im Repository (★)", "+", 1), ("★-Marker", "+", 1),
+    sc = [("Verträge (★)", "+", 1), ("Features & Module im Repository (★; doppelte 1★)", "+", 1), ("★-Marker", "+", 1),
           ("Auszeichnungen: Sieg 3★, Gleichstand 1★", "+", 2), ("Je 3 Handkarten", "+1", 2),
           ("Rollenbonus (Beratung)", "+", 2), ("Jedes 🎫", "−1", 3)]
     trs = "".join(f'<tr class="s{s}"><td>{a}</td><td>{b}</td></tr>' for a, b, s in sc)
@@ -324,22 +337,51 @@ def scenes():
 
     rc = "".join(card(c, 1.08, f"h{i // 2 + 1}") for i, c in enumerate(ROLE_CARDS))
     S.append(("Die Rollen", f'<div class="row tight">{rc}</div>', [
-        "Zum Schluss die Rollen. Jede Abteilung hat ihre eigene Stärke. Die Standardentwicklung entwickelt günstiger "
-        "und sammelt Sterne. Die Projektentwicklung verdient an Customizings. "
-        "Ihre Projektentwickler dürfen sogar eine fehlende Sparte hinprogrammieren, für zwei Customizings.",
-        "Der Vertrieb verkauft Fachmodule, die es noch gar nicht gibt. Die Beratung punktet mit sauberen Standardverträgen.",
+        "Jetzt noch die Rollen. Jede Abteilung hat ihre eigene Stärke. Die Standardentwicklung entwickelt günstiger "
+        "und sammelt Sterne. Die Projektentwicklung darf fehlende Sparten hinprogrammieren, für zwei Customizings, "
+        "und kommt bei Datenmodell-Upgrades billiger weg.",
+        "Der Vertrieb verkauft Fachmodule, die es noch gar nicht gibt, und bekommt beim Verkauf eine Karte extra. "
+        "Die Beratung punktet mit sauberen Standardverträgen.",
         "Die Projektleitung macht Mitarbeiter wieder bereit und ignoriert Customizings bei der Migration. "
         "Und der Support kassiert mehr Wartung und schließt Tickets.",
     ]))
 
+    # ---- expansion "Change Request"
+    xc = {n: find(X_CUST, n) for n in ("Eiche &amp; Partner", "Kreuz &amp; Quer", "Kommunaler IT-Dienstleister", "Posemuckel")}
+    xe = [find(X_EA, n) for n in ("Herbststurm", "Weihnachtsfeier", "Praktikant löscht", "Release-Held", "Schlanke Organisation")]
+    xo = [find(X_OM, n) for n in ("Ticket-Disziplin", "Dicker Fisch", "Jahr der Cloud", "Zertifizierungsjahr")]
+    S.append(("Erweiterung: Change Request", f"""
+<div class="xstage">
+  <div class="row gap o1"><img class="vcover mid" src="cover/cover_E{XP.EXP}_de.png" alt="">
+    <div class="col left gap"><div class="use">Nur mit dem Grundspiel</div><div class="use">Keine neuen Regeln: alles steht auf den Karten</div>
+      <div class="use">2–5 Personen · zu fünft bis etwa 60 Minuten</div></div></div>
+  <div class="row tight o2">{''.join(card(c, 1.25) for c in X_ROLES)}</div>
+  <div class="row tight o3">{''.join(card(c, 1.25) for c in xc.values())}</div>
+  <div class="row tight o4">{''.join(card(c, 1.08) for c in xe)}</div>
+  <div class="row tight o5">{''.join(card(c, 1.2) for c in xo)}</div>
+</div>""", [
+        "Und jetzt die Erweiterung Change Request. Sie bringt neue Kolleginnen und neue Kunden, aber keine neuen Regeln: "
+        "Was eine Karte tut, steht auf der Karte. Mit Change Request könnt ihr auch zu fünft spielen.",
+        "Vier neue Rollen: QS und Test, technische Projektleitung, Verwaltung und Produktmanagement. "
+        "Mit der Erweiterung bekommen alle zwei Rollen und behalten eine, egal wie viele mitspielen.",
+        "Zehn neue Kunden. Darunter Ingenieurbüros, die gar keine Sparte brauchen und deshalb früh verkaufbar sind, "
+        "und IT-Dienstleister, die bei jedem Service Release ein Ticket bringen.",
+        "Dazu neue Ereignisse und Auszeichnungen, vom Herbststurm bis zur Weihnachtsfeier. "
+        "Ihr mischt sie einfach in die Stapel des Grundspiels.",
+        "Wer mag, nimmt noch zwei Zusatzpakete dazu: geheime Zielvereinbarungen, die bei Spielende Sterne bringen, "
+        "und Jahresmottos, die eine ganze Partie verändern.",
+    ]))
+
     S.append(("", f"""
-<div class="title"><div class="ttext center"><h1>Raus damit!</h1><p>Mischt die Karten, verteilt die Rollen — und los.</p>
-<p class="small">Alle Details: Spielregeln v{B.VERSION}</p></div></div>""",
+<div class="title"><div class="covers"><img class="vcover sm" src="cover/cover_v{B.VERSION}_de.png" alt="">
+  <img class="vcover sm" src="cover/cover_E{XP.EXP}_de.png" alt=""></div>
+<div class="ttext"><h1>Raus damit!</h1><p>Mischt die Karten, verteilt die Rollen — und los.</p>
+<p class="small">Alle Details: Spielregeln v{B.VERSION} und Change Request E{XP.EXP}</p></div></div>""",
               ["Das war's. Mischt die Karten, verteilt die Rollen, und dann: Raus damit!"]))
     return S
 
 
-CSS = P.CSS.replace("@page { size: A4; margin: 0; }", "") + """
+CSS = P.CSS.replace("@page { size: A4; margin: 0; }", "") + XP.EXTRA_CSS + """
 html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #eef2f8; }
 .frame { width: 1920px; height: 1080px; display: flex; flex-direction: column; font-size: 34px; }
 header { height: 100px; background: #1f3864; color: #fff; display: flex; align-items: center; padding: 0 60px; gap: 40px; }
@@ -362,7 +404,7 @@ main { flex: 1; display: flex; align-items: center; justify-content: center; pad
 .arrow { color: #6b7a99; font-weight: 700; font-size: 40px; } .arrow.down { font-size: 60px; }
 .q { width: 110px; height: 110px; border-radius: 20px; background: #2c3e50; color: #fff; display: flex;
      align-items: center; justify-content: center; font-weight: 800; }
-.title { display: flex; align-items: center; gap: 120px; }
+.title { display: flex; align-items: center; gap: 90px; }
 .ttext h1 { font-size: 140px; margin: 0; color: #1f3864; } .ttext p { font-size: 48px; margin: 10px 0; }
 .ttext p.small { font-size: 30px; color: #555; } .ttext.center { text-align: center; }
 .fan { position: relative; width: 640px; height: 620px; }
@@ -380,9 +422,17 @@ main { flex: 1; display: flex; align-items: center; justify-content: center; pad
 .icrow { display: flex; align-items: center; gap: 30px; }
 .icrow .lab, .zl { font-weight: 800; color: #1f3864; }
 .icrow .lab { width: 230px; text-align: right; font-size: 36px; }
-.ic { width: 210px; height: 170px; background: #fff; border-radius: 20px; display: flex; flex-direction: column;
+.itile { width: 210px; height: 170px; background: #fff; border-radius: 20px; display: flex; flex-direction: column;
       align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,.08); }
-.ic div { font-size: 80px; line-height: 1; } .ic span { font-size: 26px; margin-top: 10px; }
+.itile div { font-size: 80px; line-height: 1; } .itile span { font-size: 26px; margin-top: 10px; }
+.vcover { border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,.3); display: block; }
+.vcover.big { width: 720px; height: 720px; } .vcover.mid { width: 620px; height: 620px; } .vcover.sm { width: 400px; height: 400px; }
+.covers { display: flex; gap: 30px; }
+.itile .chip { font-size: 70px; }
+.rchip { font-size: 40px; }
+.tightcol { gap: 14px !important; }
+.tightcol .check { font-size: 30px; padding: 10px 22px; } .tightcol .opt { font-size: 30px; padding: 14px 24px; }
+.check .chip, .opt .chip { font-size: 34px; }
 .setup { display: grid; grid-template-columns: auto auto auto; grid-template-rows: auto auto; gap: 18px 40px;
          grid-template-areas: "core market market" "role hand awards"; }
 .setup .zone:nth-child(1) { grid-area: market; } .setup .zone:nth-child(2) { grid-area: core; }
@@ -436,8 +486,10 @@ def frame_html(title, body, caption, step, n_steps, idx, n_scenes, max_cls=8):
         hl += f"{dims} {{ opacity: .45; }}"
     head = (f'<header><span class="logo">Raus damit!</span><h1>{title}</h1><span class="num">{idx}/{n_scenes}</span></header>'
             if title else '<header><span class="logo"></span><h1></h1></header>')
-    return (f"<!doctype html><html lang='de'><head><meta charset='utf-8'><style>{CSS}{''.join(rules)}{hl}</style></head>"
-            f"<body><div class='frame'>{head}<main>{body}</main><div class='cap'>{caption}</div></div></body></html>")
+    doc = (f"<!doctype html><html lang='de'><head><meta charset='utf-8'><base href='{HERE.as_uri()}/'>"
+           f"<style>{CSS}{''.join(rules)}{hl}</style></head>"
+           f"<body><div class='frame'>{head}<main>{body}</main><div class='cap'>{caption}</div></div></body></html>")
+    return IC.apply(doc)
 
 
 def tts(items):
@@ -476,7 +528,10 @@ def main():
         br = pw.chromium.launch(channel="msedge")
         pg = br.new_page(viewport={"width": 1920, "height": 1080})
         for n, (si, k, nk, title, body, text) in enumerate(steps):
-            pg.set_content(frame_html(title, body, text, k, nk, si, len(S) - 1))
+            # loaded from a file (not set_content) so the file:// card art, icons and covers may load
+            fh = WORK / "frame.html"
+            fh.write_text(frame_html(title, body, text, k, nk, si, len(S) - 1), encoding="utf-8")
+            pg.goto(fh.as_uri(), wait_until="load")
             pg.screenshot(path=str(WORK / f"f{n:03d}.png"))
         br.close()
     print(f"{len(steps)} frames")
@@ -515,7 +570,7 @@ def main():
     subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
                     "-c", "copy", "-movflags", "+faststart", str(OUT)], check=True)
     OUT.with_suffix(".srt").write_text("\n".join(srt), encoding="utf-8")
-    (HERE / f"regelvideo_v{B.VERSION}_de_skript.md").write_text(
+    (HERE / f"{OUT.stem}_skript.md").write_text(
         f"# Raus damit! — Sprechertext Regelvideo v{B.VERSION}\n\n" + "\n".join(
             (f"\n## {S[si][0] or ('Titel' if si == 0 else 'Abspann')}\n\n" if k == 1 else "") + f"- {text}"
             for si, k, nk, title, body, text in steps) + "\n", encoding="utf-8")
