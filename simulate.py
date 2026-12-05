@@ -1,6 +1,6 @@
 """Rules-v0.10 simulator for 'Ship It! / Raus damit!' with a simple greedy AI.
 
-python simulate.py --seed 7                 -> writes sim_game_seed7.md (full log)
+python simulate.py --seed 7                 -> writes simulations/sim_game_v<VERSION>_<n>p_seed7.md (full log)
 python simulate.py --batch 500              -> statistics over many games
 python simulate.py --batch 500 --exp        -> same with expansion E0.4 (roles, customers, events, awards)
       [--objectives] [--motto random|none|<key>]   optional expansion modules
@@ -1306,7 +1306,9 @@ def main():
     g = Game(args.seed, n_players=args.players, **gkw)
     g.log_lines.insert(0, f"# Simulated {args.players}-player game (seed {args.seed}, rules v{B.VERSION})\n\n## Setup\n")
     g.play()
-    out = f"sim_game_v{B.VERSION}_{args.players}p_seed{args.seed}.md"
+    import os
+    os.makedirs("simulations", exist_ok=True)
+    out = f"simulations/sim_game_v{B.VERSION}_{args.players}p_seed{args.seed}.md"
     with open(out, "w", encoding="utf-8") as f:
         f.write("\n".join(g.log_lines) + "\n")
     print("wrote", out)
