@@ -15,3 +15,6 @@ __pycache__/
 
 # Lokale Tool-Einstellungen
 .claude/settings.local.json
+
+# Original-Illustrationen (groß; art_print/ ist der Build-Master, make_art.py)
+art_raster/

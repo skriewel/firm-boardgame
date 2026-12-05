@@ -38,8 +38,11 @@ def role_label(role):
 
 
 def art(en):
-    """Inline SVG from art/<slug of the English card name>.svg, or '' if there is no art yet."""
+    """Raster illustration art_print/<slug>.jpg (make_art.py) as <img>, else inline SVG from art/<slug>.svg, or ''
+    if there is no art yet (slug of the English card name). The PnP HTML sits next to art_print/, so a relative src works."""
     slug = re.sub(r"[^a-z0-9]+", "-", en.lower()).strip("-")
+    if (HERE / "art_print" / f"{slug}.jpg").exists():
+        return f'<img src="art_print/{slug}.jpg" alt="">'
     f = HERE / "art" / f"{slug}.svg"
     return f.read_text(encoding="utf-8") if f.exists() else ""
 
@@ -275,6 +278,7 @@ body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1d1d1d; }
              color: #bbb; font-size: 6pt; display: flex; align-items: center; justify-content: center; }
 .main .art.pic { height: 22mm; background: none; padding: 0; }
 .pic svg { width: 100%; height: 100%; display: block; border-radius: 1.5mm; }
+.pic img { width: 100%; height: 100%; display: block; border-radius: 1.5mm; object-fit: cover; object-position: 50% 30%; }
 /* customer: art grows into the free space; payouts, keywords and ★ sit in a tinted footer on the bottom edge */
 .card.cust { display: flex; flex-direction: column; }
 .cpic { flex: 1 1 0; min-height: 10mm; margin-top: 1.2mm; }
