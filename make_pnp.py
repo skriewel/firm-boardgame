@@ -295,7 +295,7 @@ body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1d1d1d; }
 .chip { display: inline-flex; align-items: center; justify-content: center; width: 1.32em; height: 1.32em;
         margin: 0 0.06em; line-height: 1; vertical-align: middle; }
 /* the emoji glyph is scaled down inside its plate: wide glyphs (🗺, 📡) stuck out of the circle and sat off-centre */
-.chip .gl { font-size: 0.74em; line-height: 1; display: block; text-align: center; }
+.chip .gl { font-size: 0.74em; line-height: 1; display: block; text-align: center; letter-spacing: 0; }  /* the rows' letter-spacing added space after the glyph and pushed it left */
 .chip.sec { background: #fde3bf; border: 0.35mm solid #c47a1c; border-radius: 0.22em; }
 .chip.tec { background: #e2edfb; border: 0.35mm solid #4f7fbf; border-radius: 50%; }
 .cust .sect .chip, .coreicons .chip { margin: 0 0.12em; }
