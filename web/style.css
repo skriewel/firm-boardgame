@@ -225,3 +225,7 @@ html[lang="de"] .l-en, html:not([lang="de"]) .l-de { display: none !important; }
   margin: 0 .06em; line-height: 1; vertical-align: middle; }
 .ico.sec { background: #fde3bf; border: 1px solid #c47a1c; border-radius: .22em; }
 .ico.tec { background: #e2edfb; border: 1px solid #4f7fbf; border-radius: 50%; }
+.rulebar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 6px; }
+.rulebar .rbl { font-weight: 700; color: var(--accent); margin-right: 2px; }
+.rulebar .rbtn { padding: 6px 12px; border: 1px solid var(--accent); border-radius: 8px; color: var(--accent); text-decoration: none; font-weight: 600; font-size: 14px; }
+.rulebar .rbtn:hover { background: var(--accent); color: #fff; }
