@@ -203,7 +203,7 @@ html[lang="de"] .l-en, html:not([lang="de"]) .l-de { display: none !important; }
 .ico { cursor: help; display: inline-block; }
 .main .skills { font-size: 17px; } .bi { font-size: 18px; } .sh { font-size: 12px; } .st { font-size: 14px; }
 .main .cost { width: 23px; height: 23px; font-size: 14px; cursor: help; }
-.cust .sect { font-size: 23px; } .cust .tech { font-size: 20px; } .cust .stats { font-size: 13px; }
+.cust .sect, .cust .tech { font-size: 21px; }  /* same size: square and round plates line up */ .cust .stats { font-size: 13px; }
 .cust .sect .none { color: #aab; font-size: 16px; }
 .chip .cs { font-size: 15px; }
 .pi { font-size: 19px; cursor: help; } .pi b { font-size: 13px; }
@@ -229,6 +229,9 @@ html[lang="de"] .l-en, html:not([lang="de"]) .l-de { display: none !important; }
   margin: 0 .06em; line-height: 1; vertical-align: middle; }
 .ico.sec { background: #fde3bf; border: 1px solid #c47a1c; border-radius: .22em; }
 .ico.tec { background: #e2edfb; border: 1px solid #4f7fbf; border-radius: 50%; }
+.ico.sec, .ico.tec { box-sizing: border-box; }
+.ico.sec img.ic, .ico.tec img.ic { width: .78em; height: .78em; vertical-align: 0; }  /* drawn icon inside the plate, with margin */
+.ico.sec img.ic { width: .86em; height: .86em; }  /* square plates have room for a bit more */
 .rulebar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 6px; }
 .rulebar .rbl { font-weight: 700; color: var(--accent); margin-right: 2px; }
 .rulebar .rbtn { padding: 6px 12px; border: 1px solid var(--accent); border-radius: 8px; color: var(--accent); text-decoration: none; font-weight: 600; font-size: 14px; }
