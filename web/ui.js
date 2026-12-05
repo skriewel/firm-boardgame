@@ -482,23 +482,38 @@
     };
   });
   // One floating tooltip for every [data-tip] (innermost wins, so a symbol's tip beats its card's tip).
+  // Hovering a card illustration shows the whole, uncropped picture (with the card's tip text below it, if any).
   const tipEl = document.createElement("div");
   tipEl.id = "tip";
   document.addEventListener("DOMContentLoaded", () => document.body.appendChild(tipEl));
   let tipFor = null;
   document.addEventListener("mouseover", (ev) => {
-    const el = ev.target.closest && ev.target.closest("[data-tip]");
+    const img = ev.target.matches && ev.target.matches('img[src^="art/"]') ? ev.target : null;
+    const el = img || (ev.target.closest && ev.target.closest("[data-tip]"));
     if (el === tipFor) return;
     tipFor = el;
-    if (!el || !el.dataset.tip) { tipEl.classList.remove("show"); return; }
-    tipEl.textContent = el.dataset.tip;
+    const text = img ? (img.closest("[data-tip]") || {}).dataset?.tip || "" : el && el.dataset.tip;
+    if (!el || (!img && !text)) { tipEl.classList.remove("show", "art"); return; }
+    if (img) {
+      tipEl.innerHTML = `<img src="${img.getAttribute("src")}" alt="">${text ? `<div>${esc(text)}</div>` : ""}`;
+      tipEl.classList.add("art");
+    } else {
+      tipEl.textContent = text;
+      tipEl.classList.remove("art");
+    }
     tipEl.classList.add("show");
-    const r = el.getBoundingClientRect(), t = tipEl.getBoundingClientRect();
-    let x = r.left + r.width / 2 - t.width / 2, y = r.top - t.height - 8;
-    if (y < 4) y = r.bottom + 8;
-    x = Math.max(4, Math.min(x, window.innerWidth - t.width - 4));
-    tipEl.style.left = x + "px";
-    tipEl.style.top = y + "px";
+    const place = () => {
+      const r = el.getBoundingClientRect(), t = tipEl.getBoundingClientRect();
+      let x = r.left + r.width / 2 - t.width / 2, y = r.top - t.height - 8;
+      if (y < 4) y = r.bottom + 8;
+      if (y + t.height > window.innerHeight - 4) y = Math.max(4, window.innerHeight - t.height - 4);
+      x = Math.max(4, Math.min(x, window.innerWidth - t.width - 4));
+      tipEl.style.left = x + "px";
+      tipEl.style.top = y + "px";
+    };
+    place();
+    const big = img && tipEl.querySelector("img");
+    if (big && !big.complete) big.onload = () => tipFor === el && place();
   });
   document.addEventListener("scroll", () => { tipFor = null; tipEl.classList.remove("show"); }, true);
   document.addEventListener("click", () => { tipFor = null; tipEl.classList.remove("show"); }, true);
