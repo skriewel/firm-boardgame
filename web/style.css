@@ -212,7 +212,8 @@ html[lang="de"] .l-en, html:not([lang="de"]) .l-de { display: none !important; }
   padding: 6px 9px; border-radius: 6px; box-shadow: 0 4px 14px #0003; pointer-events: none; opacity: 0; transition: opacity .1s; left: -999px; top: -999px; }
 #tip.show { opacity: 1; }
 
-.pc:disabled { opacity: .4; cursor: not-allowed; }
+.pc:disabled, .pc.off { opacity: .4; cursor: not-allowed; }
+.pc.off:hover { background: none; color: var(--accent); }
 
 /* Card head: long role names (STANDARDENTWICKLER) + several skill icons don't fit in one row.
    Keep icons together and let them wrap to a second, right-aligned row instead of spilling out of the card. */

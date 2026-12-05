@@ -448,7 +448,8 @@
     $("#opt-obj").checked = !!saved.objectives;
     sel.value = saved.motto && [...sel.options].some((o) => o.value === saved.motto) ? saved.motto : "off";
     // 5 players only with the expansion's new cards (the base game's 10 roles / 30 customers are not enough)
-    const upd5 = () => { $("#pc5").disabled = !$("#opt-exp").checked; };
+    // not "disabled": a disabled button gets no hover, and its tooltip explains why it is off
+    const upd5 = () => { const off = !$("#opt-exp").checked; $("#pc5").classList.toggle("off", off); $("#pc5").setAttribute("aria-disabled", off); };
     $("#opt-exp").addEventListener("change", upd5);
     upd5();
   }
@@ -461,8 +462,13 @@
       b.classList.toggle("on", b.dataset.lang === window.LANG);
       b.onclick = () => window.setLang(b.dataset.lang);
     });
-    document.querySelectorAll("#setup .pc").forEach((b) => (b.onclick = () => startGame(+b.dataset.n, $("#pname").value.trim())));
-    $("#tutbtn").onclick = () => startGame(2, $("#pname").value.trim(), true);
+    document.querySelectorAll("#setup .pc").forEach((b) => (b.onclick = () => { if (!b.classList.contains("off")) startGame(+b.dataset.n, $("#pname").value.trim()); }));
+    // Start buttons: the explanation of the active language is the whole button's tooltip.
+    document.querySelectorAll("#setup button").forEach((b) => {
+      const s = b.querySelector(`.l-${window.LANG === "de" ? "de" : "en"}[data-tip]`);
+      if (s) b.dataset.tip = s.dataset.tip;
+    });
+    $("#tutbtn").onclick =() => startGame(2, $("#pname").value.trim(), true);
     const sp = $("#speed");
     sp.innerHTML = Object.keys(SPEEDS).map((k) => `<option value="${k}" ${k === UI.speed ? "selected" : ""}>${T(k, SPEED_DE[k])}</option>`).join("");
     sp.onchange = () => (UI.speed = sp.value);
