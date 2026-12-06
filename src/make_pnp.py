@@ -102,15 +102,15 @@ def ab(text):
 STD_LINES = {
     "Standard Dev": [("Ship", "Entwickeln", "modules; features with a matching tech icon.",
                       "Module; Features mit passender Technik."),
-                     ("Standardize", "Standardisieren", "pay 1 card, −1 🔧 anywhere, +1★.",
-                      "zahle 1 Karte, −1 🔧 irgendwo, +1★.")],
-    "Project Dev": [("Sell", "Verkaufen", "covers 1 of its tech icons, +1 🔧 on the contract.",
-                     "deckt 1 seiner Technik-Symbole ab, +1 🔧 auf den Vertrag."),
-                    ("Book hours", "Stunden buchen", "draw 2 cards instead of 1.", "ziehe 2 Karten statt 1.")],
-    "Consultant": [("Sell", "Verkaufen", "covers 1 of its tech icons BIS already has (no 🔧).",
-                    "deckt 1 seiner Technik-Symbole ab, das BIS schon hat (kein 🔧)."),
-                   ("Book hours", "Stunden buchen", "draw 2 cards instead of 1.", "ziehe 2 Karten statt 1.")],
-    "Support": [("Close tickets", "Tickets schließen", "remove {n} 🎫.", "entferne {n} 🎫.")],
+                     ("Standardize", "Standardisieren", "pay 1 card, −1 🔧 anywhere, +1★.",
+                      "zahle 1 Karte, −1 🔧 irgendwo, +1★.")],
+    "Project Dev": [("Sell", "Verkaufen", "covers 1 of its tech icons, +1 🔧 on the contract.",
+                     "deckt 1 seiner Technik-Symbole ab, +1 🔧 auf den Vertrag."),
+                    ("Book hours", "Stunden buchen", "draw 2 cards instead of 1.", "ziehe 2 Karten statt 1.")],
+    "Consultant": [("Sell", "Verkaufen", "covers 1 of its tech icons BIS already has (no 🔧).",
+                    "deckt 1 seiner Technik-Symbole ab, das BIS schon hat (kein 🔧)."),
+                   ("Book hours", "Stunden buchen", "draw 2 cards instead of 1.", "ziehe 2 Karten statt 1.")],
+    "Support": [("Close tickets", "Tickets schließen", "remove {n} 🎫.", "entferne {n} 🎫.")],
 }
 
 

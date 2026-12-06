@@ -2146,44 +2146,44 @@ window.GAME_DATA = {
    {
     "name": "Standardize",
     "nameDe": "Standardisieren",
-    "text": "pay 1 card, −1 🔧 anywhere, +1★.",
-    "textDe": "zahle 1 Karte, −1 🔧 irgendwo, +1★."
+    "text": "pay 1 card, −1 🔧 anywhere, +1★.",
+    "textDe": "zahle 1 Karte, −1 🔧 irgendwo, +1★."
    }
   ],
   "Project Dev": [
    {
     "name": "Sell",
     "nameDe": "Verkaufen",
-    "text": "covers 1 of its tech icons, +1 🔧 on the contract.",
-    "textDe": "deckt 1 seiner Technik-Symbole ab, +1 🔧 auf den Vertrag."
+    "text": "covers 1 of its tech icons, +1 🔧 on the contract.",
+    "textDe": "deckt 1 seiner Technik-Symbole ab, +1 🔧 auf den Vertrag."
    },
    {
     "name": "Book hours",
     "nameDe": "Stunden buchen",
-    "text": "draw 2 cards instead of 1.",
-    "textDe": "ziehe 2 Karten statt 1."
+    "text": "draw 2 cards instead of 1.",
+    "textDe": "ziehe 2 Karten statt 1."
    }
   ],
   "Consultant": [
    {
     "name": "Sell",
     "nameDe": "Verkaufen",
-    "text": "covers 1 of its tech icons BIS already has (no 🔧).",
-    "textDe": "deckt 1 seiner Technik-Symbole ab, das BIS schon hat (kein 🔧)."
+    "text": "covers 1 of its tech icons BIS already has (no 🔧).",
+    "textDe": "deckt 1 seiner Technik-Symbole ab, das BIS schon hat (kein 🔧)."
    },
    {
     "name": "Book hours",
     "nameDe": "Stunden buchen",
-    "text": "draw 2 cards instead of 1.",
-    "textDe": "ziehe 2 Karten statt 1."
+    "text": "draw 2 cards instead of 1.",
+    "textDe": "ziehe 2 Karten statt 1."
    }
   ],
   "Support": [
    {
     "name": "Close tickets",
     "nameDe": "Tickets schließen",
-    "text": "remove {n} 🎫.",
-    "textDe": "entferne {n} 🎫."
+    "text": "remove {n} 🎫.",
+    "textDe": "entferne {n} 🎫."
    }
   ]
  },
