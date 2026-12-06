@@ -84,6 +84,8 @@ h2, h3, h4, h5 { break-after: avoid; page-break-after: avoid; }
 p { margin: 0 0 2mm; }
 ul, ol { margin: 0 0 2mm; padding-left: 6mm; }
 li { margin-bottom: 0.8mm; }
+.lic { margin-top: 8mm; padding-top: 2mm; border-top: 0.3mm solid #c9d3e3; font-size: 8pt; color: #667; line-height: 1.4; }
+.lic a { color: inherit; }
 table { border-collapse: collapse; width: 100%; margin: 1mm 0 3mm; page-break-inside: avoid; font-size: 9pt; }
 th { background: #1f3864; color: #fff; text-align: left; padding: 1.2mm 2mm; }
 td { border-bottom: 0.25mm solid #d5d9e0; padding: 1.2mm 2mm; vertical-align: top; }
@@ -117,6 +119,19 @@ em { color: #444; }
 .coverpage img { display: block; width: 176mm; height: 176mm; border-radius: 3mm; margin: 0 0 8mm; }
 .coverpage .cover { border-bottom: none; }
 """
+
+
+def license_note(de):
+    """Short license line at the end of every rulebook (base game and expansions)."""
+    repo = '<a href="https://github.com/skriewel/firm-boardgame">github.com/skriewel/firm-boardgame</a>'
+    cc = '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>'
+    if de:
+        return (f'<p class="lic">© 2026 skriewel · {repo} · Spielinhalte unter {cc}: spielen, ausdrucken, verändern und '
+                f'weitergeben mit Namensnennung, nicht kommerziell, unter gleicher Lizenz. Illustrationen und Icons mit KI '
+                f'(ChatGPT) erzeugt. FIRMA und BIS sind fiktiv.</p>')
+    return (f'<p class="lic">© 2026 skriewel · {repo} · Game content licensed under {cc}: play, print, adapt and share '
+            f'with attribution, non-commercially, under the same license. Illustrations and icons generated with AI '
+            f'(ChatGPT). FIRMA and BIS are fictional.</p>')
 
 
 def build(lang):
@@ -167,7 +182,7 @@ Bottom strip = feature or module (⚙ ship cost, ★ points, 🧬 data-model cha
 <div class="sub">Rules · 2–4 players · 20–45 min</div></div>"""
         doc_title = "Ship It! Rules"
     cover = cover_page(f"cover/cover_v{B.VERSION}_{lang}.png", cover)
-    doc = f"<!doctype html><html lang='{lang}'><head><meta charset='utf-8'><title>{doc_title}</title><style>{CSS}</style></head><body>{cover}{body}</body></html>"
+    doc = f"<!doctype html><html lang='{lang}'><head><meta charset='utf-8'><title>{doc_title}</title><style>{CSS}</style></head><body>{cover}{body}{license_note(de)}</body></html>"
 
     out_html = HERE / f"rules_v{B.VERSION}{suf}.html"
     out_pdf = HERE / f"rules_v{B.VERSION}{suf}.pdf"

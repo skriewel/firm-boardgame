@@ -213,7 +213,7 @@ def build_rules(lang):
     cover = R.cover_page(f"cover/cover_E{EXP}_{lang}.png", f"""<div class="cover"><h1>{T["title"]}</h1>
 <div class="sub">{T["sub"].format(exp=EXP)}</div></div>""")
     doc = (f"<!doctype html><html lang='{lang}'><head><meta charset='utf-8'><title>{T['doc'].format(exp=EXP)}</title>"
-           f"<style>{css}</style></head><body>{cover}{body}</body></html>")
+           f"<style>{css}</style></head><body>{cover}{body}{R.license_note(lang == "de")}</body></html>")
     out_html, out_pdf = HERE / f"rules_{NAME}_E{EXP}_{lang}.html", HERE / f"rules_{NAME}_E{EXP}_{lang}.pdf"
     out_html.write_text(P.IC.apply(doc), encoding="utf-8")
     P.print_pdf(out_html, out_pdf)

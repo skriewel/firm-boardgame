@@ -79,4 +79,15 @@ python simulate.py --batch 2000 --set free_close=False   # Regelvariante testen
 
 ---
 
+## Lizenz
+
+- **Spielinhalte** (Regeln, Kartentexte, Illustrationen, Icons, Cover, PDFs): [CC BY-NC-SA 4.0](LICENSE-CONTENT.md). Spielen, ausdrucken, verändern und weitergeben ist erlaubt, mit Namensnennung, nicht kommerziell und unter gleicher Lizenz.
+- **Programmcode** (Python, Browserspiel, Build-Skripte): [MIT](LICENSE).
+
+Die Illustrationen, Cover und Icons wurden mit ChatGPT (OpenAI) generiert; die Prompts stehen in `illustration_prompts.md` und `icon_prompts.md`. Details in [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
+
+> *License:* game content CC BY-NC-SA 4.0, source code MIT. Illustrations and icons are AI-generated (ChatGPT).
+
+---
+
 *FIRMA und BIS sind fiktiv. Ähnlichkeiten mit real existierenden Stadtwerken, Ausschreibungen oder Datenmodellen sind rein zufällig und wahrscheinlich unvermeidlich.*
