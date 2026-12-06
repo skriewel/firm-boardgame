@@ -99,4 +99,30 @@ Mit Hotfix kommen keine neuen Wertungszeilen dazu: Auszeichnungen und Zielverein
 
 ### H0.1 (Grundspiel v0.11, Change Request E0.5)
 
-Die 14 Karten wurden einzeln und gemeinsam getestet, je 2.000 Partien pro Besetzung. Ergebnisse folgen unten.
+Je 2.000 Partien pro Besetzung, jeweils ohne und mit Hotfix. Fair wären 50 / 33 / 25 / 20 %.
+
+| Gewinnquoten der Rollen | 2 Personen | 3 Personen | 4 Personen | 5 Personen |
+|---|---|---|---|---|
+| Grundspiel | 44–55 % | 31–36 % | 22–30 % | – |
+| Grundspiel + Hotfix | 47–55 % | 31–39 % | 18–30 % | – |
+| Mit Change Request | 46–57 % | 29–39 % | 21–31 % | 14–25 % |
+| Change Request + Hotfix | 43–58 % | 28–39 % | 20–29 % | 13–28 % |
+| CR mit Zielvereinbarungen | 44–58 % | 30–38 % | 21–33 % | 13–29 % |
+| … + Hotfix | 44–58 % | 29–39 % | 19–31 % | 13–28 % |
+
+Punkteschnitt, Siegabstand und 🎫 ändern sich um höchstens 0,4. Mit zufälligem Jahresmotto (CR, 3 und 4 Personen) bleiben die Spannen ebenfalls gleich (28–36 % und 21–32 %).
+
+Die 18 % im Grundspiel zu viert (Standardentwicklung) waren Zufall: Eine Gegenprobe mit 4.000 weiteren Partien ergab 21 % mit und ohne Hotfix, auch ohne Feature-Freeze oder ohne „Wertvollstes Team“.
+
+| Zielvereinbarung erfüllt (KI) | 2 Personen | 3 Personen | 4 Personen | 5 Personen |
+|---|---|---|---|---|
+| Wertvolles Team | 49 % | 23 % | 26 % | 25 % |
+| Glasfaser-Offensive | 17 % | 17 % | 20 % | 28 % |
+| Früher Vogel | 33 % | 28 % | 29 % | 36 % |
+| Feuerwehreinsatz | 22 % | 12 % | 13 % | 13 % |
+
+Die Auszeichnung „Wertvollstes Team“ gewinnen am häufigsten Support, Vertrieb und Verwaltung, selten Standardentwicklung und Produktmanagement. „Glasfaser-Pionier“ geht etwas öfter an Projektentwicklung und Vertrieb.
+
+**Verworfene Kandidaten:** Auszeichnungen „Kassenwart“ (meiste Handkarten; wegen Handlimit fast immer Gleichstand), „Ticket-Feuerwehr“ (meiste geschlossene 🎫; Support und QS gewinnen sie in 60–75 % der Fälle) und „Jahresendspurt“ (meiste Verträge in Q4; viele Gleichstände). Zielvereinbarung „Jahresendgeschäft“ (Verträge in Q4): mit 2 zu leicht (55–61 %), mit 3 zu stark von der Personenzahl abhängig (1–18 %).
+
+**Noch offen (H0.1):** Die KI verfolgt Ziele und Auszeichnungen nicht gezielt; mit Menschen werden besonders „Feuerwehreinsatz“ und „Wertvollstes Team“ öfter erreicht. Ob die Strichliste am Tisch stört, muss ein Papiertest zeigen.

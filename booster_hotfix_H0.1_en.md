@@ -99,4 +99,30 @@ Hotfix adds no new scoring rows: awards and target agreements are already on the
 
 ### H0.1 (base game v0.11, Change Request E0.5)
 
-The 14 cards were tested individually and together, 2,000 games per player count. Results below.
+2,000 games per player count, each without and with Hotfix. Fair would be 50 / 33 / 25 / 20%.
+
+| Role win rates | 2 players | 3 players | 4 players | 5 players |
+|---|---|---|---|---|
+| Base game | 44–55% | 31–36% | 22–30% | – |
+| Base game + Hotfix | 47–55% | 31–39% | 18–30% | – |
+| With Change Request | 46–57% | 29–39% | 21–31% | 14–25% |
+| Change Request + Hotfix | 43–58% | 28–39% | 20–29% | 13–28% |
+| CR with target agreements | 44–58% | 30–38% | 21–33% | 13–29% |
+| … + Hotfix | 44–58% | 29–39% | 19–31% | 13–28% |
+
+Average score, winning margin and 🎫 change by at most 0.4. With a random year motto (CR, 3 and 4 players) the ranges stay the same as well (28–36% and 21–32%).
+
+The 18% in the 4-player base game (Standard Development) was noise: a re-run with 4,000 more games gave 21% with and without Hotfix, also without Feature Freeze or without "Most Valuable Team".
+
+| Target agreement met (AI) | 2 players | 3 players | 4 players | 5 players |
+|---|---|---|---|---|
+| Valuable Team | 49% | 23% | 26% | 25% |
+| Fibre Offensive | 17% | 17% | 20% | 28% |
+| Early Bird | 33% | 28% | 29% | 36% |
+| Firefighting | 22% | 12% | 13% | 13% |
+
+The award "Most Valuable Team" is won most often by Support, Sales and Administration, rarely by Standard Development and Product Management. "Fibre Pioneer" goes slightly more often to Project Development and Sales.
+
+**Rejected candidates:** awards "Treasurer" (most cards in hand; almost always a tie because of the hand limit), "Ticket Firefighter" (most 🎫 closed; Support and QA win it 60–75% of the time) and "Year-End Closer" (most contracts in Q4; many ties). Target agreement "Year-End Business" (contracts in Q4): too easy with 2 (55–61%), too dependent on the player count with 3 (1–18%).
+
+**Still open (H0.1):** the AI doesn't pursue goals and awards deliberately; with humans, "Firefighting" and "Most Valuable Team" in particular will be reached more often. A paper playtest has to show whether the tally sheet gets in the way.
