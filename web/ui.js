@@ -20,6 +20,9 @@
   // Card illustration (web/art/*.svg, copied there by export_web_data.py); empty if a card has none.
   const pic = (o, cls = "pic") => (o && o.art ? `<div class="${cls}"><img src="${o.art}" alt="" loading="lazy" draggable="false"></div>` : "");
   const empAbility = (e) => (e.card ? N(e.card, "ability") : N(e.role_, "ability")) || "";
+  // Reminder of action F (Standardize) on every Standard Dev card, role card included
+  const STD_HINT = () => T("Exhaust + 1 card: Standardize.", "Erschöpfen + 1 Karte: Standardisieren.");
+  const withStd = (role, html) => (role === "Standard Dev" ? (html ? `${html}<br>${STD_HINT()}` : STD_HINT()) : html);
   const kwTitle = (con) => (con.kwText ? T(con.kwText, con.kwTextDe) : N(con, "kw"));
   const OPT_KEY = "shipit-options";
   // Symbols: bigger, each with its own tooltip (data-tip, shown by the tooltip at the end of this file).
@@ -203,7 +206,7 @@
       return `<div class="card main ${cls}" style="--c:${ROLE_COLOR[c.role]}" data-tip="${esc(N(c, "flavor") || "")}">
         <div class="top"><span class="cost" data-tip="${esc(T(TIPS.cost[0], TIPS.cost[1]))}">${c.cost}</span><span class="role">${esc(RL(c.role)).replace(/(?<=.)(entwickler|developer)/i, "&shy;$1")}</span><span class="skills">${ic(c.skills, "skill")}</span></div>
         <div class="nm">${esc(N(c))}</div>${T(`<div class="de">${esc(c.nameDe)}</div>`, "")}${pic(c)}
-        <div class="ab">${tag(N(c, "ability"))}</div>
+        <div class="ab">${withStd(c.role, tag(N(c, "ability")))}</div>
         <div class="bot ${c.btype === "Module" ? "mod" : ""}">
           <div class="bt">${c.btype === "Module" ? T("Module", "Modul") : "Feature"}</div><div class="brow"><span class="bi">${ic(c.bicons, "ship")}${c.dm ? tip("dm", "🧬") : ""}</span>${tip("ship", `<span class="sh">⚙${c.ship}</span>`)}${tip("star", `<span class="st">★${c.stars}</span>`)}</div>
           <div class="bn">${esc(N(c, "bname"))}</div>
@@ -230,7 +233,7 @@
       const ab = empAbility(e);
       return `<div class="chip emp ${e.exhausted ? "ex" : ""} ${e.isRole ? "rolecard" : ""}" style="--c:${ROLE_COLOR[e.role]}" data-tip="${esc(ab)}">
         ${pic(e.card || e.role_, "cpic")}<div class="cr">${esc(RL(e.role))}${e.isRole ? T(" · ROLE", " · ROLLE") : ""}</div><div class="cn">${esc(e.label)}</div>
-        <div class="cs">${ic(e.isRole ? "🗺📊🔌📱" : e.card.skills, "skill")}</div>${ab ? `<div class="ca">${tag(ab)}</div>` : ""}
+        <div class="cs">${ic(e.isRole ? "🗺📊🔌📱" : e.card.skills, "skill")}</div>${ab || e.role === "Standard Dev" ? `<div class="ca">${withStd(e.role, tag(ab))}</div>` : ""}
         ${free.length ? `<button class="mini free" data-free="${e.uid}">${T("Ready a colleague", "Kollegen bereit machen")}</button>` : ""}</div>`;
     },
     repoChip(r) {

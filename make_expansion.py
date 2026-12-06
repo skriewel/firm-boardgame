@@ -38,7 +38,7 @@ def role_cards():
     for i, (en, de, typ, key, ab_en, ab_de, fl_en, fl_de) in enumerate(X.EXP_ROLES, 1):
         counts = P.L(f"Counts as <b>{E(typ)}</b> with the skills 🗺📊🔌📱.", f"Zählt als <b>{E(D.ROLE_LABEL[typ])}</b> mit den Fähigkeiten 🗺📊🔌📱.")
         out.append(P.simple(P.L("ROLE · ", "ROLLE · ") + P.role_label(typ).upper(), P.ROLE_COLOR[typ], en, de,
-                            f"<p>{counts}</p><p>{tag(P.L(ab_en, ab_de))}</p>", P.L(f"“{fl_en}”", f"„{fl_de}“"), f"XR{i}"))
+                            f"<p>{counts}</p><p>{P.std_hint(typ, tag(P.L(ab_en, ab_de)))}</p>", P.L(f"“{fl_en}”", f"„{fl_de}“"), f"XR{i}"))
     return out
 
 

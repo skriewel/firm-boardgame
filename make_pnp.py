@@ -97,6 +97,14 @@ def ab(text):
              .replace("[Free]", f"<b class=tag>{L('FREE', 'FREI')}</b>"))
 
 
+def std_hint(role, text=""):
+    """Reminder of action F on every Standard Dev card (employees and role cards); appended after the card's own text."""
+    if role != "Standard Dev":
+        return text
+    hint = L("Exhaust + 1 card: Standardize.", "Erschöpfen + 1 Karte: Standardisieren.")
+    return f"{text}<br>{hint}" if text else hint
+
+
 def names(en, de, base, sub=8.5, long=24, longer=34, cls=("name", "de")):
     """Title block: EN title + italic DE subtitle, or only the DE title in the German edition."""
     if LANG == "de":
@@ -142,7 +150,7 @@ def main_cards():
   </div>
   {names(en, de, 10.5)}
   {f'<div class="art pic">{art(en)}</div>' if art(en) else f'<div class="art">{L("art", "Bild")}</div>'}
-  <div class="ability">{ab(ability)}</div>
+  <div class="ability">{std_hint(role, ab(ability))}</div>
   <div class="bottom {'module' if btype == 'Module' else ''}">
     <div class="brow"><span class="btype">{L(btype, 'Modul' if btype == 'Module' else 'Feature').upper()}</span><span class="bicons">{chips(bic)}{' 🧬' if dm else ''}</span>
       <span class="ship" title="Ship cost">⚙{ship}</span><span class="stars">★{stars}</span></div>
@@ -211,7 +219,7 @@ def other_cards():
                    f"Zählt als <b>{E(role_label(key))}</b> mit den Fähigkeiten 🗺📊🔌📱.")
         quote = f"„{tr(flavor)}“" if LANG == "de" else f"“{flavor}”"
         out.append(simple(L("ROLE", "ROLLE") + " · " + role_label(key).upper(), ROLE_COLOR[key], en, de,
-                          f"<p>{counts}</p><p>{ab(ability)}</p>", quote, f"R{i}"))
+                          f"<p>{counts}</p><p>{std_hint(key, ab(ability))}</p>", quote, f"R{i}"))
     for i, (en, de, eff) in enumerate(B.EVENTS, 1):
         out.append(simple(L("EVENT", "EREIGNIS"), "#a33b3b", en, de, f"<p>{E(tr(eff))}</p>", "", f"E{i:02d}"))
     small = L("Winner 3★ · ties 1★ each · a value of 0 never wins (except Ticket Hero).",
