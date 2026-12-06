@@ -25,10 +25,10 @@ Alle Karten als A4-PDF zum Ausdrucken und Ausschneiden, jeweils einseitig oder m
 
 | | Deutsch | English |
 |---|---|---|
-| **Regeln Grundspiel** | [rules_v0.11_de.pdf](rules_v0.11_de.pdf) | [rules_v0.11.pdf](rules_v0.11.pdf) |
-| **Karten Grundspiel** | [pnp_v0.11_de.pdf](pnp_v0.11_de.pdf) · [Duplex](pnp_v0.11_de_duplex.pdf) | [pnp_v0.11.pdf](pnp_v0.11.pdf) · [Duplex](pnp_v0.11_duplex.pdf) |
-| **Erweiterung „Change Request“** | [Regeln](rules_change-request_E0.5_de.pdf) · [Karten](pnp_change-request_E0.5_de.pdf) · [Duplex](pnp_change-request_E0.5_de_duplex.pdf) | [Rules](rules_change-request_E0.5_en.pdf) · [Cards](pnp_change-request_E0.5_en.pdf) · [Duplex](pnp_change-request_E0.5_en_duplex.pdf) |
-| **Mini-Erweiterung „Hotfix“** | [Regeln](rules_hotfix_H0.1_de.pdf) · [Karten](pnp_hotfix_H0.1_de.pdf) | [Rules](rules_hotfix_H0.1_en.pdf) · [Cards](pnp_hotfix_H0.1_en.pdf) |
+| **Regeln Grundspiel** | [rules_v0.11_de.pdf](print/base/rules_v0.11_de.pdf) | [rules_v0.11.pdf](print/base/rules_v0.11.pdf) |
+| **Karten Grundspiel** | [pnp_v0.11_de.pdf](print/base/pnp_v0.11_de.pdf) · [Duplex](print/base/pnp_v0.11_de_duplex.pdf) | [pnp_v0.11.pdf](print/base/pnp_v0.11.pdf) · [Duplex](print/base/pnp_v0.11_duplex.pdf) |
+| **Erweiterung „Change Request“** | [Regeln](print/change-request/rules_change-request_E0.5_de.pdf) · [Karten](print/change-request/pnp_change-request_E0.5_de.pdf) · [Duplex](print/change-request/pnp_change-request_E0.5_de_duplex.pdf) | [Rules](print/change-request/rules_change-request_E0.5_en.pdf) · [Cards](print/change-request/pnp_change-request_E0.5_en.pdf) · [Duplex](print/change-request/pnp_change-request_E0.5_en_duplex.pdf) |
+| **Mini-Erweiterung „Hotfix“** | [Regeln](print/hotfix/rules_hotfix_H0.1_de.pdf) · [Karten](print/hotfix/pnp_hotfix_H0.1_de.pdf) | [Rules](print/hotfix/rules_hotfix_H0.1_en.pdf) · [Cards](print/hotfix/pnp_hotfix_H0.1_en.pdf) |
 
 Regelvideo (Deutsch): <https://youtu.be/ms6wZx6yW2o>
 
@@ -40,41 +40,54 @@ Regelvideo (Deutsch): <https://youtu.be/ms6wZx6yW2o>
 
 ## Aufbau des Repositorys
 
+```
+print/          fertige Regeln und Print & Play (HTML + PDF): base/, change-request/, hotfix/, drafts/
+rules/          Regel-Quelltexte (Markdown), Grundspiel und Erweiterungen, DE + EN
+src/            alle Python-Skripte (Kartendaten, Druck, Grafik, Browserspiel-Export, Simulation, Video)
+assets/         art/ (SVG-Platzhalter), art_print/ (Illustrationen), icons/, cover/, backs/
+web/            Browserspiel, wird bei jedem Push auf main nach GitHub Pages veröffentlicht
+docs/           Designnotizen, Bild-Prompts, Kartentabelle cards_v0.11.xlsx
+simulations/    Beispielpartien des Simulators
+video/          Skript und Untertitel des Regelvideos
+archive/        ältere Versionen
+```
+
 | Bereich | Dateien |
 |---|---|
-| **Regeln** (Quelltext) | `rules_v0.11.md` / `_de.md`, `expansion_change-request_E0.5_*.md`, `booster_hotfix_H0.1_*.md` |
-| **Kartendaten** | `build_cards.py` (Grundspiel, erzeugt `cards_v0.11.xlsx`), `expansion.py`, `booster.py`, `i18n_de.py` (deutsche Texte) |
-| **Druckvorlagen** | `make_pnp.py`, `make_rules_pdf.py`, `make_expansion.py`, `make_booster.py`, `card_backs.py`, `make_covers.py` |
-| **Grafik** | `icons/`, `art/` (SVG-Generatoren und Platzhalter), `art_print/` (Illustrationen für den Druck), `cover/`, `make_art.py`, `illustration_prompts.md` |
-| **Browserspiel** | `web/` (`engine.js` Regeln und KI, `ui.js` Oberfläche, `data.js` aus `export_web_data.py`); wird bei jedem Push auf `main` nach GitHub Pages veröffentlicht (`.github/workflows/pages.yml`) |
-| **Simulation** | `simulate.py`, Beispielpartien in `simulations/` |
-| **Video** | `make_video.py`, Skript und Untertitel `regelvideo_*` |
-| **Designnotizen** | `design_notes.md` (Änderungshistorie, Balance-Entscheidungen) |
-| **Archiv** | `old_versions/` |
+| **Kartendaten** | `src/build_cards.py` (Grundspiel), `src/expansion.py`, `src/booster.py`, `src/i18n_de.py` (deutsche Texte) |
+| **Druckvorlagen** | `src/make_pnp.py`, `src/make_rules_pdf.py`, `src/make_expansion.py`, `src/make_booster.py`, `src/card_backs.py`, `src/make_covers.py` |
+| **Grafik** | `src/make_art.py` (Rohbilder → `assets/art_print/`), `src/icons.py`, `src/gen_*.py` (SVG-Platzhalter), Prompts in `docs/` |
+| **Browserspiel** | `web/` (`engine.js` Regeln und KI, `ui.js` Oberfläche, `data.js` aus `src/export_web_data.py`), Workflow `.github/workflows/pages.yml` |
+| **Pfade** | `src/paths.py`: alle Ordner an einer Stelle; die Skripte laufen von jedem Verzeichnis aus |
+| **Designnotizen** | `docs/design_notes.md` (Änderungshistorie, Balance-Entscheidungen) |
 
 ## Selbst bauen
 
 Voraussetzungen: Python 3.11+ (getestet mit 3.12), `openpyxl`, `Pillow`, `markdown`; für die PDFs Microsoft Edge (headless). Für Video und Screenshots zusätzlich `playwright` und `imageio-ffmpeg`.
 
 ```bash
-python build_cards.py          # Kartentabelle cards_v0.11.xlsx
-python make_pnp.py             # Print & Play englisch (+ Duplex)
-python make_pnp.py --lang de   # Print & Play deutsch
-python make_rules_pdf.py --lang de   # Regeln als HTML + PDF (--lang en)
-python make_expansion.py       # Change Request, DE + EN
-python make_booster.py         # Hotfix, DE + EN
-python export_web_data.py      # web/data.js, Bilder und Regelseiten fürs Browserspiel
+python src/build_all.py                 # alles: Kartentabelle, Print & Play, Regeln (DE + EN), Erweiterungen, Browserspiel-Daten
+```
+
+Einzeln, z. B. nach einer Regeländerung:
+
+```bash
+python src/make_rules_pdf.py --lang de  # Regeln Grundspiel als HTML + PDF (--lang en)
+python src/make_pnp.py --lang de        # Print & Play Grundspiel (+ Duplex)
+python src/make_expansion.py            # Change Request, DE + EN
+python src/make_booster.py              # Hotfix, DE + EN
+python src/export_web_data.py           # web/data.js, Bilder und Regelseiten fürs Browserspiel
 ```
 
 ## Simulation
 
-`simulate.py` spielt Partien mit einer gierigen KI durch und wertet Siegquoten je Rolle, Punkte und Tickets aus:
+`src/simulate.py` spielt Partien mit einer gierigen KI durch und wertet Siegquoten je Rolle, Punkte und Tickets aus:
 
 ```bash
-python simulate.py --players 3                      # eine Partie mit Protokoll
-python simulate.py --batch 2000 --players 4         # 2000 Partien, Statistik
-python simulate.py --batch 2000 --players 5 --exp --objectives --motto random --booster
-python simulate.py --batch 2000 --set free_close=False   # Regelvariante testen
+python src/simulate.py --players 3                      # eine Partie mit Protokoll
+python src/simulate.py --batch 2000 --players 4         # 2000 Partien, Statistik
+python src/simulate.py --batch 2000 --players 5 --exp --objectives --motto random --booster
+python src/simulate.py --batch 2000 --set free_close=False   # Regelvariante testen
 ```
 
 ---
@@ -84,7 +97,7 @@ python simulate.py --batch 2000 --set free_close=False   # Regelvariante testen
 - **Spielinhalte** (Regeln, Kartentexte, Illustrationen, Icons, Cover, PDFs): [CC BY-NC-SA 4.0](LICENSE-CONTENT.md). Spielen, ausdrucken, verändern und weitergeben ist erlaubt, mit Namensnennung, nicht kommerziell und unter gleicher Lizenz.
 - **Programmcode** (Python, Browserspiel, Build-Skripte): [MIT](LICENSE).
 
-Die Illustrationen, Cover und Icons wurden mit ChatGPT (OpenAI) generiert; die Prompts stehen in `illustration_prompts.md` und `icon_prompts.md`. Details in [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
+Die Illustrationen, Cover und Icons wurden mit ChatGPT (OpenAI) generiert; die Prompts stehen in `docs/illustration_prompts.md` und `docs/icon_prompts.md`. Details in [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
 
 > *License:* game content CC BY-NC-SA 4.0, source code MIT. Illustrations and icons are AI-generated (ChatGPT).
 

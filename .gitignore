@@ -1,6 +1,5 @@
 # Zwischenstände und große Binärdateien (aus den Skripten neu erzeugbar)
-video_build/
-hoerproben/
+build/
 *.mp4
 *.wav
 *.mp3
@@ -16,5 +15,5 @@ __pycache__/
 # Lokale Tool-Einstellungen
 .claude/settings.local.json
 
-# Original-Illustrationen (groß; art_print/ ist der Build-Master, make_art.py)
-art_raster/
+# Original-Illustrationen (groß; assets/art_print/ ist der Build-Master, src/make_art.py)
+assets/art_raster/

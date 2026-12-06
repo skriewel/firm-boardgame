@@ -1,0 +1,215 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><title>Ship It! Hotfix PnP H0.1</title><style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1d1d1d; }
+.page { width: 210mm; height: 297mm; page-break-after: always; position: relative; overflow: hidden; }
+.sheet { display: grid; grid-template-columns: repeat(3, 63mm); grid-template-rows: repeat(3, 88mm);
+         width: 189mm; margin: 16.5mm auto 0; }
+.card { width: 63mm; height: 88mm; border: 0.2mm dashed #999; position: relative; overflow: hidden;
+        padding: 2.6mm 3mm; background: #fff; }
+.card::before { content: ""; position: absolute; inset: 1.2mm; border: 0.6mm solid var(--c); border-radius: 2.5mm; pointer-events: none; }
+.id { position: absolute; right: 3mm; bottom: 1.7mm; font-size: 5pt; color: #999; }
+.name { font-weight: 700; line-height: 1.1; margin-top: 0.6mm; }
+.de { font-style: italic; color: #555; line-height: 1.1; font-size: 8.5pt; }
+.tag { background: #1d1d1d; color: #fff; font-size: 5.5pt; padding: 0 0.8mm; border-radius: 0.6mm; }
+/* main */
+.main .top { display: flex; align-items: center; gap: 1.5mm; }
+.main .cost { width: 7mm; height: 7mm; border-radius: 50%; background: var(--c); color: #fff; font-weight: 700;
+              display: flex; align-items: center; justify-content: center; font-size: 11pt; flex: none; }
+.main .role { font-size: 6.5pt; font-weight: 700; color: var(--c); letter-spacing: .3px; flex: 1; }
+.main .skills { font-size: 11pt; white-space: nowrap; }
+.main .art { height: 13mm; margin: 1mm 0; border-radius: 1.5mm; background: repeating-linear-gradient(45deg,#f1f1f1,#f1f1f1 2mm,#e8e8e8 2mm,#e8e8e8 4mm);
+             color: #bbb; font-size: 6pt; display: flex; align-items: center; justify-content: center; }
+.main .art.pic { height: 22mm; background: none; padding: 0; }
+.pic svg { width: 100%; height: 100%; display: block; border-radius: 1.5mm; }
+.pic img { width: 100%; height: 100%; display: block; border-radius: 1.5mm; object-fit: cover; object-position: 50% 30%; }
+/* customer: art grows into the free space; payouts, keywords and ★ sit in a tinted footer on the bottom edge */
+.card.cust { display: flex; flex-direction: column; }
+.cpic { flex: 1 1 0; min-height: 10mm; margin-top: 1.2mm; }
+.cfoot { margin: auto -1.8mm -1.4mm; padding: 1mm 2mm 1.2mm; background: #f3f5f8; border-top: 0.5mm dashed #888;
+         border-radius: 0 0 2mm 2mm; }
+.frow { display: flex; align-items: flex-end; gap: 2mm; margin-top: 0.8mm; }
+.cfoot .kw { margin: 0; flex: 1; padding-bottom: 1.6mm; }
+.spic.withfoot { bottom: 12.5mm; height: 24mm; }
+.spic { position: absolute; left: 3.2mm; right: 3.2mm; bottom: 9mm; height: 30mm; }
+.main .ability { font-size: 7pt; line-height: 1.2; min-height: 8mm; }
+.main .bottom { position: absolute; left: 1.2mm; right: 1.2mm; bottom: 1.2mm; height: 30mm; background: #f3f5f8;
+                border-top: 0.5mm dashed #888; padding: 1.5mm 2mm 0; border-radius: 0 0 2mm 2mm; }
+.main .bottom.module { background: #eaf4ec; }
+.brow { display: flex; align-items: center; gap: 1.5mm; }
+.btype { font-size: 6pt; font-weight: 700; color: #666; flex: 1; }
+.bicons { font-size: 12pt; }
+/* sector vs tech plates (v0.10 playtest feedback) */
+.chip { display: inline-flex; align-items: center; justify-content: center; width: 1.32em; height: 1.32em;
+        margin: 0 0.06em; line-height: 1; vertical-align: middle; }
+/* the emoji glyph is scaled down inside its plate: wide glyphs (🗺, 📡) stuck out of the circle and sat off-centre */
+.chip .gl { font-size: 0.74em; line-height: 1; display: block; text-align: center; letter-spacing: 0; }  /* the rows' letter-spacing added space after the glyph and pushed it left */
+.chip.sec .gl { font-size: 0.86em; }  /* square plates have room for a bigger glyph */
+.chip.sec { background: #fde3bf; border: 0.35mm solid #c47a1c; border-radius: 0.22em; }
+.chip.tec { background: #e2edfb; border: 0.35mm solid #4f7fbf; border-radius: 50%; }
+.cust .sect .chip, .coreicons .chip { margin: 0 0.12em; }
+.ship { font-size: 8pt; font-weight: 700; background: #fff; border: 0.3mm solid #888; border-radius: 1mm; padding: 0 1mm; }
+.stars { font-size: 10pt; font-weight: 700; color: #b08a1e; }
+.bname { font-weight: 700; line-height: 1.1; margin-top: 0.8mm; }
+.bde { font-style: italic; font-size: 7pt; color: #555; }
+.flavor { font-size: 6.3pt; font-style: italic; color: #666; margin-top: 0.8mm; line-height: 1.15; }
+/* customer */
+.chead { font-size: 6pt; font-weight: 700; color: #fff; background: var(--c); margin: -0.4mm -0.6mm 0; padding: 0.8mm 1.5mm; border-radius: 1.5mm; }
+.cust .req { margin: 1.2mm 0 1.2mm; text-align: center; }
+.cust .sect { font-size: 14pt; letter-spacing: 1mm; margin-bottom: 0.8mm; }  /* same plate height as the tech circles */
+.cust .tech { font-size: 14pt; letter-spacing: 0.6mm; }
+.stats { width: 100%; font-size: 7.5pt; border-collapse: collapse; }
+.stats td { padding: 0.4mm 0; border-bottom: 0.2mm solid #ddd; }
+.stats td:last-child { text-align: right; font-weight: 700; }
+.kw { font-size: 6.5pt; margin-top: 1.5mm; line-height: 1.25; color: #333; }
+.bigstar { font-size: 18pt; font-weight: 800; color: #b08a1e; line-height: 1; flex: none; }
+/* simple */
+.simple .body { font-size: 8pt; line-height: 1.3; margin-top: 2mm; }
+.simple .body p { margin: 0 0 1.5mm; }
+.simple .foot { position: absolute; left: 3.5mm; right: 3.5mm; bottom: 4mm; }
+.small { font-size: 6.5pt; color: #555; }
+.coreicons { font-size: 22pt; text-align: center; margin: 3mm 0; letter-spacing: 1.5mm; }
+.aid { font-size: 6.6pt; padding-left: 4mm; margin: 0; line-height: 1.3; }
+.aid li { margin-bottom: 1.2mm; }
+/* tokens / score */
+.tokens h2, .score h1 { font-size: 12pt; text-align: center; margin: 10mm 0 4mm; }
+.tokgrid { display: grid; grid-template-columns: repeat(10, 17mm); gap: 1.5mm; justify-content: center; }
+.tok { width: 17mm; height: 17mm; border-radius: 50%; border: 0.4mm dashed #888; display: flex; align-items: center;
+       justify-content: center; font-size: 15pt; font-weight: 800; }
+.tok.tk { background: #fff3c4; } .tok.wr { background: #dbe8f7; font-size: 20pt; }
+.tok.s1 { background: #fbf1d3; color: #8a6a10; } .tok.s3 { background: #f2d98c; color: #6b5009; }
+.pad { width: 180mm; margin: 0 auto 6mm; border-collapse: collapse; font-size: 9pt; }
+.pad th, .pad td { border: 0.3mm solid #555; height: 8.5mm; padding: 0 2mm; }
+.pad th { text-align: left; width: 72mm; background: #f1f1f1; }
+.score p { text-align: center; }
+.cover { padding: 25mm 22mm; }
+.cover h1 { font-size: 26pt; margin: 0; } .cover h2 { font-weight: 400; margin-top: 2mm; }
+.cover li { margin-bottom: 2mm; }
+
+.nosect { font-size: 7.5pt; color: #777; letter-spacing: 0; font-style: italic; }
+.objstars { font-size: 20pt; font-weight: 800; color: #b08a1e; text-align: center; margin: 2mm 0; }
+.score .pad th, .score .pad td { height: 7.4mm; }
+.score .pad th { width: 66mm; }
+.cover h3 { margin-top: 8mm; font-size: 11pt; }
+
+.tally th { width: 40mm; } .tally td { height: 14mm; }
+</style></head><body><section class="page cover"><h1>Ship It! / Raus damit! — Hotfix</h1><h2>The mini expansion · 14 cards for in between · Print &amp; Play H0.1 (playtest prototype)</h2>
+<ul><li>2 awards, 4 events, 4 target agreements, 4 year mottos</li>
+<li>Tally sheet for closed tickets (for "Firefighting")</li></ul>
+<p>Print on A4 at <b>100% / actual size</b>. Cards are 63 × 88 mm, as in the base game. Card IDs start with
+<b>H</b>, so you can sort the pack out again.</p>
+<p>Requires the base game (rules v0.11); "Change Request" is optional. Rules: <code>rules_hotfix_H0.1_en.pdf</code>.</p></section><section class="page"><div class="sheet">
+<div class="card simple" style="--c:#b08a1e">
+  <div class="chead">AWARD · EMPLOYEE OF THE YEAR</div>
+  <div class="name" style="font-size:11.0pt">Most Valuable Team</div><div class="de" style="font-size:9.0pt">Wertvollstes Team</div>
+  <div class="body"><p>Highest team value: total printed hire cost of your employees (role card not counted).</p><p class=small>Winner 3★ · ties 1★ each · a value of 0 never wins (except Ticket Hero).</p></div>
+  <div class="pic spic"><img src="../../assets/art_print/most-valuable-team.jpg" alt=""></div>
+  
+  <div class="id">HA1</div>
+</div>
+<div class="card simple" style="--c:#b08a1e">
+  <div class="chead">AWARD · EMPLOYEE OF THE YEAR</div>
+  <div class="name" style="font-size:11.0pt">Fibre Pioneer</div><div class="de" style="font-size:9.0pt">Glasfaser-Pionier</div>
+  <div class="body"><p>Most active contracts with 📡.</p><p class=small>Winner 3★ · ties 1★ each · a value of 0 never wins (except Ticket Hero).</p></div>
+  <div class="pic spic"><img src="../../assets/art_print/fibre-pioneer.jpg" alt=""></div>
+  
+  <div class="id">HA2</div>
+</div>
+<div class="card simple" style="--c:#a33b3b">
+  <div class="chead">EVENT</div>
+  <div class="name" style="font-size:11.0pt">Budget Cut</div><div class="de" style="font-size:9.0pt">Budgetkürzung</div>
+  <div class="body"><p>Each player with 6 or more cards in hand discards 2. (&quot;Please save 10% by Friday.&quot;)</p></div>
+  <div class="pic spic"><img src="../../assets/art_print/budget-cut.jpg" alt=""></div>
+  
+  <div class="id">HE1</div>
+</div>
+<div class="card simple" style="--c:#a33b3b">
+  <div class="chead">EVENT</div>
+  <div class="name" style="font-size:11.0pt">Back from Parental Leave</div><div class="de" style="font-size:7.6pt">Zurück aus der Elternzeit</div>
+  <div class="body"><p>This quarter, hiring costs 1 less (min. 0). (&quot;What did I miss? Oh. Everything.&quot;)</p></div>
+  <div class="pic spic"><img src="../../assets/art_print/back-from-parental-leave.jpg" alt=""></div>
+  
+  <div class="id">HE2</div>
+</div>
+<div class="card simple" style="--c:#a33b3b">
+  <div class="chead">EVENT</div>
+  <div class="name" style="font-size:11.0pt">Customer Advisory Board</div><div class="de" style="font-size:9.0pt">Kundenbeirat</div>
+  <div class="body"><p>Each player with at least 1 active contract draws 1 card. (The customers want features. All of them. By Q3.)</p></div>
+  <div class="pic spic"><img src="../../assets/art_print/customer-advisory-board.jpg" alt=""></div>
+  
+  <div class="id">HE3</div>
+</div>
+<div class="card simple" style="--c:#a33b3b">
+  <div class="chead">EVENT</div>
+  <div class="name" style="font-size:11.0pt">Feature Freeze</div><div class="de" style="font-size:9.0pt">Feature-Freeze</div>
+  <div class="body"><p>This quarter, shipping costs +1. (Only bugfixes now. Officially.)</p></div>
+  <div class="pic spic"><img src="../../assets/art_print/feature-freeze.jpg" alt=""></div>
+  
+  <div class="id">HE4</div>
+</div>
+<div class="card simple" style="--c:#1f7a8c">
+  <div class="chead">TARGET AGREEMENT · SECRET</div>
+  <div class="name" style="font-size:11.0pt">Valuable Team</div><div class="de" style="font-size:9.0pt">Wertvolles Team</div>
+  <div class="body"><p>Team value at least 5 (total printed hire cost of your employees, role card not counted).</p><div class=objstars>+3★</div><p class=small>Reveal only at game end.</p></div>
+  <div class="pic spic withfoot"><img src="../../assets/art_print/valuable-team.jpg" alt=""></div>
+  <div class="flavor foot">“Agreed in February. Nobody remembers in December.”</div>
+  <div class="id">HZ1</div>
+</div>
+<div class="card simple" style="--c:#1f7a8c">
+  <div class="chead">TARGET AGREEMENT · SECRET</div>
+  <div class="name" style="font-size:11.0pt">Fibre Offensive</div><div class="de" style="font-size:9.0pt">Glasfaser-Offensive</div>
+  <div class="body"><p>At least 2 active contracts with 📡.</p><div class=objstars>+4★</div><p class=small>Reveal only at game end.</p></div>
+  <div class="pic spic withfoot"><img src="../../assets/art_print/fibre-offensive.jpg" alt=""></div>
+  <div class="flavor foot">“Agreed in February. Nobody remembers in December.”</div>
+  <div class="id">HZ2</div>
+</div>
+<div class="card simple" style="--c:#1f7a8c">
+  <div class="chead">TARGET AGREEMENT · SECRET</div>
+  <div class="name" style="font-size:11.0pt">Early Bird</div><div class="de" style="font-size:9.0pt">Früher Vogel</div>
+  <div class="body"><p>At least 2 active contracts at the end of Q2. Reveal this card at the end of the Q2 Review if met.</p><div class=objstars>+4★</div><p class=small>Reveal at the end of Q2 if met.</p></div>
+  <div class="pic spic withfoot"><img src="../../assets/art_print/early-bird.jpg" alt=""></div>
+  <div class="flavor foot">“Agreed in February. Nobody remembers in December.”</div>
+  <div class="id">HZ3</div>
+</div></div></section><section class="page"><div class="sheet">
+<div class="card simple" style="--c:#1f7a8c">
+  <div class="chead">TARGET AGREEMENT · SECRET</div>
+  <div class="name" style="font-size:11.0pt">Firefighting</div><div class="de" style="font-size:9.0pt">Feuerwehreinsatz</div>
+  <div class="body"><p>You closed at least 2 🎫 during the game (tally sheet).</p><div class=objstars>+4★</div><p class=small>Reveal only at game end.</p></div>
+  <div class="pic spic withfoot"><img src="../../assets/art_print/firefighting.jpg" alt=""></div>
+  <div class="flavor foot">“Agreed in February. Nobody remembers in December.”</div>
+  <div class="id">HZ4</div>
+</div>
+<div class="card simple" style="--c:#6a3d9a">
+  <div class="chead">YEAR MOTTO</div>
+  <div class="name" style="font-size:11.0pt">Staffing Year</div><div class="de" style="font-size:9.0pt">Personaljahr</div>
+  <div class="body"><p>Hiring costs 1 less (min. 0).</p><p class=small>Applies for the whole game.</p></div>
+  <div class="pic spic"><img src="../../assets/art_print/staffing-year.jpg" alt=""></div>
+  
+  <div class="id">HJ1</div>
+</div>
+<div class="card simple" style="--c:#6a3d9a">
+  <div class="chead">YEAR MOTTO</div>
+  <div class="name" style="font-size:11.0pt">Billing Year</div><div class="de" style="font-size:9.0pt">Abrechnungsjahr</div>
+  <div class="body"><p>Booking billable hours draws 3 cards instead of 2.</p><p class=small>Applies for the whole game.</p></div>
+  <div class="pic spic"><img src="../../assets/art_print/billing-year.jpg" alt=""></div>
+  
+  <div class="id">HJ2</div>
+</div>
+<div class="card simple" style="--c:#6a3d9a">
+  <div class="chead">YEAR MOTTO</div>
+  <div class="name" style="font-size:11.0pt">Customer Year</div><div class="de" style="font-size:9.0pt">Kundenjahr</div>
+  <div class="body"><p>The market holds players + 3 contracts.</p><p class=small>Applies for the whole game.</p></div>
+  <div class="pic spic"><img src="../../assets/art_print/customer-year.jpg" alt=""></div>
+  
+  <div class="id">HJ3</div>
+</div>
+<div class="card simple" style="--c:#6a3d9a">
+  <div class="chead">YEAR MOTTO</div>
+  <div class="name" style="font-size:11.0pt">Year of Interfaces</div><div class="de" style="font-size:9.0pt">Jahr der Schnittstellen</div>
+  <div class="body"><p>At game end, each active contract with 🔌 scores +1★.</p><p class=small>Applies for the whole game.</p></div>
+  <div class="pic spic"><img src="../../assets/art_print/year-of-interfaces.jpg" alt=""></div>
+  
+  <div class="id">HJ4</div>
+</div></div></section><section class="page score"><h1>Ship It! — Hotfix — Tally sheet: closed tickets</h1>
+<p class=small style="text-align:center">One tally mark for every 🎫 you close (for the target agreement “Firefighting”). Everyone keeps count, so nobody gives their goal away.</p>
+<table class="pad tally"><tr><th>Player 1</th><td></td></tr><tr><th>Player 2</th><td></td></tr><tr><th>Player 3</th><td></td></tr><tr><th>Player 4</th><td></td></tr><tr><th>Player 5</th><td></td></tr></table><table class="pad tally"><tr><th>Player 1</th><td></td></tr><tr><th>Player 2</th><td></td></tr><tr><th>Player 3</th><td></td></tr><tr><th>Player 4</th><td></td></tr><tr><th>Player 5</th><td></td></tr></table></section></body></html>

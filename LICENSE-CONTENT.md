@@ -11,11 +11,11 @@ Full legal text: <https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode>
 
 ## Was gehört dazu? / What is covered?
 
-- Regeln und Erweiterungsregeln (`*.md`, `rules_*.html`, `rules_*.pdf`, `web/rules/`)
-- Kartentexte und Kartendaten (`cards_*.xlsx`, Texte in `build_cards.py`, `expansion.py`, `booster.py`, `i18n_de.py`)
-- Druckvorlagen (`pnp_*.html`, `pnp_*.pdf`), Kartenrückseiten, Cover
-- Illustrationen und Icons (`art/`, `art_print/`, `icons/`, `cover/`, `web/art/`, `web/icons/`)
-- Regelvideo-Skript und Untertitel (`regelvideo_*`)
+- Regeln und Erweiterungsregeln (`rules/`, `print/*/rules_*`, `web/rules/`)
+- Kartentexte und Kartendaten (`docs/cards_*.xlsx`, Texte in `src/build_cards.py`, `src/expansion.py`, `src/booster.py`, `src/i18n_de.py`)
+- Druckvorlagen (`print/*/pnp_*`), Kartenrückseiten, Cover
+- Illustrationen und Icons (`assets/`, `web/art/`, `web/icons/`)
+- Regelvideo-Skript und Untertitel (`video/`)
 
 Der **Programmcode** (Python, JavaScript/HTML/CSS des Browserspiels, Build- und Workflow-Dateien) steht unter der MIT-Lizenz, siehe [`LICENSE`](LICENSE).
 The **source code** is licensed under the MIT License, see [`LICENSE`](LICENSE).
@@ -33,9 +33,9 @@ You may play, print, adapt and share the game if you give **attribution**, use i
 
 ## KI-generierte Bilder / AI-generated images
 
-Die Illustrationen, Cover und Icons wurden mit ChatGPT (OpenAI) erzeugt; die Prompts stehen in `illustration_prompts.md` und `icon_prompts.md`. Rein KI-generierte Bilder sind je nach Rechtsordnung möglicherweise nicht urheberrechtlich geschützt. Soweit Rechte bestehen, gilt die oben genannte Lizenz.
+Die Illustrationen, Cover und Icons wurden mit ChatGPT (OpenAI) erzeugt; die Prompts stehen in `docs/illustration_prompts.md` und `docs/icon_prompts.md`. Rein KI-generierte Bilder sind je nach Rechtsordnung möglicherweise nicht urheberrechtlich geschützt. Soweit Rechte bestehen, gilt die oben genannte Lizenz.
 
-Illustrations, covers and icons were generated with ChatGPT (OpenAI); prompts are in `illustration_prompts.md` and `icon_prompts.md`. Purely AI-generated images may not be protected by copyright in some jurisdictions; to the extent rights exist, the license above applies.
+Illustrations, covers and icons were generated with ChatGPT (OpenAI); prompts are in `docs/illustration_prompts.md` and `docs/icon_prompts.md`. Purely AI-generated images may not be protected by copyright in some jurisdictions; to the extent rights exist, the license above applies.
 
 ## Schriften / Fonts
 

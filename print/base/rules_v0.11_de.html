@@ -1,0 +1,657 @@
+<!doctype html><html lang='de'><head><meta charset='utf-8'><title>Raus damit! Spielregeln</title><style>
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1d1d1d; }
+.page { width: 210mm; height: 297mm; page-break-after: always; position: relative; overflow: hidden; }
+.sheet { display: grid; grid-template-columns: repeat(3, 63mm); grid-template-rows: repeat(3, 88mm);
+         width: 189mm; margin: 16.5mm auto 0; }
+.card { width: 63mm; height: 88mm; border: 0.2mm dashed #999; position: relative; overflow: hidden;
+        padding: 2.6mm 3mm; background: #fff; }
+.card::before { content: ""; position: absolute; inset: 1.2mm; border: 0.6mm solid var(--c); border-radius: 2.5mm; pointer-events: none; }
+.id { position: absolute; right: 3mm; bottom: 1.7mm; font-size: 5pt; color: #999; }
+.name { font-weight: 700; line-height: 1.1; margin-top: 0.6mm; }
+.de { font-style: italic; color: #555; line-height: 1.1; font-size: 8.5pt; }
+.tag { background: #1d1d1d; color: #fff; font-size: 5.5pt; padding: 0 0.8mm; border-radius: 0.6mm; }
+/* main */
+.main .top { display: flex; align-items: center; gap: 1.5mm; }
+.main .cost { width: 7mm; height: 7mm; border-radius: 50%; background: var(--c); color: #fff; font-weight: 700;
+              display: flex; align-items: center; justify-content: center; font-size: 11pt; flex: none; }
+.main .role { font-size: 6.5pt; font-weight: 700; color: var(--c); letter-spacing: .3px; flex: 1; }
+.main .skills { font-size: 11pt; white-space: nowrap; }
+.main .art { height: 13mm; margin: 1mm 0; border-radius: 1.5mm; background: repeating-linear-gradient(45deg,#f1f1f1,#f1f1f1 2mm,#e8e8e8 2mm,#e8e8e8 4mm);
+             color: #bbb; font-size: 6pt; display: flex; align-items: center; justify-content: center; }
+.main .art.pic { height: 22mm; background: none; padding: 0; }
+.pic svg { width: 100%; height: 100%; display: block; border-radius: 1.5mm; }
+.pic img { width: 100%; height: 100%; display: block; border-radius: 1.5mm; object-fit: cover; object-position: 50% 30%; }
+/* customer: art grows into the free space; payouts, keywords and ★ sit in a tinted footer on the bottom edge */
+.card.cust { display: flex; flex-direction: column; }
+.cpic { flex: 1 1 0; min-height: 10mm; margin-top: 1.2mm; }
+.cfoot { margin: auto -1.8mm -1.4mm; padding: 1mm 2mm 1.2mm; background: #f3f5f8; border-top: 0.5mm dashed #888;
+         border-radius: 0 0 2mm 2mm; }
+.frow { display: flex; align-items: flex-end; gap: 2mm; margin-top: 0.8mm; }
+.cfoot .kw { margin: 0; flex: 1; padding-bottom: 1.6mm; }
+.spic.withfoot { bottom: 12.5mm; height: 24mm; }
+.spic { position: absolute; left: 3.2mm; right: 3.2mm; bottom: 9mm; height: 30mm; }
+.main .ability { font-size: 7pt; line-height: 1.2; min-height: 8mm; }
+.main .bottom { position: absolute; left: 1.2mm; right: 1.2mm; bottom: 1.2mm; height: 30mm; background: #f3f5f8;
+                border-top: 0.5mm dashed #888; padding: 1.5mm 2mm 0; border-radius: 0 0 2mm 2mm; }
+.main .bottom.module { background: #eaf4ec; }
+.brow { display: flex; align-items: center; gap: 1.5mm; }
+.btype { font-size: 6pt; font-weight: 700; color: #666; flex: 1; }
+.bicons { font-size: 12pt; }
+/* sector vs tech plates (v0.10 playtest feedback) */
+.chip { display: inline-flex; align-items: center; justify-content: center; width: 1.32em; height: 1.32em;
+        margin: 0 0.06em; line-height: 1; vertical-align: middle; }
+/* the emoji glyph is scaled down inside its plate: wide glyphs (🗺, 📡) stuck out of the circle and sat off-centre */
+.chip .gl { font-size: 0.74em; line-height: 1; display: block; text-align: center; letter-spacing: 0; }  /* the rows' letter-spacing added space after the glyph and pushed it left */
+.chip.sec .gl { font-size: 0.86em; }  /* square plates have room for a bigger glyph */
+.chip.sec { background: #fde3bf; border: 0.35mm solid #c47a1c; border-radius: 0.22em; }
+.chip.tec { background: #e2edfb; border: 0.35mm solid #4f7fbf; border-radius: 50%; }
+.cust .sect .chip, .coreicons .chip { margin: 0 0.12em; }
+.ship { font-size: 8pt; font-weight: 700; background: #fff; border: 0.3mm solid #888; border-radius: 1mm; padding: 0 1mm; }
+.stars { font-size: 10pt; font-weight: 700; color: #b08a1e; }
+.bname { font-weight: 700; line-height: 1.1; margin-top: 0.8mm; }
+.bde { font-style: italic; font-size: 7pt; color: #555; }
+.flavor { font-size: 6.3pt; font-style: italic; color: #666; margin-top: 0.8mm; line-height: 1.15; }
+/* customer */
+.chead { font-size: 6pt; font-weight: 700; color: #fff; background: var(--c); margin: -0.4mm -0.6mm 0; padding: 0.8mm 1.5mm; border-radius: 1.5mm; }
+.cust .req { margin: 1.2mm 0 1.2mm; text-align: center; }
+.cust .sect { font-size: 14pt; letter-spacing: 1mm; margin-bottom: 0.8mm; }  /* same plate height as the tech circles */
+.cust .tech { font-size: 14pt; letter-spacing: 0.6mm; }
+.stats { width: 100%; font-size: 7.5pt; border-collapse: collapse; }
+.stats td { padding: 0.4mm 0; border-bottom: 0.2mm solid #ddd; }
+.stats td:last-child { text-align: right; font-weight: 700; }
+.kw { font-size: 6.5pt; margin-top: 1.5mm; line-height: 1.25; color: #333; }
+.bigstar { font-size: 18pt; font-weight: 800; color: #b08a1e; line-height: 1; flex: none; }
+/* simple */
+.simple .body { font-size: 8pt; line-height: 1.3; margin-top: 2mm; }
+.simple .body p { margin: 0 0 1.5mm; }
+.simple .foot { position: absolute; left: 3.5mm; right: 3.5mm; bottom: 4mm; }
+.small { font-size: 6.5pt; color: #555; }
+.coreicons { font-size: 22pt; text-align: center; margin: 3mm 0; letter-spacing: 1.5mm; }
+.aid { font-size: 6.6pt; padding-left: 4mm; margin: 0; line-height: 1.3; }
+.aid li { margin-bottom: 1.2mm; }
+/* tokens / score */
+.tokens h2, .score h1 { font-size: 12pt; text-align: center; margin: 10mm 0 4mm; }
+.tokgrid { display: grid; grid-template-columns: repeat(10, 17mm); gap: 1.5mm; justify-content: center; }
+.tok { width: 17mm; height: 17mm; border-radius: 50%; border: 0.4mm dashed #888; display: flex; align-items: center;
+       justify-content: center; font-size: 15pt; font-weight: 800; }
+.tok.tk { background: #fff3c4; } .tok.wr { background: #dbe8f7; font-size: 20pt; }
+.tok.s1 { background: #fbf1d3; color: #8a6a10; } .tok.s3 { background: #f2d98c; color: #6b5009; }
+.pad { width: 180mm; margin: 0 auto 6mm; border-collapse: collapse; font-size: 9pt; }
+.pad th, .pad td { border: 0.3mm solid #555; height: 8.5mm; padding: 0 2mm; }
+.pad th { text-align: left; width: 72mm; background: #f1f1f1; }
+.score p { text-align: center; }
+.cover { padding: 25mm 22mm; }
+.cover h1 { font-size: 26pt; margin: 0; } .cover h2 { font-weight: 400; margin-top: 2mm; }
+.cover li { margin-bottom: 2mm; }
+
+@page { size: A4; margin: 16mm 17mm 18mm; }
+body { font-size: 10.5pt; line-height: 1.5; color: #1d2433; }
+/* on screen (HTML rules, browser game links): readable column with margins; print keeps the @page margins */
+@media screen {
+  html { background: #eef1f6; }
+  body { max-width: 180mm; margin: 0 auto; padding: 12mm 14mm 20mm; background: #fff; box-sizing: border-box;
+         min-height: 100vh; box-shadow: 0 0 6mm rgba(31, 56, 100, .12); }
+  img { max-width: 100%; }
+  table { max-width: 100%; }
+}
+@media screen and (max-width: 600px) {
+  body { padding: 6mm 5mm 14mm; }
+}
+.cover { padding: 0; margin-bottom: 4mm; border-bottom: 1mm solid #1f3864; }
+.cover h1 { font-size: 28pt; margin: 0; color: #1f3864; }
+.cover .sub { font-size: 12pt; color: #555; margin: 1mm 0 3mm; }
+h2 { font-size: 15pt; color: #1f3864; border-bottom: 0.4mm solid #c9d3e3; padding-bottom: 1mm; margin: 6mm 0 2.5mm; }
+h2.newpage { page-break-before: always; margin-top: 0; }
+h3 { font-size: 11.5pt; color: #2f6fb5; margin: 4mm 0 1.5mm; }
+h4 { font-size: 11pt; margin: 4.5mm 0 1.2mm; color: #1f3864; }
+h5 { font-size: 10.5pt; margin: 4.5mm 0 1.2mm; color: #fff; background: #2f6fb5; display: table; padding: 0.4mm 2.5mm; border-radius: 1.5mm; }
+h2, h3, h4, h5 { break-after: avoid; page-break-after: avoid; }
+p { margin: 0 0 2mm; }
+ul, ol { margin: 0 0 2mm; padding-left: 6mm; }
+li { margin-bottom: 0.8mm; }
+.lic { margin-top: 8mm; padding-top: 2mm; border-top: 0.3mm solid #c9d3e3; font-size: 8pt; color: #667; line-height: 1.4; }
+.lic a { color: inherit; }
+table { border-collapse: collapse; width: 100%; margin: 1mm 0 3mm; page-break-inside: avoid; font-size: 9pt; }
+th { background: #1f3864; color: #fff; text-align: left; padding: 1.2mm 2mm; }
+td { border-bottom: 0.25mm solid #d5d9e0; padding: 1.2mm 2mm; vertical-align: top; }
+tr:nth-child(even) td { background: #f6f8fb; }
+hr { display: none; }
+/* examples: "> **Beispiel:** ..." in the Markdown -> tinted box with rounded corners, italic */
+blockquote { margin: 2.5mm 0 4mm; padding: 2.8mm 4.5mm; background: #e8f1fb; border: none; border-radius: 3mm;
+  font-style: italic; color: #1f3350; page-break-inside: avoid; break-inside: avoid; }
+blockquote p { margin: 0 0 1.6mm; } blockquote p:last-child { margin-bottom: 0; }
+blockquote strong:first-child { color: #2f6fb5; }
+blockquote em { font-style: normal; }
+em { color: #444; }
+.tag { background: #1d1d1d; color: #fff; font-size: 7pt; padding: 0 1mm; border-radius: 0.8mm; }
+.demo { display: flex; gap: 5mm; align-items: center; margin: 2mm 0 4mm; page-break-inside: avoid; }
+.demo-cards { display: flex; gap: 3mm; flex: none; }
+.demo-cards .card { border: none; }
+.demo-legend { font-size: 8.5pt; color: #333; }
+.area { border: 0.3mm solid #c9d3e3; border-radius: 2mm; padding: 3mm; margin: 2mm 0 3mm; background: #fafbfd; page-break-inside: avoid; }
+.area .row { display: flex; gap: 2mm; align-items: center; margin-bottom: 2mm; }
+.area .lab { width: 24mm; font-weight: 700; font-size: 8.5pt; color: #1f3864; }
+.area .c { border: 0.4mm solid #888; border-radius: 1.5mm; padding: 2mm 3mm; font-size: 8pt; background: #fff; min-width: 22mm; text-align: center; }
+.area .role { border-color: #2f6fb5; color: #2f6fb5; font-weight: 700; }
+.area .feat { background: #f3f5f8; }
+.area .side { transform: rotate(-6deg); background: #eaf4ec; }
+.area .cust { background: #eef6f1; border-color: #3a8f6b; }
+.area .ghost { border-style: dashed; color: #888; }
+.area .note { font-size: 8pt; color: #555; }
+.backpage { page-break-before: always; }
+.keep { break-inside: avoid; page-break-inside: avoid; }
+.coverpage { page-break-after: always; }
+.coverpage img { display: block; width: 176mm; height: 176mm; border-radius: 3mm; margin: 0 0 8mm; }
+.coverpage .cover { border-bottom: none; }
+
+img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline-block; object-fit: contain; }
+</style></head><body><div class="coverpage"><img src="../../assets/cover/cover_v0.11_de.png" alt=""><div class="cover"><h1>Raus damit!</h1>
+<div class="sub">Spielregeln · 2–4 Personen · 20–45 Min.</div></div></div><p><em>Ein kompetitives Kartenspiel für 2–4 Kolleginnen und Kollegen bei FIRMA. 20–45 Minuten. Alter: alle, die schon mal ein Ticket angelegt haben.</em></p>
+<hr />
+<h2>1. Thema &amp; Ziel</h2>
+<p>Ihr arbeitet alle bei <strong>FIRMA</strong>, dem Hersteller von <strong>BIS</strong> — einem Betriebsinformationssystem mit eingebautem GIS und jeder Menge Fachmodulen für Versorger, Netzbetreiber und Telekommunikationsanbieter.</p>
+<p>Alle wollen dasselbe: <strong>Mitarbeiter des Jahres</strong> werden. Über ein Geschäftsjahr (4 Quartale) stellt ihr Kolleginnen und Kollegen ein, entwickelt Features für das <strong>gemeinsame Produkt BIS</strong>, gewinnt Kunden und customized das Produkt notfalls so lange, bis es dem Standard kaum noch ähnelt.</p>
+<p>Der Haken: <strong>Jedes quartalsweise Service Release macht Customizings kaputt</strong>, und Datenmodell-Upgrades machen <em>alles</em> kaputt. Wer die meisten Customizings hat, sammelt die meisten <strong>Jira-Tickets</strong> <img class="ic" src="../../assets/icons/ticket.png" alt="🎫">.</p>
+<p><strong>Wer nach Q4 die meisten <img class="ic" src="../../assets/icons/victory-point.png" alt="★"> hat, gewinnt.</strong></p>
+<h3>Das Spiel auf einen Blick</h3>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Was passiert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Standup</strong></td>
+<td>Quartalskarte und Ereignis aufdecken.</td>
+</tr>
+<tr>
+<td><strong>Sprint</strong></td>
+<td>Reihum je 1 Aktion, bis alle 3 Aktionen gemacht haben: einstellen, entwickeln, verkaufen, Stunden buchen …</td>
+</tr>
+<tr>
+<td><strong>Review</strong></td>
+<td>Service Release (ausstehende Karten werden Teil von BIS), Migration der Customizings, Wartung kassieren, aufräumen.</td>
+</tr>
+</tbody>
+</table>
+<p><em>Berufsbezeichnungen auf den Karten (Berater, Projektleiter …) sind für alle Geschlechter gemeint.</em></p>
+<hr />
+<h2>2. Spielmaterial</h2>
+<table>
+<thead>
+<tr>
+<th>Material</th>
+<th>Anzahl</th>
+<th>Hinweis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hauptstapel</td>
+<td>66</td>
+<td>Mehrzweckkarten: Mitarbeiter (oben) / Feature oder Modul (unten) / Geld</td>
+</tr>
+<tr>
+<td>Kundenstapel</td>
+<td>30</td>
+<td>Verträge</td>
+</tr>
+<tr>
+<td>Rollenkarten</td>
+<td>6</td>
+<td>Deine Abteilung</td>
+</tr>
+<tr>
+<td>BIS-Kern</td>
+<td>1</td>
+<td>Startprodukt</td>
+</tr>
+<tr>
+<td>Quartalskarten</td>
+<td>4</td>
+<td>Q1–Q4, Rundenanzeige mit Quartalsregel</td>
+</tr>
+<tr>
+<td>Ereigniskarten</td>
+<td>12</td>
+<td>Eine pro Quartal</td>
+</tr>
+<tr>
+<td>Auszeichnungen</td>
+<td>9</td>
+<td>3 pro Partie</td>
+</tr>
+<tr>
+<td><img class="ic" src="../../assets/icons/ticket.png" alt="🎫"> Ticket-Marker</td>
+<td>30</td>
+<td>Bugs, Eskalationen, technische Schulden</td>
+</tr>
+<tr>
+<td><img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> Customizing-Marker</td>
+<td>20</td>
+<td>Werden auf Verträge gelegt</td>
+</tr>
+<tr>
+<td><img class="ic" src="../../assets/icons/victory-point.png" alt="★">-Marker</td>
+<td>25× „1“, 10× „3“</td>
+<td>Punkte während des Spiels</td>
+</tr>
+<tr>
+<td>Wertungsblock</td>
+<td>1</td>
+<td>Jahresabschluss</td>
+</tr>
+</tbody>
+</table>
+<h3>Symbole</h3>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img class="ic" src="../../assets/icons/sector-electricity.png" alt="⚡"> <img class="ic" src="../../assets/icons/sector-gas.png" alt="🔥"> <img class="ic" src="../../assets/icons/sector-water.png" alt="💧"> <img class="ic" src="../../assets/icons/sector-heat.png" alt="♨"> <img class="ic" src="../../assets/icons/sector-telecom.png" alt="📡"></td>
+<td><strong>Sparten / Fachmodule:</strong> Strom, Gas, Wasser/Abwasser, Fernwärme, Telekommunikation/Glasfaser</td>
+</tr>
+<tr>
+<td><img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"> <img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"> <img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"> <img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"></td>
+<td><strong>Technik:</strong> GIS/Karte, Fachanwendung, Schnittstellen, Außendienst/Mobil</td>
+</tr>
+<tr>
+<td><img class="ic" src="../../assets/icons/data-model-change.png" alt="🧬"></td>
+<td>Datenmodelländerung (löst beim Release ein Datenmodell-Upgrade aus)</td>
+</tr>
+<tr>
+<td><img class="ic" src="../../assets/icons/customizing.png" alt="🔧"></td>
+<td>Customizing</td>
+</tr>
+<tr>
+<td><img class="ic" src="../../assets/icons/ticket.png" alt="🎫"></td>
+<td>Ticket (−1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> bei Spielende)</td>
+</tr>
+<tr>
+<td><img class="ic" src="../../assets/icons/victory-point.png" alt="★"></td>
+<td>Punkte</td>
+</tr>
+<tr>
+<td>⟳</td>
+<td>Erschöpfen (Karte quer drehen)</td>
+</tr>
+</tbody>
+</table>
+<p>Auf den Karten stehen <strong>Sparten-Symbole auf orangen Quadraten</strong> und <strong>Technik-Symbole auf blauen Kreisen</strong>.</p>
+<h3>Die Mehrzweckkarte</h3>
+<div class="demo"><div class="demo-cards">
+<div class="card main" style="--c:#b5892f">
+  <div class="top">
+    <div class="cost" title="Hire cost">1</div>
+    <div class="role">VERTRIEBLER</div>
+    <div class="skills">&nbsp;</div>
+  </div>
+  <div class="name" style="font-size:10.5pt">Messestand-Held</div>
+  <div class="art pic"><img src="../../assets/art_print/trade-fair-booth-hero.jpg" alt=""></div>
+  <div class="ability"><b class=tag>AKTION</b> Sieh dir die obersten 3 Kundenkarten an, lege 1 davon in den Markt.</div>
+  <div class="bottom ">
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"></span></span> <img class="ic" src="../../assets/icons/data-model-change.png" alt="🧬"></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="../../assets/icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="../../assets/icons/victory-point.png" alt="★">3</span></div>
+    <div class="bname" style="font-size:8.5pt">Historisierung</div>
+    <div class="flavor">Wie sah das Netz 2011 aus? Jetzt weißt du&#x27;s.</div>
+  </div>
+  <div class="id">M47</div>
+</div>
+<div class="card cust" style="--c:#26324a">
+  <div class="chead">KUNDE · BUNDESWEITER NETZBETREIBER</div>
+  <div class="name" style="font-size:8.9pt">Bundesweiter Stromnetzbetreiber</div>
+  <div class="pic cpic"><img src="../../assets/art_print/national-power-grid-operator.jpg" alt=""></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="../../assets/icons/sector-electricity.png" alt="⚡"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"></span></span></div></div>
+  <div class="cfoot">
+    <table class="stats">
+      <tr><td>Lizenzgebühr</td><td>4 Karten</td></tr>
+      <tr><td>Projekterlös</td><td>3 / <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"></td></tr>
+      <tr><td>Wartung</td><td>2 / Quartal</td></tr>
+    </table>
+    <div class="frow"><div class="bigstar"><img class="ic" src="../../assets/icons/victory-point.png" alt="★">7</div><div class="kw"><div>Bundesweit: jedes <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> kostet bei der Migration doppelt.</div></div></div>
+  </div>
+  <div class="id">C12</div>
+</div></div>
+<div class="demo-legend"><b>Links:</b> Hauptkarte. Oben = Mitarbeiter (Einstellungskosten im Kreis, Rolle, Fähigkeiten, Sonderfähigkeit).
+Unterer Streifen = Feature oder Modul (<img class="ic" src="../../assets/icons/ship-cost.png" alt="⚙"> Entwicklungskosten, <img class="ic" src="../../assets/icons/victory-point.png" alt="★"> Punkte, <img class="ic" src="../../assets/icons/data-model-change.png" alt="🧬"> Datenmodelländerung).<br>
+<b>Rechts:</b> Kundenkarte. Benötigte Sparten (obere Reihe) und Technik-Symbole, Erlöse, Stichwörter, <img class="ic" src="../../assets/icons/victory-point.png" alt="★">-Wert.</div></div>
+<p>Jede Karte des Hauptstapels kann auf <strong>eine</strong> von drei Arten genutzt werden:</p>
+<ol>
+<li><strong>Einstellen</strong> — offen in dein <strong>Team</strong> legen, als Mitarbeiter (Einstellungskosten zahlen).</li>
+<li><strong>Entwickeln</strong> — in dein <strong>Repository</strong> legen, als Feature oder Modul (Entwicklungskosten zahlen).</li>
+<li><strong>Bezahlen</strong> — als <strong>1 Geld</strong> abwerfen.</li>
+</ol>
+<p><strong>Geld = Handkarten.</strong> Um Kosten von X zu zahlen, wirfst du X andere Karten aus deiner Hand ab.</p>
+<blockquote>
+<p><strong>Beispiel:</strong> Du hast 6 Karten auf der Hand und willst einen Senior-Entwickler (Einstellungskosten 3) einstellen. Du legst ihn in dein Team und wirfst 3 der übrigen 5 Karten ab. Danach hast du noch 2 Karten.</p>
+</blockquote>
+<p><strong>Mitarbeiterrollen:</strong> Standardentwickler · Projektentwickler · Berater · Vertriebler · Supportler · Projektleiter.</p>
+<hr />
+<h2>3. Aufbau</h2>
+<ol>
+<li>Legt den <strong>BIS-Kern</strong> in die Tischmitte. Er liefert <img class="ic" src="../../assets/icons/sector-electricity.png" alt="⚡"> <img class="ic" src="../../assets/icons/sector-water.png" alt="💧"> <img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"> <img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊">.</li>
+<li>Mischt die Rollenkarten.<ul>
+<li><strong>2–3 Personen:</strong> Alle erhalten <strong>2</strong>; behalte 1 und lege die andere verdeckt zurück.</li>
+<li><strong>4 Personen:</strong> Alle erhalten <strong>1</strong>, dazu werden <strong>2</strong> offen ausgelegt. In umgekehrter Sitzreihenfolge (die letzte Person zuerst) darf jede ihre Rolle gegen eine offene tauschen.</li>
+</ul>
+</li>
+<li>Mischt den Hauptstapel und gebt allen <strong>5 Karten</strong>.</li>
+<li>Mischt den Kundenstapel und bildet den <strong>Markt</strong> aus <strong>Personenzahl + 2</strong> Verträgen (siehe unten).</li>
+<li>Mischt die Auszeichnungen und deckt <strong>3</strong> auf. Das sind die Kategorien dieses Jahres.</li>
+<li>Stapelt die Quartalskarten von Q1 (oben) bis Q4. Mischt die Ereigniskarten.</li>
+<li>Startperson: wer zuletzt vergessen hat, Stunden zu buchen.</li>
+</ol>
+<p><strong>Der erste Markt:</strong> Deckt Kundenkarten einzeln auf, bis <strong>mindestens 2 Verträge nur <img class="ic" src="../../assets/icons/sector-electricity.png" alt="⚡"> und/oder <img class="ic" src="../../assets/icons/sector-water.png" alt="💧"> verlangen</strong> (die Sparten im BIS-Kern). Der Markt besteht aus diesen 2 Verträgen plus den zuerst aufgedeckten anderen, insgesamt Personenzahl + 2. Wurden weniger aufgedeckt, füllt vom Stapel auf. Mischt alle übrigen aufgedeckten Karten zurück in den Kundenstapel.</p>
+<blockquote>
+<p><strong>Beispiel (3 Personen, Markt = 5):</strong> Ihr deckt nacheinander einen <img class="ic" src="../../assets/icons/sector-gas.png" alt="🔥">-Vertrag, einen <img class="ic" src="../../assets/icons/sector-electricity.png" alt="⚡">-Vertrag, einen <img class="ic" src="../../assets/icons/sector-heat.png" alt="♨">-Vertrag, einen <img class="ic" src="../../assets/icons/sector-telecom.png" alt="📡">-Vertrag und einen <img class="ic" src="../../assets/icons/sector-electricity.png" alt="⚡"><img class="ic" src="../../assets/icons/sector-water.png" alt="💧">-Vertrag auf. Jetzt liegen 2 Verträge mit nur <img class="ic" src="../../assets/icons/sector-electricity.png" alt="⚡">/<img class="ic" src="../../assets/icons/sector-water.png" alt="💧"> aus. Der Markt besteht aus diesen beiden plus den ersten drei anderen (<img class="ic" src="../../assets/icons/sector-gas.png" alt="🔥">, <img class="ic" src="../../assets/icons/sector-heat.png" alt="♨">, <img class="ic" src="../../assets/icons/sector-telecom.png" alt="📡">).</p>
+</blockquote>
+<h3>Deine Spielfläche</h3>
+<div class="area">
+<div class="row"><span class="lab">Team</span><span class="c role">Rollenkarte</span><span class="c">Mitarbeiter</span><span class="c">Mitarbeiter</span><span class="c ghost">… max. 5</span></div>
+<div class="row"><span class="lab">Repository</span><span class="c feat">Feature</span><span class="c feat">Feature</span><span class="c feat side">Modul (ausstehend)</span></div>
+<div class="row"><span class="lab">Kunden</span><span class="c cust">Vertrag <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"></span><span class="c cust">Vertrag</span></div>
+<div class="note">Dein Repository ist <b>dein Teil des gemeinsamen Produkts BIS</b>. Ausstehende Karten liegen bis zum nächsten Service Release quer.</div></div>
+<p><strong>BIS gehört allen:</strong> Das Produkt besteht aus dem BIS-Kern plus <strong>allen veröffentlichten Features und Modulen in den Repositorys aller Personen</strong>. Alle dürfen alles verkaufen, was im Produkt steckt. Die <img class="ic" src="../../assets/icons/victory-point.png" alt="★"> auf einer Feature-Karte gehören aber der Person, die sie entwickelt hat.</p>
+<hr />
+<h2>4. Ein Quartal (Runde)</h2>
+<p>Jedes Quartal hat 3 Phasen: <strong>Standup</strong>, <strong>Sprint</strong> und <strong>Review</strong>.</p>
+<h3>4.1 Standup</h3>
+<ol>
+<li>Deckt die nächste <strong>Quartalskarte</strong> auf und wendet ihre Regel an.</li>
+<li>Deckt <strong>1 Ereignis</strong> auf und wendet es an (manche gelten das ganze Quartal).</li>
+</ol>
+<h3>4.2 Sprint</h3>
+<p>Beginnend mit der Startperson macht reihum im Uhrzeigersinn jede <strong>1 Aktion</strong>, bis alle <strong>3 Aktionen</strong> gemacht haben. <em>Zu zweit: je 4 Aktionen.</em></p>
+<p><strong>Erschöpfen ⟳:</strong> Für die meisten Aktionen drehst du einen Mitarbeiter quer. Ein erschöpfter Mitarbeiter kann bis zur Retro nicht wieder eingesetzt werden.</p>
+<p><strong>Deine Rollenkarte ist ebenfalls ein Mitarbeiter</strong> ihrer Rolle, mit allen vier Technik-Fähigkeiten <img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"> <img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"> <img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"> <img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱">.</p>
+<h4>Die Aktionen</h4>
+<table>
+<thead>
+<tr>
+<th>Aktion</th>
+<th>Kurz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Einstellen</td>
+<td>Mitarbeiter ins Team legen (oder befördern)</td>
+</tr>
+<tr>
+<td>B. Entwickeln</td>
+<td>Feature oder Modul ins Repository legen</td>
+</tr>
+<tr>
+<td>C. Verkaufen</td>
+<td>Vertrag aus dem Markt nehmen und kassieren</td>
+</tr>
+<tr>
+<td>D. Stunden buchen</td>
+<td>1 Karte ziehen (abrechenbar: 2)</td>
+</tr>
+<tr>
+<td>E. Tickets schließen</td>
+<td><img class="ic" src="../../assets/icons/ticket.png" alt="🎫"> loswerden (einmal pro Quartal ohne Aktion)</td>
+</tr>
+<tr>
+<td>F. Standardisieren</td>
+<td>1 <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> entfernen, 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> erhalten</td>
+</tr>
+<tr>
+<td>G. Fähigkeit einsetzen</td>
+<td>Fähigkeit mit <b class=tag>AKTION</b> nutzen</td>
+</tr>
+</tbody>
+</table>
+<h5>A. Einstellen</h5>
+<p>Lege eine Karte aus deiner Hand in dein Team und zahle ihre Einstellungskosten.</p>
+<ul>
+<li>Höchstens <strong>5 Mitarbeiter</strong> (ohne Rollenkarte). Du darfst einen entlassen (abwerfen), um Platz zu schaffen.</li>
+<li><strong>Befördern</strong> (statt neu einzustellen): Ersetze einen deiner Mitarbeiter durch eine Handkarte <strong>derselben Art</strong> (z. B. Berater → Berater), deren Einstellungskosten <strong>gleich hoch oder höher</strong> sind. Zahle nur die <strong>Differenz, mindestens aber 1</strong>. Wirf den bisherigen Mitarbeiter ab. Der neue übernimmt Platz und Zustand: War der alte erschöpft, ist es der neue auch.</li>
+<li>Deine Rollenkarte kann nicht befördert werden.</li>
+</ul>
+<blockquote>
+<p><strong>Beispiel:</strong> In deinem Team arbeitet ein Junior-Entwickler (Einstellungskosten 1). Du hast einen Senior-Entwickler (Einstellungskosten 3) auf der Hand. Statt ihn neu einzustellen, beförderst du: Der Senior ersetzt den Junior, du zahlst 3 − 1 = 2 Karten, und der Junior kommt auf den Ablagestapel.</p>
+</blockquote>
+<h5>B. Entwickeln</h5>
+<p>Erschöpfe einen <strong>Standardentwickler</strong>, der mindestens eines der Technik-Symbole des Features beherrscht. Ein <strong>Modul</strong> kann jeder Standardentwickler entwickeln. Zahle die Entwicklungskosten und lege die Karte <strong>quer</strong> in dein Repository: Sie ist <strong>ausstehend</strong> bis zum nächsten Service Release (Review).</p>
+<blockquote>
+<p><strong>Beispiel:</strong> Dein Senior-Entwickler beherrscht <img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"> und <img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊">. Er kann ein Feature mit <img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"> entwickeln, aber keines, das nur <img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"> zeigt. Das Fachmodul Gas <img class="ic" src="../../assets/icons/sector-gas.png" alt="🔥"> kann er in jedem Fall entwickeln.</p>
+</blockquote>
+<h5>C. Verkaufen</h5>
+<p>Nimm einen Vertrag aus dem Markt. Voraussetzungen:</p>
+<ul>
+<li><strong>Sparten:</strong> Jedes Sparten-Symbol auf dem Vertrag muss im veröffentlichten Produkt vorhanden sein. <em>Ausnahmen gibt es nur durch Sonderfähigkeiten und die Rolle Projektentwicklung.</em></li>
+<li><strong>Technik:</strong> Jedes Technik-Symbol muss abgedeckt sein. Symbole werden gezählt: <img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"> braucht zwei <img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"> im Produkt.</li>
+</ul>
+<p>Fehlende <strong>Technik</strong>-Symbole kannst du abdecken (Sparten-Symbole nicht):</p>
+<ul>
+<li><strong>Berater</strong> (ohne <img class="ic" src="../../assets/icons/customizing.png" alt="🔧">): Erschöpfe einen Berater mit dieser Fähigkeit. Er deckt 1 Technik-Symbol ab, <strong>das BIS schon mindestens einmal hat</strong> (also ein weiteres Exemplar). Berater können <strong>kein <img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"></strong> abdecken und kein Symbol, das BIS noch gar nicht hat. <em>„Konfigurieren lässt sich nur, was schon da ist.“</em></li>
+<li><strong>Projektentwickler</strong> (mit <img class="ic" src="../../assets/icons/customizing.png" alt="🔧">): Erschöpfe einen Projektentwickler mit dieser Fähigkeit. Er deckt 1 Technik-Symbol ab, und du legst <strong>1 <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"></strong> auf den Vertrag.</li>
+</ul>
+<p>Dann wird bezahlt:</p>
+<ul>
+<li>Ziehe so viele Karten, wie die <strong>Lizenzgebühr</strong> des Vertrags angibt.</li>
+<li>Liegt mindestens ein <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> darauf: Ziehe zusätzlich <strong>Projekterlös × Anzahl <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"></strong>.</li>
+</ul>
+<p>Lege den Vertrag in deinen Kundenbereich. Der Markt wird erst in der Retro aufgefüllt. Beim Verkaufen darfst du beliebig viele <strong>Vertriebler</strong> erschöpfen, um ihre Boni zu nutzen.</p>
+<blockquote>
+<p><strong>Beispiel:</strong> BIS besteht aus dem BIS-Kern (<img class="ic" src="../../assets/icons/sector-electricity.png" alt="⚡"> <img class="ic" src="../../assets/icons/sector-water.png" alt="💧"> <img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"> <img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊">) und einem veröffentlichten <img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊">-Feature. Ein Vertrag verlangt <img class="ic" src="../../assets/icons/sector-electricity.png" alt="⚡"> sowie <img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"> <img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"> <img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"> <img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱">; Lizenzgebühr 2, Projekterlös 2.</p>
+<p>Die Sparte <img class="ic" src="../../assets/icons/sector-electricity.png" alt="⚡"> ist vorhanden, <img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"> auch. Für das zweite <img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"> erschöpfst du einen Berater mit <img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"> (BIS hat <img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"> schon einmal). <img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"> hat BIS noch gar nicht, also muss ein Projektentwickler mit <img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"> ran: 1 <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> auf den Vertrag.</p>
+<p>Du ziehst 2 Karten Lizenzgebühr + 2 × 1 Karte Projekterlös = <strong>4 Karten</strong>.</p>
+</blockquote>
+<h5>D. Stunden buchen</h5>
+<p>Ziehe <strong>1 Karte</strong>. Erschöpfst du dabei einen Projektentwickler oder Berater („abrechenbar!“), ziehst du stattdessen <strong>2</strong>.</p>
+<h5>E. Tickets schließen</h5>
+<p>Erschöpfe einen <strong>Supportler</strong> und entferne so viele <img class="ic" src="../../assets/icons/ticket.png" alt="🎫"> von dir, wie er angibt.</p>
+<p><em>Einmal pro Quartal frei:</em> Du darfst <strong>einmal pro Quartal Tickets schließen, ohne dafür eine Aktion auszugeben</strong>, jederzeit in deinem Zug. Erschöpfe wie üblich einen Supportler; alle Fähigkeiten gelten (z. B. bei der Support-Rolle +1 <img class="ic" src="../../assets/icons/ticket.png" alt="🎫"> und +1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> je <img class="ic" src="../../assets/icons/ticket.png" alt="🎫">). <em>„Schnell zwischen zwei Meetings gefixt.“</em></p>
+<h5>F. Standardisieren</h5>
+<p>Erschöpfe einen <strong>Standardentwickler</strong> und zahle 1 Karte: Entferne <strong>1 <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"></strong> von einem beliebigen Vertrag, deinem oder dem einer anderen Person. Du erhältst <strong>1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"></strong>. <em>(„In den Standard überführen.“)</em></p>
+<h5>G. Fähigkeit einsetzen</h5>
+<p>Manche Mitarbeiter haben eine Fähigkeit mit <strong><b class=tag>AKTION</b></strong>. Erschöpfe sie, um sie einzusetzen.</p>
+<p><strong>Freie Fähigkeiten</strong> (mit <strong><b class=tag>FREI</b></strong> markiert, z. B. bei Projektleitern) kannst du jederzeit in deinem Zug einsetzen; sie kosten keine Aktion. Dasselbe gilt für das freie Ticketschließen einmal pro Quartal (Aktion E).</p>
+<p><strong>Passen:</strong> Du darfst eine Aktion verfallen lassen (ohne Wirkung).</p>
+<h3>4.3 Review</h3>
+<p>Das Review läuft in vier Schritten ab.</p>
+<h4>Schritt 1: Service Release</h4>
+<p>Gibt es ausstehende Karten, dreht ihr sie alle aufrecht: Ab jetzt sind sie Teil von BIS.</p>
+<ul>
+<li><strong>Doppelte Module:</strong> Ein Modul, dessen Sparte beim Release schon in BIS vorhanden war, zählt bei Spielende nur <strong>1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"></strong>. Dreht es zur Erinnerung um 180°. Werden zwei Module derselben Sparte zusammen veröffentlicht, zählt das zuerst entwickelte voll.</li>
+<li><strong>Doppelte Features</strong> („Ein drittes braucht keiner“): Ein Feature, dessen Technik-Symbole beim Release <strong>alle schon mindestens zweimal in BIS</strong> vorhanden sind, zählt ebenfalls nur <strong>1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"></strong>. Dreht es auch um 180°. Bei gemeinsamem Release gilt die Reihenfolge der Entwicklung. Features mit 0<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> oder 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> sind nicht betroffen.</li>
+</ul>
+<blockquote>
+<p><strong>Beispiel:</strong> BIS hat <img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"> (aus zwei veröffentlichten Features) und ein <img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌">. Ein neues <img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱">-Feature ist doppelt und zählt nur 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★">. Ein neues <img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌">-Feature ist es nicht, denn <img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"> gibt es erst einmal.</p>
+</blockquote>
+<h4>Migration (gehört zum Service Release)</h4>
+<p>Direkt nach dem Release wird migriert:</p>
+<ul>
+<li>Für jedes <img class="ic" src="../../assets/icons/customizing.png" alt="🔧">, das du hast: <strong>Zahle 1 Karte oder nimm 1 <img class="ic" src="../../assets/icons/ticket.png" alt="🎫"></strong> (deine Wahl, je Marker). <strong>In Q4 kann die Migration nur mit <img class="ic" src="../../assets/icons/ticket.png" alt="🎫"> bezahlt werden.</strong></li>
+<li><strong>Bundesweite</strong> Kunden: Jedes <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> kostet <strong>2</strong> Karten oder 2 <img class="ic" src="../../assets/icons/ticket.png" alt="🎫">.</li>
+<li><strong>Datenmodell-Upgrade:</strong> Enthielt das Release <strong>mindestens eine <img class="ic" src="../../assets/icons/data-model-change.png" alt="🧬"></strong>-Karte (egal wie viele), kostet jedes <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> diesmal <strong>doppelt</strong>, und alle, die mindestens 1 Vertrag haben, nehmen <strong>1 <img class="ic" src="../../assets/icons/ticket.png" alt="🎫"></strong> (Migrationsskripte).</li>
+</ul>
+<p>Gab es keine ausstehenden Karten, entfällt das Release mitsamt Migration.</p>
+<blockquote>
+<p><strong>Beispiel:</strong> Du hast 3 <img class="ic" src="../../assets/icons/customizing.png" alt="🔧">: zwei auf normalen Verträgen, eines auf einem bundesweiten. Im Release steckt eine <img class="ic" src="../../assets/icons/data-model-change.png" alt="🧬">-Karte. Die normalen <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> kosten je 2, das bundesweite 4, zusammen <strong>8</strong>. Du zahlst zum Beispiel 5 Karten und nimmst 3 <img class="ic" src="../../assets/icons/ticket.png" alt="🎫">. Dazu kommt 1 <img class="ic" src="../../assets/icons/ticket.png" alt="🎫"> für die Migrationsskripte.</p>
+</blockquote>
+<p><em>Tipp: Bündelt Datenmodelländerungen in einem Release. Genau wie im echten Leben. Da macht das auch keiner.</em></p>
+<h4>Schritt 2: Einnahmen</h4>
+<p>Jeder Vertrag zahlt seinen <strong>Wartungswert</strong> in Karten.</p>
+<h4>Schritt 3: Eskalation</h4>
+<p>Wer <strong>4+ <img class="ic" src="../../assets/icons/ticket.png" alt="🎫"></strong> hat, bekommt im nächsten Quartal <strong>1 Aktion weniger</strong>.</p>
+<h4>Schritt 4: Retro</h4>
+<ul>
+<li>Macht alle erschöpften Mitarbeiter wieder bereit.</li>
+<li>Werft auf <strong>7 Handkarten</strong> ab.</li>
+<li>Füllt den Markt wieder auf Personenzahl + 2 Verträge auf.</li>
+<li><strong>Neue Startperson:</strong> Wer die wenigsten <img class="ic" src="../../assets/icons/victory-point.png" alt="★"> auf dem Tisch hat (aufgedruckte <img class="ic" src="../../assets/icons/victory-point.png" alt="★"> auf den eigenen aktiven Verträgen + Repository-Karten), beginnt das nächste Quartal. Bei Gleichstand beginnt von den Gleichstehenden, wer im Uhrzeigersinn am weitesten von der bisherigen Startperson entfernt sitzt.</li>
+</ul>
+<blockquote>
+<p><strong>Beispiel:</strong> Anna war Startperson. Links von ihr sitzt Ben, dann Cem. Auf dem Tisch hat Anna 9<img class="ic" src="../../assets/icons/victory-point.png" alt="★">, Ben und Cem je 6<img class="ic" src="../../assets/icons/victory-point.png" alt="★">. Cem sitzt im Uhrzeigersinn weiter von Anna entfernt als Ben und beginnt das nächste Quartal.</p>
+</blockquote>
+<p><strong>Nach dem Review von Q4 endet das Spiel.</strong></p>
+<hr />
+<h2>5. Quartale</h2>
+<table>
+<thead>
+<tr>
+<th>Quartal</th>
+<th>Regel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Q1 — Budgetfreigabe</strong></td>
+<td>Alle ziehen 2 Karten.</td>
+</tr>
+<tr>
+<td><strong>Q2 — Messezeit</strong></td>
+<td>Deckt in diesem Quartal 1 zusätzlichen Vertrag im Markt auf.</td>
+</tr>
+<tr>
+<td><strong>Q3 — Sommerurlaub</strong></td>
+<td>Alle erschöpfen je 1 Mitarbeiter ihrer Wahl (im Urlaub).</td>
+</tr>
+<tr>
+<td><strong>Q4 — Jahresendrallye</strong></td>
+<td>Projekterlös +1 je <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> (die Kunden müssen ihr Budget ausgeben). Jedes in diesem Quartal platzierte <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> bringt der platzierenden Person zusätzlich 1 <img class="ic" src="../../assets/icons/ticket.png" alt="🎫"> (Go-live am 23.12.). Die Migration kann nur mit <img class="ic" src="../../assets/icons/ticket.png" alt="🎫"> bezahlt werden. Deckt <strong>2 zusätzliche Verträge</strong> im Markt auf.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6. Besondere Kundenregeln</h2>
+<table>
+<thead>
+<tr>
+<th>Stichwort</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Kann man nicht mal eben…?</strong></td>
+<td>Beim Nehmen kommt 1 <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> darauf, auch bei einem reinen Lizenzgeschäft (ohne Erlös dafür).</td>
+</tr>
+<tr>
+<td><strong>Wie das Altsystem</strong></td>
+<td>Muss mit mindestens 1 <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> genommen werden.</td>
+</tr>
+<tr>
+<td><strong>Gremium</strong></td>
+<td>Kommt quer in den Markt. Kann erst ab dem nächsten Quartal genommen werden.</td>
+</tr>
+<tr>
+<td><strong>Förderfrist</strong></td>
+<td>Liegt er in der Retro des Quartals, in dem er aufgedeckt wurde, noch im Markt, wird er abgeworfen.</td>
+</tr>
+<tr>
+<td><strong>Ausschreibung</strong></td>
+<td>Wer ihn nimmt, wirft zusätzlich so viele Karten ab, wie Personen mitspielen.</td>
+</tr>
+<tr>
+<td><strong>Bundesweit</strong></td>
+<td>Jedes <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> kostet bei der Migration doppelt.</td>
+</tr>
+<tr>
+<td><strong>Zahlt in Anteilen</strong></td>
+<td>Keine Lizenzgebühr; dafür mehr <img class="ic" src="../../assets/icons/victory-point.png" alt="★">.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<div class="keep"><h2>7. Spielende &amp; Wertung (Jahresabschluss)</h2>
+<p>Tragt im Wertungsblock ein:</p>
+<table>
+<thead>
+<tr>
+<th>Quelle</th>
+<th><img class="ic" src="../../assets/icons/victory-point.png" alt="★"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Verträge (aufgedruckte <img class="ic" src="../../assets/icons/victory-point.png" alt="★">)</td>
+<td>+</td>
+</tr>
+<tr>
+<td>Features &amp; Module <strong>in deinem Repository</strong> (aufgedruckte <img class="ic" src="../../assets/icons/victory-point.png" alt="★">; doppelte Module und Features 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★">)</td>
+<td>+</td>
+</tr>
+<tr>
+<td><img class="ic" src="../../assets/icons/victory-point.png" alt="★">-Marker</td>
+<td>+</td>
+</tr>
+<tr>
+<td>Auszeichnungen: Sieg <strong>3<img class="ic" src="../../assets/icons/victory-point.png" alt="★"></strong> (Gleichstand: alle Gleichstehenden <strong>1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"></strong>). Mit einem Wert von 0 gewinnt niemand eine Auszeichnung, außer Ticketheld</td>
+<td>+</td>
+</tr>
+<tr>
+<td>Je <strong>3 Handkarten</strong> („unbezahlte Überstunden“)</td>
+<td>+1</td>
+</tr>
+<tr>
+<td>Rollenbonus (Beratung: je 3 Verträge ohne <img class="ic" src="../../assets/icons/customizing.png" alt="🔧">)</td>
+<td>+1</td>
+</tr>
+<tr>
+<td>Jedes <img class="ic" src="../../assets/icons/ticket.png" alt="🎫"></td>
+<td>−1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Gleichstand:</strong> die wenigsten <img class="ic" src="../../assets/icons/ticket.png" alt="🎫">, dann die meisten Handkarten.</p>
+<blockquote>
+<p><strong>Beispiel:</strong> Ben hat Verträge mit 17<img class="ic" src="../../assets/icons/victory-point.png" alt="★">, Repository-Karten mit 8<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> (darunter ein doppeltes Modul, das nur 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> zählt) und 3 <img class="ic" src="../../assets/icons/victory-point.png" alt="★">-Marker. Er gewinnt eine Auszeichnung allein (3<img class="ic" src="../../assets/icons/victory-point.png" alt="★">) und teilt sich eine zweite (1<img class="ic" src="../../assets/icons/victory-point.png" alt="★">). Mit 7 Handkarten bekommt er 2<img class="ic" src="../../assets/icons/victory-point.png" alt="★">, für 4 <img class="ic" src="../../assets/icons/ticket.png" alt="🎫"> verliert er 4<img class="ic" src="../../assets/icons/victory-point.png" alt="★">. Zusammen: 17 + 8 + 3 + 3 + 1 + 2 − 4 = <strong>30<img class="ic" src="../../assets/icons/victory-point.png" alt="★"></strong>.</p>
+</blockquote>
+<p>Wer gewinnt, wird <strong>Mitarbeiter des Jahres</strong>. Alle anderen bekommen eine Tasse.</p>
+<h3>Variante: Insolvenz</h3>
+<p>Haben alle zusammen bei Spielende zu viele <img class="ic" src="../../assets/icons/ticket.png" alt="🎫"> (<strong>zu zweit 12+, zu dritt 20+, zu viert 25+</strong>), geht FIRMA pleite. Dann gewinnt nur, wer die wenigsten <img class="ic" src="../../assets/icons/ticket.png" alt="🎫"> hat („Ich hab's ja immer gesagt“).</p>
+<hr />
+<div class="keep"><h2 class="newpage">8. Rollen (Kurzübersicht)</h2>
+<p>Deine Rollenkarte ist ein Mitarbeiter ihrer Rolle mit allen vier Technik-Fähigkeiten <img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"> <img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"> <img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"> <img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱">.</p>
+<table>
+<thead>
+<tr>
+<th>Rolle</th>
+<th>Fähigkeit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Standardentwicklung</strong></td>
+<td>Entwickeln kostet dich 1 weniger (min. 0). <strong>+1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> für jede 2. Karte, die du entwickelst</strong> (nimm bei deiner 2., 4., 6. … Entwicklung einen <img class="ic" src="../../assets/icons/victory-point.png" alt="★">-Marker).</td>
+</tr>
+<tr>
+<td><strong>Projektentwicklung</strong></td>
+<td><strong>Deine Projektentwickler dürfen auch eine fehlende Sparte abdecken:</strong> Erschöpfe je fehlender Sparte einen Projektentwickler (beliebige Fähigkeit; nicht die Schnittstellenspezialistin) und lege <strong>2 <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"></strong> auf den Vertrag. Bei Datenmodell-Upgrades zählen deine <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> nur <strong>einfach</strong> (nicht doppelt).</td>
+</tr>
+<tr>
+<td><strong>Vertrieb</strong></td>
+<td>Darf Verträge nehmen, denen 1 Sparte fehlt, <strong>höchstens 1 solchen Vertrag gleichzeitig</strong>. Lege ihn quer: Er zahlt und zählt erst, wenn das Modul veröffentlicht ist. Fehlt es bei Spielende noch: −3<img class="ic" src="../../assets/icons/victory-point.png" alt="★">. Beim Verkaufen gibt deine Rollenkarte <strong>+1 Karte</strong> (Vertriebler-Karten: +2).</td>
+</tr>
+<tr>
+<td><strong>Beratung</strong></td>
+<td>Deine Rollenkarte deckt bis zu 2 Technik-Symbole ohne <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> ab (nicht <img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌">; nur Symbole, die BIS schon hat). <strong>Spielende: +1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> je 3 deiner Verträge ohne <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"></strong> („Das ist alles konfigurierbar!“).</td>
+</tr>
+<tr>
+<td><strong>Projektleitung</strong></td>
+<td><b class=tag>FREI</b> Einmal pro Quartal: Mach 1 Mitarbeiter bereit. Bei der Migration: Ignoriere bis zu 2 deiner <img class="ic" src="../../assets/icons/customizing.png" alt="🔧">.</td>
+</tr>
+<tr>
+<td><strong>Support</strong></td>
+<td>Jeder deiner Verträge zahlt +1 Wartung. Deine Supportler schließen +1 <img class="ic" src="../../assets/icons/ticket.png" alt="🎫">; +1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> je <img class="ic" src="../../assets/icons/ticket.png" alt="🎫">, das du schließt.</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Beispiel Projektentwicklung:</strong> Ein Vertrag verlangt <img class="ic" src="../../assets/icons/sector-gas.png" alt="🔥">, aber BIS hat noch kein Gasmodul. Du erschöpfst einen deiner Projektentwickler und legst 2 <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> auf den Vertrag: Die Sparte gilt als abgedeckt, und du kassierst sofort den Projekterlös für beide <img class="ic" src="../../assets/icons/customizing.png" alt="🔧">.</p>
+<p><strong>Beispiel Vertrieb:</strong> Ein Vertrag verlangt <img class="ic" src="../../assets/icons/sector-heat.png" alt="♨">, das BIS noch fehlt. Du nimmst ihn trotzdem und legst ihn quer. Sobald jemand ein Fernwärme-Modul veröffentlicht, drehst du ihn aufrecht und kassierst jetzt erst die Lizenzgebühr. Ab dann zahlt er Wartung und zählt seine <img class="ic" src="../../assets/icons/victory-point.png" alt="★">. Kommt bis Spielende kein <img class="ic" src="../../assets/icons/sector-heat.png" alt="♨">-Modul, verlierst du 3<img class="ic" src="../../assets/icons/victory-point.png" alt="★">.</p>
+</blockquote><p class="lic">© 2026 skriewel · <a href="https://github.com/skriewel/firm-boardgame">github.com/skriewel/firm-boardgame</a> · Spielinhalte unter <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>: spielen, ausdrucken, verändern und weitergeben mit Namensnennung, nicht kommerziell, unter gleicher Lizenz. Illustrationen und Icons mit KI (ChatGPT) erzeugt. FIRMA und BIS sind fiktiv.</p></body></html>
