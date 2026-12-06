@@ -44,8 +44,6 @@ TEXT = {
     "[Action] Look at top 3 customer cards, add 1 to the market.":
         "[Action] Sieh dir die obersten 3 Kundenkarten an, lege 1 davon in den Markt.",
     "When selling: pending cards count as released.": "Beim Verkauf: ausstehende Karten gelten als veröffentlicht.",
-    "Close 1 🎫.": "Schließe 1 🎫.",
-    "Close 2 🎫.": "Schließe 2 🎫.",
     "Close 1 🎫 of any player; +1★ if not yours.": "Schließe 1 🎫 von irgendwem; +1★, wenn es nicht deins ist.",
     "[Action] Look at top 3 main-deck cards, take 1.": "[Action] Sieh dir die obersten 3 Karten des Hauptstapels an, nimm 1.",
     "[Free] Exhaust: ready another of your employees.": "[Free] Erschöpfen: mach einen anderen deiner Mitarbeiter bereit.",

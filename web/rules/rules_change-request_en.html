@@ -63,6 +63,10 @@ body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1d1d1d; }
 .stats td:last-child { text-align: right; font-weight: 700; }
 .kw { font-size: 6.5pt; margin-top: 1.5mm; line-height: 1.25; color: #333; }
 .bigstar { font-size: 18pt; font-weight: 800; color: #b08a1e; line-height: 1; flex: none; }
+.std { display: block; font-size: 6pt; line-height: 1.15; color: #333; padding-left: 2mm; text-indent: -2mm; }
+.std b { color: var(--c); }
+.stdblock { display: block; }
+.stdblock.withab { border-bottom: 0.2mm solid #ccc; padding-bottom: 0.5mm; margin-bottom: 0.6mm; }
 /* simple */
 .simple .body { font-size: 8pt; line-height: 1.3; margin-top: 2mm; }
 .simple .body p { margin: 0 0 1.5mm; }
@@ -239,7 +243,7 @@ img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline
 <div class="card simple" style="--c:#7b4fa8">
   <div class="chead">ROLE · SUPPORT</div>
   <div class="name" style="font-size:11.0pt">QA / Testing</div><div class="de" style="font-size:9.0pt">QS / Test</div>
-  <div class="body"><p>Counts as <b>Support</b> with the skills <img class="ic" src="../icons/tech-gis.png" alt="🗺"><img class="ic" src="../icons/tech-business-app.png" alt="📊"><img class="ic" src="../icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../icons/tech-mobile.png" alt="📱">.</p><p><b class=tag>ACTION</b> Exhaust your role card: test a pending card or a contract with <img class="ic" src="../icons/customizing.png" alt="🔧"> of another player. They take 1 <img class="ic" src="../icons/ticket.png" alt="🎫">, you gain 1<img class="ic" src="../icons/victory-point.png" alt="★"> (&quot;Bug found&quot;).</p></div>
+  <div class="body"><p>Counts as <b>Support</b> with the skills <img class="ic" src="../icons/tech-gis.png" alt="🗺"><img class="ic" src="../icons/tech-business-app.png" alt="📊"><img class="ic" src="../icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../icons/tech-mobile.png" alt="📱">.</p><p><span class="stdblock withab"><span class="std"><b>Close tickets:</b> remove 1 <img class="ic" src="../icons/ticket.png" alt="🎫">.</span></span><b class=tag>ACTION</b> Exhaust your role card: test a pending card or a contract with <img class="ic" src="../icons/customizing.png" alt="🔧"> of another player. They take 1 <img class="ic" src="../icons/ticket.png" alt="🎫">, you gain 1<img class="ic" src="../icons/victory-point.png" alt="★"> (&quot;Bug found&quot;).</p></div>
   <div class="pic spic withfoot"><img src="../art/qa-testing.webp" alt=""></div>
   <div class="flavor foot">“Works on my machine is not a test result.”</div>
   <div class="id">XR1</div>
@@ -247,7 +251,7 @@ img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline
 <div class="card simple" style="--c:#c0562b">
   <div class="chead">ROLE · PROJECT DEV</div>
   <div class="name" style="font-size:11.0pt">Technical Project Lead</div><div class="de" style="font-size:7.6pt">Technische Projektleitung</div>
-  <div class="body"><p>Counts as <b>Project Dev</b> with the skills <img class="ic" src="../icons/tech-gis.png" alt="🗺"><img class="ic" src="../icons/tech-business-app.png" alt="📊"><img class="ic" src="../icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../icons/tech-mobile.png" alt="📱">.</p><p>When selling, each Project Dev you use covers 1 additional tech icon without an extra <img class="ic" src="../icons/customizing.png" alt="🔧">. At migration, your <img class="ic" src="../icons/customizing.png" alt="🔧"> cost at most 4 in total.</p></div>
+  <div class="body"><p>Counts as <b>Project Dev</b> with the skills <img class="ic" src="../icons/tech-gis.png" alt="🗺"><img class="ic" src="../icons/tech-business-app.png" alt="📊"><img class="ic" src="../icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../icons/tech-mobile.png" alt="📱">.</p><p><span class="stdblock withab"><span class="std"><b>Sell:</b> covers 1 of its tech icons, +1 <img class="ic" src="../icons/customizing.png" alt="🔧"> on the contract.</span><span class="std"><b>Book hours:</b> draw 2 cards instead of 1.</span></span>When selling, each Project Dev you use covers 1 additional tech icon without an extra <img class="ic" src="../icons/customizing.png" alt="🔧">. At migration, your <img class="ic" src="../icons/customizing.png" alt="🔧"> cost at most 4 in total.</p></div>
   <div class="pic spic withfoot"><img src="../art/technical-project-lead.webp" alt=""></div>
   <div class="flavor foot">“Let me quickly sort that out with the customer.”</div>
   <div class="id">XR2</div>
@@ -263,7 +267,7 @@ img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline
 <div class="card simple" style="--c:#2f6fb5">
   <div class="chead">ROLE · STANDARD DEV</div>
   <div class="name" style="font-size:11.0pt">Product Management</div><div class="de" style="font-size:9.0pt">Produktmanagement</div>
-  <div class="body"><p>Counts as <b>Standard Dev</b> with the skills <img class="ic" src="../icons/tech-gis.png" alt="🗺"><img class="ic" src="../icons/tech-business-app.png" alt="📊"><img class="ic" src="../icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../icons/tech-mobile.png" alt="📱">.</p><p>When you ship a card with an icon that a contract in the market requires more often than the product provides it: +1<img class="ic" src="../icons/victory-point.png" alt="★"> (&quot;Roadmap delivered&quot;).<br>Exhaust + 1 card: Standardize.</p></div>
+  <div class="body"><p>Counts as <b>Standard Dev</b> with the skills <img class="ic" src="../icons/tech-gis.png" alt="🗺"><img class="ic" src="../icons/tech-business-app.png" alt="📊"><img class="ic" src="../icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../icons/tech-mobile.png" alt="📱">.</p><p><span class="stdblock withab"><span class="std"><b>Ship:</b> modules; features with a matching tech icon.</span><span class="std"><b>Standardize:</b> pay 1 card, −1 <img class="ic" src="../icons/customizing.png" alt="🔧"> anywhere, +1<img class="ic" src="../icons/victory-point.png" alt="★">.</span></span>When you ship a card with an icon that a contract in the market requires more often than the product provides it: +1<img class="ic" src="../icons/victory-point.png" alt="★"> (&quot;Roadmap delivered&quot;).</p></div>
   <div class="pic spic withfoot"><img src="../art/product-management.webp" alt=""></div>
   <div class="flavor foot">“It&#x27;s on the roadmap. Since 2019.”</div>
   <div class="id">XR4</div>

@@ -1039,8 +1039,8 @@ window.GAME_DATA = {
    "role": "Support",
    "cost": 0,
    "skills": "",
-   "ability": "Close 1 🎫.",
-   "abilityDe": "Schließe 1 🎫.",
+   "ability": "",
+   "abilityDe": "",
    "roleDe": "Supportler",
    "btype": "Feature",
    "bname": "GPS Survey",
@@ -1060,8 +1060,8 @@ window.GAME_DATA = {
    "role": "Support",
    "cost": 0,
    "skills": "",
-   "ability": "Close 1 🎫.",
-   "abilityDe": "Schließe 1 🎫.",
+   "ability": "",
+   "abilityDe": "",
    "roleDe": "Supportler",
    "btype": "Module",
    "bname": "Gas Module",
@@ -1081,8 +1081,8 @@ window.GAME_DATA = {
    "role": "Support",
    "cost": 0,
    "skills": "",
-   "ability": "Close 1 🎫.",
-   "abilityDe": "Schließe 1 🎫.",
+   "ability": "",
+   "abilityDe": "",
    "roleDe": "Supportler",
    "btype": "Module",
    "bname": "Gas Module",
@@ -1102,8 +1102,8 @@ window.GAME_DATA = {
    "role": "Support",
    "cost": 0,
    "skills": "",
-   "ability": "Close 1 🎫.",
-   "abilityDe": "Schließe 1 🎫.",
+   "ability": "",
+   "abilityDe": "",
    "roleDe": "Supportler",
    "btype": "Feature",
    "bname": "Regulatory Report",
@@ -1123,8 +1123,8 @@ window.GAME_DATA = {
    "role": "Support",
    "cost": 0,
    "skills": "",
-   "ability": "Close 1 🎫.",
-   "abilityDe": "Schließe 1 🎫.",
+   "ability": "",
+   "abilityDe": "",
    "roleDe": "Supportler",
    "btype": "Feature",
    "bname": "Interface to the Other System",
@@ -1144,8 +1144,8 @@ window.GAME_DATA = {
    "role": "Support",
    "cost": 1,
    "skills": "",
-   "ability": "Close 2 🎫.",
-   "abilityDe": "Schließe 2 🎫.",
+   "ability": "",
+   "abilityDe": "",
    "roleDe": "Supportler",
    "btype": "Module",
    "bname": "District Heating Module",
@@ -1165,8 +1165,8 @@ window.GAME_DATA = {
    "role": "Support",
    "cost": 1,
    "skills": "",
-   "ability": "Close 2 🎫.",
-   "abilityDe": "Schließe 2 🎫.",
+   "ability": "",
+   "abilityDe": "",
    "roleDe": "Supportler",
    "btype": "Feature",
    "bname": "ERP Interface",
@@ -1186,8 +1186,8 @@ window.GAME_DATA = {
    "role": "Support",
    "cost": 1,
    "skills": "",
-   "ability": "Close 2 🎫.",
-   "abilityDe": "Schließe 2 🎫.",
+   "ability": "",
+   "abilityDe": "",
    "roleDe": "Supportler",
    "btype": "Feature",
    "bname": "Barcode Scanner",
@@ -2134,6 +2134,61 @@ window.GAME_DATA = {
   "Sales": "Vertriebler",
   "Support": "Supportler",
   "Project Manager": "Projektleiter"
+ },
+ "stdLines": {
+  "Standard Dev": [
+   {
+    "name": "Ship",
+    "nameDe": "Entwickeln",
+    "text": "modules; features with a matching tech icon.",
+    "textDe": "Module; Features mit passender Technik."
+   },
+   {
+    "name": "Standardize",
+    "nameDe": "Standardisieren",
+    "text": "pay 1 card, −1 🔧 anywhere, +1★.",
+    "textDe": "zahle 1 Karte, −1 🔧 irgendwo, +1★."
+   }
+  ],
+  "Project Dev": [
+   {
+    "name": "Sell",
+    "nameDe": "Verkaufen",
+    "text": "covers 1 of its tech icons, +1 🔧 on the contract.",
+    "textDe": "deckt 1 seiner Technik-Symbole ab, +1 🔧 auf den Vertrag."
+   },
+   {
+    "name": "Book hours",
+    "nameDe": "Stunden buchen",
+    "text": "draw 2 cards instead of 1.",
+    "textDe": "ziehe 2 Karten statt 1."
+   }
+  ],
+  "Consultant": [
+   {
+    "name": "Sell",
+    "nameDe": "Verkaufen",
+    "text": "covers 1 of its tech icons BIS already has (no 🔧).",
+    "textDe": "deckt 1 seiner Technik-Symbole ab, das BIS schon hat (kein 🔧)."
+   },
+   {
+    "name": "Book hours",
+    "nameDe": "Stunden buchen",
+    "text": "draw 2 cards instead of 1.",
+    "textDe": "ziehe 2 Karten statt 1."
+   }
+  ],
+  "Support": [
+   {
+    "name": "Close tickets",
+    "nameDe": "Tickets schließen",
+    "text": "remove {n} 🎫.",
+    "textDe": "entferne {n} 🎫."
+   }
+  ]
+ },
+ "close": {
+  "2nd-Level Support": 2
  },
  "exp": {
   "roles": [

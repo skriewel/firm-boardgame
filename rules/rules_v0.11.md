@@ -72,6 +72,8 @@ Each main-deck card can be used **one** of three ways:
 
 **Employee roles:** Standard Dev · Project Dev · Consultant · Sales · Support · Project Manager.
 
+What every employee of its role can do is shown at the top of the card text (action name in bold). The ability below adds to or changes it.
+
 ---
 
 ## 3. Setup

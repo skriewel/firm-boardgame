@@ -97,12 +97,31 @@ def ab(text):
              .replace("[Free]", f"<b class=tag>{L('FREE', 'FREI')}</b>"))
 
 
-def std_hint(role, text=""):
-    """Reminder of action F on every Standard Dev card (employees and role cards); appended after the card's own text."""
-    if role != "Standard Dev":
+# Standard actions of each employee type, printed above the card's own ability (one line per action, action name
+# first): (name EN, name DE, text EN, text DE); {n} = 🎫 closed (build_cards.CLOSE). Also exported to web/data.js.
+STD_LINES = {
+    "Standard Dev": [("Ship", "Entwickeln", "modules; features with a matching tech icon.",
+                      "Module; Features mit passender Technik."),
+                     ("Standardize", "Standardisieren", "pay 1 card, −1 🔧 anywhere, +1★.",
+                      "zahle 1 Karte, −1 🔧 irgendwo, +1★.")],
+    "Project Dev": [("Sell", "Verkaufen", "covers 1 of its tech icons, +1 🔧 on the contract.",
+                     "deckt 1 seiner Technik-Symbole ab, +1 🔧 auf den Vertrag."),
+                    ("Book hours", "Stunden buchen", "draw 2 cards instead of 1.", "ziehe 2 Karten statt 1.")],
+    "Consultant": [("Sell", "Verkaufen", "covers 1 of its tech icons BIS already has (no 🔧).",
+                    "deckt 1 seiner Technik-Symbole ab, das BIS schon hat (kein 🔧)."),
+                   ("Book hours", "Stunden buchen", "draw 2 cards instead of 1.", "ziehe 2 Karten statt 1.")],
+    "Support": [("Close tickets", "Tickets schließen", "remove {n} 🎫.", "entferne {n} 🎫.")],
+}
+
+
+def std_hint(role, text="", close=1):
+    """Standard actions of the employee type (employees and role cards), above the card's own text."""
+    lines = STD_LINES.get(role)
+    if not lines:
         return text
-    hint = L("Exhaust + 1 card: Standardize.", "Erschöpfen + 1 Karte: Standardisieren.")
-    return f"{text}<br>{hint}" if text else hint
+    rows = "".join(f'<span class="std"><b>{E(L(en, de))}:</b> {E(L(ten, tde)).format(n=close)}</span>'
+                   for en, de, ten, tde in lines)
+    return f'<span class="stdblock{" withab" if text else ""}">{rows}</span>{text}'
 
 
 def names(en, de, base, sub=8.5, long=24, longer=34, cls=("name", "de")):
@@ -150,7 +169,7 @@ def main_cards():
   </div>
   {names(en, de, 10.5)}
   {f'<div class="art pic">{art(en)}</div>' if art(en) else f'<div class="art">{L("art", "Bild")}</div>'}
-  <div class="ability">{std_hint(role, ab(ability))}</div>
+  <div class="ability">{std_hint(role, ab(ability), B.CLOSE.get(en, 1))}</div>
   <div class="bottom {'module' if btype == 'Module' else ''}">
     <div class="brow"><span class="btype">{L(btype, 'Modul' if btype == 'Module' else 'Feature').upper()}</span><span class="bicons">{chips(bic)}{' 🧬' if dm else ''}</span>
       <span class="ship" title="Ship cost">⚙{ship}</span><span class="stars">★{stars}</span></div>
@@ -328,6 +347,10 @@ body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1d1d1d; }
 .stats td:last-child { text-align: right; font-weight: 700; }
 .kw { font-size: 6.5pt; margin-top: 1.5mm; line-height: 1.25; color: #333; }
 .bigstar { font-size: 18pt; font-weight: 800; color: #b08a1e; line-height: 1; flex: none; }
+.std { display: block; font-size: 6pt; line-height: 1.15; color: #333; padding-left: 2mm; text-indent: -2mm; }
+.std b { color: var(--c); }
+.stdblock { display: block; }
+.stdblock.withab { border-bottom: 0.2mm solid #ccc; padding-bottom: 0.5mm; margin-bottom: 0.6mm; }
 /* simple */
 .simple .body { font-size: 8pt; line-height: 1.3; margin-top: 2mm; }
 .simple .body p { margin: 0 0 1.5mm; }

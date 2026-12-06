@@ -63,6 +63,10 @@ body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1d1d1d; }
 .stats td:last-child { text-align: right; font-weight: 700; }
 .kw { font-size: 6.5pt; margin-top: 1.5mm; line-height: 1.25; color: #333; }
 .bigstar { font-size: 18pt; font-weight: 800; color: #b08a1e; line-height: 1; flex: none; }
+.std { display: block; font-size: 6pt; line-height: 1.15; color: #333; padding-left: 2mm; text-indent: -2mm; }
+.std b { color: var(--c); }
+.stdblock { display: block; }
+.stdblock.withab { border-bottom: 0.2mm solid #ccc; padding-bottom: 0.5mm; margin-bottom: 0.6mm; }
 /* simple */
 .simple .body { font-size: 8pt; line-height: 1.3; margin-top: 2mm; }
 .simple .body p { margin: 0 0 1.5mm; }
@@ -334,6 +338,7 @@ Bottom strip = feature or module (<img class="ic" src="../icons/ship-cost.png" a
 <p><strong>Example:</strong> You hold 6 cards and want to hire a Senior Developer (hire cost 3). You put it into your team and discard 3 of the other 5 cards. You have 2 cards left.</p>
 </blockquote>
 <p><strong>Employee roles:</strong> Standard Dev · Project Dev · Consultant · Sales · Support · Project Manager.</p>
+<p>What every employee of its role can do is shown at the top of the card text (action name in bold). The ability below adds to or changes it.</p>
 <hr />
 <h2>3. Setup</h2>
 <ol>

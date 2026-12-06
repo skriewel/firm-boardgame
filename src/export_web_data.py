@@ -126,6 +126,7 @@ def copy_rules():
 
 
 def main():
+    import make_pnp  # STD_LINES: standard-action lines of the employee types
     tops = [(en, de, role, cost, s, ab) for en, de, role, cost, skills, ab in B.EMPLOYEES for s in skills]
     bots = B.BOTTOMS[:]
     random.Random(B.SEED).shuffle(bots)  # same pairing as spreadsheet, PnP and simulator
@@ -148,6 +149,10 @@ def main():
         quarters=[dict(art=art(q[0]), name=q[0], nameDe=q[1], rule=q[2], ruleDe=tde(q[2])) for q in B.QUARTERS],
         core=dict(art=art(B.CORE[0]), name=B.CORE[0], nameDe=B.CORE[1], icons=B.CORE[2], text=B.CORE[3]),
         roleLabelDe=T.ROLE_LABEL,
+        # standard actions per employee type, shown above the card's own ability (same lines as the print, make_pnp.py)
+        stdLines={role: [dict(name=n, nameDe=nd, text=t, textDe=td) for n, nd, t, td in lines]
+                  for role, lines in make_pnp.STD_LINES.items()},
+        close=B.CLOSE,  # 🎫 per "Close tickets" by employee name ({n} in the Support line); default 1
         exp=export_expansion(),
         booster=export_booster(),
     )

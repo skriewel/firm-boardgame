@@ -50,8 +50,8 @@ EMPLOYEES = [
     ("Pre-Sales Demo Magician", "Pre-Sales-Demozauberer", "Sales", 3, [""],
      "When selling: pending cards count as released."),
     # Support (11)
-    ("Support Agent", "Support-Mitarbeiter", "Support", 0, ["", "", "", "", ""], "Close 1 🎫."),
-    ("2nd-Level Support", "2nd-Level-Support", "Support", 1, ["", "", ""], "Close 2 🎫."),
+    ("Support Agent", "Support-Mitarbeiter", "Support", 0, ["", "", "", "", ""], ""),
+    ("2nd-Level Support", "2nd-Level-Support", "Support", 1, ["", "", ""], ""),
     ("Hotline Hero", "Hotline-Heldin", "Support", 1, ["", ""],
      "Close 1 🎫 of any player; +1★ if not yours."),
     ("The Person Who Still Has the Confluence Password", "Die Person, die noch das Confluence-Passwort hat",
@@ -64,6 +64,10 @@ EMPLOYEES = [
     ("Gantt Artist", "Gantt-Künstlerin", "Project Manager", 3, [""],
      "At migration: ignore up to 2 of your 🔧."),
 ]
+
+# 🎫 a Support employee removes with the action "Close tickets" (printed in its standard-action line); default 1.
+# Must match closeAmount() in web/engine.js and close_amount() in simulate.py.
+CLOSE = {"2nd-Level Support": 2}
 
 # ---------------------------------------------------------------- main deck: bottom strips
 # (type, EN, DE, icons, ship cost, stars, data-model flag, flavor)
