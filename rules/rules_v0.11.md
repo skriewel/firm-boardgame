@@ -282,7 +282,7 @@ The winner is **Employee of the Year**. Everyone else gets a mug.
 
 ### Optional variant: Insolvency / Insolvenz
 
-If at game end the players hold too many 🎫 combined (**2 players: 12+, 3 players: 20+, 4 players: 25+**), FIRM goes bankrupt. Only the player with the fewest 🎫 wins ("I always warned you").
+If at game end the players hold too many 🎫 combined (**2 players: 16+, 3 players: 22+, 4 players: 30+**), FIRM goes bankrupt. Only the player with the fewest 🎫 wins ("I always warned you").
 
 ---
 

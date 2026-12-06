@@ -172,6 +172,6 @@ Mit Change Request steigt die maximale Spielerzahl auf **5 Personen**. Es gilt a
 - **Markt:** Personenzahl + 2, also 7 Verträge.
 - **Aktionen:** 3 pro Quartal, wie zu dritt und zu viert.
 - **Ticket-Marker:** Legt die 10 zusätzlichen 🎫 aus dem Print & Play dazu (40 insgesamt). Zu fünft liegen oft mehr als 30 Tickets gleichzeitig aus.
-- **Variante Insolvenz:** Zu fünft geht FIRMA bei **30+ 🎫** zusammen pleite.
+- **Variante Insolvenz:** Zu fünft geht FIRMA bei **36+ 🎫** zusammen pleite.
 - **Nur mit Erweiterung:** Die 30 Kundenkarten des Grundspiels reichen zu fünft nicht immer. Spielt zu fünft deshalb immer mit Change Request.
 - **Spieldauer:** Rechnet mit **bis etwa 60 Minuten**.

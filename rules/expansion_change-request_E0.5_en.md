@@ -172,6 +172,6 @@ With Change Request the maximum player count rises to **5 players**. Everything 
 - **Market:** players + 2, i.e. 7 contracts.
 - **Actions:** 3 per quarter, as with 3 and 4 players.
 - **Ticket tokens:** Add the 10 extra 🎫 from the print & play (40 in total). With 5 players, often more than 30 tickets are out at the same time.
-- **Insolvency variant:** With 5 players, FIRM goes bankrupt at **30+ 🎫** combined.
+- **Insolvency variant:** With 5 players, FIRM goes bankrupt at **36+ 🎫** combined.
 - **Expansion only:** The base game's 30 customer cards aren't always enough for 5 players. So always play with Change Request at 5.
 - **Game length:** Expect **up to about 60 minutes**.

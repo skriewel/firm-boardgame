@@ -103,8 +103,8 @@ def score_page():
                 "SUMME"])
     table = "".join(f"<tr><th>{E(r)}</th>" + "<td></td>" * 5 + "</tr>" for r in rows)
     title = P.L("Ship It! — Year-end close (with Change Request)", "Raus damit! — Jahresabschluss (mit Change Request)")
-    foot = P.L("Tie-breakers: fewest 🎫, then most cards in hand. Insolvency variant: 2p 12+ / 3p 20+ / 4p 25+ / 5p 30+ 🎫 combined.",
-               "Gleichstand: wenigste 🎫, dann meiste Handkarten. Variante Insolvenz: zusammen 12+ (zu zweit) / 20+ (zu dritt) / 25+ (zu viert) / 30+ (zu fünft) 🎫.")
+    foot = P.L("Tie-breakers: fewest 🎫, then most cards in hand. Insolvency variant: 2p 16+ / 3p 22+ / 4p 30+ / 5p 36+ 🎫 combined.",
+               "Gleichstand: wenigste 🎫, dann meiste Handkarten. Variante Insolvenz: zusammen 16+ (zu zweit) / 22+ (zu dritt) / 30+ (zu viert) / 36+ (zu fünft) 🎫.")
     return f"""<section class="page score"><h1>{title}</h1>
 <table class=pad>{table}</table><table class=pad>{table}</table>
 <p class=small>{foot}</p></section>"""

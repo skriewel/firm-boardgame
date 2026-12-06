@@ -632,7 +632,7 @@ class Game {
   }
   closeAmount(p, e) { return (e.name === "2nd-Level Support" ? 2 : 1) + (p.roleKey === "Support" ? 1 : 0); }
   // Base-game variant "Insolvency": FIRM goes bankrupt at game end if everyone together has too many tickets.
-  insolvencyLimit() { return { 2: 12, 3: 20, 4: 25, 5: 30 }[this.players.length]; }
+  insolvencyLimit() { return { 2: 16, 3: 22, 4: 30, 5: 36 }[this.players.length]; }
   totalTickets() { return sum(this.players, (o) => o.tickets); }
   // AI: are we heading for bankruptcy? Most tickets arrive late (Q4 migration can only be paid with tickets), so project
   // the current total forward: open 🔧 migration (fully in Q4, about half before) plus ~1.5 tickets per remaining quarter.

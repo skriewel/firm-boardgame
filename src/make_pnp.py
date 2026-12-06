@@ -255,8 +255,8 @@ def score_page():
               "★-Marker", "Auszeichnung 1", "Auszeichnung 2", "Auszeichnung 3", "Hand: 1★ je 3 Karten", "Rollenbonus (Beratung)",
               "🎫 (je −1)", "SUMME"])
     title = L("Ship It! / Raus damit! — Year-end close / Jahresabschluss", "Raus damit! — Jahresabschluss")
-    foot = L("Tie-breakers: fewest 🎫, then most cards in hand. Insolvency variant: 2p 12+ / 3p 20+ / 4p 25+ 🎫 combined.",
-             "Gleichstand: wenigste 🎫, dann meiste Handkarten. Variante Insolvenz: zusammen 12+ (zu zweit) / 20+ (zu dritt) / 25+ (zu viert) 🎫.")
+    foot = L("Tie-breakers: fewest 🎫, then most cards in hand. Insolvency variant: 2p 16+ / 3p 22+ / 4p 30+ 🎫 combined.",
+             "Gleichstand: wenigste 🎫, dann meiste Handkarten. Variante Insolvenz: zusammen 16+ (zu zweit) / 22+ (zu dritt) / 30+ (zu viert) 🎫.")
     table = "".join(f"<tr><th>{E(r)}</th>" + "<td></td>" * 4 + "</tr>" for r in rows)
     return f"""<section class="page score"><h1>{title}</h1>
 <table class=pad>{table}</table><table class=pad>{table}</table>

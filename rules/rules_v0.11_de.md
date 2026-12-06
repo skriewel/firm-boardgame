@@ -284,7 +284,7 @@ Wer gewinnt, wird **Mitarbeiter des Jahres**. Alle anderen bekommen eine Tasse.
 
 ### Variante: Insolvenz
 
-Haben alle zusammen bei Spielende zu viele 🎫 (**zu zweit 12+, zu dritt 20+, zu viert 25+**), geht FIRMA pleite. Dann gewinnt nur, wer die wenigsten 🎫 hat („Ich hab's ja immer gesagt“).
+Haben alle zusammen bei Spielende zu viele 🎫 (**zu zweit 16+, zu dritt 22+, zu viert 30+**), geht FIRMA pleite. Dann gewinnt nur, wer die wenigsten 🎫 hat („Ich hab's ja immer gesagt“).
 
 ---
 
