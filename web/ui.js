@@ -271,7 +271,10 @@
           const opts = g.saleOptions(me).filter((a) => a.con === con);
           extra = opts.length
             ? `<div class="sellbtns">${opts.map((a, i) => `<button class="mini sell" data-con="${con.id}" data-k="${i}">${UI.planLabel(a.plan, con)}</button>`).join("")}</div>`
-            : `<div class="sellbtns"><span class="no">${T("can't sell yet", "noch nicht verkaufbar")}</span></div>`;
+            : `<div class="sellbtns"><span class="no">${
+              g.q < (con.availFrom || 0) ? T(`available from Q${con.availFrom}`, `erst ab Q${con.availFrom}`)
+              : con.kw.includes("Public tender") && me.hand.length < g.n ? T(`Public tender: needs ${g.n} hand cards`, `Ausschreibung: ${g.n} Handkarten nötig`)
+              : T("requirements not met", "Anforderungen nicht erfüllt")}</span></div>`;
         }
         return UI.customerCard(con, extra);
       }).join("");
