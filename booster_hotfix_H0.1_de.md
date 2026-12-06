@@ -80,12 +80,12 @@ Auch dieses Modul stammt aus „Change Request“ und geht mit den Hotfix-Karten
 
 - **Aufbau:** Deckt 1 Jahresmotto auf. Seine Regel gilt für die ganze Partie.
 
-| Jahresmotto | Regel | Wirkung in der Simulation |
+| Jahresmotto | Regel | Spielgefühl |
 |---|---|---|
-| **Personaljahr** | Einstellen kostet 1 weniger (min. 0). | Etwas mehr Punkte (+1★). Die Rollen liegen sogar enger beieinander. |
-| **Abrechnungsjahr** | Abrechenbare Stunden bringen 3 Karten statt 2. | Etwas mehr Punkte (+1★), kaum Verschiebung. |
-| **Kundenjahr** | Im Markt liegen Personenzahl + 3 Verträge. | Mehr Auswahl, +2★, etwas mehr 🎫. |
-| **Jahr der Schnittstellen** | Bei Spielende bringt jeder aktive Vertrag mit 🔌 +1★. | +1,5★, leichter Vorteil für die Projektentwicklung. |
+| **Personaljahr** | Einstellen kostet 1 weniger (min. 0). | Teams wachsen schneller, etwas mehr Punkte. |
+| **Abrechnungsjahr** | Abrechenbare Stunden bringen 3 Karten statt 2. | Mehr Geld für Projektentwickler und Berater. |
+| **Kundenjahr** | Im Markt liegen Personenzahl + 3 Verträge. | Mehr Auswahl im Markt, mehr Punkte, etwas mehr 🎫. |
+| **Jahr der Schnittstellen** | Bei Spielende bringt jeder aktive Vertrag mit 🔌 +1★. | Schnittstellen-Kunden lohnen sich doppelt. |
 
 ---
 

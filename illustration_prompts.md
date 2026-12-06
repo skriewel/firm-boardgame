@@ -1,7 +1,7 @@
 # Raus damit! — Bild-Prompts für alle Karten
 
 Erzeugt von `make_prompts.py` aus den Kartendaten (nicht von Hand bearbeiten, sondern dort ändern und neu erzeugen).
-139 Illustrationen. Stil: flache, weich schattierte Vektor-Illustration (siehe `illustrationen_probelauf.md`).
+153 Illustrationen. Stil: flache, weich schattierte Vektor-Illustration (siehe `illustrationen_probelauf.md`).
 
 ## Anleitung
 
@@ -25,6 +25,10 @@ Erzeugt von `make_prompts.py` aus den Kartendaten (nicht von Hand bearbeiten, so
 - [Quartale](#quartale) — 4
 - [Zielvereinbarungen (Erweiterung)](#zielvereinbarungen-erweiterung) — 13
 - [Jahresmottos (Erweiterung)](#jahresmottos-erweiterung) — 7
+- [Auszeichnungen (Hotfix)](#auszeichnungen-hotfix) — 2
+- [Ereignisse (Hotfix)](#ereignisse-hotfix) — 4
+- [Zielvereinbarungen (Hotfix)](#zielvereinbarungen-hotfix) — 4
+- [Jahresmottos (Hotfix)](#jahresmottos-hotfix) — 4
 
 ## Mitarbeiter
 
@@ -119,7 +123,7 @@ Datei: `senior-consultant.png` · Format 13:5 · Berater
 A confident senior consultant woman in her fifties with short grey hair, stylish glasses and a blazer raises one eyebrow knowingly and holds up a tablet showing a simple chart going up. A small potted plant and a takeaway coffee cup beside her. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light mint green (#d3ecdf); main character wears green (#2c8a5a). Wide banner format 13:5.
 ```
 
-### AuÃŸendienst-Berater / Field Service Consultant
+### Außendienst-Berater / Field Service Consultant
 Datei: `field-service-consultant.png` · Format 13:5 · Berater
 
 ```
@@ -203,7 +207,7 @@ Datei: `scrum-master.png` · Format 13:5 · Projektleiter
 A cheerful scrum master with a beanie stands at a whiteboard full of colourful sticky notes, holding a timer in one hand and a soft toy ball in the other, energising a small standing team. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light grey-blue (#dde1e6); main character wears slate grey (#5b6470). Wide banner format 13:5.
 ```
 
-### Gantt-KÃ¼nstlerin / Gantt Artist
+### Gantt-Künstlerin / Gantt Artist
 Datei: `gantt-artist.png` · Format 13:5 · Projektleiter
 
 ```
@@ -345,7 +349,7 @@ Datei: `regional-gas-network.png` · Format 19:10 · Regionalversorger
 A rural landscape with a yellow gas pipeline marker post, a small gas pressure station with pipes and a flame symbol on a cabinet; pipelines drawn faintly under the ground like a cutaway. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft sky and landscape tones; accent colour #2f6fb5. Wide banner format 19:10.
 ```
 
-### FernwÃ¤rmeversorger / District Heating Provider
+### Fernwärmeversorger / District Heating Provider
 Datei: `district-heating-provider.png` · Format 19:10 · Regionalversorger
 
 ```
@@ -387,7 +391,7 @@ Datei: `national-water-group.png` · Format 19:10 · Bundesweiter Netzbetreiber
 A large water group headquarters with a reservoir dam, big pipes and a glass office tower reflecting the water; corporate but friendly. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft sky and landscape tones; accent colour #26324a. Wide banner format 19:10.
 ```
 
-### Glasfaser-Startup â€žGlasFixâ€œ / Fibre Startup 'GlasFix'
+### Glasfaser-Startup „GlasFix“ / Fibre Startup 'GlasFix'
 Datei: `fibre-startup-glasfix.png` · Format 19:10 · Glasfaser-Startup
 
 ```
@@ -408,7 +412,7 @@ Datei: `fibre-cooperative.png` · Format 19:10 · Glasfaser-Startup
 Villagers in a friendly cooperative dig a fibre trench together with shovels along a village street, passing a bright orange cable duct hand to hand, a little festive flag line above them. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft sky and landscape tones; accent colour #d06a2b. Wide banner format 19:10.
 ```
 
-### Glasfaser-Startup â€žLichtgeschwindigkeitâ€œ / Fibre Startup 'Lichtgeschwindigkeit'
+### Glasfaser-Startup „Lichtgeschwindigkeit“ / Fibre Startup 'Lichtgeschwindigkeit'
 Datei: `fibre-startup-lichtgeschwindigkeit.png` · Format 19:10 · Glasfaser-Startup
 
 ```
@@ -457,14 +461,14 @@ Datei: `county-consortium.png` · Format 19:10 · Regionalversorger
 Several small town halls of different villages joined by a big ribbon, their mayors around one table each holding a different utility icon object (pylon, water drop, fibre cable), trying to agree. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft sky and landscape tones; accent colour #2f6fb5. Wide banner format 19:10.
 ```
 
-### Stadtwerke KrÃ¤hwinkel / Municipal Utility KrÃ¤hwinkel
+### Stadtwerke Krähwinkel / Municipal Utility Krähwinkel
 Datei: `municipal-utility-kr-hwinkel.png` · Format 19:10 · Kleines Stadtwerk
 
 ```
 A tiny crooked village with a leaning church tower and crows on the power line, the mayor running after a departing service car waving one more small request on a note. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft sky and landscape tones; accent colour #3a8f6b. Wide banner format 19:10.
 ```
 
-### Gas- und WÃ¤rmegenossenschaft / Gas & Heat Cooperative
+### Gas- und Wärmegenossenschaft / Gas & Heat Cooperative
 Datei: `gas-heat-cooperative.png` · Format 19:10 · Regionalversorger
 
 ```
@@ -492,7 +496,7 @@ Datei: `radio-tower-operator.png` · Format 19:10 · Telko-Riese
 A tall radio tower on a hill with antennas, a technician climbing it with a safety harness, signal waves drawn around the top, a small service hut below. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft sky and landscape tones; accent colour #8a3a7a. Wide banner format 19:10.
 ```
 
-### GroÃŸstadtwerke / Big-City Utility
+### Großstadtwerke / Big-City Utility
 Datei: `big-city-utility.png` · Format 19:10 · Bundesweiter Netzbetreiber
 
 ```
@@ -502,22 +506,22 @@ A big city skyline with power pylons, gas holders, district heating chimneys and
 
 ## Kunden (Erweiterung)
 
-### IngenieurbÃ¼ro Eiche & Partner / Engineering Firm Oak & Partners
-Datei: `engineering-firm-oak-partners.png` · Format 19:10 · IngenieurbÃ¼ro
+### Ingenieurbüro Eiche & Partner / Engineering Firm Oak & Partners
+Datei: `engineering-firm-oak-partners.png` · Format 19:10 · Ingenieurbüro
 
 ```
 An engineering firm's arborist with a tablet inspects a large oak tree next to an overhead power line, marking a branch with a tape; a small office building with a tree logo shape. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft sky and landscape tones; accent colour #6b7f2a. Wide banner format 19:10.
 ```
 
-### Vermessung Lot & SÃ¶hne / Surveyors Plumb & Sons
-Datei: `surveyors-plumb-sons.png` · Format 19:10 · IngenieurbÃ¼ro
+### Vermessung Lot & Söhne / Surveyors Plumb & Sons
+Datei: `surveyors-plumb-sons.png` · Format 19:10 · Ingenieurbüro
 
 ```
 A father and two sons in surveyor vests with a tripod total station, a plumb bob and a measuring rod in a field, one son holding up a tablet with a map. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft sky and landscape tones; accent colour #6b7f2a. Wide banner format 19:10.
 ```
 
-### PlanungsbÃ¼ro Kreuz & Quer / Planning Office Criss & Cross
-Datei: `planning-office-criss-cross.png` · Format 19:10 · IngenieurbÃ¼ro
+### Planungsbüro Kreuz & Quer / Planning Office Criss & Cross
+Datei: `planning-office-criss-cross.png` · Format 19:10 · Ingenieurbüro
 
 ```
 A planning office with a large drawing table covered in criss-crossing coloured route lines; a planner with a pencil behind the ear scratches his head at the tangle. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft sky and landscape tones; accent colour #6b7f2a. Wide banner format 19:10.
@@ -551,21 +555,21 @@ Datei: `municipal-utility-dingenskirchen.png` · Format 19:10 · Kleines Stadtwe
 An old-fashioned utility office with a beige CRT computer from the 1990s still in use, a loyal clerk patting it affectionately; a framed photo of the original installation team on the wall. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft sky and landscape tones; accent colour #3a8f6b. Wide banner format 19:10.
 ```
 
-### Netzgesellschaft Mitte (frisch ausgegrÃ¼ndet) / Grid Company Centre (freshly spun off)
+### Netzgesellschaft Mitte (frisch ausgegründet) / Grid Company Centre (freshly spun off)
 Datei: `grid-company-centre-freshly-spun-off.png` · Format 19:10 · Regionalversorger
 
 ```
 A brand-new grid company office with packing boxes, fresh paint and a sign shape without text, staff carrying an old heavy computer from the parent company's building across the street. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft sky and landscape tones; accent colour #2f6fb5. Wide banner format 19:10.
 ```
 
-### WÃ¤rmewende eG / Heat Transition Cooperative
+### Wärmewende eG / Heat Transition Cooperative
 Datei: `heat-transition-cooperative.png` · Format 19:10 · Regionalversorger
 
 ```
 Villagers installing heat pumps and laying district heating pipes together on a sunny day, a small solar thermal field and a sand clock showing time running out. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft sky and landscape tones; accent colour #2f6fb5. Wide banner format 19:10.
 ```
 
-### Kommunales Rechenzentrum SÃ¼d / Municipal Data Centre South
+### Kommunales Rechenzentrum Süd / Municipal Data Centre South
 Datei: `municipal-data-centre-south.png` · Format 19:10 · IT-Dienstleister
 
 ```
@@ -575,7 +579,7 @@ A municipal data centre with rows of server racks, cool blue lights, a technicia
 
 ## Ereignisse (Grundspiel)
 
-### Meeting, das eine Mail hÃ¤tte sein kÃ¶nnen / Meeting That Could Have Been an Email
+### Meeting, das eine Mail hätte sein können / Meeting That Could Have Been an Email
 Datei: `meeting-that-could-have-been-an-email.png` · Format 19:10
 
 ```
@@ -603,14 +607,14 @@ Datei: `new-regulation.png` · Format 19:10
 An official in a suit drops a thick new regulation binder onto an already overloaded desk, the desk bending under the weight, while the office worker behind it stares in disbelief. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light coral red (#f2d3d3); accent colour red (#a33b3b). Wide banner format 19:10.
 ```
 
-### FÃ¶rderfrist / Funding Deadline
+### Förderfrist / Funding Deadline
 Datei: `funding-deadline.png` · Format 19:10
 
 ```
 A fibre project team sprinting to a post box with a huge application folder as an hourglass towers behind them, the last grains of sand falling. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light coral red (#f2d3d3); accent colour red (#a33b3b). Wide banner format 19:10.
 ```
 
-### Update wÃ¤hrend der Kundendemo / Update During the Customer Demo
+### Update während der Kundendemo / Update During the Customer Demo
 Datei: `update-during-the-customer-demo.png` · Format 19:10
 
 ```
@@ -662,14 +666,14 @@ An office worker at a desk on the last day of the month frantically fills in a h
 
 ## Ereignisse (Erweiterung)
 
-### Kommunale WÃ¤rmeplanung / Municipal Heat Planning
+### Kommunale Wärmeplanung / Municipal Heat Planning
 Datei: `municipal-heat-planning.png` · Format 19:10
 
 ```
 A town planning meeting around a big town map where colourful district heating pipes are being drawn in, planners in winter coats, a warm glowing house model on the table. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light coral red (#f2d3d3); accent colour red (#a33b3b). Wide banner format 19:10.
 ```
 
-### FachkrÃ¤ftemangel / Skills Shortage
+### Fachkräftemangel / Skills Shortage
 Datei: `skills-shortage.png` · Format 19:10
 
 ```
@@ -718,7 +722,7 @@ Datei: `new-org-chart.png` · Format 19:10
 Office workers sit in a mandatory workshop while a consultant rearranges boxes of an org chart on a wall; the new chart looks exactly like the old one hanging next to it. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light coral red (#f2d3d3); accent colour red (#a33b3b). Wide banner format 19:10.
 ```
 
-### Praktikant lÃ¶scht die Testdatenbank / Intern Deletes the Test Database
+### Praktikant löscht die Testdatenbank / Intern Deletes the Test Database
 Datei: `intern-deletes-the-test-database.png` · Format 19:10
 
 ```
@@ -742,7 +746,7 @@ A user conference with a lavish buffet in front and a speaker on stage showing a
 
 ## Auszeichnungen (Grundspiel)
 
-### FeaturekÃ¶nig / Feature King
+### Featurekönig / Feature King
 Datei: `feature-king.png` · Format 19:10
 
 ```
@@ -763,7 +767,7 @@ Datei: `customer-darling.png` · Format 19:10
 A beaming office worker surrounded by happy customers from small utilities who hug and cheer them, one handing over a heart-shaped thank-you card. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light gold with gentle rays (#f6ebc8); accent colour gold (#b08a1e). Wide banner format 19:10.
 ```
 
-### Stadtwerke-FlÃ¼sterer / Municipal Whisperer
+### Stadtwerke-Flüsterer / Municipal Whisperer
 Datei: `municipal-whisperer.png` · Format 19:10
 
 ```
@@ -777,7 +781,7 @@ Datei: `interface-pope.png` · Format 19:10
 An office worker in a tall ceremonial hat made of stacked plugs and sockets blesses a cable connection with a raised hand, cables arranged like a halo behind. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light gold with gentle rays (#f6ebc8); accent colour gold (#b08a1e). Wide banner format 19:10.
 ```
 
-### Customizing-KÃ¼nstler / Customizing Artist
+### Customizing-Künstler / Customizing Artist
 Datei: `customizing-artist.png` · Format 19:10
 
 ```
@@ -791,7 +795,7 @@ Datei: `pure-standard.png` · Format 19:10
 A minimalist office worker presents a perfectly clean, plain product box on a white pedestal like a museum exhibit, with a single spotlight. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light gold with gentle rays (#f6ebc8); accent colour gold (#b08a1e). Wide banner format 19:10.
 ```
 
-### FlÃ¤chendeckend / Full Coverage
+### Flächendeckend / Full Coverage
 Datei: `full-coverage.png` · Format 19:10
 
 ```
@@ -815,21 +819,21 @@ Datei: `release-hero.png` · Format 19:10
 A developer bursts through a paper banner like an athlete at a finish line, carrying a large product box above the head, colleagues cheering. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light gold with gentle rays (#f6ebc8); accent colour gold (#b08a1e). Wide banner format 19:10.
 ```
 
-### AuÃŸendienst-Profi / Field Service Pro
+### Außendienst-Profi / Field Service Pro
 Datei: `field-service-pro.png` · Format 19:10
 
 ```
 A field service technician with a rugged tablet, a hard hat and a tool belt stands confidently on top of a utility van, a phone in each pocket. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light gold with gentle rays (#f6ebc8); accent colour gold (#b08a1e). Wide banner format 19:10.
 ```
 
-### GroÃŸkundenbetreuer / Key Account Hero
+### Großkundenbetreuer / Key Account Hero
 Datei: `key-account-hero.png` · Format 19:10
 
 ```
 An office worker carries a huge, smiling customer building on their back like a mountaineer with a rope and a golden medal. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light gold with gentle rays (#f6ebc8); accent colour gold (#b08a1e). Wide banner format 19:10.
 ```
 
-### LizenzkÃ¶nig / License Champion
+### Lizenzkönig / License Champion
 Datei: `license-champion.png` · Format 19:10
 
 ```
@@ -860,28 +864,28 @@ A single office worker sits in a big empty open-plan office with many empty chai
 
 ## Quartale
 
-### Q1 â€” Budgetfreigabe / Q1 â€” Budget Approval
+### Q1 — Budgetfreigabe / Q1 — Budget Approval
 Datei: `q1-budget-approval.png` · Format 19:10
 
 ```
 A finance manager in a suit cuts the ribbon on a big money box, coins and cards spilling out to a happy team at the start of the year, snow outside the window. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light slate (#d9dee4); accent colour dark slate (#2c3e50). Wide banner format 19:10.
 ```
 
-### Q2 â€” Messezeit / Q2 â€” Trade Fair Season
+### Q2 — Messezeit / Q2 — Trade Fair Season
 Datei: `q2-trade-fair-season.png` · Format 19:10
 
 ```
 A busy trade fair hall with many booths, banners without text and visitors with tote bags, a team carrying a booth wall through the crowd. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light slate (#d9dee4); accent colour dark slate (#2c3e50). Wide banner format 19:10.
 ```
 
-### Q3 â€” Sommerurlaub / Q3 â€” Summer Holidays
+### Q3 — Sommerurlaub / Q3 — Summer Holidays
 Datei: `q3-summer-holidays.png` · Format 19:10
 
 ```
 An empty office in summer with a fan turning, out-of-office notes on chairs; through the window, colleagues on a beach with sunglasses and an inflatable flamingo. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light slate (#d9dee4); accent colour dark slate (#2c3e50). Wide banner format 19:10.
 ```
 
-### Q4 â€” Jahresendrallye / Q4 â€” Year-End Rally
+### Q4 — Jahresendrallye / Q4 — Year-End Rally
 Datei: `q4-year-end-rally.png` · Format 19:10
 
 ```
@@ -891,7 +895,7 @@ A frantic year-end office with tinsel and a Christmas tree, developers rushing w
 
 ## Zielvereinbarungen (Erweiterung)
 
-### Stadtwerke-KÃ¼mmerer / Municipal Caretaker
+### Stadtwerke-Kümmerer / Municipal Caretaker
 Datei: `municipal-caretaker.png` · Format 19:10
 
 ```
@@ -947,7 +951,7 @@ Datei: `interface-champion.png` · Format 19:10
 An office worker stands in front of a wall full of plugs and sockets, connecting many colourful cables with a champion's belt around the waist. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light teal (#cfe6ea); accent colour teal (#1f7a8c). Wide banner format 19:10.
 ```
 
-### AuÃŸendienst-Offensive / Field Force
+### Außendienst-Offensive / Field Force
 Datei: `field-force.png` · Format 19:10
 
 ```
@@ -968,14 +972,14 @@ Datei: `broad-customer-base.png` · Format 19:10
 An office worker standing on a stage looks out at an audience made up of many small different utility buildings with faces, all waving. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light teal (#cfe6ea); accent colour teal (#1f7a8c). Wide banner format 19:10.
 ```
 
-### ProjektgeschÃ¤ft / Project Business
+### Projektgeschäft / Project Business
 Datei: `project-business.png` · Format 19:10
 
 ```
 An office worker carries a toolbox overflowing with wrenches and spanners toward a customer building, rolling up sleeves determinedly. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light teal (#cfe6ea); accent colour teal (#1f7a8c). Wide banner format 19:10.
 ```
 
-### Wiederkehrende UmsÃ¤tze / Recurring Revenue
+### Wiederkehrende Umsätze / Recurring Revenue
 Datei: `recurring-revenue.png` · Format 19:10
 
 ```
@@ -992,7 +996,7 @@ Datei: `year-of-the-cloud.png` · Format 19:10
 Office desks floating on soft clouds high above a city, developers typing calmly while a cable plug dangles down from the clouds towards the ground. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light violet (#e2d6ee); accent colour violet (#6a3d9a). Wide banner format 19:10.
 ```
 
-### Neue GeschÃ¤ftsfÃ¼hrung / New Management
+### Neue Geschäftsführung / New Management
 Datei: `new-management.png` · Format 19:10
 
 ```
@@ -1027,9 +1031,119 @@ Datei: `certification-year.png` · Format 19:10
 An auditor pins a large certificate seal onto an office worker's chest while a tall stack of paper tickets wobbles dangerously behind them. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light violet (#e2d6ee); accent colour violet (#6a3d9a). Wide banner format 19:10.
 ```
 
-### Jahr der WÃ¤rmewende / Year of the Heat Transition
+### Jahr der Wärmewende / Year of the Heat Transition
 Datei: `year-of-the-heat-transition.png` · Format 19:10
 
 ```
 A cosy town in winter with heat pumps, district heating pipes and warm glowing windows, residents in scarves giving a thumbs-up to a heating plant. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light violet (#e2d6ee); accent colour violet (#6a3d9a). Wide banner format 19:10.
+```
+
+
+## Auszeichnungen (Hotfix)
+
+### Wertvollstes Team / Most Valuable Team
+Datei: `most-valuable-team.png` · Format 19:10
+
+```
+Three proud colleagues in a row hold up a gleaming trophy together, each wearing a slightly too expensive blazer; a stack of polished nameplates and a golden coffee mug stand on a podium beside them. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light gold with gentle rays (#f6ebc8); accent colour gold (#b08a1e). Wide banner format 19:10.
+```
+
+### Glasfaser-Pionier / Fibre Pioneer
+Datei: `fibre-pioneer.png` · Format 19:10
+
+```
+A cheerful field technician plants a small flag on a green hill next to a freshly dug trench, a big reel of glowing orange fibre cable beside her and a radio tower in the distance; a tiny trophy sits on the reel. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light gold with gentle rays (#f6ebc8); accent colour gold (#b08a1e). Wide banner format 19:10.
+```
+
+
+## Ereignisse (Hotfix)
+
+### Budgetkürzung / Budget Cut
+Datei: `budget-cut.png` · Format 19:10
+
+```
+A manager with giant scissors cuts a long paper budget chart in half while an office worker hastily hides playing cards behind her back; the bars on the chart shrink from green to red. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light coral red (#f2d3d3); accent colour red (#a33b3b). Wide banner format 19:10.
+```
+
+### Zurück aus der Elternzeit / Back from Parental Leave
+Datei: `back-from-parental-leave.png` · Format 19:10
+
+```
+A smiling colleague returns to her desk carrying a box, a baby stroller parked behind her, and finds the desk buried under a mountain of colourful sticky notes; two coworkers peek over a partition wall, delighted. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light coral red (#f2d3d3); accent colour red (#a33b3b). Wide banner format 19:10.
+```
+
+### Kundenbeirat / Customer Advisory Board
+Datei: `customer-advisory-board.png` · Format 19:10
+
+```
+A long meeting table full of customers from different utilities, all raising their hands at once with eager faces, while a product manager at the head of the table frantically writes an endless wish list on a flip chart. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light coral red (#f2d3d3); accent colour red (#a33b3b). Wide banner format 19:10.
+```
+
+### Feature-Freeze / Feature Freeze
+Datei: `feature-freeze.png` · Format 19:10
+
+```
+A laptop frozen solid in a block of ice on an office desk, icicles hanging from its screen, a developer in a woolly hat and scarf gently chiselling at it with a tiny hammer; snowflakes drift through the office. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light coral red (#f2d3d3); accent colour red (#a33b3b). Wide banner format 19:10.
+```
+
+
+## Zielvereinbarungen (Hotfix)
+
+### Wertvolles Team / Valuable Team
+Datei: `valuable-team.png` · Format 19:10
+
+```
+Two colleagues proudly lean on a small treasure chest overflowing with gold coins in the middle of an open-plan office, a third one polishing a coin with a cloth. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light teal (#cfe6ea); accent colour teal (#1f7a8c). Wide banner format 19:10.
+```
+
+### Glasfaser-Offensive / Fibre Offensive
+Datei: `fibre-offensive.png` · Format 19:10
+
+```
+A small excavator and a technician lay a bright orange fibre cable across a village landscape towards several houses at once, two large cable reels rolling downhill ahead of them. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light teal (#cfe6ea); accent colour teal (#1f7a8c). Wide banner format 19:10.
+```
+
+### Früher Vogel / Early Bird
+Datei: `early-bird.png` · Format 19:10
+
+```
+A cheerful early bird in a tiny tie sits on a desk calendar at sunrise, a worm-shaped USB cable in its beak, while the office behind it is still empty and dark. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light teal (#cfe6ea); accent colour teal (#1f7a8c). Wide banner format 19:10.
+```
+
+### Feuerwehreinsatz / Firefighting
+Datei: `firefighting.png` · Format 19:10
+
+```
+A support agent in a red firefighter helmet sprays a fire extinguisher at a smoking server rack, small flames dancing on top; a pile of yellow ticket slips flutters around her feet. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light teal (#cfe6ea); accent colour teal (#1f7a8c). Wide banner format 19:10.
+```
+
+
+## Jahresmottos (Hotfix)
+
+### Personaljahr / Staffing Year
+Datei: `staffing-year.png` · Format 19:10
+
+```
+A long, happy queue of new hires walks into an office building through a revolving door, each carrying a cardboard box; a recruiter at the door hands out welcome mugs. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light violet (#e2d6ee); accent colour violet (#6a3d9a). Wide banner format 19:10.
+```
+
+### Abrechnungsjahr / Billing Year
+Datei: `billing-year.png` · Format 19:10
+
+```
+An office worker proudly holds up a clipboard with a fully ticked time sheet while a happy accountant behind him catches a shower of invoices falling from the ceiling. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light violet (#e2d6ee); accent colour violet (#6a3d9a). Wide banner format 19:10.
+```
+
+### Kundenjahr / Customer Year
+Datei: `customer-year.png` · Format 19:10
+
+```
+A busy marketplace stall where many customers from utilities queue to hand over contract scrolls to a delighted salesperson; the queue stretches far into the background. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light violet (#e2d6ee); accent colour violet (#6a3d9a). Wide banner format 19:10.
+```
+
+### Jahr der Schnittstellen / Year of Interfaces
+Datei: `year-of-interfaces.png` · Format 19:10
+
+```
+A central blue product box with many colourful cables and plugs fanning out to small connected buildings around it, an engineer happily plugging in yet another cable. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light violet (#e2d6ee); accent colour violet (#6a3d9a). Wide banner format 19:10.
 ```

@@ -80,12 +80,12 @@ This module also comes from "Change Request" and works with the Hotfix cards wit
 
 - **Setup:** Reveal 1 year motto. Its rule applies for the whole game.
 
-| Year motto | Rule | Effect in the simulation |
+| Year motto | Rule | How it plays |
 |---|---|---|
-| **Staffing Year** | Hiring costs 1 less (min. 0). | Slightly more points (+1★). The roles are even closer together. |
-| **Billing Year** | Booking billable hours draws 3 cards instead of 2. | Slightly more points (+1★), hardly any shift. |
-| **Customer Year** | The market holds players + 3 contracts. | More choice, +2★, slightly more 🎫. |
-| **Year of Interfaces** | At game end, each active contract with 🔌 scores +1★. | +1.5★, slight advantage for Project Development. |
+| **Staffing Year** | Hiring costs 1 less (min. 0). | Teams grow faster, slightly more points. |
+| **Billing Year** | Booking billable hours draws 3 cards instead of 2. | More money for Project Devs and Consultants. |
+| **Customer Year** | The market holds players + 3 contracts. | More choice in the market, more points, slightly more 🎫. |
+| **Year of Interfaces** | At game end, each active contract with 🔌 scores +1★. | Interface customers pay off twice. |
 
 ---
 

@@ -195,6 +195,22 @@ M = {
     "agile-transformation": "A team of office workers in a sprint relay race passing a baton made of a sticky note, a coach with a stopwatch and a kanban board at the finish line.",
     "certification-year": "An auditor pins a large certificate seal onto an office worker's chest while a tall stack of paper tickets wobbles dangerously behind them.",
     "year-of-the-heat-transition": "A cosy town in winter with heat pumps, district heating pipes and warm glowing windows, residents in scarves giving a thumbs-up to a heating plant.",
+    # --- Mini expansion "Hotfix" (booster.py)
+    "most-valuable-team": "Three proud colleagues in a row hold up a gleaming trophy together, each wearing a slightly too expensive blazer; a stack of polished nameplates and a golden coffee mug stand on a podium beside them.",
+    "fibre-pioneer": "A cheerful field technician plants a small flag on a green hill next to a freshly dug trench, a big reel of glowing orange fibre cable beside her and a radio tower in the distance; a tiny trophy sits on the reel.",
+    "budget-cut": "A manager with giant scissors cuts a long paper budget chart in half while an office worker hastily hides playing cards behind her back; the bars on the chart shrink from green to red.",
+    "back-from-parental-leave": "A smiling colleague returns to her desk carrying a box, a baby stroller parked behind her, and finds the desk buried under a mountain of colourful sticky notes; two coworkers peek over a partition wall, delighted.",
+    "customer-advisory-board": "A long meeting table full of customers from different utilities, all raising their hands at once with eager faces, while a product manager at the head of the table frantically writes an endless wish list on a flip chart.",
+    "feature-freeze": "A laptop frozen solid in a block of ice on an office desk, icicles hanging from its screen, a developer in a woolly hat and scarf gently chiselling at it with a tiny hammer; snowflakes drift through the office.",
+    "valuable-team": "Two colleagues proudly lean on a small treasure chest overflowing with gold coins in the middle of an open-plan office, a third one polishing a coin with a cloth.",
+    "fibre-offensive": "A small excavator and a technician lay a bright orange fibre cable across a village landscape towards several houses at once, two large cable reels rolling downhill ahead of them.",
+    "early-bird": "A cheerful early bird in a tiny tie sits on a desk calendar at sunrise, a worm-shaped USB cable in its beak, while the office behind it is still empty and dark.",
+    "firefighting": "A support agent in a red firefighter helmet sprays a fire extinguisher at a smoking server rack, small flames dancing on top; a pile of yellow ticket slips flutters around her feet.",
+    "staffing-year": "A long, happy queue of new hires walks into an office building through a revolving door, each carrying a cardboard box; a recruiter at the door hands out welcome mugs.",
+    "billing-year": "An office worker proudly holds up a clipboard with a fully ticked time sheet while a happy accountant behind him catches a shower of invoices falling from the ceiling.",
+    "customer-year": "A busy marketplace stall where many customers from utilities queue to hand over contract scrolls to a delighted salesperson; the queue stretches far into the background.",
+    "year-of-interfaces": "A central blue product box with many colourful cables and plugs fanning out to small connected buildings around it, an engineer happily plugging in yet another cable.",
+
 }
 
 KIND_LABEL = {
@@ -202,18 +218,22 @@ KIND_LABEL = {
     "xcust": "Kunden (Erweiterung)", "event": "Ereignisse (Grundspiel)", "xevent": "Ereignisse (Erweiterung)",
     "award": "Auszeichnungen (Grundspiel)", "xaward": "Auszeichnungen (Erweiterung)", "quarter": "Quartale",
     "obj": "Zielvereinbarungen (Erweiterung)", "motto": "Jahresmottos (Erweiterung)",
+    # mini expansion "Hotfix": always last, so new prompts are easy to copy out
+    "haward": "Auszeichnungen (Hotfix)", "hevent": "Ereignisse (Hotfix)", "hobj": "Zielvereinbarungen (Hotfix)",
+    "hmotto": "Jahresmottos (Hotfix)",
 }
 
 JS = r"""
-global.window={};eval(require('fs').readFileSync('web/data.js','utf8'));const D=window.GAME_DATA,X=D.exp||{};
+global.window={};eval(require('fs').readFileSync('web/data.js','utf8'));const D=window.GAME_DATA,X=D.exp||{},H=D.booster||{};
 const seen=new Set(),out=[];
-const add=(kind,c,group)=>{if(!c.art)return;const s=c.art.replace('art/','').replace('.svg','');if(seen.has(s))return;seen.add(s);
+const add=(kind,c,group)=>{if(!c.art)return;const s=c.art.replace('art/','').replace(/\.(svg|webp|png|jpg)$/,'');if(seen.has(s))return;seen.add(s);
  out.push({kind,slug:s,name:c.name,de:c.nameDe||c.name,group:group||'',groupDe:(D.roleLabelDe||{})[group]||c.typeDe||group||''});};
 D.main.forEach(c=>add('emp',c,c.role));D.roles.forEach(c=>add('role',c,c.key));(X.roles||[]).forEach(c=>add('xrole',c,c.key));
 D.customers.forEach(c=>add('cust',c,c.type));(X.customers||[]).forEach(c=>add('xcust',c,c.type));
 D.events.forEach(c=>add('event',c));(X.events||[]).forEach(c=>add('xevent',c));
 D.awards.forEach(c=>add('award',c));(X.awards||[]).forEach(c=>add('xaward',c));
 D.quarters.forEach(c=>add('quarter',c));(X.objectives||[]).forEach(c=>add('obj',c));(X.mottos||[]).forEach(c=>add('motto',c));
+(H.awards||[]).forEach(c=>add('haward',c));(H.events||[]).forEach(c=>add('hevent',c));(H.objectives||[]).forEach(c=>add('hobj',c));(H.mottos||[]).forEach(c=>add('hmotto',c));
 console.log(JSON.stringify(out));
 """
 
@@ -224,12 +244,12 @@ def colour_line(kind, group):
         return f"Background: {bg}; main character wears {acc}."
     if kind in ("cust", "xcust"):
         return f"Background: soft sky and landscape tones; accent colour {CUST[group]}."
-    bg, acc = OTHER[kind.lstrip("x") if kind.startswith("x") else kind]
+    bg, acc = OTHER[kind[1:] if kind[0] in "xh" and kind[1:] in OTHER else kind]
     return f"Background: {bg}; accent colour {acc}."
 
 
 def main():
-    cards = json.loads(subprocess.run(["node", "-e", JS], cwd=HERE, capture_output=True, text=True, check=True).stdout)
+    cards = json.loads(subprocess.run(["node", "-e", JS], cwd=HERE, capture_output=True, text=True, encoding="utf-8", check=True).stdout)
     lines = [
         "# Raus damit! — Bild-Prompts für alle Karten",
         "",
