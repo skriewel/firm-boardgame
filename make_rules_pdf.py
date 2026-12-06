@@ -61,6 +61,17 @@ def keep_together(body):
 CSS = P.CSS.replace("@page { size: A4; margin: 0; }", "") + """
 @page { size: A4; margin: 16mm 17mm 18mm; }
 body { font-size: 10.5pt; line-height: 1.5; color: #1d2433; }
+/* on screen (HTML rules, browser game links): readable column with margins; print keeps the @page margins */
+@media screen {
+  html { background: #eef1f6; }
+  body { max-width: 180mm; margin: 0 auto; padding: 12mm 14mm 20mm; background: #fff; box-sizing: border-box;
+         min-height: 100vh; box-shadow: 0 0 6mm rgba(31, 56, 100, .12); }
+  img { max-width: 100%; }
+  table { max-width: 100%; }
+}
+@media screen and (max-width: 600px) {
+  body { padding: 6mm 5mm 14mm; }
+}
 .cover { padding: 0; margin-bottom: 4mm; border-bottom: 1mm solid #1f3864; }
 .cover h1 { font-size: 28pt; margin: 0; color: #1f3864; }
 .cover .sub { font-size: 12pt; color: #555; margin: 1mm 0 3mm; }
