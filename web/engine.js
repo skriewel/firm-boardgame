@@ -641,7 +641,8 @@ class Game {
     const mig = sum(this.players, (o) => this.migUnits(o));
     return this.totalTickets() + mig * (this.q === 4 ? 1 : 0.5) + 1.5 * (4 - this.q) >= this.insolvencyLimit() - 1;
   }
-  canCloseOthers(p, e) { return p.roleKey === "Support" || e.name === "Hotline Hero"; }
+  // Only the Hotline Hero may close other players' tickets (the Support role closes only your own, like everyone else).
+  canCloseOthers(p, e) { return e.name === "Hotline Hero"; }
 
   // ---------------------------------------------------------------- action execution
   async execute(p, a) {
