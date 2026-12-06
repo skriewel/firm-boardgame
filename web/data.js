@@ -2714,7 +2714,7 @@ window.GAME_DATA = {
   "version": "0.1",
   "awards": [
    {
-    "art": "art/most-valuable-team.svg",
+    "art": "art/most-valuable-team.webp",
     "name": "Most Valuable Team",
     "nameDe": "Wertvollstes Team",
     "cond": "Highest team value: total printed hire cost of your employees (role card not counted).",
@@ -2722,7 +2722,7 @@ window.GAME_DATA = {
     "booster": true
    },
    {
-    "art": "art/fibre-pioneer.svg",
+    "art": "art/fibre-pioneer.webp",
     "name": "Fibre Pioneer",
     "nameDe": "Glasfaser-Pionier",
     "cond": "Most active contracts with 📡.",
@@ -2732,7 +2732,7 @@ window.GAME_DATA = {
   ],
   "events": [
    {
-    "art": "art/budget-cut.svg",
+    "art": "art/budget-cut.webp",
     "name": "Budget Cut",
     "nameDe": "Budgetkürzung",
     "effect": "Each player with 6 or more cards in hand discards 2. (\"Please save 10% by Friday.\")",
@@ -2740,7 +2740,7 @@ window.GAME_DATA = {
     "booster": true
    },
    {
-    "art": "art/back-from-parental-leave.svg",
+    "art": "art/back-from-parental-leave.webp",
     "name": "Back from Parental Leave",
     "nameDe": "Zurück aus der Elternzeit",
     "effect": "This quarter, hiring costs 1 less (min. 0). (\"What did I miss? Oh. Everything.\")",
@@ -2748,7 +2748,7 @@ window.GAME_DATA = {
     "booster": true
    },
    {
-    "art": "art/customer-advisory-board.svg",
+    "art": "art/customer-advisory-board.webp",
     "name": "Customer Advisory Board",
     "nameDe": "Kundenbeirat",
     "effect": "Each player with at least 1 active contract draws 1 card. (The customers want features. All of them. By Q3.)",
@@ -2756,7 +2756,7 @@ window.GAME_DATA = {
     "booster": true
    },
    {
-    "art": "art/feature-freeze.svg",
+    "art": "art/feature-freeze.webp",
     "name": "Feature Freeze",
     "nameDe": "Feature-Freeze",
     "effect": "This quarter, shipping costs +1. (Only bugfixes now. Officially.)",
@@ -2766,7 +2766,7 @@ window.GAME_DATA = {
   ],
   "objectives": [
    {
-    "art": "art/valuable-team.svg",
+    "art": "art/valuable-team.webp",
     "name": "Valuable Team",
     "nameDe": "Wertvolles Team",
     "cond": "Team value at least 5 (total printed hire cost of your employees, role card not counted).",
@@ -2776,7 +2776,7 @@ window.GAME_DATA = {
     "booster": true
    },
    {
-    "art": "art/fibre-offensive.svg",
+    "art": "art/fibre-offensive.webp",
     "name": "Fibre Offensive",
     "nameDe": "Glasfaser-Offensive",
     "cond": "At least 2 active contracts with 📡.",
@@ -2786,7 +2786,7 @@ window.GAME_DATA = {
     "booster": true
    },
    {
-    "art": "art/early-bird.svg",
+    "art": "art/early-bird.webp",
     "name": "Early Bird",
     "nameDe": "Früher Vogel",
     "cond": "At least 2 active contracts at the end of Q2. Reveal this card at the end of the Q2 Review if met.",
@@ -2796,7 +2796,7 @@ window.GAME_DATA = {
     "booster": true
    },
    {
-    "art": "art/firefighting.svg",
+    "art": "art/firefighting.webp",
     "name": "Firefighting",
     "nameDe": "Feuerwehreinsatz",
     "cond": "You closed at least 2 🎫 during the game (tally sheet).",
@@ -2808,7 +2808,7 @@ window.GAME_DATA = {
   ],
   "mottos": [
    {
-    "art": "art/staffing-year.svg",
+    "art": "art/staffing-year.webp",
     "name": "Staffing Year",
     "nameDe": "Personaljahr",
     "rule": "Hiring costs 1 less (min. 0).",
@@ -2817,7 +2817,7 @@ window.GAME_DATA = {
     "booster": true
    },
    {
-    "art": "art/billing-year.svg",
+    "art": "art/billing-year.webp",
     "name": "Billing Year",
     "nameDe": "Abrechnungsjahr",
     "rule": "Booking billable hours draws 3 cards instead of 2.",
@@ -2826,7 +2826,7 @@ window.GAME_DATA = {
     "booster": true
    },
    {
-    "art": "art/customer-year.svg",
+    "art": "art/customer-year.webp",
     "name": "Customer Year",
     "nameDe": "Kundenjahr",
     "rule": "The market holds players + 3 contracts.",
@@ -2835,7 +2835,7 @@ window.GAME_DATA = {
     "booster": true
    },
    {
-    "art": "art/year-of-interfaces.svg",
+    "art": "art/year-of-interfaces.webp",
     "name": "Year of Interfaces",
     "nameDe": "Jahr der Schnittstellen",
     "rule": "At game end, each active contract with 🔌 scores +1★.",

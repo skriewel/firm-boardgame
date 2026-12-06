@@ -116,7 +116,11 @@ def copy_rules():
         html = (here / src).read_text(encoding="utf-8")
         for img in set(re.findall(r'src="cover/([^"]+)"', html)):
             shutil.copyfile(here / "cover" / img, RULES_OUT / img)
-        (RULES_OUT / dst).write_text(html.replace('src="cover/', 'src="').replace('src="icons/', 'src="../icons/'), encoding="utf-8")
+        html = html.replace('src="cover/', 'src="').replace('src="icons/', 'src="../icons/')
+        # sample cards use the print raster art_print/<slug>.jpg; on the web the same picture is web/art/<slug>.webp
+        html = re.sub(r'src="art_print/([a-z0-9-]+)\.jpg"',
+                      lambda m: f'src="../art/{m.group(1)}.webp"' if (ART_OUT / f"{m.group(1)}.webp").exists() else m.group(0), html)
+        (RULES_OUT / dst).write_text(html, encoding="utf-8")
 
 
 def main():
