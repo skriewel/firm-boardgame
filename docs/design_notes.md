@@ -15,6 +15,7 @@ Based on 2,000 simulated games per player count (base game 2–4 players, Change
 | Problem in v0.10 | Change in v0.11 |
 |---|---|
 | Support employees were almost never hired (0.1 per game; 4–7% of non-Support players) and closed less than 1 🎫 per game: closing tickets costs a whole action for just 1★. | **Free ticket close:** once per quarter, closing tickets doesn't cost an action. The Support role's abilities apply to it. |
+| The cards didn't say what each employee type can do; the reminder "Exhaust + 1 card: Standardize." on Standard Devs was misread ("+1 card"). | **Standard actions on the card** (text only, no rule change): one line per standard action, action name in bold, above the ability — Standard Dev: Ship, Standardize; Project Dev and Consultant: Sell, Book hours; Support: Close tickets ("remove N 🎫", replaces the ability texts "Close 1 🎫." / "Close 2 🎫."). Also on the role cards of these types and in the browser game. Rules: the ability below adds to or changes these lines. |
 
 #### Simulation results v0.11
 

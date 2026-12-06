@@ -74,6 +74,8 @@ Jede Karte des Hauptstapels kann auf **eine** von drei Arten genutzt werden:
 
 **Mitarbeiterrollen:** Standardentwickler · Projektentwickler · Berater · Vertriebler · Supportler · Projektleiter.
 
+Was jeder Mitarbeiter seiner Rolle kann, steht oben im Kartentext (Aktionsname fett). Die Fähigkeit darunter ergänzt oder ändert das.
+
 ---
 
 ## 3. Aufbau

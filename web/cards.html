@@ -76,13 +76,12 @@
   const tag = (s) => esc(s).replace("[Action]", `<b class=tag>${T("ACTION", "AKTION")}</b>`).replace("[Free]", `<b class=tag>${T("FREE", "FREI")}</b>`)
     .replace("[Aktion]", `<b class=tag>AKTION</b>`).replace("[Frei]", `<b class=tag>FREI</b>`);
   const roleName = (c) => T(c.role, c.roleDe);
-  // full card text as printed, incl. the Standardize reminder on Standard Devs
-  const ability = (c) => {
-    const a = T(c.ability, c.abilityDe) || "";
-    if (c.role !== "Standard Dev") return a;
-    const h = T("Exhaust + 1 card: Standardize.", "Erschöpfen + 1 Karte: Standardisieren.");
-    return a ? `${a}\n${h}` : h;
-  };
+  // full card text as printed: standard actions of the employee type (data.js stdLines; {n} from data.js close), then the ability
+  const stdRows = (c) => ((D.stdLines && D.stdLines[c.role]) || [])
+    .map((l) => [T(l.name, l.nameDe), T(l.text, l.textDe).replace("{n}", (D.close && D.close[c.name]) || 1)]);
+  const ability = (c) => [...stdRows(c).map(([n, t]) => `${n}: ${t}`), T(c.ability, c.abilityDe) || ""].filter(Boolean).join("\n");
+  const abilityHtml = (c) => [...stdRows(c).map(([n, t]) => `<b>${esc(n)}:</b> ${esc(t)}`), tag(T(c.ability, c.abilityDe) || "")]
+    .filter(Boolean).join("<br>");
   const btype = (c) => (c.btype === "Module" ? T("Module", "Modul") : "Feature");
 
   // column: key, header, value for sorting, cell renderer
@@ -94,7 +93,7 @@
       r: (c) => `<div class="nm">${esc(T(c.name, c.nameDe))}</div>${lang === "de" && c.name !== c.nameDe ? `<div class="en">${esc(c.name)}</div>` : ""}` },
     { k: "cost", h: () => T("Hire", "Einst."), v: (c) => c.cost, r: (c) => c.cost, cls: "num" },
     { k: "skills", h: () => T("Skills", "Fähigk."), v: (c) => c.skills, r: (c) => esc(c.skills) || "–", cls: "ic" },
-    { k: "ability", h: () => T("Card text", "Kartentext"), v: (c) => ability(c), r: (c) => tag(ability(c)).replace(/\n/g, "<br>") || "–", cls: "ab" },
+    { k: "ability", h: () => T("Card text", "Kartentext"), v: (c) => ability(c), r: (c) => abilityHtml(c) || "–", cls: "ab" },
     { k: "btype", h: () => T("Type", "Typ"), v: (c) => c.btype, r: (c) => `<span class="${c.btype === "Module" ? "mod" : ""}">${btype(c)}</span>`, cls: "sep" },
     { k: "bname", h: () => T("Feature / Module", "Feature / Modul"), v: (c) => T(c.bname, c.bnameDe),
       r: (c) => `<div class="nm">${esc(T(c.bname, c.bnameDe))}</div>${lang === "de" && c.bname !== c.bnameDe ? `<div class="en">${esc(c.bname)}</div>` : ""}` },

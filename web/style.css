@@ -91,6 +91,12 @@ button.free { background: #fff6dc; border-color: #e0b84a; }
 .main .role { font-size: 9px; font-weight: 800; color: var(--c); text-transform: uppercase; flex: 1; }
 .main .skills { font-size: 13px; }
 .main .ab { font-size: 10px; color: #333; margin: 3px 0; flex: 1; }
+/* standard actions of the employee type (ui.js withStd), above the card's own ability; same as the print */
+.std { display: block; font-size: 9px; line-height: 1.2; color: #333; padding-left: 8px; text-indent: -8px; }
+.std b { color: var(--c); }
+.std .nw { white-space: nowrap; }
+.stdblock { display: block; }
+.stdblock.withab { border-bottom: 1px solid #ccc; padding-bottom: 2px; margin-bottom: 2px; }
 .main .bot { background: #f3f5f8; border-top: 1px dashed #999; margin: 0 -7px -6px; padding: 4px 7px; border-radius: 0 0 7px 7px; }
 .main .bot.mod { background: #eaf4ec; }
 .bt { font-size: 8px; font-weight: 700; color: #666; text-transform: uppercase; letter-spacing: .3px; margin-bottom: 1px; }  /* own line: icons get the full width */

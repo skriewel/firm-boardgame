@@ -63,6 +63,10 @@ body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1d1d1d; }
 .stats td:last-child { text-align: right; font-weight: 700; }
 .kw { font-size: 6.5pt; margin-top: 1.5mm; line-height: 1.25; color: #333; }
 .bigstar { font-size: 18pt; font-weight: 800; color: #b08a1e; line-height: 1; flex: none; }
+.std { display: block; font-size: 6pt; line-height: 1.15; color: #333; padding-left: 2mm; text-indent: -2mm; }
+.std b { color: var(--c); }
+.stdblock { display: block; }
+.stdblock.withab { border-bottom: 0.2mm solid #ccc; padding-bottom: 0.5mm; margin-bottom: 0.6mm; }
 /* simple */
 .simple .body { font-size: 8pt; line-height: 1.3; margin-top: 2mm; }
 .simple .body p { margin: 0 0 1.5mm; }
@@ -239,7 +243,7 @@ img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline
 <div class="card simple" style="--c:#7b4fa8">
   <div class="chead">ROLLE · SUPPORTLER</div>
   <div class="name" style="font-size:11.0pt">QS / Test</div>
-  <div class="body"><p>Zählt als <b>Supportler</b> mit den Fähigkeiten <img class="ic" src="../icons/tech-gis.png" alt="🗺"><img class="ic" src="../icons/tech-business-app.png" alt="📊"><img class="ic" src="../icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../icons/tech-mobile.png" alt="📱">.</p><p><b class=tag>AKTION</b> Erschöpfe deine Rollenkarte: Teste eine ausstehende Karte oder einen Vertrag mit <img class="ic" src="../icons/customizing.png" alt="🔧"> einer anderen Person. Sie nimmt 1 <img class="ic" src="../icons/ticket.png" alt="🎫">, du nimmst dir 1<img class="ic" src="../icons/victory-point.png" alt="★"> („Bug gefunden“).</p></div>
+  <div class="body"><p>Zählt als <b>Supportler</b> mit den Fähigkeiten <img class="ic" src="../icons/tech-gis.png" alt="🗺"><img class="ic" src="../icons/tech-business-app.png" alt="📊"><img class="ic" src="../icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../icons/tech-mobile.png" alt="📱">.</p><p><span class="stdblock withab"><span class="std"><b>Tickets schließen:</b> entferne 1 <img class="ic" src="../icons/ticket.png" alt="🎫">.</span></span><b class=tag>AKTION</b> Erschöpfe deine Rollenkarte: Teste eine ausstehende Karte oder einen Vertrag mit <img class="ic" src="../icons/customizing.png" alt="🔧"> einer anderen Person. Sie nimmt 1 <img class="ic" src="../icons/ticket.png" alt="🎫">, du nimmst dir 1<img class="ic" src="../icons/victory-point.png" alt="★"> („Bug gefunden“).</p></div>
   <div class="pic spic withfoot"><img src="../art/qa-testing.webp" alt=""></div>
   <div class="flavor foot">„„Läuft bei mir“ ist kein Testergebnis.“</div>
   <div class="id">XR1</div>
@@ -247,7 +251,7 @@ img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline
 <div class="card simple" style="--c:#c0562b">
   <div class="chead">ROLLE · PROJEKTENTWICKLER</div>
   <div class="name" style="font-size:9.3pt">Technische Projektleitung</div>
-  <div class="body"><p>Zählt als <b>Projektentwickler</b> mit den Fähigkeiten <img class="ic" src="../icons/tech-gis.png" alt="🗺"><img class="ic" src="../icons/tech-business-app.png" alt="📊"><img class="ic" src="../icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../icons/tech-mobile.png" alt="📱">.</p><p>Beim Verkauf deckt jeder Projektentwickler, den du einsetzt, 1 zusätzliches Technik-Symbol ab, ohne zusätzliches <img class="ic" src="../icons/customizing.png" alt="🔧">. Bei der Migration kosten dich deine <img class="ic" src="../icons/customizing.png" alt="🔧"> insgesamt höchstens 4.</p></div>
+  <div class="body"><p>Zählt als <b>Projektentwickler</b> mit den Fähigkeiten <img class="ic" src="../icons/tech-gis.png" alt="🗺"><img class="ic" src="../icons/tech-business-app.png" alt="📊"><img class="ic" src="../icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../icons/tech-mobile.png" alt="📱">.</p><p><span class="stdblock withab"><span class="std"><b>Verkaufen:</b> deckt 1 seiner Technik-Symbole ab, +1 <img class="ic" src="../icons/customizing.png" alt="🔧"> auf den Vertrag.</span><span class="std"><b>Stunden buchen:</b> ziehe 2 Karten statt 1.</span></span>Beim Verkauf deckt jeder Projektentwickler, den du einsetzt, 1 zusätzliches Technik-Symbol ab, ohne zusätzliches <img class="ic" src="../icons/customizing.png" alt="🔧">. Bei der Migration kosten dich deine <img class="ic" src="../icons/customizing.png" alt="🔧"> insgesamt höchstens 4.</p></div>
   <div class="pic spic withfoot"><img src="../art/technical-project-lead.webp" alt=""></div>
   <div class="flavor foot">„Das kläre ich kurz mit dem Kunden.“</div>
   <div class="id">XR2</div>
@@ -263,7 +267,7 @@ img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline
 <div class="card simple" style="--c:#2f6fb5">
   <div class="chead">ROLLE · STANDARDENTWICKLER</div>
   <div class="name" style="font-size:11.0pt">Produktmanagement</div>
-  <div class="body"><p>Zählt als <b>Standardentwickler</b> mit den Fähigkeiten <img class="ic" src="../icons/tech-gis.png" alt="🗺"><img class="ic" src="../icons/tech-business-app.png" alt="📊"><img class="ic" src="../icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../icons/tech-mobile.png" alt="📱">.</p><p>Wenn du eine Karte mit einem Symbol entwickelst, von dem ein Vertrag im Markt mehr verlangt, als das Produkt hat: +1<img class="ic" src="../icons/victory-point.png" alt="★"> („Roadmap erfüllt“).<br>Erschöpfen + 1 Karte: Standardisieren.</p></div>
+  <div class="body"><p>Zählt als <b>Standardentwickler</b> mit den Fähigkeiten <img class="ic" src="../icons/tech-gis.png" alt="🗺"><img class="ic" src="../icons/tech-business-app.png" alt="📊"><img class="ic" src="../icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../icons/tech-mobile.png" alt="📱">.</p><p><span class="stdblock withab"><span class="std"><b>Entwickeln:</b> Module; Features mit passender Technik.</span><span class="std"><b>Standardisieren:</b> zahle 1 Karte, −1 <img class="ic" src="../icons/customizing.png" alt="🔧"> irgendwo, +1<img class="ic" src="../icons/victory-point.png" alt="★">.</span></span>Wenn du eine Karte mit einem Symbol entwickelst, von dem ein Vertrag im Markt mehr verlangt, als das Produkt hat: +1<img class="ic" src="../icons/victory-point.png" alt="★"> („Roadmap erfüllt“).</p></div>
   <div class="pic spic withfoot"><img src="../art/product-management.webp" alt=""></div>
   <div class="flavor foot">„Steht auf der Roadmap. Seit 2019.“</div>
   <div class="id">XR4</div>
