@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raus damit! – Kartenliste</title>
+<!-- Sortable list of all main-deck cards (employee top + feature/module bottom), built live from data.js. -->
+<style>
+  html { background: #eef1f6; }
+  body { font: 14px/1.45 "Segoe UI", Arial, sans-serif; color: #1d2433; max-width: 1400px; margin: 0 auto; padding: 18px 20px 40px; }
+  h1 { color: #1f3864; margin: 0 0 4px; font-size: 24px; }
+  .sub { color: #555; margin: 0 0 14px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .bar button { font: inherit; border: 1px solid #b7c2d6; background: #fff; border-radius: 6px; padding: 5px 12px; cursor: pointer; }
+  .bar button.on { background: #1f3864; color: #fff; border-color: #1f3864; }
+  .bar input { font: inherit; padding: 5px 10px; border: 1px solid #b7c2d6; border-radius: 6px; min-width: 220px; }
+  .bar .sp { flex: 1; }
+  .count { color: #555; }
+  table { width: 100%; border-collapse: collapse; background: #fff; box-shadow: 0 1px 6px rgba(31, 56, 100, .12); }
+  th { position: sticky; top: 0; background: #1f3864; color: #fff; text-align: left; padding: 7px 8px; font-weight: 600;
+       cursor: pointer; user-select: none; white-space: nowrap; }
+  th.grp { cursor: default; text-align: center; background: #2f4d80; position: static; }
+  th .arr { opacity: .55; font-size: 11px; margin-left: 3px; }
+  th.sorted .arr { opacity: 1; }
+  td { padding: 6px 8px; border-top: 1px solid #e3e8f0; vertical-align: top; }
+  td.sep, th.sep { border-left: 3px solid #c9d3e3; }
+  tr.head td { background: #f3f5f8; font-weight: 700; color: #1f3864; border-top: 2px solid #c9d3e3; }
+  .id { color: #888; font-size: 12px; white-space: nowrap; }
+  .role { display: inline-block; color: #fff; background: var(--c); border-radius: 4px; padding: 0 6px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .num { text-align: center; white-space: nowrap; }
+  .ic { white-space: nowrap; font-size: 15px; }
+  .nm { font-weight: 600; }
+  .en { color: #777; font-size: 12px; font-style: italic; }
+  .ab { min-width: 220px; }
+  .tag { background: #1d1d1d; color: #fff; font-size: 10px; padding: 0 4px; border-radius: 3px; font-weight: 700; }
+  .fl { color: #555; font-style: italic; min-width: 180px; }
+  .mod { color: #2c7a52; font-weight: 600; }
+  @media (max-width: 800px) { body { padding: 10px; } td, th { padding: 5px; } }
+  @media print { html { background: #fff; } .bar { display: none; } th { position: static; } table { box-shadow: none; } }
+</style>
+</head>
+<body>
+<h1 id="title"></h1>
+<p class="sub" id="sub"></p>
+<div class="bar">
+  <span id="lbl-sort"></span>
+  <button data-mode="emp"></button>
+  <button data-mode="feat"></button>
+  <input id="q" type="search">
+  <span class="count" id="count"></span>
+  <span class="sp"></span>
+  <button data-lang="de">DE</button><button data-lang="en">EN</button>
+</div>
+<table>
+  <thead>
+    <tr><th class="grp" colspan="6" id="g-emp"></th><th class="grp sep" colspan="6" id="g-feat"></th></tr>
+    <tr id="cols"></tr>
+  </thead>
+  <tbody id="rows"></tbody>
+</table>
+<script src="data.js"></script>
+<script>
+(() => {
+  const D = window.GAME_DATA;
+  const ROLE_COLOR = { "Standard Dev": "#2f6fb5", "Project Dev": "#c0562b", Consultant: "#2c8a5a",
+                       Sales: "#b5892f", Support: "#7b4fa8", "Project Manager": "#5b6470" };
+  const ROLE_ORDER = Object.keys(ROLE_COLOR);
+  const params = new URLSearchParams(location.search);
+  let lang = params.get("lang");
+  try { if (!lang) lang = localStorage.getItem("shipit-lang"); } catch (e) { /* private mode */ }
+  if (lang !== "en") lang = "de";
+  let mode = "emp", sortKey = null, sortDir = 1;
+  const T = (en, de) => (lang === "de" ? de : en);
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const tag = (s) => esc(s).replace("[Action]", `<b class=tag>${T("ACTION", "AKTION")}</b>`).replace("[Free]", `<b class=tag>${T("FREE", "FREI")}</b>`)
+    .replace("[Aktion]", `<b class=tag>AKTION</b>`).replace("[Frei]", `<b class=tag>FREI</b>`);
+  const roleName = (c) => T(c.role, c.roleDe);
+  // full card text as printed, incl. the Standardize reminder on Standard Devs
+  const ability = (c) => {
+    const a = T(c.ability, c.abilityDe) || "";
+    if (c.role !== "Standard Dev") return a;
+    const h = T("Exhaust + 1 card: Standardize.", "Erschöpfen + 1 Karte: Standardisieren.");
+    return a ? `${a}\n${h}` : h;
+  };
+  const btype = (c) => (c.btype === "Module" ? T("Module", "Modul") : "Feature");
+
+  // column: key, header, value for sorting, cell renderer
+  const COLS = [
+    { k: "id", h: () => "#", v: (c) => c.id, r: (c) => `<span class="id">${c.id}</span>` },
+    { k: "role", h: () => T("Role", "Rolle"), v: (c) => ROLE_ORDER.indexOf(c.role),
+      r: (c) => `<span class="role" style="--c:${ROLE_COLOR[c.role]}">${esc(roleName(c))}</span>` },
+    { k: "name", h: () => T("Employee", "Mitarbeiter"), v: (c) => T(c.name, c.nameDe),
+      r: (c) => `<div class="nm">${esc(T(c.name, c.nameDe))}</div>${lang === "de" && c.name !== c.nameDe ? `<div class="en">${esc(c.name)}</div>` : ""}` },
+    { k: "cost", h: () => T("Hire", "Einst."), v: (c) => c.cost, r: (c) => c.cost, cls: "num" },
+    { k: "skills", h: () => T("Skills", "Fähigk."), v: (c) => c.skills, r: (c) => esc(c.skills) || "–", cls: "ic" },
+    { k: "ability", h: () => T("Card text", "Kartentext"), v: (c) => ability(c), r: (c) => tag(ability(c)).replace(/\n/g, "<br>") || "–", cls: "ab" },
+    { k: "btype", h: () => T("Type", "Typ"), v: (c) => c.btype, r: (c) => `<span class="${c.btype === "Module" ? "mod" : ""}">${btype(c)}</span>`, cls: "sep" },
+    { k: "bname", h: () => T("Feature / Module", "Feature / Modul"), v: (c) => T(c.bname, c.bnameDe),
+      r: (c) => `<div class="nm">${esc(T(c.bname, c.bnameDe))}</div>${lang === "de" && c.bname !== c.bnameDe ? `<div class="en">${esc(c.bname)}</div>` : ""}` },
+    { k: "bicons", h: () => T("Icons", "Symbole"), v: (c) => c.bicons + (c.dm ? "🧬" : ""), r: (c) => esc(c.bicons) + (c.dm ? " 🧬" : ""), cls: "ic" },
+    { k: "ship", h: () => T("Ship", "Entw."), v: (c) => c.ship, r: (c) => `⚙${c.ship}`, cls: "num" },
+    { k: "stars", h: () => "★", v: (c) => c.stars, r: (c) => `★${c.stars}`, cls: "num" },
+    { k: "flavor", h: () => T("Flavour text", "Flavortext"), v: (c) => T(c.flavor, c.flavorDe), r: (c) => esc(T(c.flavor, c.flavorDe)), cls: "fl" },
+  ];
+  const cmp = (a, b) => (typeof a === "number" && typeof b === "number" ? a - b : String(a).localeCompare(String(b), lang));
+  // the two presets: grouped by employee role, or by feature/module
+  const PRESET = {
+    emp: { group: (c) => roleName(c), keys: ["role", "cost", "name", "id"] },
+    feat: { group: (c) => btype(c), keys: ["btype", "bname", "id"] },
+  };
+  const col = (k) => COLS.find((x) => x.k === k);
+
+  function render() {
+    document.documentElement.lang = lang;
+    document.title = T("Ship It! – Card list", "Raus damit! – Kartenliste");
+    title.textContent = T("Ship It! – card list", "Raus damit! – Kartenliste");
+    sub.textContent = T(`Main deck v${D.version}: every card has an employee on top and a feature or module at the bottom. Click a column header to sort.`,
+                        `Hauptdeck v${D.version}: Jede Karte hat oben einen Mitarbeiter und unten ein Feature oder Modul. Spaltenkopf anklicken zum Sortieren.`);
+    document.getElementById("lbl-sort").textContent = T("Sort:", "Sortieren:");
+    document.querySelector('[data-mode="emp"]').textContent = T("by employee", "nach Mitarbeiter");
+    document.querySelector('[data-mode="feat"]').textContent = T("by feature", "nach Feature");
+    q.placeholder = T("Search…", "Suchen…");
+    document.getElementById("g-emp").textContent = T("Employee (top)", "Mitarbeiter (oben)");
+    document.getElementById("g-feat").textContent = T("Feature / module (bottom)", "Feature / Modul (unten)");
+    document.querySelectorAll("[data-mode]").forEach((b) => b.classList.toggle("on", !sortKey && b.dataset.mode === mode));
+    document.querySelectorAll("[data-lang]").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
+    cols.innerHTML = COLS.map((c) => `<th data-k="${c.k}" class="${c.cls === "sep" ? "sep " : ""}${sortKey === c.k ? "sorted" : ""}">${c.h()}<span class="arr">${sortKey === c.k ? (sortDir > 0 ? "▲" : "▼") : "↕"}</span></th>`).join("");
+
+    const needle = q.value.trim().toLowerCase();
+    let list = D.main.filter((c) => !needle || COLS.map((x) => x.v(c)).concat([c.name, c.bname]).join(" ").toLowerCase().includes(needle));
+    const keys = sortKey ? [sortKey, "id"] : PRESET[mode].keys;
+    list = list.slice().sort((a, b) => {
+      for (const k of keys) { const d = cmp(col(k).v(a), col(k).v(b)); if (d) return k === sortKey ? d * sortDir : d; }
+      return 0;
+    });
+    const grp = sortKey ? null : PRESET[mode].group;
+    let last = null, html = "";
+    for (const c of list) {
+      if (grp && grp(c) !== last) {
+        last = grp(c);
+        html += `<tr class="head"><td colspan="${COLS.length}">${esc(last)} · ${list.filter((x) => grp(x) === last).length}</td></tr>`;
+      }
+      html += `<tr>${COLS.map((x) => `<td class="${x.cls || ""}">${x.r(c)}</td>`).join("")}</tr>`;
+    }
+    rows.innerHTML = html;
+    count.textContent = T(`${list.length} of ${D.main.length} cards`, `${list.length} von ${D.main.length} Karten`);
+  }
+
+  cols.addEventListener("click", (e) => {
+    const th = e.target.closest("th[data-k]");
+    if (!th) return;
+    if (sortKey === th.dataset.k) sortDir = -sortDir; else { sortKey = th.dataset.k; sortDir = 1; }
+    render();
+  });
+  document.querySelectorAll("[data-mode]").forEach((b) => (b.onclick = () => { mode = b.dataset.mode; sortKey = null; render(); }));
+  document.querySelectorAll("[data-lang]").forEach((b) => (b.onclick = () => {
+    lang = b.dataset.lang;
+    try { localStorage.setItem("shipit-lang", lang); } catch (e) { /* ignore */ }
+    render();
+  }));
+  q.addEventListener("input", render);
+  render();
+})();
+</script>
+</body>
+</html>
