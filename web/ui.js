@@ -26,7 +26,9 @@
   const withStd = (role, html, n = 1) => {
     const lines = (D.stdLines && D.stdLines[role]) || [];
     if (!lines.length) return html;
-    const rows = lines.map((l) => `<span class="std"><b>${esc(T(l.name, l.nameDe))}:</b> ${esc(T(l.text, l.textDe).replace("{n}", n))}</span>`).join("");
+    // Word chains joined by U+00A0 ("1 🎫.") stay together: the emoji become <img> later, and Chrome breaks before images despite U+00A0
+    const keep = (t) => t.replace(/[^ \u00A0]+(?:\u00A0[^ \u00A0]+)+/g, (m) => `<span class="nw">${m}</span>`);
+    const rows = lines.map((l) => `<span class="std"><b>${esc(T(l.name, l.nameDe))}:</b> ${keep(esc(T(l.text, l.textDe).replace("{n}", n)))}</span>`).join("");
     return `<span class="stdblock${html ? " withab" : ""}">${rows}</span>${html}`;
   };
   const kwTitle = (con) => (con.kwText ? T(con.kwText, con.kwTextDe) : N(con, "kw"));

@@ -94,6 +94,7 @@ button.free { background: #fff6dc; border-color: #e0b84a; }
 /* standard actions of the employee type (ui.js withStd), above the card's own ability; same as the print */
 .std { display: block; font-size: 9px; line-height: 1.2; color: #333; padding-left: 8px; text-indent: -8px; }
 .std b { color: var(--c); }
+.std .nw { white-space: nowrap; }
 .stdblock { display: block; }
 .stdblock.withab { border-bottom: 1px solid #ccc; padding-bottom: 2px; margin-bottom: 2px; }
 .main .bot { background: #f3f5f8; border-top: 1px dashed #999; margin: 0 -7px -6px; padding: 4px 7px; border-radius: 0 0 7px 7px; }
