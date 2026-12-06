@@ -46,7 +46,7 @@ Regelvideo (Deutsch): <https://youtu.be/ms6wZx6yW2o>
 | **Kartendaten** | `build_cards.py` (Grundspiel, erzeugt `cards_v0.11.xlsx`), `expansion.py`, `booster.py`, `i18n_de.py` (deutsche Texte) |
 | **Druckvorlagen** | `make_pnp.py`, `make_rules_pdf.py`, `make_expansion.py`, `make_booster.py`, `card_backs.py`, `make_covers.py` |
 | **Grafik** | `icons/`, `art/` (SVG-Generatoren und Platzhalter), `art_print/` (Illustrationen für den Druck), `cover/`, `make_art.py`, `illustration_prompts.md` |
-| **Browserspiel** | `web/`, bei jedem Push nach GitHub Pages veröffentlicht (`.github/workflows/pages.yml`); (`engine.js` Regeln und KI, `ui.js` Oberfläche, `data.js` aus `export_web_data.py`) |
+| **Browserspiel** | `web/` (`engine.js` Regeln und KI, `ui.js` Oberfläche, `data.js` aus `export_web_data.py`); wird bei jedem Push auf `main` nach GitHub Pages veröffentlicht (`.github/workflows/pages.yml`) |
 | **Simulation** | `simulate.py`, Beispielpartien in `simulations/` |
 | **Video** | `make_video.py`, Skript und Untertitel `regelvideo_*` |
 | **Designnotizen** | `design_notes.md` (Änderungshistorie, Balance-Entscheidungen) |
