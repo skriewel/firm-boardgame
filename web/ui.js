@@ -163,7 +163,7 @@
     },
     showEnd(data) {
       UI.endData = data;
-      const { res, ranked, awardRows } = data;
+      const { res, ranked, awardRows, bankrupt, totalTix, limit } = data;
       const g = UI.game;
       const rows = [[T("Contracts (active ★)", "Verträge (aktive ★)"), "contracts"], [T("Presales still sideways", "Presales noch quer"), "presale"], [T("Repository (duplicates 1★)", "Repository (doppelte 1★)"), "repo"], [T("★ tokens", "★-Marker"), "tokens"],
         [T("Awards", "Auszeichnungen"), "awards"], [g.opt.exp ? T("Hand (1★ per 3 cards; Administration: per 2)", "Hand (1★ je 3 Karten; Verwaltung: je 2)") : T("Hand (1★ per 3 cards)", "Hand (1★ je 3 Karten)"), "hand"], [T("Role bonus", "Rollenbonus"), "role"]]
@@ -174,7 +174,10 @@
       const aw = awardRows.map((a) => `<li>${pic(a.award, "apic")}<b>${esc(N(a.award))}</b> (${esc(N(a.award, "cond"))}): ${a.winners.length ? a.winners.map((w) => esc(w.name)).join(", ") : T("nobody", "niemand")}</li>`).join("")
         + (g.opt.objectives ? res.map((r) => `<li>${pic(r.p.objective, "apic")}${esc(r.p.name)}: <b>${esc(N(r.p.objective))}</b> (${esc(N(r.p.objective, "cond"))}) — ${r.objective ? T(`met, +${r.objective}★`, `erfüllt, +${r.objective}★`) : T("missed", "verfehlt")}</li>`).join("") : "");
       const win = ranked[0].p;
-      UI.modal(`<h2 class="winner">${win.isHuman ? T("🏆 You are Employee of the Year!", "🏆 Du bist Mitarbeiter des Jahres!") : T(`🏆 ${esc(win.name)} is Employee of the Year`, `🏆 ${esc(win.name)} ist Mitarbeiter des Jahres`)}</h2>
+      const insolv = limit == null ? "" : bankrupt
+        ? `<p class="insolv bad">💸 ${T(`FIRM is bankrupt: ${totalTix} 🎫 combined (limit ${limit}). Only the fewest tickets win. “I always said so.”`, `FIRMA ist pleite: zusammen ${totalTix} 🎫 (Grenze ${limit}). Es gewinnt nur, wer die wenigsten Tickets hat. „Ich hab's ja immer gesagt.“`)}</p>`
+        : `<p class="insolv">${T(`FIRM survives the year: ${totalTix} 🎫 combined (limit ${limit}).`, `FIRMA übersteht das Jahr: zusammen ${totalTix} 🎫 (Grenze ${limit}).`)}</p>`;
+      UI.modal(`${insolv}<h2 class="winner">${win.isHuman ? T("🏆 You are Employee of the Year!", "🏆 Du bist Mitarbeiter des Jahres!") : T(`🏆 ${esc(win.name)} is Employee of the Year`, `🏆 ${esc(win.name)} ist Mitarbeiter des Jahres`)}</h2>
         <p>${win.isHuman ? T("Everyone else gets a mug.", "Alle anderen bekommen eine Tasse.") : T("You get a mug. ☕", "Du bekommst eine Tasse. ☕")}</p>
         <table class="scoretab"><tr><th></th>${head}</tr>${body}<tr class="tot"><td>${T("Total", "Summe")}</td>${res.map((r) => `<td>${r.total}</td>`).join("")}</tr></table>
         <ul class="awards">${aw}</ul><div class="opts"><button class="opt primary" id="again">${T("Play again", "Nochmal spielen")}</button><button class="opt" id="stay">${T("Look at the board", "Spielfeld ansehen")}</button></div>`,
@@ -254,6 +257,7 @@
       // header
       $("#status").innerHTML = g.q
         ? `<b>${esc(N(g.quarter))}</b>${g.event ? ` · ${T("Event", "Ereignis")}: <b data-tip="${esc(N(g.event, "effect"))}">${esc(N(g.event))}</b>` : ""} · ${T("Deck", "Stapel")} ${g.deck.length} · ${T("Customers", "Kunden")} ${g.cdeck.length}`
+          + (g.opt.insolvency ? ` · <b class="tixsum${g.totalTickets() >= g.insolvencyLimit() ? " bad" : ""}" data-tip="${esc(T("Insolvency variant: if everyone together has this many tickets at game end, FIRM goes bankrupt and only the fewest tickets win.", "Variante Insolvenz: Haben alle zusammen bei Spielende so viele Tickets, geht FIRMA pleite und es gewinnt nur, wer die wenigsten hat."))}">🎫 ${T("total", "gesamt")} ${g.totalTickets()}/${g.insolvencyLimit()}</b>` : "")
         : T("Setup", "Aufbau");
       // product bar
       const rel = g.product(false), pend = g.product(true);
@@ -442,7 +446,7 @@
   }
   function readOptions() {
     const m = $("#opt-motto").value;
-    return { exp: $("#opt-exp").checked, objectives: $("#opt-obj").checked, motto: m === "off" ? null : m, booster: $("#opt-hotfix").checked };
+    return { exp: $("#opt-exp").checked, objectives: $("#opt-obj").checked, motto: m === "off" ? null : m, booster: $("#opt-hotfix").checked, insolvency: $("#opt-insolv").checked };
   }
   function initOptions() {
     const X = D.exp;
@@ -455,6 +459,7 @@
     $("#opt-exp").checked = !!saved.exp;
     $("#opt-obj").checked = !!saved.objectives;
     $("#opt-hotfix").checked = !!saved.booster;
+    $("#opt-insolv").checked = !!saved.insolvency;
     sel.value = saved.motto && [...sel.options].some((o) => o.value === saved.motto) ? saved.motto : "off";
     // 5 players only with the expansion's new cards (the base game's 10 roles / 30 customers are not enough)
     // not "disabled": a disabled button gets no hover, and its tooltip explains why it is off

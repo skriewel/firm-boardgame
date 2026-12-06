@@ -256,3 +256,7 @@ img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline
 /* license line on the start screen */
 .licnote { font-size: 12px; color: #778; margin: 6px 0 0; }
 .licnote a { color: inherit; }
+/* insolvency variant: combined ticket counter in the header, verdict above the final score */
+#status b.tixsum { white-space: nowrap; } #status b.bad { color: #a33b3b; }
+.mbox p.insolv { margin: 0 0 .4em; padding: .4em .6em; border-radius: 6px; background: #eef6f0; }
+.mbox p.insolv.bad { background: #fbeaea; color: #a33b3b; font-weight: 600; }

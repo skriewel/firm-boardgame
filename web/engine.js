@@ -40,7 +40,7 @@ class Game {
     // Guided tutorial (tutorial.js): 2 players, base game only, fixed cards and scripted steps.
     this.tut = options.tutorial && window.ShipItTutorial ? window.ShipItTutorial.create() : null;
     if (this.tut) options = {};
-    this.opt = { exp: !!options.exp, objectives: !!options.objectives, motto: options.motto || null, booster: !!options.booster };
+    this.opt = { exp: !!options.exp, objectives: !!options.objectives, motto: options.motto || null, booster: !!options.booster, insolvency: !!options.insolvency };
     const H = D.booster || {}; // mini expansion "Hotfix": awards + events; objectives/mottos join the two modules
     const HB = this.opt.booster && D.booster ? H : { awards: [], events: [], objectives: [], mottos: [] };
     this.hb = HB;
@@ -631,6 +631,16 @@ class Game {
     return out;
   }
   closeAmount(p, e) { return (e.name === "2nd-Level Support" ? 2 : 1) + (p.roleKey === "Support" ? 1 : 0); }
+  // Base-game variant "Insolvency": FIRM goes bankrupt at game end if everyone together has too many tickets.
+  insolvencyLimit() { return { 2: 12, 3: 20, 4: 25, 5: 30 }[this.players.length]; }
+  totalTickets() { return sum(this.players, (o) => o.tickets); }
+  // AI: are we heading for bankruptcy? Most tickets arrive late (Q4 migration can only be paid with tickets), so project
+  // the current total forward: open 🔧 migration (fully in Q4, about half before) plus ~1.5 tickets per remaining quarter.
+  insolvencyDanger() {
+    if (!this.opt.insolvency) return false;
+    const mig = sum(this.players, (o) => this.migUnits(o));
+    return this.totalTickets() + mig * (this.q === 4 ? 1 : 0.5) + 1.5 * (4 - this.q) >= this.insolvencyLimit() - 1;
+  }
   canCloseOthers(p, e) { return p.roleKey === "Support" || e.name === "Hotline Hero"; }
 
   // ---------------------------------------------------------------- action execution
@@ -1025,9 +1035,15 @@ class Game {
       const o = r.p.objective;
       this.log(T(`${this.pname(r.p)} reveals target agreement <b>${o.name}</b>: ${r.objective ? `met, +${o.stars}★` : "missed"}.`, `${this.pname(r.p)} deckt die Zielvereinbarung <b>${o.nameDe}</b> auf: ${r.objective ? `erfüllt, +${o.stars}★` : "verfehlt"}.`), r.objective ? "good" : "dim");
     }
-    const ranked = res.slice().sort((a, b) => b.total - a.total || b.tickets - a.tickets || b.p.hand.length - a.p.hand.length);
+    const totalTix = this.totalTickets(), limit = this.opt.insolvency ? this.insolvencyLimit() : null;
+    const bankrupt = limit !== null && totalTix >= limit;
+    // bankrupt: only the fewest tickets count ("I always said so"); ties as usual by ★, then hand cards
+    const ranked = res.slice().sort((a, b) => (bankrupt ? a.p.tickets - b.p.tickets : 0) || b.total - a.total || b.tickets - a.tickets || b.p.hand.length - a.p.hand.length);
+    if (limit !== null) this.log(bankrupt
+      ? T(`<b>FIRM is bankrupt:</b> ${totalTix} 🎫 combined (limit ${limit}). Only the fewest tickets count.`, `<b>FIRMA ist pleite:</b> zusammen ${totalTix} 🎫 (Grenze ${limit}). Es zählen nur die wenigsten Tickets.`)
+      : T(`FIRM survives: ${totalTix} 🎫 combined (limit ${limit}).`, `FIRMA überlebt: zusammen ${totalTix} 🎫 (Grenze ${limit}).`), bankrupt ? "bad" : "good");
     this.log(T(`<b>Employee of the Year: ${ranked[0].p.name}</b> with ${ranked[0].total}★.`, `<b>Mitarbeiter des Jahres: ${ranked[0].p.name}</b> mit ${ranked[0].total}★.`), "q");
-    return { res, ranked, awardRows };
+    return { res, ranked, awardRows, bankrupt, totalTix, limit };
   }
 
   // ---------------------------------------------------------------- AI
@@ -1077,6 +1093,11 @@ class Game {
     const sup = this.ready(p, "Support");
     if (p.freeClose && p.tickets && sup.length) // v0.11: free ticket close once per quarter
       this.doClose(p, sup.reduce((a, b) => (this.closeAmount(p, b) > this.closeAmount(p, a) ? b : a)), p, true);
+    else if (p.freeClose && sup.length && this.insolvencyDanger()) { // insolvency: help the others before FIRM goes under
+      const e = sup.find((x) => this.canCloseOthers(p, x));
+      const tgt = this.others(p).filter((o) => o.tickets).sort((a, b) => b.tickets - a.tickets)[0];
+      if (e && tgt) this.doClose(p, e, tgt, true);
+    }
     for (const opt of this.freeReadyOptions(p)) {
       const t = opt.targets.find((e) => ["Standard Dev", "Project Dev", "Consultant"].includes(e.role) && e.exhausted);
       if (t) this.useFreeReady(p, opt.source, t);
@@ -1120,13 +1141,21 @@ class Game {
     if (p.tickets && sup.length) {
       const e = sup.reduce((a, b) => (this.closeAmount(p, b) > this.closeAmount(p, a) ? b : a));
       const n = Math.min(p.tickets, this.closeAmount(p, e));
-      opts.push([(p.roleKey === "Support" ? 1.9 : 0.9) * n + noise(), { type: "close", emp: e, target: p }]);
+      opts.push([((p.roleKey === "Support" ? 1.9 : 0.9) + (this.insolvencyDanger() ? 0.6 : 0)) * n + noise(), { type: "close", emp: e, target: p }]);
+    }
+    if (this.insolvencyDanger()) { // insolvency: closing other people's tickets keeps FIRM alive
+      const e = sup.find((x) => this.canCloseOthers(p, x));
+      const tgt = this.others(p).filter((o) => o.tickets).sort((a, b) => b.tickets - a.tickets)[0];
+      if (e && tgt) {
+        const n = Math.min(tgt.tickets, this.closeAmount(p, e));
+        opts.push([1.2 * n + (e.name === "Hotline Hero" ? 1 : 0) + (p.roleKey === "Support" ? n : 0) + noise(), { type: "close", emp: e, target: tgt }]);
+      }
     }
     const devs = this.ready(p, "Standard Dev");
     const own = p.contracts.filter((c) => c.tools);
     if (devs.length && p.hand.length && own.length) {
       const con = own.find((c) => c.c.kw.includes("National")) || own[0];
-      opts.push([1 + Math.max(0, 4 - this.q) * 0.6 - 0.45 + noise(), { type: "standardize", emp: devs[0], contract: con, owner: p }]);
+      opts.push([1 + Math.max(0, 4 - this.q) * 0.6 - 0.45 + (this.q === 4 && this.insolvencyDanger() ? 0.8 : 0) + noise(), { type: "standardize", emp: devs[0], contract: con, owner: p }]);
     }
     if (devs.length && this.players.some((o) => o.repo.some((r) => r.facedown))) opts.push([1.5 + noise(), { type: "fix", emp: devs[0] }]);
     for (const e of this.ready(p)) {
