@@ -494,7 +494,7 @@
     const sp = $("#speed");
     sp.innerHTML = Object.keys(SPEEDS).map((k) => `<option value="${k}" ${k === UI.speed ? "selected" : ""}>${T(k, SPEED_DE[k])}</option>`).join("");
     sp.onchange = () => (UI.speed = sp.value);
-    // Bug report links (start page and game header): a new GitHub issue, prefilled with version, language,
+    // Feedback links (start page and game header): a new GitHub issue, prefilled with version, language,
     // browser and, during a game, its settings and seed. Built on click, so it shows the current quarter.
     const bugUrl = () => {
       const g = UI.game, o = g ? g.opt : null;
@@ -508,10 +508,10 @@
           `${T("Quarter", "Quartal")}: ${g.q ? `Q${g.q}` : T("setup", "Aufbau")}`, `Seed: ${g.seed}`);
       }
       const body = T(
-        "**What happened?**\n\n\n**What did you expect?**\n\n\n**Steps to reproduce (if known)**\n\n\n---\n",
-        "**Was ist passiert?**\n\n\n**Was hättest du erwartet?**\n\n\n**Schritte zum Nachstellen (falls bekannt)**\n\n\n---\n")
+        "**What is it about?** (bug in the browser game, rules question, idea, card text …)\n\n\n**Details** (for a bug: what happened, what did you expect?)\n\n\n---\n",
+        "**Worum geht es?** (Fehler im Browserspiel, Regelfrage, Idee, Kartentext …)\n\n\n**Details** (bei einem Fehler: Was ist passiert, was hättest du erwartet?)\n\n\n---\n")
         + env.map((l) => `- ${l}`).join("\n");
-      const q = new URLSearchParams({ title: T("[Browser game] ", "[Browserspiel] "), labels: "bug", body });
+      const q = new URLSearchParams({ title: "[Feedback] ", body });
       return `https://github.com/skriewel/firm-boardgame/issues/new?${q}`;
     };
     document.querySelectorAll("a.bugrep").forEach((a) => {
