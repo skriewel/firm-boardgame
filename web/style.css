@@ -27,7 +27,8 @@ button.ghost { background: transparent; }
 details summary { cursor: pointer; font-weight: 600; }
 
 /* game layout */
-header { display: flex; align-items: center; gap: 16px; padding: 8px 14px; background: var(--accent); color: #fff; position: sticky; top: 0; z-index: 5; }
+header { display: flex; align-items: center; gap: 16px; padding: 8px 14px; background: var(--accent); color: #fff; }
+.topbar { position: sticky; top: 0; z-index: 5; }  /* header + tutorial instructions; --topbar-h (ui.js) keeps the sidebar below it */
 header .title { font-weight: 800; font-size: 18px; }
 #status { flex: 1; font-size: 13px; }
 header .tools { display: flex; gap: 8px; align-items: center; font-size: 13px; }
@@ -36,12 +37,12 @@ header .ghost { color: #fff; border: 1px solid #fff6; }
 header a.ghost { padding: 3px 6px; border-radius: 5px; text-decoration: none; }
 header a.ghost:hover { background: #fff2; }
 .layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 12px; padding: 12px; align-items: start; }
-aside { position: sticky; top: 56px; display: flex; flex-direction: column; gap: 8px; max-height: calc(100vh - 70px); }
+aside { position: sticky; top: calc(var(--topbar-h, 44px) + 12px); display: flex; flex-direction: column; gap: 8px; max-height: calc(100vh - var(--topbar-h, 44px) - 26px); }
 .sechead { font-weight: 700; color: var(--accent); margin: 4px 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .4px; }
 .sechead span { text-transform: none; color: var(--muted); font-weight: 400; letter-spacing: 0; }
 
 /* banner */
-#banner { position: fixed; left: 50%; top: 70px; transform: translateX(-50%); background: #fff; border: 2px solid var(--accent); border-radius: 12px;
+#banner { position: fixed; left: 50%; top: calc(var(--topbar-h, 44px) + 26px); transform: translateX(-50%); background: #fff; border: 2px solid var(--accent); border-radius: 12px;
   padding: 14px 20px; width: min(560px, 92vw); z-index: 20; box-shadow: 0 10px 40px #0003; opacity: 0; pointer-events: none; }
 #banner.show { animation: bannerin 3.6s ease forwards; }
 @keyframes bannerin { 0% { opacity: 0; transform: translate(-50%, -10px); } 10%, 80% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; } }
@@ -359,3 +360,14 @@ img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline
 .fbrow span { font-weight: 600; color: #8a3a22; }
 .fbbtn { padding: 7px 16px; border-radius: 8px; background: #e0533a; color: #fff; font-weight: 700; text-decoration: none; white-space: nowrap; box-shadow: 0 2px 0 #a8341f; }
 .fbbtn:hover { background: #c8432b; }
+
+/* tutorial instructions as a bar pinned under the header: strong yellow like the cover title, readable on any width */
+.topbar #coach { margin: 0; border: 0; border-bottom: 3px solid #b08a1e; border-radius: 0; background: #ffcc1f; color: #1d2330;
+  padding: 8px 16px 9px; font-size: 14px; line-height: 1.4; box-shadow: 0 4px 12px #0003; max-height: 38vh; overflow-y: auto; }
+.topbar #coach > * { max-width: 1100px; }
+.topbar #coach .ch { color: #0b2a5c; font-size: 15px; justify-content: flex-start; gap: 12px; }
+.topbar #coach .ch small { color: #5a4a12; font-weight: 600; }
+.topbar #coach .small { color: #3a3a3a; }
+.topbar #coach .cw { color: #fff; background: #b3261e; display: inline-block; padding: 2px 8px; border-radius: 6px; }
+@media (max-width: 520px) { .topbar #coach { font-size: 13px; padding: 6px 10px 7px; max-height: 34vh; } }
+html { scroll-padding-top: calc(var(--topbar-h, 44px) + 8px); }  /* scrolled-to elements are not hidden under the pinned bar */

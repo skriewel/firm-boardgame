@@ -88,7 +88,7 @@
       box.innerHTML = s
         ? `<div class="ch">🎓 ${s.title()} <small>${T(`Step ${s.n} of ${g.tut.total}`, `Schritt ${s.n} von ${g.tut.total}`)}</small></div><div>${s.text()}</div>`
           + (warn ? `<div class="cw">${T("Not now — in the tutorial, please do exactly this step.", "Gerade nicht — im Tutorial bitte genau diesen Schritt machen.")}</div>` : "")
-        : `<div class="ch">🎓 Tutorial</div><div class="small">${T("Watch what Alex does — the log on the right tells you.", "Schau zu, was Alex macht — das Log rechts zeigt es.")}</div>`;
+        : `<div class="ch">🎓 Tutorial</div><div class="small">${T("Watch what Alex does — the log tells you.", "Schau zu, was Alex macht — das Log zeigt es.")}</div>`;
       box.classList.remove("warn");
       if (warn) { void box.offsetWidth; box.classList.add("warn"); }
     },
@@ -496,6 +496,9 @@
     });
   }
   window.addEventListener("DOMContentLoaded", () => {
+    // height of the pinned header (+ tutorial bar) as a CSS variable: the sidebar, the banner and scrolling keep clear of it
+    const topbar = $(".topbar");
+    new ResizeObserver(() => document.documentElement.style.setProperty("--topbar-h", `${topbar.offsetHeight}px`)).observe(topbar);
     initOptions();
     document.querySelectorAll(".ver").forEach((el) => (el.textContent = D.version));
     $("#pname").placeholder = T("You", "Du");

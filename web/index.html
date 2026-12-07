@@ -121,11 +121,15 @@
 </section>
 
 <section id="game" class="hidden">
+  <div class="topbar">
   <header>
     <div class="title"><span class="l-en">Ship It!</span><span class="l-de">Raus damit!</span></div>
     <div id="status"></div>
     <div class="tools"><span class="l-en">Speed</span><span class="l-de">Tempo</span> <select id="speed"></select><button id="rulesbtn" class="ghost"><span class="l-en">Rules</span><span class="l-de">Regeln</span></button><a class="ghost bugrep" href="https://github.com/skriewel/firm-boardgame/issues/new" target="_blank" rel="noopener"><span class="l-en" data-tip="Bugs, rules questions, ideas: opens a new issue on GitHub with this game's settings (GitHub account needed)">💬 Feedback</span><span class="l-de" data-tip="Fehler, Regelfragen, Ideen: öffnet ein neues Issue auf GitHub mit den Einstellungen dieser Partie (GitHub-Konto nötig)">💬 Feedback</span></a></div>
   </header>
+  <!-- tutorial instructions: pinned under the header so they stay visible while scrolling, on any screen width -->
+  <div id="coach" class="hidden" role="status" aria-live="polite"></div>
+  </div>
   <div id="banner"></div>
   <div class="layout">
     <main>
@@ -143,7 +147,6 @@
       </div>
     </main>
     <aside>
-      <div id="coach" class="hidden"></div>
       <div id="actions"></div>
       <div class="sechead">Log</div>
       <div id="log"></div>
