@@ -418,7 +418,7 @@ Simulation mit Change Request (`--exp --set ceo_role="Project Manager" ceo_pick=
 - Umgesetzt als eigene Mini-Erweiterung **Hotfix 2** (`booster2.py`, `make_booster2.py`, `simulate.py --hotfix2`, Browserspiel-Option). Name bleibt „Geschäftsführung“ trotz des Jahresmottos „Neue Geschäftsführung“.
 - Nur Grundspiel (`--hotfix2`, 4000 Partien, zufällig / Orakel): 46/53 %, 34/35 %, 21/24 % bei 2/3/4 Personen.
 - KI im Browserspiel: wählt bevorzugt eine Auszeichnung fürs Verkaufen (Kundenliebling, Lizenzkönig, Großkundenbetreuer …).
-- Offen: Illustration der Rollenkarte und Cover für Hotfix 2 (Prompts noch zu schreiben).
+- Illustration der Rollenkarte ist da (`art_print/management.jpg`). Offen: Cover für Hotfix 2.
 
 ### Vergleich: Variante B „Prioritäten setzen“ (nur simuliert)
 

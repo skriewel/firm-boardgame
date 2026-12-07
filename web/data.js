@@ -2904,7 +2904,7 @@ window.GAME_DATA = {
   "version": "0.1",
   "roles": [
    {
-    "art": "art/management.svg",
+    "art": "art/management.webp",
     "name": "Management",
     "nameDe": "Geschäftsführung",
     "key": "Sales",
