@@ -2919,7 +2919,7 @@ window.GAME_DATA = {
   ],
   "awards": [
    {
-    "art": "art/year-end-closer.svg",
+    "art": "art/year-end-closer.webp",
     "name": "Year-End Closer",
     "nameDe": "Jahresendspurt",
     "cond": "Most ★ on your active contracts taken in Q4.",
