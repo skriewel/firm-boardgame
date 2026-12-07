@@ -1,0 +1,95 @@
+# CLAUDE.md – Raus damit! / Ship It!
+
+Arbeitsanweisungen für Claude-Instanzen (und Menschen), die an diesem Repo arbeiten. Was hier steht, ist mit dem Projektinhaber abgestimmt. Wer davon abweichen will, fragt vorher nach.
+
+Satirisches, kompetitives Kartenspiel über die fiktive Softwarefirma **FIRMA** und ihr Produkt **BIS** (Betriebsinformationssystem mit GIS und Fachmodulen für Versorger). Grundspiel, Erweiterung „Change Request“, Mini-Erweiterung „Hotfix“, jeweils Deutsch und Englisch, als Print & Play, Regel-PDF, Browserspiel und Regelvideo. Überblick und Build-Befehle: [README.md](README.md). Balance-Historie und offene Punkte: [docs/design_notes.md](docs/design_notes.md).
+
+**Aktueller Stand:** Grundspiel v0.11 · Change Request E0.5 · Hotfix H0.1. Die Versionsnummern stehen in `src/build_cards.py` (`VERSION`), `src/make_expansion.py` (`EXP`) und `src/booster.py` (`VERSION`).
+
+---
+
+## 1. Zusammenarbeit und Git
+
+- **Repo:** `main` auf <https://github.com/skriewel/firm-boardgame> (öffentlich). Es arbeiten mehrere Personen und Claude-Sitzungen parallel daran, auch über Pull Requests.
+- **Vor dem Arbeiten:** `git status` und `git fetch`. Fremde Änderungen nicht überschreiben; wenn `main` sich bewegt hat, erst holen und bei Bedarf neu bauen.
+- **Nach jeder abgeschlossenen Änderung committen**, mit aussagekräftiger deutscher Commit-Nachricht (Stil: `Bereich: was und warum`, z. B. „Browserspiel: Support-Rolle schließt nur eigene Tickets“). Generierte Dateien (PDF, HTML, `web/data.js`, xlsx) gehören in denselben Commit wie ihre Quelle.
+- **Pushen nur auf ausdrücklichen Wunsch.** Jeder Push, der `web/` berührt, veröffentlicht das Browserspiel sofort über GitHub Pages (`.github/workflows/pages.yml`).
+- **Größere oder experimentelle Umbauten** (neues Tutorial, Bildersatz u. Ä.) auf einem eigenen Branch, Merge erst nach Freigabe.
+- **Nicht ins Repo:** `build/` (Video-Zwischenstände, Hörproben), `*.mp4`, `*.wav`, `*.mp3`, Archive, `assets/art_raster/` (Originalbilder). Siehe `.gitignore`.
+- **Keine Geheimnisse und keine persönlichen Daten** in Dateien, Commits oder Ausgaben, insbesondere keine API-Schlüssel (siehe Abschnitt 8).
+
+## 2. Quellen und generierte Dateien
+
+Nur die Quellen bearbeiten, dann neu bauen. Generierte Dateien nie von Hand ändern.
+
+| Quelle (bearbeiten) | Daraus erzeugt (nicht bearbeiten) |
+|---|---|
+| `src/build_cards.py` (Grundspiel-Karten, EN + DE-Namen), `src/i18n_de.py` (deutsche Texte, Schlüssel = exakter englischer Text) | `docs/cards_v*.xlsx`, `print/base/pnp_*`, Teile von `web/data.js` |
+| `src/expansion.py`, `src/booster.py` (Karten der Erweiterungen, EN/DE) | `print/change-request/*`, `print/hotfix/*`, Teile von `web/data.js` |
+| `rules/*.md` (Regeln, DE + EN) | `print/*/rules_*.html/.pdf`, `web/rules/` |
+| Kartendaten | `docs/illustration_prompts.md` (`make_prompts.py`), `docs/icon_prompts.md` (`make_icon_prompts.py`) |
+| `assets/art_raster/` (Originalbilder) | `assets/art_print/*.jpg` (`make_art.py`), `web/art/*.webp` (`export_web_data.py`) |
+
+- Alles neu bauen: `python src/build_all.py`. Die Skripte laufen von jedem Verzeichnis aus; Pfade stehen zentral in `src/paths.py`.
+- Bei Ausgaben mit Umlauten und Emoji unter Windows `PYTHONIOENCODING=utf-8` bzw. `python -X utf8` verwenden.
+- PDFs entstehen über Microsoft Edge (headless). Ist eine PDF in einem Viewer geöffnet, schlägt das Überschreiben fehl; dann um Schließen bitten.
+- **Spielregeln stecken dreifach im Code:** in den Kartendaten, im Simulator `src/simulate.py` und in der Browserspiel-Engine `web/engine.js` (dazu `web/ui.js`, `web/tutorial.js`). Eine Regeländerung muss in allen drei landen, sonst laufen Regeln, Simulation und Browserspiel auseinander.
+
+## 3. Checkliste für jede Regel- oder Kartenänderung
+
+1. **Immer alle drei Teile mitdenken:** Grundspiel, Change Request **und** Hotfix. Auch wenn sich nur das Grundspiel ändert, prüfen, ob Karten oder Regeltexte der Erweiterungen betroffen sind (Beispiel: Befördern änderte die Texte von „Verwaltung“ und „Fachkräftemangel“).
+2. **Immer Deutsch und Englisch** synchron halten: Regeln (`rules/*_de.md` und `rules/*.md` bzw. `*_en.md`), Kartentexte, Cover-Texte, Browserspiel (`web/i18n.js` und Texte in `ui.js`).
+3. **Simulieren**, bevor eine Balance-Änderung übernommen wird: je Personenzahl mindestens 1.500–2.000 Partien, Grundspiel 2–4, mit `--exp` 2–5, zusätzlich mit `--booster`. Ergebnisse für Erweiterungen immer mitberichten.
+4. **Regeltexte, Karten, Simulator, Browserspiel** anpassen, dann `python src/build_all.py`.
+5. **Dokumentieren** in `docs/design_notes.md`: Problem → Änderung, Simulationstabelle, getestete und verworfene Alternativen, offene Punkte.
+6. **Version erhöhen**, wenn sich Regeln oder Karten ändern (Grundspiel `v0.x`, Change Request `E0.x`, Hotfix `H0.x`). Alte Regeln/PnP/Videos nach `archive/` verschieben, README-Tabelle und „Stand“ anpassen.
+7. **Regelvideo** prüfen: Muss `src/make_video.py` angepasst werden? (siehe Abschnitt 8)
+8. **Committen.**
+
+**Hypothetische Varianten:** Wenn nur nach der Wirkung einer Idee gefragt wird („simuliere einmal …“), nur simulieren (`--set key=wert`, eigene Testschalter in `simulate.py`) und berichten. Regeln, Karten und Browserspiel bleiben unverändert, bis die Änderung ausdrücklich beschlossen ist. Ideen, die „im Hinterkopf“ bleiben sollen, in `docs/design_notes.md` unter offenen Punkten notieren.
+
+## 4. Designprinzipien (Vorgaben des Projektinhabers)
+
+- **Rahmen:** 2–4 Personen (mit Change Request bis 5), 20–45 Minuten (mit Erweiterung bis 60), kompetitiv. Kartenbasiert, **kein Spielbrett**; einfache Marker (🎫, 🔧, ★) und ein Wertungsblock sind in Ordnung. Viele Karten sind Mehrzweckkarten (Mitarbeiter, Feature oder Bezahlung).
+- **Einfachheit vor Vollständigkeit:** Erweiterungen bringen **mehr Abwechslung, keine kompliziertere Grundregel**; alles Neue steht möglichst auf den Karten. Die Endwertung darf nie komplizierter sein als das eigentliche Spiel (deshalb wurde die Nutzungswertung „Genutzte Features“ aus v0.8 wieder gestrichen). Neue Regeln sollen sich am Tisch ohne Buchführung nachhalten lassen; Tracking-Probleme lieber durch Hilfsmittel (BIS-Tracker, `make_tracker.py`) lösen als durch Regeln.
+- **Balance:** Ziel sind faire Siegquoten je Rolle (50 / 33 / 25 / 20 % bei 2 / 3 / 4 / 5 Personen) und je Sitzplatz. Eine Strategie darf existieren, sie darf nur nicht dominant sein. Bevorzugt kleine, thematisch passende Eingriffe; Mitarbeiterverteilung im Hauptdeck nicht kaputtmachen (Standardentwickler sind zentral).
+- **Thema stimmt mit der Realität überein:** Rollen sollen tun, was die Rolle im echten Projektgeschäft tut. Beispiel: Die **Technische Projektleitung** ist das Scharnier zwischen Kunde und Projektentwicklern (technische Abstimmung, System-/Infrastrukturdesign, Auslieferung); die **Projektleitung** ist kaufmännisch (Zeitpläne, Ressourcen, Projektpläne, Jour fixe). Kundentypen sind Versorger, Netzbetreiber, Telekommunikation, Ingenieurbüros und IT-Dienstleister, keine Flughäfen oder Bauämter.
+- **Satire, aber freundlich:** FIRMA und BIS sind fiktiv und bleiben vage. **Keine echten Firmen-, Produkt- oder Personennamen, keine Logos.** Witze zielen auf „uns“ (FIRMA, BIS, eigene Prozesse) oder auf allgemeinen IT- und Versorger-Alltag, **nie auf Kunden**. Allgemeine Werkzeuge wie Jira dürfen vorkommen. Viele Karten haben noch keinen Flavor-Text; Vorschläge sammelt `docs/flavor_suggestions.md`, gefüllt werden sie u. a. durch Playtests.
+- Running Gag mit Absicht: „KI-gestützt (eigentlich ein IF)“ / „AI-Powered (actually an IF)“, **IF in Großbuchstaben** als Schlüsselwort.
+
+## 5. Sprache und Regeltexte
+
+- **Deutsche Regeln** sprechen die Spielenden mit **du** an und schreiben „Personen“ bzw. „Kolleginnen und Kollegen“ statt „Spieler“. Berufsbezeichnungen auf Karten bleiben kurz (Berater, Projektleiter …); ein Satz in den Regeln stellt klar, dass alle Geschlechter gemeint sind.
+- **Feste Begriffe:** Sparten ⚡ 🔥 💧 ♨ 📡 (Strom, Gas, Wasser/Abwasser, Fernwärme, Telekommunikation/Glasfaser) · Technik 🗺 📊 🔌 📱 (GIS/Karte, Fachanwendung, Schnittstellen, Außendienst/Mobil) · 🧬 Datenmodelländerung · 🎫 Ticket · 🔧 Customizing · ★ Siegpunkt. Englische Fachbegriffe wie Service Release, Customizing, Standup, Change Request bleiben englisch.
+- **Spielerregeln enthalten keine Meta-Hinweise:** keine Versionshistorie, Balance-Zahlen, Simulationsergebnisse oder Entstehungsgeschichte. Das gehört in `docs/design_notes.md`.
+- **Leserfreundlich formatieren**, Beispiele dort, wo sie helfen. Beispiele stehen als Zitatblock `> **Beispiel:** …` (EN `> **Example:** …`); das HTML zeigt sie als farbig hinterlegten Kasten mit runden Ecken in Kursivschrift.
+- Antworten an den Projektinhaber auf Deutsch, per **du**.
+
+## 6. Grafik, Karten und Druck
+
+- **Symbole:** Sparten auf **orangen Quadraten**, Technik auf **blauen Kreisen**. Quadrate und Kreise gleich hoch, Icons zentriert und innerhalb der Form. Gleiche Darstellung auf Karten, Kunden, BIS-Kern, im Browserspiel und im Video.
+- **Siegpunkte** immer unten am Kartenrand, durch Linie oder Hintergrundfarbe abgesetzt.
+- **Lange Kartennamen** umbrechen oder kleiner setzen, nie über den Rand laufen lassen. Bei Features/Modulen steht die Kartenart als eigene Kopfzeile, damit die Icons nebeneinander passen.
+- **Standardaktionen** stehen als Textzeilen auf Mitarbeiter- und Rollenkarten (Aktionsname fett), darunter die Fähigkeit. Zahl und Symbol nicht umbrechen (geschütztes Leerzeichen bzw. `nowrap`).
+- **Kartenrückseiten:** schlicht, weißes Symbol auf farbigem Grund, **ohne Schrift** (sprachneutral), unterschiedliche Farben/Symbole für Handkarten, Kunden und Sonderkarten (`card_backs.py`).
+- **Illustrationen, Icons, Cover** erzeugt der Projektinhaber mit ChatGPT. Claude schreibt die Prompts (`make_prompts.py`, `make_icon_prompts.py`; neue Prompts im gleichen Stil **ans Ende** des Prompt-Dokuments, einzeln kopierbar) und baut gelieferte Bilder ein (Zuschnitt `make_art.py`). Bildvorgaben: **kein Text im Bild**, flacher Vektorstil, Mitarbeiter 13:5, alle anderen 19:10, Icons 1:1. Cover liegen in `assets/cover/` und kommen vom Projektinhaber; SVG-Entwürfe sind nur Platzhalter.
+- Icons ersetzen Emoji per `src/icons.py` (`IC.apply(html)`); Emoji bleiben in den Quelltexten.
+
+## 7. Browserspiel (`web/`)
+
+- Läuft ohne Server direkt aus `web/index.html`; lokale Vorschau über `.claude/launch.json` (Konfiguration `web-game`, Port 8765).
+- Daten kommen aus `python src/export_web_data.py` (`web/data.js`, Bilder, Regelseiten); Regeln und KI in `engine.js`, Oberfläche in `ui.js`, Tutorial in `tutorial.js`, Sprache in `i18n.js` (`?lang=de|en`).
+- **Bedienkonventionen:** Knöpfe kurz beschriften („Abbrechen“ statt Satz), Erklärungen in Tooltips. Links zu den vollständigen Regeln immer sichtbar, als **HTML** (nicht PDF) und **nur in der aktiven Sprache**; daneben der Link zum Regelvideo. Hovern über ein Kartenbild zeigt es groß. Optionen (Neue Karten, Zielvereinbarungen, Jahresmotto, Hotfix-Karten, Variante Insolvenz) sind vor dem Start zuschaltbar; 5 Personen nur mit „Neue Karten“.
+- Nach Änderungen im Browser prüfen (Konsole, Darstellung DE und EN), bevor committet wird.
+
+## 8. Regelvideo (`src/make_video.py`, nur Deutsch)
+
+- Baut `video/regelvideo_v<VERSION>_E<EXP>_de.mp4` samt `.srt` und `_skript.md` aus HTML-Szenen (Playwright mit Edge) und Azure-Sprachausgabe. Das mp4 wird nicht committet, Untertitel und Skript schon.
+- **Azure-Schlüssel** nur aus den Umgebungsvariablen `AZURE_SPEECH_KEY` / `AZURE_SPEECH_REGION` lesen; **nie ausgeben, loggen oder in Dateien schreiben**.
+- **Abgenommene Stimme und Aussprache:** `de-DE-SeraphinaMultilingualNeural`, Tempo +25 %, englische Begriffe als `en-US` mit −15 % (Liste `PRON`). BIS und GIS als Wörter („Biss“, „Giss“), nie buchstabiert. Nie „Modul“ allein sprechen lassen (wird falsch betont), nur Komposita wie „Fachmodul“. „Repo“ statt „Repository“, kein „Jira“ vor „Tickets“, keine Betonungsvorgabe für „Raus damit“.
+- Vor einem kompletten Neubau mit geänderter Sprechertext-Passage eine kurze Hörprobe schicken. `--frames` rendert nur die Bilder zur Kontrolle.
+- Das YouTube-Video (<https://youtu.be/ms6wZx6yW2o>) bleibt verlinkt; ein neues Video wird nur bei größeren Regeländerungen hochgeladen.
+
+## 9. Lizenz
+
+Spielinhalte (Regeln, Kartentexte, Bilder, Icons, Cover, PDFs, Videoskript) unter **CC BY-NC-SA 4.0** ([LICENSE-CONTENT.md](LICENSE-CONTENT.md)), Programmcode unter **MIT** ([LICENSE](LICENSE)). Neue Inhalte fallen automatisch darunter; KI-generierte Bilder bleiben in LICENSE-CONTENT.md als solche ausgewiesen.
