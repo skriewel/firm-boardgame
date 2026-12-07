@@ -213,6 +213,7 @@ M = {
     "customer-year": "A busy marketplace stall where many customers from utilities queue to hand over contract scrolls to a delighted salesperson; the queue stretches far into the background.",
     # --- Mini expansion "Hotfix 2" (booster2.py)
     "management": "A beaming managing director in a mustard-gold suit stands at a lectern and points proudly at a large KPI chart on an easel; only one bar rises steeply and a small trophy with a ribbon sits right on top of it, while two employees in the background exchange knowing glances.",
+    "year-end-closer": "A breathless salesperson in a gold tie sprints through a finish-line tape stretched across an office corridor, waving a signed contract scroll above his head; a giant wall calendar behind him shows the last page of the year, and colleagues cheer with confetti and party hats.",
     "year-of-interfaces": "A central blue product box with many colourful cables and plugs fanning out to small connected buildings around it, an engineer happily plugging in yet another cable.",
 
 }
@@ -224,7 +225,7 @@ KIND_LABEL = {
     "obj": "Zielvereinbarungen (Erweiterung)", "motto": "Jahresmottos (Erweiterung)",
     # mini expansion "Hotfix": always last, so new prompts are easy to copy out
     "haward": "Auszeichnungen (Hotfix)", "hevent": "Ereignisse (Hotfix)", "hobj": "Zielvereinbarungen (Hotfix)",
-    "hmotto": "Jahresmottos (Hotfix)", "h2role": "Rollen (Hotfix 2)",
+    "hmotto": "Jahresmottos (Hotfix)", "h2role": "Rollen (Hotfix 2)", "h2award": "Auszeichnungen (Hotfix 2)",
 }
 
 JS = r"""
@@ -238,7 +239,7 @@ D.events.forEach(c=>add('event',c));(X.events||[]).forEach(c=>add('xevent',c));
 D.awards.forEach(c=>add('award',c));(X.awards||[]).forEach(c=>add('xaward',c));
 D.quarters.forEach(c=>add('quarter',c));(X.objectives||[]).forEach(c=>add('obj',c));(X.mottos||[]).forEach(c=>add('motto',c));
 (H.awards||[]).forEach(c=>add('haward',c));(H.events||[]).forEach(c=>add('hevent',c));(H.objectives||[]).forEach(c=>add('hobj',c));(H.mottos||[]).forEach(c=>add('hmotto',c));
-(H2.roles||[]).forEach(c=>add('h2role',c,c.key));
+(H2.roles||[]).forEach(c=>add('h2role',c,c.key));(H2.awards||[]).forEach(c=>add('h2award',c));
 console.log(JSON.stringify(out));
 """
 
@@ -249,7 +250,8 @@ def colour_line(kind, group):
         return f"Background: {bg}; main character wears {acc}."
     if kind in ("cust", "xcust"):
         return f"Background: soft sky and landscape tones; accent colour {CUST[group]}."
-    bg, acc = OTHER[kind[1:] if kind[0] in "xh" and kind[1:] in OTHER else kind]
+    base = kind[2:] if kind.startswith("h2") else kind[1:] if kind[0] in "xh" and kind[1:] in OTHER else kind
+    bg, acc = OTHER[base]
     return f"Background: {bg}; accent colour {acc}."
 
 

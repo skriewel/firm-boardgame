@@ -436,3 +436,12 @@ Fähigkeit: In jedem Standup zieht die Geschäftsführung 2 Ereignisse, eines gi
 - B verlangt jedes Quartal eine Entscheidung und Wissen über alle Ereignisse; A nur eine Entscheidung beim Aufbau. Daher bleibt A die umgesetzte Variante.
 - **Entscheidung (8.12.2026):** Hotfix 2 behält Variante A.
 
+### Hotfix 2: Auszeichnung „Jahresendspurt“
+
+Die Hotfix-1-Kandidaten „Kassenwart“ und „Jahresendspurt“ (Anzahl Verträge in Q4) enden meist im Gleichstand (Kassenwart 64–100 %, Jahresendspurt 39–89 % je nach Personenzahl; mit Change Request gewinnt die Verwaltung den Kassenwart fast immer allein). Neu gemessen (1000 Partien je Personenzahl):
+
+- **Jahresendspurt nach ★** („die meisten ★ auf aktiven Verträgen aus Q4“): Alleinsieger 87–89 % (2–3 Personen), 84–85 % (4), 80 % (5). Gewinner über alle Rollen verteilt (keine Rolle über 23 %). Aufgenommen.
+- **Schlanke Prozesse** (wenigste 🔧, mind. 1 Vertrag): zu nah an „Reiner Standard“ (wer eine gewinnt, gewinnt in 85–93 % auch die andere) und ab 4 Personen 68–83 % Gleichstand. Verworfen.
+- Mit `--hotfix2` (Rolle + Auszeichnung, 2000 Partien): Ø-Punkte unverändert (±0,3), Geschäftsführung 49/30/22 % (Grundspiel 2–4), 31 % (3 Personen) und 18 % (5 Personen) mit Change Request.
+- Im Druck: Verträge aus Q4 werden versetzt abgelegt, solange der Jahresendspurt ausliegt.
+

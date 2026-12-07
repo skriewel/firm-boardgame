@@ -1,7 +1,7 @@
 # Raus damit! — Bild-Prompts für alle Karten
 
 Erzeugt von `make_prompts.py` aus den Kartendaten (nicht von Hand bearbeiten, sondern dort ändern und neu erzeugen).
-154 Illustrationen. Stil: flache, weich schattierte Vektor-Illustration (siehe `illustrationen_probelauf.md`).
+155 Illustrationen. Stil: flache, weich schattierte Vektor-Illustration (siehe `illustrationen_probelauf.md`).
 
 ## Anleitung
 
@@ -30,6 +30,7 @@ Erzeugt von `make_prompts.py` aus den Kartendaten (nicht von Hand bearbeiten, so
 - [Zielvereinbarungen (Hotfix)](#zielvereinbarungen-hotfix) — 4
 - [Jahresmottos (Hotfix)](#jahresmottos-hotfix) — 4
 - [Rollen (Hotfix 2)](#rollen-hotfix-2) — 1
+- [Auszeichnungen (Hotfix 2)](#auszeichnungen-hotfix-2) — 1
 
 ## Mitarbeiter
 
@@ -1157,4 +1158,14 @@ Datei: `management.png` · Format 19:10 · Vertriebler
 
 ```
 A beaming managing director in a mustard-gold suit stands at a lectern and points proudly at a large KPI chart on an easel; only one bar rises steeply and a small trophy with a ribbon sits right on top of it, while two employees in the background exchange knowing glances. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light warm gold (#f3e6c4); main character wears mustard gold (#b5892f). Wide banner format 19:10.
+```
+
+
+## Auszeichnungen (Hotfix 2)
+
+### Jahresendspurt / Year-End Closer
+Datei: `year-end-closer.png` · Format 19:10
+
+```
+A breathless salesperson in a gold tie sprints through a finish-line tape stretched across an office corridor, waving a signed contract scroll above his head; a giant wall calendar behind him shows the last page of the year, and colleagues cheer with confetti and party hats. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light gold with gentle rays (#f6ebc8); accent colour gold (#b08a1e). Wide banner format 19:10.
 ```

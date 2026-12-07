@@ -36,7 +36,7 @@ Regelvideo (Deutsch): <https://youtu.be/ms6wZx6yW2o>
 ### Erweiterungen
 - **Change Request** – 4 neue Rollen, 10 Kunden (Ingenieurbüros, IT-Dienstleister …), Ereignisse und Auszeichnungen, dazu die Module *Zielvereinbarungen* (geheime Ziele) und *Jahresmotto* (eine Regeländerung pro Partie). Erlaubt 5 Personen.
 - **Hotfix** – 14 Zusatzkarten: Auszeichnungen, Ereignisse, Zielvereinbarungen und Jahresmottos. Funktioniert mit und ohne Change Request.
-- **Hotfix 2** – eine neue Rolle: die Geschäftsführung legt eine zusätzliche Auszeichnung aus und bekommt +1★ für jede gewonnene. Funktioniert mit und ohne die anderen Erweiterungen.
+- **Hotfix 2** – die Rolle Geschäftsführung (legt eine zusätzliche Auszeichnung aus, +1★ für jede gewonnene) und die Auszeichnung Jahresendspurt (die meisten ★ aus Verträgen in Q4). Funktioniert mit und ohne die anderen Erweiterungen.
 
 ---
 

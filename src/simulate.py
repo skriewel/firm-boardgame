@@ -122,7 +122,7 @@ def emp_from_role(role_name):
 # Booster-pack candidates (test only; see VARIANT booster_*). Mottos: market3, iface, hirecut, billable3 (via --motto).
 BOOSTER_AWARDS = {
     "Treasurer": ("Kassenwart", "Most cards in hand at game end."),
-    "Year-End Closer": ("Jahresendspurt", "Most contracts taken in Q4."),
+    "Year-End Closer": ("Jahresendspurt", "Most ★ on your active contracts taken in Q4."),  # Hotfix 2 (booster2.py); was: most contracts in Q4 (too many ties)
     "Firefighter": ("Ticket-Feuerwehr", "Most 🎫 closed during the game."),
     "Fibre Pioneer": ("Glasfaser-Pionier", "Most contracts with 📡."),
 }
@@ -141,7 +141,7 @@ BOOSTER_EVENTS = {
 
 
 class Game:
-    def __init__(self, seed, n_players=2, verbose=True, exp=False, objectives=False, motto=None, booster=False):
+    def __init__(self, seed, n_players=2, verbose=True, exp=False, objectives=False, motto=None, booster=False, hotfix2=False):
         self.rng = random.Random(seed)
         self.exp = exp
         if motto == "random":
@@ -165,6 +165,8 @@ class Game:
         awards += [(k, BOOSTER_AWARDS[k][0], BOOSTER_AWARDS[k][1]) for k in VARIANT["booster_awards"]]
         if booster:
             awards += [a[:3] for a in BO.AWARDS]
+        if hotfix2:  # mini expansion "Hotfix 2" (booster2.py): its award joins the pool
+            awards += [a[:3] for a in B2.AWARDS]
         if VARIANT["team_award_extra"]:
             awards.append(("Most Valuable Team", "Wertvollstes Team", "Highest total hire cost of your employees."))
         self.rng.shuffle(awards)
@@ -1140,7 +1142,7 @@ class Game:
             "Full Coverage": len({s for c in cs for s in c.c.sectors}),
             "Most Valuable Team": self.team_value(p),
             "Treasurer": len(p.hand),
-            "Year-End Closer": p.sold_q[4],
+            "Year-End Closer": sum(c.c.stars for c in cs if c.q_sold == 4 and c.active),
             "Firefighter": getattr(p, "closed", 0),
             "Fibre Pioneer": sum("📡" in c.c.sectors for c in cs if c.active),
             "Team Player": self.team_value(p) if VARIANT["team_award"] == "value" else len(p.team) - 1,
@@ -1338,7 +1340,7 @@ def main():
     ap.add_argument("--exp", action="store_true")
     ap.add_argument("--objectives", action="store_true")
     ap.add_argument("--booster", action="store_true", help="mini expansion 'Hotfix' (booster.py): awards, events; objectives/mottos with --objectives/--motto")
-    ap.add_argument("--hotfix2", action="store_true", help="mini expansion 'Hotfix 2' (booster2.py): role Management")
+    ap.add_argument("--hotfix2", action="store_true", help="mini expansion 'Hotfix 2' (booster2.py): role Management, award Year-End Closer")
     ap.add_argument("--motto", default=None)
     ap.add_argument("--no-final-retro", action="store_true", help="no hand limit after the Q4 review (all hand cards score)")
     ap.add_argument("--projdev-sector", action="store_true", help="test: Project Devs cover missing sectors for 2 🔧 each")
@@ -1356,7 +1358,7 @@ def main():
         assert k in VARIANT, k
         VARIANT[k] = ast.literal_eval(v)
     VARIANT["no_final_retro"] = args.no_final_retro
-    gkw = dict(exp=args.exp, objectives=args.objectives, motto=args.motto, booster=args.booster)
+    gkw = dict(exp=args.exp, objectives=args.objectives, motto=args.motto, booster=args.booster, hotfix2=args.hotfix2)
     if args.batch:
         tot, roles_win, roles_play, seat_win = Counter(), Counter(), Counter(), Counter()
         scores, margins = [], []

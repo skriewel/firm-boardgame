@@ -1,7 +1,7 @@
-"""Placeholder illustration for the mini expansion "Hotfix 2" (booster2.py): the role Management.
+"""Placeholder illustrations for the mini expansion "Hotfix 2" (booster2.py): role Management, award Year-End Closer.
 
 python src/gen_booster2.py   -> art/<slug of the English card name>.svg (190x100, same style as gen_booster.py)
-Replaced by a raster image as soon as art_print/management.jpg exists (prompt: docs/illustration_prompts.md).
+Replaced by a raster image as soon as art_print/<slug>.jpg exists (prompt: docs/illustration_prompts.md).
 """
 import sys
 from pathlib import Path
@@ -22,6 +22,15 @@ S[slug("Management")] = svg("#f3e6c4", flat(84, "#e2d2a6")
     + text(135, 24, "KPI", 7, INK, 800, anchor="middle")
     + person(58, 36, GOLD, arms=[(96, 34)], skin="c", hair="grey", style="short", mood="grin", look=3)
     + star(18, 18, 6) + star(30, 30, 4))
+
+
+# Year-End Closer: a salesperson sprints through a finish line made of a December calendar sheet, contract in hand
+S[slug("Year-End Closer")] = svg("#f3ece4", flat(84, "#e2d2a6")
+    + f'<rect x="118" y="10" width="40" height="46" fill="#fff" stroke="{INK}" stroke-width="1.5"/><rect x="118" y="10" width="40" height="12" fill="{RED}" stroke="{INK}" stroke-width="1.5"/>'
+    + text(138, 44, "31", 16, INK, 800, anchor="middle")
+    + f'<path d="M110 84 V30 M166 84 V30" stroke="{INK}" stroke-width="1.6"/><path d="M110 60 H166" stroke="{RED}" stroke-width="2" stroke-dasharray="4 3"/>'
+    + person(82, 38, GOLD, arms=[(112, 40), (58, 56)], skin="e", hair="black", style="short", mood="grin", look=3)
+    + trophy(30, 40, .5) + star(176, 14, 6) + star(20, 18, 5))
 
 
 if __name__ == "__main__":

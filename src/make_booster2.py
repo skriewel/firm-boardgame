@@ -26,6 +26,11 @@ def cards():
         counts = P.L(f"Counts as <b>{E(typ)}</b> with the skills 🗺📊🔌📱.", f"Zählt als <b>{E(D.ROLE_LABEL[typ])}</b> mit den Fähigkeiten 🗺📊🔌📱.")
         out.append(P.simple(P.L("ROLE · ", "ROLLE · ") + P.role_label(typ).upper(), P.ROLE_COLOR[typ], en, de,
                             f"<p>{counts}</p><p>{P.std_hint(typ, XE.tag(P.L(ab_en, ab_de)))}</p>", P.L(f"“{fl_en}”", f"„{fl_de}“"), f"H2R{i}"))
+    small = P.L("Winner 3★ · ties 1★ each · a value of 0 never wins (except Ticket Hero).",
+                "Sieg 3★ · Gleichstand je 1★ · ein Wert von 0 gewinnt nie (außer Ticketheld).")
+    out += [P.simple(P.L("AWARD · EMPLOYEE OF THE YEAR", "AUSZEICHNUNG · MITARBEITER DES JAHRES"), XE.AWARD_COLOR, en, de,
+                     f"<p>{E(P.L(c_en, c_de))}</p><p class=small>{small}</p>", "", f"H2A{i}")
+            for i, (en, de, c_en, c_de) in enumerate(B2.AWARDS, 1)]
     return out
 
 
@@ -33,17 +38,17 @@ def build_pnp(lang):
     P.LANG = lang
     cs = cards()
     if lang == "de":
-        cover = f"""<section class="page cover"><h1>Raus damit! — Hotfix 2</h1><h2>Die zweite Mini-Erweiterung · eine neue Rolle · Print &amp; Play H{V} (Testprototyp)</h2>
-<ul><li>{len(B2.ROLES)} Rollenkarte: Geschäftsführung</li></ul>
-<p>Auf A4 in <b>100 % / tatsächlicher Größe</b> drucken. Die Karte ist 63 × 88 mm, wie im Grundspiel. Die Karten-ID beginnt mit
-<b>H2</b>, damit ihr sie wieder aussortieren könnt.</p>
+        cover = f"""<section class="page cover"><h1>Raus damit! — Hotfix 2</h1><h2>Die zweite Mini-Erweiterung · neue Rolle und Auszeichnung · Print &amp; Play H{V} (Testprototyp)</h2>
+<ul><li>{len(B2.ROLES)} Rollenkarte: Geschäftsführung</li><li>{len(B2.AWARDS)} Auszeichnung: Jahresendspurt</li></ul>
+<p>Auf A4 in <b>100 % / tatsächlicher Größe</b> drucken. Die Karten sind 63 × 88 mm, wie im Grundspiel. Die Karten-IDs beginnen mit
+<b>H2</b>, damit ihr das Paket wieder aussortieren könnt.</p>
 <p>Benötigt das Grundspiel (Regeln v0.11), „Change Request“ und „Hotfix“ sind optional. Regeln: <code>rules_{NAME}_H{V}_de.pdf</code>.</p></section>"""
         title = f"Raus damit! Hotfix 2 PnP H{V}"
     else:
-        cover = f"""<section class="page cover"><h1>Ship It! / Raus damit! — Hotfix 2</h1><h2>The second mini expansion · one new role · Print &amp; Play H{V} (playtest prototype)</h2>
-<ul><li>{len(B2.ROLES)} role card: Management</li></ul>
-<p>Print on A4 at <b>100% / actual size</b>. The card is 63 × 88 mm, as in the base game. The card ID starts with
-<b>H2</b>, so you can sort it out again.</p>
+        cover = f"""<section class="page cover"><h1>Ship It! / Raus damit! — Hotfix 2</h1><h2>The second mini expansion · a new role and award · Print &amp; Play H{V} (playtest prototype)</h2>
+<ul><li>{len(B2.ROLES)} role card: Management</li><li>{len(B2.AWARDS)} award: Year-End Closer</li></ul>
+<p>Print on A4 at <b>100% / actual size</b>. Cards are 63 × 88 mm, as in the base game. Card IDs start with
+<b>H2</b>, so you can sort the pack out again.</p>
 <p>Requires the base game (rules v0.11); "Change Request" and "Hotfix" are optional. Rules: <code>rules_{NAME}_H{V}_en.pdf</code>.</p></section>"""
         title = f"Ship It! Hotfix 2 PnP H{V}"
     body = [cover] + P.sheets(cs)
@@ -57,11 +62,11 @@ def build_pnp(lang):
 
 
 RULES_TEXT = {
-    "de": dict(roles="2. Neue Rolle", title="Raus damit! — Hotfix 2",
-               sub=f"Die zweite Mini-Erweiterung · eine neue Rolle · Regeln H{V} · Testprototyp · für Grundspiel v0.11",
+    "de": dict(roles="2. Neue Rolle", awards="3. Neue Auszeichnung", title="Raus damit! — Hotfix 2",
+               sub=f"Die zweite Mini-Erweiterung · neue Rolle und Auszeichnung · Regeln H{V} · Testprototyp · für Grundspiel v0.11",
                doc=f"Raus damit! Hotfix 2 Regeln H{V}"),
-    "en": dict(roles="2. New role", title="Ship It! — Hotfix 2",
-               sub=f"The second mini expansion · one new role · Rules H{V} · playtest prototype · for base game v0.11",
+    "en": dict(roles="2. New role", awards="3. New award", title="Ship It! — Hotfix 2",
+               sub=f"The second mini expansion · a new role and award · Rules H{V} · playtest prototype · for base game v0.11",
                doc=f"Ship It! Hotfix 2 rules H{V}"),
 }
 
@@ -73,9 +78,11 @@ def build_rules(lang):
     md = md.split("\n## 8. Balance")[0].rstrip().rstrip("-").rstrip()   # design notes are not for players
     md = "\n".join(ln for ln in md.split("\n") if not ln.startswith("*For the base game") and not ln.startswith("*Für das Grundspiel"))
     body = R.md_to_html(md)
-    i = body.index(T["roles"])
-    j = body.index("</table>", i) + len("</table>")
-    body = body[:j] + f'<div class="demo row3"><div class="demo-cards">{"".join(cards())}</div></div>' + body[j:]
+    cs, nr = cards(), len(B2.ROLES)
+    for heading, block in ((T["roles"], cs[:nr]), (T["awards"], cs[nr:])):
+        i = body.index(heading)
+        j = body.index("</table>", i) + len("</table>")
+        body = body[:j] + f'<div class="demo row3"><div class="demo-cards">{"".join(block)}</div></div>' + body[j:]
     body = R.keep_together(R.tags(body, lang == "de"))
     css = R.CSS + MB.EXTRA_CSS + """
 .row3 .demo-cards { zoom: 0.86; gap: 2.5mm; }

@@ -1,4 +1,4 @@
-"""Card data for the second mini expansion "Hotfix 2" — for now one extra role card, German + English.
+"""Card data for the second mini expansion "Hotfix 2" — a role card and an award, German + English.
 
 Used by make_booster2.py (print & play + rules), simulate.py (--hotfix2) and export_web_data.py (browser game).
 The role is shuffled into the role cards (base game, and Change Request if used). It counts as Sales like the
@@ -21,4 +21,11 @@ ROLES = [
      "Die Geschäftsführung legt die Kennzahlen fest. Und erfüllt sie zufällig selbst."),
 ]
 
-CARD_COUNT = len(ROLES)
+# (EN name, DE name, EN condition, DE condition)
+AWARDS = [
+    ("Year-End Closer", "Jahresendspurt",
+     "Most ★ on your active contracts taken in Q4.",
+     "Die meisten ★ auf deinen aktiven Verträgen, die du in Q4 abgeschlossen hast."),
+]
+
+CARD_COUNT = len(ROLES) + len(AWARDS)

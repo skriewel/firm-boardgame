@@ -163,13 +163,36 @@ em { color: #444; }
 
 img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline-block; object-fit: contain; }
 </style></head><body><div class="cover"><h1>Raus damit! — Hotfix 2</h1>
-<div class="sub">Die zweite Mini-Erweiterung · eine neue Rolle · Regeln H0.1 · Testprototyp · für Grundspiel v0.11</div></div><p><em>Eine neue Rolle. Ganz oben angesiedelt, ganz unten im Stapel.</em></p>
+<div class="sub">Die zweite Mini-Erweiterung · neue Rolle und Auszeichnung · Regeln H0.1 · Testprototyp · für Grundspiel v0.11</div></div><p><em>Eine neue Rolle und eine neue Auszeichnung. Ganz oben angesiedelt, ganz unten im Stapel.</em></p>
 <h2>Idee</h2>
-<p>„Hotfix 2“ bringt eine neue Rollenkarte: die <strong>Geschäftsführung</strong>. Sie bringt <strong>keine neuen Regeln</strong>. Alles, was sie tut, steht auf der Karte und nutzt Begriffe aus dem Grundspiel. Die Karten-ID beginnt mit <strong>H2</strong>, damit ihr sie wieder aussortieren könnt.</p>
+<p>„Hotfix 2“ bringt eine neue Rollenkarte, die <strong>Geschäftsführung</strong>, und eine neue Auszeichnung, den <strong>Jahresendspurt</strong>. Es gibt <strong>keine neuen Regeln</strong>. Alles, was eine Karte tut, steht auf ihr und nutzt Begriffe aus dem Grundspiel. Die Karten-IDs beginnen mit <strong>H2</strong>, damit ihr das Paket wieder aussortieren könnt.</p>
+<table>
+<thead>
+<tr>
+<th>Kartenart</th>
+<th>Anzahl</th>
+<th>Einmischen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rolle</td>
+<td>1</td>
+<td>zu den Rollenkarten</td>
+</tr>
+<tr>
+<td>Auszeichnung</td>
+<td>1</td>
+<td>in den Auszeichnungsstapel</td>
+</tr>
+</tbody>
+</table>
 <hr />
 <h2>1. Änderungen am Aufbau</h2>
 <ul>
 <li>Mischt die Geschäftsführung zu den übrigen Rollenkarten, bevor ihr die Rollen verteilt. Die Verteilung bleibt wie im Grundspiel (bzw. wie in „Change Request“).</li>
+<li>Mischt den Jahresendspurt in die Auszeichnungen. Es werden weiterhin <strong>3 Auszeichnungen</strong> aufgedeckt.</li>
+<li><strong>Verträge aus Q4:</strong> Liegt der Jahresendspurt aus, legt Verträge, die ihr in Q4 abschließt, etwas versetzt ab. So seht ihr bei Spielende, welche zählen.</li>
 <li>Wer die Geschäftsführung behält, handelt beim Aufdecken der Auszeichnungen (Aufbau, Schritt 5): Deckt wie üblich die Auszeichnungen auf. Danach zieht die Geschäftsführung <strong>2 weitere</strong>, legt <strong>1</strong> davon offen dazu und mischt die andere zurück. In dieser Partie gibt es also eine Auszeichnung mehr.</li>
 </ul>
 <hr />
@@ -205,9 +228,35 @@ img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline
 <p><strong>Beispiel:</strong> Aufgedeckt sind Featurekönig, Ticketheld und Kundenliebling. Lena hat die Geschäftsführung, zieht Reiner Standard und Teamplayer und legt Reiner Standard dazu, weil sie ohnehin ohne <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> verkaufen will. Am Spielende gewinnt sie Kundenliebling allein (3<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> + 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★">) und teilt sich Reiner Standard (1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> + 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★">): zusammen 6<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> aus Auszeichnungen.</p>
 </blockquote>
 <hr />
-<h2>3. Hinweise</h2>
+<h2>3. Neue Auszeichnung</h2>
+<table>
+<thead>
+<tr>
+<th>Auszeichnung</th>
+<th>Bedingung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Jahresendspurt</strong></td>
+<td>Die meisten <img class="ic" src="../../assets/icons/victory-point.png" alt="★"> auf deinen aktiven Verträgen, die du in Q4 abgeschlossen hast.</td>
+</tr>
+</tbody>
+</table><div class="demo row3"><div class="demo-cards">
+<div class="card simple" style="--c:#b08a1e">
+  <div class="chead">AUSZEICHNUNG · MITARBEITER DES JAHRES</div>
+  <div class="name" style="font-size:11.0pt">Jahresendspurt</div>
+  <div class="body"><p>Die meisten <img class="ic" src="../../assets/icons/victory-point.png" alt="★"> auf deinen aktiven Verträgen, die du in Q4 abgeschlossen hast.</p><p class=small>Sieg 3<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> · Gleichstand je 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> · ein Wert von 0 gewinnt nie (außer Ticketheld).</p></div>
+  <div class="pic spic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 100" preserveAspectRatio="xMidYMid slice"><rect width="190" height="100" fill="#f3ece4"/><rect y="84" width="190" height="16" fill="#e2d2a6"/><rect x="118" y="10" width="40" height="46" fill="#fff" stroke="#1d1d1d" stroke-width="1.5"/><rect x="118" y="10" width="40" height="12" fill="#c0392b" stroke="#1d1d1d" stroke-width="1.5"/><text x="138" y="44" font-family="Segoe UI, Arial" font-size="16" font-weight="800" fill="#1d1d1d" text-anchor="middle">31</text><path d="M110 84 V30 M166 84 V30" stroke="#1d1d1d" stroke-width="1.6"/><path d="M110 60 H166" stroke="#c0392b" stroke-width="2" stroke-dasharray="4 3"/><path d="M57 100 L60 64 Q82 50 104 64 L107 100Z" fill="#b5892f" stroke="#1d1d1d" stroke-width="2"/><circle cx="82" cy="38" r="12" fill="#f6d7bd" stroke="#1d1d1d" stroke-width="2"/><path d="M70 37 Q70 24 82 25 Q94 24 94 37 Q86 29 70 37Z" fill="#2b2b2b"/><circle cx="81" cy="39" r="1.5" fill="#1d1d1d"/><circle cx="89" cy="39" r="1.5" fill="#1d1d1d"/><path d="M80 43 Q85 50 90 43Z" fill="#fff" stroke="#1d1d1d" stroke-width="1.3"/><path d="M98 68 Q105.0 48.0 112 40" stroke="#b5892f" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="112" cy="40" r="3.6" fill="#f6d7bd" stroke="#1d1d1d" stroke-width="1.3"/><path d="M66 68 Q62.0 56.0 58 56" stroke="#b5892f" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="58" cy="56" r="3.6" fill="#f6d7bd" stroke="#1d1d1d" stroke-width="1.3"/><g transform="translate(30 40) scale(0.5)"><path d="M-12 -30 H12 V-20 Q12 -6 0 -4 Q-12 -6 -12 -20Z" fill="#e0b84a" stroke="#1d1d1d" stroke-width="1.5"/><path d="M-12 -26 Q-20 -26 -18 -18 Q-16 -12 -9 -12 M12 -26 Q20 -26 18 -18 Q16 -12 9 -12" fill="none" stroke="#1d1d1d" stroke-width="1.5"/><rect x="-3" y="-5" width="6" height="7" fill="#e0b84a" stroke="#1d1d1d" stroke-width="1.2"/><rect x="-10" y="2" width="20" height="6" rx="1" fill="#5a3b26" stroke="#1d1d1d" stroke-width="1.2"/></g><path d="M176 8 l1.7999999999999998 3.9000000000000004 4.199999999999999 0.6000000000000001 -3.0 3.0 0.72 4.199999999999999 -3.7199999999999998 -1.98 -3.7199999999999998 1.98 0.72 -4.199999999999999 -3.0 -3.0 4.199999999999999 -0.6000000000000001z" fill="#f2c14e"/><path d="M20 13 l1.5 3.25 3.5 0.5 -2.5 2.5 0.6 3.5 -3.1 -1.6500000000000001 -3.1 1.6500000000000001 0.6 -3.5 -2.5 -2.5 3.5 -0.5z" fill="#f2c14e"/></svg>
+</div>
+  
+  <div class="id">H2A1</div>
+</div></div></div>
+<p>Wie bei allen Auszeichnungen: Sieg 3<img class="ic" src="../../assets/icons/victory-point.png" alt="★">, Gleichstand je 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★">, ein Wert von 0 gewinnt nie. Ein Presale aus Q4 zählt nur, wenn er bei Spielende aktiv ist. <em>„Das Jahr wird im Dezember entschieden.“</em></p>
+<hr />
+<h2>4. Hinweise</h2>
 <ul>
 <li>Die zusätzliche Auszeichnung gilt für <strong>alle</strong>. Wer gegen die Geschäftsführung spielt, kann ihr die eigene Kennzahl wegschnappen.</li>
 <li>Mit dem Jahresmotto „Neue Geschäftsführung“ (4 Auszeichnungen) liegen 5 Auszeichnungen aus. Ja, dann hat die Firma zwei Geschäftsführungen. Das kommt vor.</li>
-<li>Ohne „Change Request“ zieht die Geschäftsführung aus den 9 Auszeichnungen des Grundspiels (mit „Hotfix“ aus 11).</li>
+<li>Ohne „Change Request“ zieht die Geschäftsführung aus den 9 Auszeichnungen des Grundspiels (mit „Hotfix“ aus 11, jeweils plus Jahresendspurt).</li>
 </ul><p class="lic">© 2026 skriewel · <a href="https://github.com/skriewel/firm-boardgame">github.com/skriewel/firm-boardgame</a> · Spielinhalte unter <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>: spielen, ausdrucken, verändern und weitergeben mit Namensnennung, nicht kommerziell, unter gleicher Lizenz. Illustrationen und Icons mit KI (ChatGPT) erzeugt. FIRMA und BIS sind fiktiv.</p></body></html>

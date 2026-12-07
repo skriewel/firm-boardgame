@@ -2916,6 +2916,16 @@ window.GAME_DATA = {
     "flavorDe": "Die Geschäftsführung legt die Kennzahlen fest. Und erfüllt sie zufällig selbst.",
     "hotfix2": true
    }
+  ],
+  "awards": [
+   {
+    "art": "art/year-end-closer.svg",
+    "name": "Year-End Closer",
+    "nameDe": "Jahresendspurt",
+    "cond": "Most ★ on your active contracts taken in Q4.",
+    "condDe": "Die meisten ★ auf deinen aktiven Verträgen, die du in Q4 abgeschlossen hast.",
+    "hotfix2": true
+   }
   ]
  }
 };

@@ -61,7 +61,7 @@ class Game {
       ...c, sectorsArr: icons(c.sectors), techArr: icons(c.tech), appeared: null, availFrom: null,
     })));
     this.events = this.shuffle(D.events.concat(this.opt.exp ? X.events : [], HB.events));
-    const awardPool = this.shuffle(D.awards.concat(this.opt.exp ? X.awards : [], HB.awards));
+    const awardPool = this.shuffle(D.awards.concat(this.opt.exp ? X.awards : [], HB.awards, this.opt.hotfix2 ? D.booster2.awards : []));
     this.awards = awardPool.slice(0, this.mk === "awards4" ? 4 : 3);
     this.awardPool = awardPool.slice(this.awards.length); // Management (Hotfix 2) draws 2 more from here
     this.market = [];
@@ -757,7 +757,7 @@ class Game {
     if (tender === null) return "cancel";
     this.market.splice(this.market.indexOf(con), 1);
     const active = plan.presale === null;
-    const c = { c: con, tools: plan.tools, active, missing: plan.presale, consulted: plan.consulted };
+    const c = { c: con, tools: plan.tools, active, missing: plan.presale, consulted: plan.consulted, q: this.q };
     p.contracts.push(c);
     const kind = !active ? T("presale (sideways)", "Presale (quer)") : plan.tools ? T("custom deal", "Customizing-Deal") : T("license deal", "Lizenzdeal");
     const users = plan.used.map((e) => e.label).join(", ") || T("product only", "nur Produkt");
@@ -1017,6 +1017,7 @@ class Game {
       case "Lean Organisation": return cs.length ? -(p.team.length - 1) : -99;
       case "Most Valuable Team": return this.teamValue(p);
       case "Fibre Pioneer": return cs.filter((c) => c.active && c.c.sectorsArr.includes("📡")).length;
+      case "Year-End Closer": return sum(cs.filter((c) => c.active && c.q === 4), (c) => c.c.stars); // Hotfix 2
       default: return 0;
     }
   }
