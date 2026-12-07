@@ -414,4 +414,5 @@ Simulation mit Change Request (`--exp --set ceo_role="Project Manager" ceo_pick=
 - Mit +1★ liegt sie zwischen den Grenzen genau im fairen Bereich. Menschen, die bewusst auf ihre Auszeichnung hinspielen, liegen eher am oberen Rand. +2★ ist zu stark.
 - Als welcher Mitarbeitertyp die Rollenkarte zählt, wirkt mit (2000 Partien, Bonus +1, zufällige Wahl): Projektleiter 46/31/22/17 %, Berater 49/38/28/22 %, Vertrieb 39/30/23/17 %, Standardentwickler 50/26/16/14 %. Projektleiter passt thematisch am besten und ist ausgeglichen.
 - Als **Vertrieb** gezählt (4000 Partien, Bonus +1, zufällig / Orakel): 41/51 %, 30/37 %, 21/24 %, 17/21 % bei 2/3/4/5 Personen. Ähnlich fair wie Projektleiter, aber mit größerer Spanne: zu zweit etwas schwächer, zu dritt mit guter Wahl etwas stärker. Thematisch ebenfalls stimmig („Chefsache“ bei großen Deals).
+- **Entscheidung:** Die Rollenkarte zählt als **Vertrieb**, Bonus **+1★** je gewonnener Auszeichnung.
 - Offen: Name gegen das Jahresmotto „Neue Geschäftsführung“ abgrenzen; KI im Browserspiel müsste die Auszeichnung wählen.
