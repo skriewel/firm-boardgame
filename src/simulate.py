@@ -7,6 +7,7 @@ python src/simulate.py --batch 500 --exp        -> same with expansion E0.4 (rol
 """
 import argparse
 import ast
+import copy
 import random
 from collections import Counter
 
@@ -102,6 +103,9 @@ EXP_ROLE_TUPLES = [(r[0], r[1], r[2], r[4], r[6]) for r in X.EXP_ROLES]
 # awards, add 1 to the display. Game end: +ceo_bonus★ per award won. Tests: ceo_role = another employee type the role card
 # counts as; ceo_pick = random | oracle (upper bound: picks the award it ends up winning).
 VARIANT.update(ceo_role=None, ceo_pick="random", ceo_bonus=1)
+# test: variant B "Prioritäten setzen" instead: each standup the CEO draws 2 events, plays 1, puts the other under the deck;
+# + ceo_b_bonus★ at game end. ceo_pick random | oracle (plays both events out to game end, keeps the better one for the CEO).
+VARIANT.update(ceo_mode="kpi", ceo_b_bonus=0, ceo_samples=3)
 
 
 def emp_from_card(card):
@@ -202,7 +206,7 @@ class Game:
             self.players.append(p)
             self.log(f"- **{p.name}** is offered *{offer[0][0]}* / *{offer[1][0]}* and keeps **{pick[0]}**.")
         ceo = [p for p in self.players if p.role_key == "CEO"]
-        if ceo and len(self.award_pool) >= 2:
+        if ceo and VARIANT["ceo_mode"] == "kpi" and len(self.award_pool) >= 2:
             self.ceo_cands = self.award_pool[:2]
             if VARIANT["ceo_pick"] == "random":
                 self.awards.append(self.rng.choice(self.ceo_cands))
@@ -850,11 +854,59 @@ class Game:
         e.exhausted = True
         self.log(f"  - {p.name} exhausts {e.name} ({why}).")
 
-    def standup(self):
+    def pick_event(self):
+        """Variant B: the CEO draws 2 events, 1 is played, the other goes under the deck."""
+        ceo = next((p for p in self.players if p.role_key == "CEO"), None)
+        if not ceo or len(self.events) < 2:
+            return self.events.pop()
+        cands = [self.events.pop(), self.events.pop()]
+        if VARIANT["ceo_pick"] == "oracle" and not getattr(self, "in_playout", False):
+            seeds = [self.rng.random() for _ in range(VARIANT["ceo_samples"])]  # fresh futures: no peeking at the real deck order
+
+            def margin(i):
+                return sum(playout(i, sd) for sd in seeds)
+
+            def playout(i, sd):
+                g = copy.deepcopy(self)
+                g.in_playout, g.verbose = True, False
+                g.rng = random.Random(sd)
+                g.rng.shuffle(g.deck)
+                g.rng.shuffle(g.cdeck)
+                g.rng.shuffle(g.events)
+                gc = [copy.deepcopy(c) for c in cands]
+                g.events.insert(0, gc[1 - i])
+                g.event = gc[i]
+                g.rest_of_game()
+                res, _ = g.result
+                return res[ceo.name]["total"] - max(r["total"] for k, r in res.items() if k != ceo.name)
+            i = max((0, 1), key=margin)
+        else:
+            i = self.rng.randrange(2)
+        self.events.insert(0, cands[1 - i])
+        self.stats["ceo_event_picks"] += 1
+        return cands[i]
+
+    def rest_of_game(self):
+        """Playout helper for the oracle: finish the current quarter (event already chosen) and play to the end."""
+        q = self.q
+        self.standup(event_chosen=True)
+        self.sprint()
+        self.review()
+        for nq in range(q + 1, 5):
+            self.q = nq
+            self.standup()
+            self.sprint()
+            self.review()
+        if VARIANT["post_review_sale"]:
+            self.final_sales()
+        self.result = self.score()
+
+    def standup(self, event_chosen=False):
         qc = B.QUARTERS[self.q - 1]
         self.log(f"\n## {qc[0]} / {qc[1]}\n")
         self.log(f"*Quarter rule:* {qc[2]}")
-        self.event = self.events.pop()
+        if not event_chosen:
+            self.event = self.pick_event() if VARIANT["ceo_mode"] == "events" else self.events.pop()
         self.log(f"*Event:* **{self.event.name}** — {self.event.effect}\n")
         self.first_sale_done = False
         if self.q == 1:
@@ -1192,7 +1244,7 @@ class Game:
                 obj = p.objective[4] if met else 0
                 self.stats[f"obj_kept_{p.objective[5]}"] += 1
                 self.stats[f"obj_met_{p.objective[5]}"] += met
-            res[p.name] = dict(contracts=con, repo=rep, tokens=p.stars, awards=0,
+            res[p.name] = dict(contracts=con, repo=rep, tokens=p.stars + (VARIANT["ceo_b_bonus"] if p.role_key == "CEO" and VARIANT["ceo_mode"] == "events" else 0), awards=0,
                                tickets=-p.tickets * (2 if self.motto == "tix2" else 1),
                                hand=len(p.hand) // (2 if p.role_key == "Admin" else 3), objective=obj,
                                employees=sum(self.emp_points(e.card) for e in p.team if not e.is_role))

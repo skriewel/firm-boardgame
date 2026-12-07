@@ -419,3 +419,19 @@ Simulation mit Change Request (`--exp --set ceo_role="Project Manager" ceo_pick=
 - Nur Grundspiel (`--hotfix2`, 4000 Partien, zufällig / Orakel): 46/53 %, 34/35 %, 21/24 % bei 2/3/4 Personen.
 - KI im Browserspiel: wählt bevorzugt eine Auszeichnung fürs Verkaufen (Kundenliebling, Lizenzkönig, Großkundenbetreuer …).
 - Offen: Illustration der Rollenkarte und Cover für Hotfix 2 (Prompts noch zu schreiben).
+
+### Vergleich: Variante B „Prioritäten setzen“ (nur simuliert)
+
+Fähigkeit: In jedem Standup zieht die Geschäftsführung 2 Ereignisse, eines gilt, das andere kommt unter den Stapel; dazu +X★ bei Spielende. Rollenkarte zählt als Vertrieb, mit Change Request (`--exp --hotfix2 --set ceo_mode="events" ceo_pick=… ceo_b_bonus=…`). Untere Grenze: zufällige Wahl (= ohne Fähigkeit). Obere Grenze: „vorausschauende“ KI spielt beide Ereignisse je 3-mal mit neu gemischten Stapeln bis Spielende durch (kein Blick in die echte Zukunft). 4000 bzw. 2000 Partien.
+
+| Personen (fair) | +0★ | +1★ | +2★ | +3★ |
+|---|---|---|---|---|
+| 2 (50 %) | 42 / 46 % | 45 / 49 % | 48 / 54 % | 53 / 59 % |
+| 3 (33 %) | 26 / 38 % | 30 / 43 % | 36 / 49 % | 41 / 53 % |
+| 4 (25 %) | 21 / 25 % | 25 / 31 % | 29 / 35 % | 33 / 41 % |
+| 5 (20 %) | 17 / 21 % | 20 / 25 % | 24 / 30 % | 28 / 35 % |
+
+- Die Ereigniswahl selbst ist viel wert (zu dritt +12 Prozentpunkte). Fair ist B nur **ohne** Bonus; schon +1★ ist mit guter Wahl zu stark.
+- Die Spanne zwischen zufälliger und guter Wahl ist bei B deutlich größer als bei A (zu dritt 26–38 % gegenüber 30–37 %): Das Ergebnis hängt stärker davon ab, wie gut jemand die Ereignisse kennt. Neue Personen sind benachteiligt.
+- B verlangt jedes Quartal eine Entscheidung und Wissen über alle Ereignisse; A nur eine Entscheidung beim Aufbau. Daher bleibt A die umgesetzte Variante.
+
