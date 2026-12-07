@@ -264,7 +264,7 @@ class Game {
       for (const p of this.players) {
         const offer = roles.splice(0, 2);
         const pick = p.isHuman
-          ? await this.ui.chooseOption({ title: T("Choose your department", "Wähle deine Abteilung"), text: T("You are dealt two role cards. Keep one.", "Du bekommst zwei Rollenkarten. Behalte eine."), options: offer.map((r) => ({ label: ART(r) + T(`<b>${r.name}</b> / ${r.nameDe}<br><small>${r.ability}</small>`, `<b>${r.nameDe}</b><br><small>${AB(r.abilityDe)}</small>`), value: r })) })
+          ? await this.ui.chooseOption({ title: T("Choose your department", "Wähle deine Abteilung"), text: T("You are dealt two role cards. Keep one.", "Du bekommst zwei Rollenkarten. Behalte eine."), options: offer.map((r) => ({ label: ART(r) + T(`<b>${r.name}</b><br><small>${r.ability}</small>`, `<b>${r.nameDe}</b><br><small>${AB(r.abilityDe)}</small>`), value: r })) })
           : offer[Math.floor(this.rnd() * 2)];
         this.assignRole(p, pick);
       }

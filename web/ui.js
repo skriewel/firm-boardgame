@@ -114,7 +114,7 @@
     },
     quarterBanner(q, ev) {
       const b = $("#banner");
-      b.innerHTML = `<div class="barts">${pic(q, "bpic")}${pic(ev, "bpic ev")}</div><div class="bq">${esc(N(q))}</div>${T(`<div class="bqde">${esc(q.nameDe)}</div>`, "")}<div class="brule">${esc(N(q, "rule"))}</div>
+      b.innerHTML = `<div class="barts">${pic(q, "bpic")}${pic(ev, "bpic ev")}</div><div class="bq">${esc(N(q))}</div><div class="brule">${esc(N(q, "rule"))}</div>
         <div class="bev"><span>${T("EVENT", "EREIGNIS")}</span> <b>${esc(N(ev))}</b> — ${esc(N(ev, "effect"))}</div>`;
       b.classList.remove("show"); void b.offsetWidth; b.classList.add("show");
     },
@@ -216,7 +216,7 @@
     mainCard(c, cls = "") {
       return `<div class="card main ${cls}" style="--c:${ROLE_COLOR[c.role]}" data-tip="${esc(N(c, "flavor") || "")}">
         <div class="top"><span class="cost" data-tip="${esc(T(TIPS.cost[0], TIPS.cost[1]))}">${c.cost}</span><span class="role">${esc(RL(c.role)).replace(/(?<=.)(entwickler|developer)/i, "&shy;$1")}</span><span class="skills">${ic(c.skills, "skill")}</span></div>
-        <div class="nm">${esc(N(c))}</div>${T(`<div class="de">${esc(c.nameDe)}</div>`, "")}${pic(c)}
+        <div class="nm">${esc(N(c))}</div>${pic(c)}
         <div class="ab">${withStd(c.role, tag(N(c, "ability")), closeN(c.name))}</div>
         <div class="bot ${c.btype === "Module" ? "mod" : ""}">
           <div class="bt">${c.btype === "Module" ? T("Module", "Modul") : "Feature"}</div><div class="brow"><span class="bi">${ic(c.bicons, "ship")}${c.dm ? tip("dm", "🧬") : ""}</span>${tip("ship", `<span class="sh">⚙${c.ship}</span>`)}${tip("star", `<span class="st">★${c.stars}</span>`)}</div>
@@ -479,7 +479,7 @@
     initOptions();
     document.querySelectorAll(".ver").forEach((el) => (el.textContent = D.version));
     $("#pname").placeholder = T("You", "Du");
-    document.title = T("Ship It! / Raus damit!", "Raus damit!");
+    document.title = T("Ship It!", "Raus damit!");
     document.querySelectorAll("[data-lang]").forEach((b) => {
       b.classList.toggle("on", b.dataset.lang === window.LANG);
       b.onclick = () => window.setLang(b.dataset.lang);
