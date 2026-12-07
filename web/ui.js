@@ -474,6 +474,26 @@
     const upd5 = () => { const off = !$("#opt-exp").checked; $("#pc5").classList.toggle("off", off); $("#pc5").setAttribute("aria-disabled", off); };
     $("#opt-exp").addEventListener("change", upd5);
     upd5();
+    // The options are folded away; the badge on their summary says what is switched on (saved from the last game).
+    const badge = () => {
+      const o = readOptions();
+      const on = [o.exp && T("New cards", "Neue Karten"), o.objectives && T("Target agreements", "Zielvereinbarungen"),
+        o.motto && T("Motto", "Jahresmotto"), o.booster && "Hotfix", o.insolvency && T("Insolvency", "Insolvenz")].filter(Boolean);
+      $("#optbadge").textContent = on.length ? on.join(" · ") : T("base game only", "nur Grundspiel");
+      $("#optbadge").classList.toggle("on", on.length > 0);
+    };
+    document.querySelectorAll("#moreopts input, #moreopts select").forEach((el) => el.addEventListener("change", badge));
+    badge();
+    // Someone who has started a normal game before sees "Play now" first and the way in for new players below.
+    if (Object.keys(saved).length) $("#setup").classList.add("returning");
+    // "5 players" while it is off: open the options and point at the switch that allows it
+    $("#pc5").addEventListener("click", () => {
+      if (!$("#pc5").classList.contains("off")) return;
+      $("#moreopts").open = true;
+      const ck = $("#ck-exp");
+      ck.classList.remove("flash"); void ck.offsetWidth; ck.classList.add("flash");
+      ck.scrollIntoView({ block: "center", behavior: "smooth" });
+    });
   }
   window.addEventListener("DOMContentLoaded", () => {
     initOptions();

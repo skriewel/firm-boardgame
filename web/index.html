@@ -27,68 +27,94 @@
         <p class="tag l-en">A satirical card game about FIRM, its software BIS, and the eternal fight between product and customizing.</p>
         <p class="tag l-de">Ein satirisches Kartenspiel über FIRMA, ihre Software BIS und den ewigen Kampf zwischen Produkt und Customizing.</p>
         <div class="stamp"><span class="l-en">Rules</span><span class="l-de">Regeln</span> v<span class="ver"></span></div>
+        <ul class="facts">
+          <li>👥 <span class="l-en">2–4 players</span><span class="l-de">2–4 Personen</span></li>
+          <li>⏱ <span class="l-en">20–45 min</span><span class="l-de">20–45 Min.</span></li>
+          <li>🤖 <span class="l-en">vs. the AI</span><span class="l-de">gegen die KI</span></li>
+        </ul>
       </div>
     </div>
-    <label><span class="l-en">Your name</span><span class="l-de">Dein Name</span> <input id="pname" maxlength="20"></label>
-    <fieldset class="expopts">
-      <legend><span class="l-en">Expansion “Change Request” (optional)</span><span class="l-de">Erweiterung „Change Request“ (optional)</span></legend>
-      <label class="ck"><input type="checkbox" id="opt-exp"> <span><b class="l-en">New cards</b><b class="l-de">Neue Karten</b>
-        <small class="l-en">4 roles, 10 customers, 11 events, 7 awards. Everyone gets 2 roles and keeps 1. Allows 5 players.</small>
-        <small class="l-de">4 Rollen, 10 Kunden, 11 Ereignisse, 7 Auszeichnungen. Alle bekommen 2 Rollen und behalten 1. Erlaubt 5 Personen.</small></span></label>
-      <label class="ck"><input type="checkbox" id="opt-obj"> <span><b class="l-en">Target agreements</b><b class="l-de">Zielvereinbarungen</b>
-        <small class="l-en">13 secret goals. Keep 1 of 2; met at game end = 3–4★.</small>
-        <small class="l-de">13 geheime Ziele. Behalte 1 von 2; bei Spielende erfüllt = 3–4★.</small></span></label>
-      <label class="ck sel"><span><b class="l-en">Year motto</b><b class="l-de">Jahresmotto</b>
-        <small class="l-en">7 mottos. One rule change for the whole game.</small><small class="l-de">7 Mottos. Eine Regeländerung für die ganze Partie.</small></span>
-        <select id="opt-motto"></select></label>
-    </fieldset>
-    <fieldset class="expopts">
-      <legend><span class="l-en">Mini expansion “Hotfix” (optional)</span><span class="l-de">Mini-Erweiterung „Hotfix“ (optional)</span></legend>
-      <label class="ck"><input type="checkbox" id="opt-hotfix"> <span><b class="l-en">Hotfix cards</b><b class="l-de">Hotfix-Karten</b>
-        <small class="l-en">2 awards and 4 events. With target agreements / random motto also 4 goals and 4 mottos.</small>
-        <small class="l-de">2 Auszeichnungen und 4 Ereignisse. Mit Zielvereinbarungen / zufälligem Motto auch 4 Ziele und 4 Mottos.</small></span></label>
-    </fieldset>
-    <fieldset class="expopts">
-      <legend><span class="l-en">Base game variant (optional)</span><span class="l-de">Variante Grundspiel (optional)</span></legend>
-      <label class="ck"><input type="checkbox" id="opt-insolv"> <span><b class="l-en">Insolvency</b><b class="l-de">Insolvenz</b>
-        <small class="l-en">At game end, 16+ / 22+ / 30+ / 36+ 🎫 combined (2–5 players): FIRM goes bankrupt, only the fewest tickets win.</small>
-        <small class="l-de">Bei Spielende zusammen 16+ / 22+ / 30+ / 36+ 🎫 (2–5 Personen): FIRMA geht pleite, es gewinnt nur, wer die wenigsten Tickets hat.</small></span></label>
-    </fieldset>
-    <p class="l-en">How many players? Empty seats are taken by AI colleagues.</p>
-    <p class="l-de">Wie viele Personen? Freie Plätze übernehmen KI-Kolleginnen und -Kollegen.</p>
-    <div class="pcs">
-      <button class="pc" data-n="2"><span class="l-en" data-tip="you + 1 AI">2 players</span><span class="l-de" data-tip="du + 1 KI">2 Personen</span></button>
-      <button class="pc" data-n="3"><span class="l-en" data-tip="you + 2 AIs">3 players</span><span class="l-de" data-tip="du + 2 KIs">3 Personen</span></button>
-      <button class="pc" data-n="4"><span class="l-en" data-tip="you + 3 AIs">4 players</span><span class="l-de" data-tip="du + 3 KIs">4 Personen</span></button>
-      <button class="pc" data-n="5" id="pc5"><span class="l-en" data-tip="you + 4 AIs · only with 'New cards'">5 players</span><span class="l-de" data-tip="du + 4 KIs · nur mit Neuen Karten">5 Personen</span></button>
-    </div>
-    <button class="tutbtn" id="tutbtn"><span class="l-en" data-tip="2 guided quarters with fixed cards, you + 1 AI">🎓 Tutorial</span><span class="l-de" data-tip="2 angeleitete Quartale mit festen Karten, du + 1 KI">🎓 Tutorial</span></button>
-    <div class="rulebar l-en"><span class="rbl">📖 Full rules</span><a class="rbtn" href="rules/rules_en.html" target="_blank" rel="noopener">Base game</a><a class="rbtn" href="rules/rules_change-request_en.html" target="_blank" rel="noopener" data-tip="Expansion rules">Change Request</a><a class="rbtn" href="rules/rules_hotfix_en.html" target="_blank" rel="noopener" data-tip="Mini expansion rules">Hotfix</a><a class="rbtn" href="https://youtu.be/ms6wZx6yW2o" target="_blank" rel="noopener" data-tip="YouTube, in German">▶ Rules video</a><a class="rbtn" href="cards.html?lang=en" target="_blank" rel="noopener" data-tip="All main-deck cards with full texts, sortable">🗂 Card list</a><a class="rbtn bugrep" href="https://github.com/skriewel/firm-boardgame/issues/new" target="_blank" rel="noopener" data-tip="Bugs, rules questions, ideas: opens a new issue on GitHub (GitHub account needed)">💬 Feedback</a></div>
-    <div class="rulebar l-de"><span class="rbl">📖 Vollständige Regeln</span><a class="rbtn" href="rules/rules_de.html" target="_blank" rel="noopener">Grundspiel</a><a class="rbtn" href="rules/rules_change-request_de.html" target="_blank" rel="noopener" data-tip="Regeln der Erweiterung">Change Request</a><a class="rbtn" href="rules/rules_hotfix_de.html" target="_blank" rel="noopener" data-tip="Regeln der Mini-Erweiterung">Hotfix</a><a class="rbtn" href="https://youtu.be/ms6wZx6yW2o" target="_blank" rel="noopener" data-tip="YouTube">▶ Regelvideo</a><a class="rbtn" href="cards.html?lang=de" target="_blank" rel="noopener" data-tip="Alle Karten des Hauptdecks mit vollständigen Texten, sortierbar">🗂 Kartenliste</a><a class="rbtn bugrep" href="https://github.com/skriewel/firm-boardgame/issues/new" target="_blank" rel="noopener" data-tip="Fehler, Regelfragen, Ideen: öffnet ein neues Issue auf GitHub (GitHub-Konto nötig)">💬 Feedback</a></div>
-    <p class="licnote l-en">© 2026 skriewel · <a href="https://github.com/skriewel/firm-boardgame" target="_blank" rel="noopener">GitHub</a> · Game content <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>, code MIT · Illustrations and icons generated with AI (ChatGPT)</p>
-    <p class="licnote l-de">© 2026 skriewel · <a href="https://github.com/skriewel/firm-boardgame" target="_blank" rel="noopener">GitHub</a> · Spielinhalte <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>, Code MIT · Illustrationen und Icons mit KI (ChatGPT) erzeugt</p>
-    <details class="l-en">
-      <summary>How to play (60 seconds)</summary>
-      <ul>
-        <li>One fiscal year = 4 quarters. Each quarter everyone takes 3 actions (4 in a 2-player game), one at a time.</li>
-        <li><b>Cards in hand are money.</b> Each card is an employee (top), a feature or module (bottom), or 1 money.</li>
-        <li><b>Hire</b> employees, <b>ship</b> features into the shared BIS product with a Standard Dev, and <b>sell</b> contracts whose icons the product covers.</li>
-        <li>Missing tech icons? Consultants cover extra copies of icons BIS already has, Project Devs cover anything with a 🔧 customization (more money now).</li>
-        <li>Every quarterly release makes you pay for each 🔧 (a card or a 🎫 ticket). 🧬 data-model changes double it.</li>
-        <li>Most ★ after Q4 wins: contracts, shipped features (a duplicate scores only 1★), ★ tokens, awards — minus 🎫.</li>
-      </ul>
-    </details>
-    <details class="l-de">
-      <summary>So wird gespielt (60 Sekunden)</summary>
-      <ul>
-        <li>Ein Geschäftsjahr = 4 Quartale. In jedem Quartal macht reihum jede Person 3 Aktionen (zu zweit: 4), immer eine nach der anderen.</li>
-        <li><b>Handkarten sind Geld.</b> Jede Karte ist ein Mitarbeiter (oben), ein Feature oder Modul (unten) oder 1 Geld.</li>
-        <li><b>Stelle</b> Mitarbeiter <b>ein</b>, <b>entwickle</b> mit einem Standardentwickler Features für das gemeinsame Produkt BIS und <b>verkaufe</b> Verträge, deren Symbole das Produkt abdeckt.</li>
-        <li>Fehlen Technik-Symbole? Berater decken weitere Exemplare von Symbolen ab, die BIS schon hat, Projektentwickler alles mit einem 🔧 Customizing (sofort mehr Geld).</li>
-        <li>Jedes Quartals-Release kostet dich pro 🔧 eine Karte oder ein 🎫 Ticket. 🧬 Datenmodelländerungen verdoppeln das.</li>
-        <li>Die meisten ★ nach Q4 gewinnen: Verträge, entwickelte Features (doppelte nur 1★), ★-Marker, Auszeichnungen — minus 🎫.</li>
-      </ul>
-    </details>
+
+    <!-- 1. new players: the guided way in -->
+    <section class="sblock newhere">
+      <h2><span class="l-en">New here?</span><span class="l-de">Neu hier?</span></h2>
+      <button class="tutbtn" id="tutbtn"><span class="l-en" data-tip="2 guided quarters with fixed cards, you + 1 AI">🎓 Start the tutorial<small>Learn by playing: 2 guided quarters, about 10 minutes</small></span><span class="l-de" data-tip="2 angeleitete Quartale mit festen Karten, du + 1 KI">🎓 Tutorial starten<small>Spielend lernen: 2 angeleitete Quartale, etwa 10 Minuten</small></span></button>
+      <div class="learn">
+        <details class="l-en">
+          <summary>📄 How to play in 60 seconds</summary>
+          <ul>
+            <li>One fiscal year = 4 quarters. Each quarter everyone takes 3 actions (4 in a 2-player game), one at a time.</li>
+            <li><b>Cards in hand are money.</b> Each card is an employee (top), a feature or module (bottom), or 1 money.</li>
+            <li><b>Hire</b> employees, <b>ship</b> features into the shared BIS product with a Standard Dev, and <b>sell</b> contracts whose icons the product covers.</li>
+            <li>Missing tech icons? Consultants cover extra copies of icons BIS already has, Project Devs cover anything with a 🔧 customization (more money now).</li>
+            <li>Every quarterly release makes you pay for each 🔧 (a card or a 🎫 ticket). 🧬 data-model changes double it.</li>
+            <li>Most ★ after Q4 wins: contracts, shipped features (a duplicate scores only 1★), ★ tokens, awards — minus 🎫.</li>
+          </ul>
+        </details>
+        <details class="l-de">
+          <summary>📄 So wird gespielt (60 Sekunden)</summary>
+          <ul>
+            <li>Ein Geschäftsjahr = 4 Quartale. In jedem Quartal macht reihum jede Person 3 Aktionen (zu zweit: 4), immer eine nach der anderen.</li>
+            <li><b>Handkarten sind Geld.</b> Jede Karte ist ein Mitarbeiter (oben), ein Feature oder Modul (unten) oder 1 Geld.</li>
+            <li><b>Stelle</b> Mitarbeiter <b>ein</b>, <b>entwickle</b> mit einem Standardentwickler Features für das gemeinsame Produkt BIS und <b>verkaufe</b> Verträge, deren Symbole das Produkt abdeckt.</li>
+            <li>Fehlen Technik-Symbole? Berater decken weitere Exemplare von Symbolen ab, die BIS schon hat, Projektentwickler alles mit einem 🔧 Customizing (sofort mehr Geld).</li>
+            <li>Jedes Quartals-Release kostet dich pro 🔧 eine Karte oder ein 🎫 Ticket. 🧬 Datenmodelländerungen verdoppeln das.</li>
+            <li>Die meisten ★ nach Q4 gewinnen: Verträge, entwickelte Features (doppelte nur 1★), ★-Marker, Auszeichnungen — minus 🎫.</li>
+          </ul>
+        </details>
+        <a class="vidlink l-en" href="https://youtu.be/ms6wZx6yW2o" target="_blank" rel="noopener" data-tip="YouTube, in German">▶ Rules video</a>
+        <a class="vidlink l-de" href="https://youtu.be/ms6wZx6yW2o" target="_blank" rel="noopener" data-tip="YouTube">▶ Regelvideo</a>
+      </div>
+    </section>
+
+    <!-- 2. the main path: name, (optional) expansions, player count = start -->
+    <section class="sblock playnow">
+      <h2><span class="l-en">Play now</span><span class="l-de">Direkt losspielen</span></h2>
+      <label class="namerow"><span class="l-en">Your name</span><span class="l-de">Dein Name</span> <input id="pname" maxlength="20"></label>
+      <details class="moreopts" id="moreopts">
+        <summary><span class="l-en">⚙ Expansions and variants</span><span class="l-de">⚙ Erweiterungen und Varianten</span> <span class="optbadge" id="optbadge"></span></summary>
+        <fieldset class="expopts">
+          <legend><span class="l-en">Expansion “Change Request”</span><span class="l-de">Erweiterung „Change Request“</span></legend>
+          <label class="ck" id="ck-exp"><input type="checkbox" id="opt-exp"> <span><b class="l-en">New cards</b><b class="l-de">Neue Karten</b>
+            <small class="l-en">4 roles, 10 customers, 11 events, 7 awards. Everyone gets 2 roles and keeps 1. Allows 5 players.</small>
+            <small class="l-de">4 Rollen, 10 Kunden, 11 Ereignisse, 7 Auszeichnungen. Alle bekommen 2 Rollen und behalten 1. Erlaubt 5 Personen.</small></span></label>
+          <label class="ck"><input type="checkbox" id="opt-obj"> <span><b class="l-en">Target agreements</b><b class="l-de">Zielvereinbarungen</b>
+            <small class="l-en">13 secret goals. Keep 1 of 2; met at game end = 3–4★.</small>
+            <small class="l-de">13 geheime Ziele. Behalte 1 von 2; bei Spielende erfüllt = 3–4★.</small></span></label>
+          <label class="ck sel"><span><b class="l-en">Year motto</b><b class="l-de">Jahresmotto</b>
+            <small class="l-en">7 mottos. One rule change for the whole game.</small><small class="l-de">7 Mottos. Eine Regeländerung für die ganze Partie.</small></span>
+            <select id="opt-motto"></select></label>
+        </fieldset>
+        <fieldset class="expopts">
+          <legend><span class="l-en">Mini expansion “Hotfix”</span><span class="l-de">Mini-Erweiterung „Hotfix“</span></legend>
+          <label class="ck"><input type="checkbox" id="opt-hotfix"> <span><b class="l-en">Hotfix cards</b><b class="l-de">Hotfix-Karten</b>
+            <small class="l-en">2 awards and 4 events. With target agreements / random motto also 4 goals and 4 mottos.</small>
+            <small class="l-de">2 Auszeichnungen und 4 Ereignisse. Mit Zielvereinbarungen / zufälligem Motto auch 4 Ziele und 4 Mottos.</small></span></label>
+        </fieldset>
+        <fieldset class="expopts">
+          <legend><span class="l-en">Base game variant</span><span class="l-de">Variante Grundspiel</span></legend>
+          <label class="ck"><input type="checkbox" id="opt-insolv"> <span><b class="l-en">Insolvency</b><b class="l-de">Insolvenz</b>
+            <small class="l-en">At game end, 16+ / 22+ / 30+ / 36+ 🎫 combined (2–5 players): FIRM goes bankrupt, only the fewest tickets win.</small>
+            <small class="l-de">Bei Spielende zusammen 16+ / 22+ / 30+ / 36+ 🎫 (2–5 Personen): FIRMA geht pleite, es gewinnt nur, wer die wenigsten Tickets hat.</small></span></label>
+        </fieldset>
+      </details>
+      <p class="pcq l-en"><b>How many players?</b> The game starts right away; empty seats are taken by AI colleagues.</p>
+      <p class="pcq l-de"><b>Wie viele Personen?</b> Die Partie startet sofort, freie Plätze übernehmen KI-Kolleginnen und -Kollegen.</p>
+      <div class="pcs">
+        <button class="pc" data-n="2"><span class="l-en" data-tip="you + 1 AI">2 players<small>you + 1 AI</small></span><span class="l-de" data-tip="du + 1 KI">2 Personen<small>du + 1 KI</small></span></button>
+        <button class="pc" data-n="3"><span class="l-en" data-tip="you + 2 AIs">3 players<small>you + 2 AIs</small></span><span class="l-de" data-tip="du + 2 KIs">3 Personen<small>du + 2 KIs</small></span></button>
+        <button class="pc" data-n="4"><span class="l-en" data-tip="you + 3 AIs">4 players<small>you + 3 AIs</small></span><span class="l-de" data-tip="du + 3 KIs">4 Personen<small>du + 3 KIs</small></span></button>
+        <button class="pc" data-n="5" id="pc5"><span class="l-en" data-tip="you + 4 AIs · only with 'New cards'">5 players<small class="ai">you + 4 AIs</small><small class="need">only with “New cards”</small></span><span class="l-de" data-tip="du + 4 KIs · nur mit Neuen Karten">5 Personen<small class="ai">du + 4 KIs</small><small class="need">nur mit „Neue Karten“</small></span></button>
+      </div>
+    </section>
+
+    <!-- 3. reference material -->
+    <section class="sblock more">
+      <div class="rulebar l-en"><span class="rbl">📖 Full rules</span><a class="rbtn" href="rules/rules_en.html" target="_blank" rel="noopener">Base game</a><a class="rbtn" href="rules/rules_change-request_en.html" target="_blank" rel="noopener" data-tip="Expansion rules">Change Request</a><a class="rbtn" href="rules/rules_hotfix_en.html" target="_blank" rel="noopener" data-tip="Mini expansion rules">Hotfix</a><a class="rbtn" href="cards.html?lang=en" target="_blank" rel="noopener" data-tip="All main-deck cards with full texts, sortable">🗂 Card list</a><a class="rbtn bugrep" href="https://github.com/skriewel/firm-boardgame/issues/new" target="_blank" rel="noopener" data-tip="Bugs, rules questions, ideas: opens a new issue on GitHub (GitHub account needed)">💬 Feedback</a></div>
+      <div class="rulebar l-de"><span class="rbl">📖 Vollständige Regeln</span><a class="rbtn" href="rules/rules_de.html" target="_blank" rel="noopener">Grundspiel</a><a class="rbtn" href="rules/rules_change-request_de.html" target="_blank" rel="noopener" data-tip="Regeln der Erweiterung">Change Request</a><a class="rbtn" href="rules/rules_hotfix_de.html" target="_blank" rel="noopener" data-tip="Regeln der Mini-Erweiterung">Hotfix</a><a class="rbtn" href="cards.html?lang=de" target="_blank" rel="noopener" data-tip="Alle Karten des Hauptdecks mit vollständigen Texten, sortierbar">🗂 Kartenliste</a><a class="rbtn bugrep" href="https://github.com/skriewel/firm-boardgame/issues/new" target="_blank" rel="noopener" data-tip="Fehler, Regelfragen, Ideen: öffnet ein neues Issue auf GitHub (GitHub-Konto nötig)">💬 Feedback</a></div>
+      <p class="licnote l-en">© 2026 skriewel · <a href="https://github.com/skriewel/firm-boardgame" target="_blank" rel="noopener">GitHub</a> · Game content <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>, code MIT · Illustrations and icons generated with AI (ChatGPT)</p>
+      <p class="licnote l-de">© 2026 skriewel · <a href="https://github.com/skriewel/firm-boardgame" target="_blank" rel="noopener">GitHub</a> · Spielinhalte <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>, Code MIT · Illustrationen und Icons mit KI (ChatGPT) erzeugt</p>
+    </section>
   </div>
 </section>
 
