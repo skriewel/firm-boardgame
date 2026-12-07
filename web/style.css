@@ -34,6 +34,8 @@ header .title { font-weight: 800; font-size: 18px; } header .title span { opacit
 header .tools { display: flex; gap: 8px; align-items: center; font-size: 13px; }
 header select, header button { padding: 3px 6px; border-radius: 5px; border: 0; }
 header .ghost { color: #fff; border: 1px solid #fff6; }
+header a.ghost { padding: 3px 6px; border-radius: 5px; text-decoration: none; }
+header a.ghost:hover { background: #fff2; }
 .layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 12px; padding: 12px; align-items: start; }
 aside { position: sticky; top: 56px; display: flex; flex-direction: column; gap: 8px; max-height: calc(100vh - 70px); }
 .sechead { font-weight: 700; color: var(--accent); margin: 4px 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .4px; }

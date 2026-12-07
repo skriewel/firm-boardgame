@@ -494,6 +494,30 @@
     const sp = $("#speed");
     sp.innerHTML = Object.keys(SPEEDS).map((k) => `<option value="${k}" ${k === UI.speed ? "selected" : ""}>${T(k, SPEED_DE[k])}</option>`).join("");
     sp.onchange = () => (UI.speed = sp.value);
+    // Bug report links (start page and game header): a new GitHub issue, prefilled with version, language,
+    // browser and, during a game, its settings and seed. Built on click, so it shows the current quarter.
+    const bugUrl = () => {
+      const g = UI.game, o = g ? g.opt : null;
+      const env = [`${T("Version", "Version")}: v${D.version}${o && o.booster && D.booster ? `, Hotfix H${D.booster.version}` : ""}`,
+        `${T("Language", "Sprache")}: ${window.LANG}`, `${T("Browser", "Browser")}: ${navigator.userAgent}`];
+      if (g) {
+        const on = [o.exp && T("New cards", "Neue Karten"), o.objectives && T("Target agreements", "Zielvereinbarungen"),
+          o.motto && `${T("Motto", "Jahresmotto")}: ${o.motto}`, o.booster && "Hotfix", o.insolvency && T("Insolvency", "Insolvenz"),
+          g.tut && "Tutorial"].filter(Boolean);
+        env.push(`${T("Players", "Personen")}: ${g.n}`, `${T("Options", "Optionen")}: ${on.join(", ") || "–"}`,
+          `${T("Quarter", "Quartal")}: ${g.q ? `Q${g.q}` : T("setup", "Aufbau")}`, `Seed: ${g.seed}`);
+      }
+      const body = T(
+        "**What happened?**\n\n\n**What did you expect?**\n\n\n**Steps to reproduce (if known)**\n\n\n---\n",
+        "**Was ist passiert?**\n\n\n**Was hättest du erwartet?**\n\n\n**Schritte zum Nachstellen (falls bekannt)**\n\n\n---\n")
+        + env.map((l) => `- ${l}`).join("\n");
+      const q = new URLSearchParams({ title: T("[Browser game] ", "[Browserspiel] "), labels: "bug", body });
+      return `https://github.com/skriewel/firm-boardgame/issues/new?${q}`;
+    };
+    document.querySelectorAll("a.bugrep").forEach((a) => {
+      a.href = bugUrl();
+      a.addEventListener("click", () => (a.href = bugUrl()));
+    });
     // Rules use their own overlay so they never replace a pending prompt.
     const ov = $("#rulesov");
     $("#rulesbtn").onclick = () => {

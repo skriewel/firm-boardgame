@@ -34,7 +34,8 @@ class Game {
   constructor({ nPlayers, humanName, ui, seed, options = {} }) {
     this.n = nPlayers;
     this.ui = ui;
-    this.rnd = makeRng(seed ?? Math.floor(Math.random() * 1e9));
+    this.seed = seed ?? Math.floor(Math.random() * 1e9);  // shown in bug reports, so a game can be replayed
+    this.rnd = makeRng(this.seed);
     // Expansion switches: exp = core pack (roles, customers, events, awards), objectives, motto = null | "random" | key.
     const X = D.exp || {};
     // Guided tutorial (tutorial.js): 2 players, base game only, fixed cards and scripted steps.

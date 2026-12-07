@@ -79,7 +79,7 @@ Nur die Quellen bearbeiten, dann neu bauen. Generierte Dateien nie von Hand änd
 
 - Läuft ohne Server direkt aus `web/index.html`; lokale Vorschau über `.claude/launch.json` (Konfiguration `web-game`, Port 8765).
 - Daten kommen aus `python src/export_web_data.py` (`web/data.js`, Bilder, Regelseiten); Regeln und KI in `engine.js`, Oberfläche in `ui.js`, Tutorial in `tutorial.js`, Sprache in `i18n.js` (`?lang=de|en`).
-- **Bedienkonventionen:** Knöpfe kurz beschriften („Abbrechen“ statt Satz), Erklärungen in Tooltips. Links zu den vollständigen Regeln immer sichtbar, als **HTML** (nicht PDF) und **nur in der aktiven Sprache**; daneben der Link zum Regelvideo. Hovern über ein Kartenbild zeigt es groß. Optionen (Neue Karten, Zielvereinbarungen, Jahresmotto, Hotfix-Karten, Variante Insolvenz) sind vor dem Start zuschaltbar; 5 Personen nur mit „Neue Karten“.
+- **Bedienkonventionen:** Knöpfe kurz beschriften („Abbrechen“ statt Satz), Erklärungen in Tooltips. Links zu den vollständigen Regeln immer sichtbar, als **HTML** (nicht PDF) und **nur in der aktiven Sprache**; daneben der Link zum Regelvideo und „🐞 Fehler melden“ (neues GitHub-Issue, im Spiel vorausgefüllt mit Version, Optionen, Quartal und Seed). Hovern über ein Kartenbild zeigt es groß. Optionen (Neue Karten, Zielvereinbarungen, Jahresmotto, Hotfix-Karten, Variante Insolvenz) sind vor dem Start zuschaltbar; 5 Personen nur mit „Neue Karten“.
 - Nach Änderungen im Browser prüfen (Konsole, Darstellung DE und EN), bevor committet wird.
 
 ## 8. Regelvideo (`src/make_video.py`, nur Deutsch)
