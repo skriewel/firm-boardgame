@@ -434,4 +434,5 @@ Fähigkeit: In jedem Standup zieht die Geschäftsführung 2 Ereignisse, eines gi
 - Die Ereigniswahl selbst ist viel wert (zu dritt +12 Prozentpunkte). Fair ist B nur **ohne** Bonus; schon +1★ ist mit guter Wahl zu stark.
 - Die Spanne zwischen zufälliger und guter Wahl ist bei B deutlich größer als bei A (zu dritt 26–38 % gegenüber 30–37 %): Das Ergebnis hängt stärker davon ab, wie gut jemand die Ereignisse kennt. Neue Personen sind benachteiligt.
 - B verlangt jedes Quartal eine Entscheidung und Wissen über alle Ereignisse; A nur eine Entscheidung beim Aufbau. Daher bleibt A die umgesetzte Variante.
+- **Entscheidung (8.12.2026):** Hotfix 2 behält Variante A.
 
