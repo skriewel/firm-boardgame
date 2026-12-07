@@ -268,3 +268,52 @@ img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline
 #status b.tixsum { white-space: nowrap; } #status b.bad { color: #a33b3b; }
 .mbox p.insolv { margin: 0 0 .4em; padding: .4em .6em; border-radius: 6px; background: #eef6f0; }
 .mbox p.insolv.bad { background: #fbeaea; color: #a33b3b; font-weight: 600; }
+
+/* start page: night sky and a header band in the colours of the base-game cover, with its rocket */
+#setup { background: radial-gradient(ellipse at 50% 0%, #1b56a0 0%, #0b3170 40%, #04204f 100%) fixed;
+  position: relative; overflow: hidden; }
+#setup::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .7;
+  background-image: radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent), radial-gradient(1px 1px at 90px 140px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 160px 60px, #ffe58a, transparent), radial-gradient(1px 1px at 230px 190px, #fff, transparent),
+    radial-gradient(1px 1px at 60px 220px, #cfe0ff, transparent);
+  background-size: 260px 260px; }
+.setupbox { z-index: 1; box-shadow: 0 18px 60px #0007; overflow: hidden; }
+.hero { position: relative; margin: -28px -32px 16px; padding: 26px 32px 40px; min-height: 290px; color: #fff; overflow: hidden;
+  background: radial-gradient(ellipse at 78% 60%, #ffb34733 0%, transparent 45%), linear-gradient(160deg, #1b56a0 0%, #0b3170 55%, #062a62 100%); }
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 36px; pointer-events: none;  /* clouds into the white panel */
+  background: radial-gradient(ellipse 60px 26px at 8% 100%, #fff 98%, transparent), radial-gradient(ellipse 90px 30px at 30% 100%, #fff 98%, transparent),
+    radial-gradient(ellipse 70px 24px at 52% 100%, #fff 98%, transparent), radial-gradient(ellipse 110px 34px at 82% 100%, #fff 98%, transparent),
+    linear-gradient(transparent 70%, #fff 70%); }
+.hero .langsw { top: 14px; right: 16px; z-index: 3; border-color: #ffffff55; background: #04204f88; }
+.hero .langsw button { color: #dfe8f7; }
+.hero .langsw button.on { background: #ffcc1f; color: #0b2a5c; }
+.herotext { position: relative; z-index: 2; max-width: 62%; }
+.hero .presents { font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: #cfe0ff; margin-bottom: 2px; }
+.setupbox .hero h1 { font-size: 46px; line-height: 1.05; font-weight: 900; color: #ffcc1f; letter-spacing: -.01em;
+  -webkit-text-stroke: 7px #0b2a5c; paint-order: stroke fill; text-shadow: 0 4px 0 #071a40, 0 6px 18px #0008; }
+.setupbox .hero h1 span { display: block; font-size: 20px; color: #fff; -webkit-text-stroke-width: 5px; font-weight: 800; margin-top: 2px; }
+.setupbox .hero .tag { color: #dfe8f7; font-size: 14px; margin: 10px 0 12px; text-shadow: 0 1px 3px #0008; }
+.hero .stamp { display: inline-block; transform: rotate(-6deg); border: 3px solid #e0533a; color: #ff7a5c; border-radius: 6px; padding: 1px 9px;
+  font-weight: 900; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; background: #04204f66; }
+.hero .rocket { position: absolute; right: 24px; top: 44px; height: 280px; z-index: 1; pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 50% 58% at 50% 60%, #000 68%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 58% at 50% 60%, #000 68%, transparent 100%);
+  animation: rocketbob 3.2s ease-in-out infinite; }
+.hero .tix { position: absolute; z-index: 1; font-size: 22px; pointer-events: none; filter: drop-shadow(0 2px 3px #0006); animation: drift 6s ease-in-out infinite; }
+.hero .t1 { right: 200px; top: 70px; transform: rotate(-18deg); }
+.hero .t2 { right: 16px; top: 130px; animation-delay: -2s; }
+.hero .t3 { right: 190px; bottom: 70px; animation-delay: -4s; }
+@keyframes rocketbob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes drift { 0%, 100% { translate: 0 0; rotate: -12deg; } 50% { translate: 0 -8px; rotate: 10deg; } }
+@media (prefers-reduced-motion: reduce) { .hero .rocket, .hero .tix { animation: none; } }
+@media (max-width: 560px) {
+  .hero { margin: -28px -18px 16px; padding: 22px 18px 34px; min-height: 0; }
+  .setupbox { padding-left: 18px; padding-right: 18px; }
+  .herotext { max-width: 66%; }
+  .setupbox .hero h1 { font-size: 34px; -webkit-text-stroke-width: 6px; }
+  .setupbox .hero .tag { font-size: 13px; }
+  .hero .rocket { height: 180px; right: -6px; top: 48px; }
+  .hero .tix { display: none; }
+}
+.expopts { min-width: 0; }  /* a fieldset is as wide as its widest content: keep the long motto texts from widening the box */
+.expopts select { max-width: 100%; }

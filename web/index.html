@@ -11,13 +11,24 @@
 
 <section id="setup">
   <div class="setupbox">
-    <div class="langsw" role="group" aria-label="Language / Sprache">
-      <button data-lang="en" title="English">EN</button><button data-lang="de" title="Deutsch">DE</button>
+    <div class="hero">
+      <div class="langsw" role="group" aria-label="Language / Sprache">
+        <button data-lang="en" title="English">EN</button><button data-lang="de" title="Deutsch">DE</button>
+      </div>
+      <!-- the rocket is cut from the base-game cover by export_web_data.py (make_hero) -->
+      <img class="rocket l-en" src="img/rocket_en.webp" alt="">
+      <img class="rocket l-de" src="img/rocket_de.webp" alt="">
+      <span class="tix t1">🎫</span><span class="tix t2">🎫</span><span class="tix t3">🔧</span>
+      <div class="herotext">
+        <div class="presents l-en">FIRM presents</div>
+        <div class="presents l-de">FIRMA präsentiert</div>
+        <h1 class="l-en">Ship It! <span>/ Raus damit!</span></h1>
+        <h1 class="l-de">Raus damit!</h1>
+        <p class="tag l-en">A satirical card game about FIRM, its software BIS, and the eternal fight between product and customizing.</p>
+        <p class="tag l-de">Ein satirisches Kartenspiel über FIRMA, ihre Software BIS und den ewigen Kampf zwischen Produkt und Customizing.</p>
+        <div class="stamp"><span class="l-en">Rules</span><span class="l-de">Regeln</span> v<span class="ver"></span></div>
+      </div>
     </div>
-    <h1 class="l-en">Ship It! <span>/ Raus damit!</span></h1>
-    <h1 class="l-de">Raus damit!</h1>
-    <p class="tag l-en">A satirical card game about FIRM, its software BIS, and the eternal fight between product and customizing. Rules v<span class="ver"></span>.</p>
-    <p class="tag l-de">Ein satirisches Kartenspiel über FIRMA, ihre Software BIS und den ewigen Kampf zwischen Produkt und Customizing. Regeln v<span class="ver"></span>.</p>
     <label><span class="l-en">Your name</span><span class="l-de">Dein Name</span> <input id="pname" maxlength="20"></label>
     <fieldset class="expopts">
       <legend><span class="l-en">Expansion “Change Request” (optional)</span><span class="l-de">Erweiterung „Change Request“ (optional)</span></legend>

@@ -29,6 +29,7 @@ Nur die Quellen bearbeiten, dann neu bauen. Generierte Dateien nie von Hand änd
 | `rules/*.md` (Regeln, DE + EN) | `print/*/rules_*.html/.pdf`, `web/rules/` |
 | Kartendaten | `docs/illustration_prompts.md` (`make_prompts.py`), `docs/icon_prompts.md` (`make_icon_prompts.py`) |
 | `assets/art_raster/` (Originalbilder) | `assets/art_print/*.jpg` (`make_art.py`), `web/art/*.webp` (`export_web_data.py`) |
+| `assets/cover/cover_v*_{de,en}.png` | `web/img/rocket_*.webp` (Rakete der Startseite, Ausschnitt `HERO_BOX` in `export_web_data.py`) |
 
 - Alles neu bauen: `python src/build_all.py`. Die Skripte laufen von jedem Verzeichnis aus; Pfade stehen zentral in `src/paths.py`.
 - Bei Ausgaben mit Umlauten und Emoji unter Windows `PYTHONIOENCODING=utf-8` bzw. `python -X utf8` verwenden.
