@@ -1,0 +1,98 @@
+"""Print-and-play sheet and rules for the second mini expansion "Hotfix 2", German + English, in the style of "Hotfix".
+
+python src/make_booster2.py -> pnp_hotfix-2_H<VERSION>_<lang>.html/.pdf    for lang de and en (the role card)
+                            -> rules_hotfix-2_H<VERSION>_<lang>.html/.pdf  for lang de and en
+                               (from booster_hotfix-2_H<VERSION>_<lang>.md, without the balance notes)
+Card data: booster2.py. Keep both languages in step.
+"""
+import html
+
+import booster2 as B2
+import i18n_de as D
+import make_booster as MB    # CSS of the first Hotfix (and through it, of "Change Request")
+import make_expansion as XE  # tag()
+import make_pnp as P
+import make_rules_pdf as R
+
+from paths import RULES, fix_assets, out_path
+E = html.escape
+V = B2.VERSION
+NAME = B2.NAME
+
+
+def cards():
+    out = []
+    for i, (en, de, typ, key, ab_en, ab_de, fl_en, fl_de) in enumerate(B2.ROLES, 1):
+        counts = P.L(f"Counts as <b>{E(typ)}</b> with the skills 🗺📊🔌📱.", f"Zählt als <b>{E(D.ROLE_LABEL[typ])}</b> mit den Fähigkeiten 🗺📊🔌📱.")
+        out.append(P.simple(P.L("ROLE · ", "ROLLE · ") + P.role_label(typ).upper(), P.ROLE_COLOR[typ], en, de,
+                            f"<p>{counts}</p><p>{P.std_hint(typ, XE.tag(P.L(ab_en, ab_de)))}</p>", P.L(f"“{fl_en}”", f"„{fl_de}“"), f"H2R{i}"))
+    return out
+
+
+def build_pnp(lang):
+    P.LANG = lang
+    cs = cards()
+    if lang == "de":
+        cover = f"""<section class="page cover"><h1>Raus damit! — Hotfix 2</h1><h2>Die zweite Mini-Erweiterung · eine neue Rolle · Print &amp; Play H{V} (Testprototyp)</h2>
+<ul><li>{len(B2.ROLES)} Rollenkarte: Geschäftsführung</li></ul>
+<p>Auf A4 in <b>100 % / tatsächlicher Größe</b> drucken. Die Karte ist 63 × 88 mm, wie im Grundspiel. Die Karten-ID beginnt mit
+<b>H2</b>, damit ihr sie wieder aussortieren könnt.</p>
+<p>Benötigt das Grundspiel (Regeln v0.11), „Change Request“ und „Hotfix“ sind optional. Regeln: <code>rules_{NAME}_H{V}_de.pdf</code>.</p></section>"""
+        title = f"Raus damit! Hotfix 2 PnP H{V}"
+    else:
+        cover = f"""<section class="page cover"><h1>Ship It! / Raus damit! — Hotfix 2</h1><h2>The second mini expansion · one new role · Print &amp; Play H{V} (playtest prototype)</h2>
+<ul><li>{len(B2.ROLES)} role card: Management</li></ul>
+<p>Print on A4 at <b>100% / actual size</b>. The card is 63 × 88 mm, as in the base game. The card ID starts with
+<b>H2</b>, so you can sort it out again.</p>
+<p>Requires the base game (rules v0.11); "Change Request" and "Hotfix" are optional. Rules: <code>rules_{NAME}_H{V}_en.pdf</code>.</p></section>"""
+        title = f"Ship It! Hotfix 2 PnP H{V}"
+    body = [cover] + P.sheets(cs)
+    doc = (f"<!doctype html><html lang='{lang}'><head><meta charset='utf-8'><title>{title}</title>"
+           f"<style>{P.CSS}{MB.EXTRA_CSS}</style></head><body>{''.join(body)}</body></html>")
+    out_html, out_pdf = out_path(f"pnp_{NAME}_H{V}_{lang}.html"), out_path(f"pnp_{NAME}_H{V}_{lang}.pdf")
+    out_html.write_text(fix_assets(P.IC.apply(doc), out_html), encoding="utf-8")
+    P.print_pdf(out_html, out_pdf)
+    P.LANG = "de"
+    print(f"wrote {out_pdf.name} ({len(body)} pages)")
+
+
+RULES_TEXT = {
+    "de": dict(roles="2. Neue Rolle", title="Raus damit! — Hotfix 2",
+               sub=f"Die zweite Mini-Erweiterung · eine neue Rolle · Regeln H{V} · Testprototyp · für Grundspiel v0.11",
+               doc=f"Raus damit! Hotfix 2 Regeln H{V}"),
+    "en": dict(roles="2. New role", title="Ship It! — Hotfix 2",
+               sub=f"The second mini expansion · one new role · Rules H{V} · playtest prototype · for base game v0.11",
+               doc=f"Ship It! Hotfix 2 rules H{V}"),
+}
+
+
+def build_rules(lang):
+    T = RULES_TEXT[lang]
+    P.LANG = lang
+    md = (RULES / f"booster_{NAME}_H{V}_{lang}.md").read_text(encoding="utf-8")
+    md = md.split("\n## 8. Balance")[0].rstrip().rstrip("-").rstrip()   # design notes are not for players
+    md = "\n".join(ln for ln in md.split("\n") if not ln.startswith("*For the base game") and not ln.startswith("*Für das Grundspiel"))
+    body = R.md_to_html(md)
+    i = body.index(T["roles"])
+    j = body.index("</table>", i) + len("</table>")
+    body = body[:j] + f'<div class="demo row3"><div class="demo-cards">{"".join(cards())}</div></div>' + body[j:]
+    body = R.keep_together(R.tags(body, lang == "de"))
+    css = R.CSS + MB.EXTRA_CSS + """
+.row3 .demo-cards { zoom: 0.86; gap: 2.5mm; }
+.row3 { justify-content: center; margin: 2mm 0 5mm; }
+"""
+    cover = R.cover_page(f"cover/cover_H2-{V}_{lang}.png", f"""<div class="cover"><h1>{T["title"]}</h1>
+<div class="sub">{T["sub"]}</div></div>""")
+    doc = (f"<!doctype html><html lang='{lang}'><head><meta charset='utf-8'><title>{T['doc']}</title>"
+           f"<style>{css}</style></head><body>{cover}{body}{R.license_note(lang == "de")}</body></html>")
+    out_html, out_pdf = out_path(f"rules_{NAME}_H{V}_{lang}.html"), out_path(f"rules_{NAME}_H{V}_{lang}.pdf")
+    out_html.write_text(fix_assets(P.IC.apply(doc), out_html), encoding="utf-8")
+    P.print_pdf(out_html, out_pdf)
+    P.LANG = "de"
+    print("wrote", out_pdf.name)
+
+
+if __name__ == "__main__":
+    for lang in ("de", "en"):
+        build_pnp(lang)
+        build_rules(lang)

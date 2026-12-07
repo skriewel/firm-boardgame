@@ -1,4 +1,4 @@
-"""Build everything in the right order: card table, print & play and rules (base game, Change Request, Hotfix;
+"""Build everything in the right order: card table, print & play and rules (base game, Change Request, Hotfix, Hotfix 2;
 DE + EN), BIS tracker draft, browser-game data.
 
 python src/build_all.py            -> everything
@@ -19,6 +19,7 @@ STEPS = [
     ["make_rules_pdf.py", "--lang", "de"],
     ["make_expansion.py"],
     ["make_booster.py"],
+    ["make_booster2.py"],
     ["make_tracker.py", "--lang", "en"],
     ["make_tracker.py", "--lang", "de"],
     ["export_web_data.py"],     # last: copies the rules HTML into web/rules/

@@ -13,6 +13,7 @@ from collections import Counter
 import build_cards as B
 import expansion as X
 import booster as BO
+import booster2 as B2
 
 SECT, TECH = "⚡🔥💧♨📡", "🗺📊🔌📱"
 ALL_ICONS = SECT + TECH
@@ -97,8 +98,10 @@ CORE_TECH = Counter(c for c in B.CORE[2] if c in "🗺📊🔌📱")
 ROLE_TYPE = {r[0]: r[2] for r in B.ROLES} | {r[0]: r[2] for r in X.EXP_ROLES}
 ROLE_KEYS = {r[0]: r[2] for r in B.ROLES} | {r[0]: r[3] for r in X.EXP_ROLES}
 EXP_ROLE_TUPLES = [(r[0], r[1], r[2], r[4], r[6]) for r in X.EXP_ROLES]
-# test only: role "Management" (Geschäftsführung). Start: draw 2 extra awards, add 1 to the display. Game end: +ceo_bonus★ per award won.
-VARIANT.update(ceo_role=None, ceo_pick="random", ceo_bonus=1)  # ceo_role: employee type the role card counts as, e.g. "Sales"; ceo_pick: random | oracle (upper bound)
+# Role "Management" (Geschäftsführung, mini expansion "Hotfix 2", booster2.py; switched on by --hotfix2). Setup: draw 2 extra
+# awards, add 1 to the display. Game end: +ceo_bonus★ per award won. Tests: ceo_role = another employee type the role card
+# counts as; ceo_pick = random | oracle (upper bound: picks the award it ends up winning).
+VARIANT.update(ceo_role=None, ceo_pick="random", ceo_bonus=1)
 
 
 def emp_from_card(card):
@@ -173,8 +176,8 @@ class Game:
 
         roles = list(B.ROLES) + (EXP_ROLE_TUPLES if exp else [])
         if VARIANT["ceo_role"]:
-            ROLE_TYPE["Management"], ROLE_KEYS["Management"] = VARIANT["ceo_role"], "CEO"
-            roles.append(("Management", "Geschäftsführung", VARIANT["ceo_role"], "", ""))
+            ROLE_TYPE[B2.ROLES[0][0]], ROLE_KEYS[B2.ROLES[0][0]] = VARIANT["ceo_role"], "CEO"
+            roles.append((B2.ROLES[0][0], B2.ROLES[0][1], VARIANT["ceo_role"], "", ""))
         self.rng.shuffle(roles)
         self.players = []
         picks = []
@@ -1283,6 +1286,7 @@ def main():
     ap.add_argument("--exp", action="store_true")
     ap.add_argument("--objectives", action="store_true")
     ap.add_argument("--booster", action="store_true", help="mini expansion 'Hotfix' (booster.py): awards, events; objectives/mottos with --objectives/--motto")
+    ap.add_argument("--hotfix2", action="store_true", help="mini expansion 'Hotfix 2' (booster2.py): role Management")
     ap.add_argument("--motto", default=None)
     ap.add_argument("--no-final-retro", action="store_true", help="no hand limit after the Q4 review (all hand cards score)")
     ap.add_argument("--projdev-sector", action="store_true", help="test: Project Devs cover missing sectors for 2 🔧 each")
@@ -1293,6 +1297,8 @@ def main():
         VARIANT["projdev_sector"] = True
     if args.start_market_min is not None:
         VARIANT["start_market_min"] = args.start_market_min
+    if args.hotfix2:
+        VARIANT["ceo_role"] = B2.ROLES[0][2]
     for kv in args.set:  # e.g. --set sector_no_payout=True presale_limit=2
         k, v = kv.split("=", 1)
         assert k in VARIANT, k

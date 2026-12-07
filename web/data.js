@@ -2899,5 +2899,23 @@ window.GAME_DATA = {
     "booster": true
    }
   ]
+ },
+ "booster2": {
+  "version": "0.1",
+  "roles": [
+   {
+    "art": "art/management.svg",
+    "name": "Management",
+    "nameDe": "Geschäftsführung",
+    "key": "Sales",
+    "keyDe": "Vertriebler",
+    "abil": "CEO",
+    "ability": "Setup: draw 2 more awards and add 1 of them face up to this year's awards; put the other back. Game end: +1★ for each award you win (also when tied).",
+    "abilityDe": "Aufbau: Ziehe 2 weitere Auszeichnungen und lege 1 davon offen zu den Auszeichnungen dieses Jahres, die andere zurück. Spielende: +1★ für jede Auszeichnung, die du gewinnst (auch bei Gleichstand).",
+    "flavor": "Management sets the KPIs. And happens to meet them.",
+    "flavorDe": "Die Geschäftsführung legt die Kennzahlen fest. Und erfüllt sie zufällig selbst.",
+    "hotfix2": true
+   }
+  ]
  }
 };

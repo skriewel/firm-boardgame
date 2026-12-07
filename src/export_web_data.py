@@ -11,6 +11,7 @@ from pathlib import Path
 import build_cards as B
 import expansion as X
 import booster as BO
+import booster2 as B2
 import i18n_de as T
 
 from paths import ART, ART_PRINT, COVER, WEB, out_path, strip_assets
@@ -96,6 +97,15 @@ def export_booster():
     )
 
 
+def export_booster2():
+    """Second mini expansion 'Hotfix 2' (booster2.py): the role Management (counts as Sales, own ability key CEO)."""
+    return dict(
+        version=B2.VERSION,
+        roles=[dict(art=art(r[0]), name=r[0], nameDe=r[1], key=r[2], keyDe=T.ROLE_LABEL[r[2]], abil=r[3], ability=r[4], abilityDe=r[5],
+                    flavor=r[6], flavorDe=r[7], hotfix2=True) for r in B2.ROLES],
+    )
+
+
 RULES_OUT = OUT.parent / "rules"
 
 
@@ -111,7 +121,9 @@ def copy_rules():
                      (f"rules_change-request_E{exp}_de.html", "rules_change-request_de.html"),
                      (f"rules_change-request_E{exp}_en.html", "rules_change-request_en.html"),
                      (f"rules_hotfix_H{BO.VERSION}_de.html", "rules_hotfix_de.html"),
-                     (f"rules_hotfix_H{BO.VERSION}_en.html", "rules_hotfix_en.html")):
+                     (f"rules_hotfix_H{BO.VERSION}_en.html", "rules_hotfix_en.html"),
+                     (f"rules_hotfix-2_H{B2.VERSION}_de.html", "rules_hotfix-2_de.html"),
+                     (f"rules_hotfix-2_H{B2.VERSION}_en.html", "rules_hotfix-2_en.html")):
         if not out_path(src).exists():
             print(f"warning: {src} missing (run make_rules_pdf.py / make_expansion.py first)")
             continue
@@ -175,6 +187,7 @@ def main():
         close=B.CLOSE,  # 🎫 per "Close tickets" by employee name ({n} in the Support line); default 1
         exp=export_expansion(),
         booster=export_booster(),
+        booster2=export_booster2(),
     )
     OUT.parent.mkdir(exist_ok=True)
     copy_art()

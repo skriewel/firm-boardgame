@@ -397,7 +397,7 @@ Je 3.000 Partien mit Kernpaket, ohne optionale Module. Fair wären 50 / 33 / 25 
 
 Kernpaket-Kunden ohne Sparte: Zusammen mit dem Ereignis „Anwendertreffen“ steigt die Zahl der Verkäufe in Q1 in der Simulation um 30–65 %.
 
-## Idee: Rolle „Geschäftsführung“ (nur simuliert, nicht in Regeln oder Karten)
+## Rolle „Geschäftsführung“ (Mini-Erweiterung „Hotfix 2“, H0.1)
 
 **Fähigkeit (Variante A „KPIs festlegen“):** Spielbeginn: Ziehe 2 zusätzliche Auszeichnungen, lege 1 davon offen dazu. Spielende: +1★ für jede Auszeichnung, die du gewinnst. Flavor: „Die Geschäftsführung legt die Kennzahlen fest – und erfüllt sie rein zufällig selbst.“
 
@@ -415,4 +415,7 @@ Simulation mit Change Request (`--exp --set ceo_role="Project Manager" ceo_pick=
 - Als welcher Mitarbeitertyp die Rollenkarte zählt, wirkt mit (2000 Partien, Bonus +1, zufällige Wahl): Projektleiter 46/31/22/17 %, Berater 49/38/28/22 %, Vertrieb 39/30/23/17 %, Standardentwickler 50/26/16/14 %. Projektleiter passt thematisch am besten und ist ausgeglichen.
 - Als **Vertrieb** gezählt (4000 Partien, Bonus +1, zufällig / Orakel): 41/51 %, 30/37 %, 21/24 %, 17/21 % bei 2/3/4/5 Personen. Ähnlich fair wie Projektleiter, aber mit größerer Spanne: zu zweit etwas schwächer, zu dritt mit guter Wahl etwas stärker. Thematisch ebenfalls stimmig („Chefsache“ bei großen Deals).
 - **Entscheidung:** Die Rollenkarte zählt als **Vertrieb**, Bonus **+1★** je gewonnener Auszeichnung.
-- Offen: Name gegen das Jahresmotto „Neue Geschäftsführung“ abgrenzen; KI im Browserspiel müsste die Auszeichnung wählen.
+- Umgesetzt als eigene Mini-Erweiterung **Hotfix 2** (`booster2.py`, `make_booster2.py`, `simulate.py --hotfix2`, Browserspiel-Option). Name bleibt „Geschäftsführung“ trotz des Jahresmottos „Neue Geschäftsführung“.
+- Nur Grundspiel (`--hotfix2`, 4000 Partien, zufällig / Orakel): 46/53 %, 34/35 %, 21/24 % bei 2/3/4 Personen.
+- KI im Browserspiel: wählt bevorzugt eine Auszeichnung fürs Verkaufen (Kundenliebling, Lizenzkönig, Großkundenbetreuer …).
+- Offen: Illustration der Rollenkarte und Cover für Hotfix 2 (Prompts noch zu schreiben).

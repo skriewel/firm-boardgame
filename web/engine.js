@@ -41,7 +41,7 @@ class Game {
     // Guided tutorial (tutorial.js): 2 players, base game only, fixed cards and scripted steps.
     this.tut = options.tutorial && window.ShipItTutorial ? window.ShipItTutorial.create() : null;
     if (this.tut) options = {};
-    this.opt = { exp: !!options.exp, objectives: !!options.objectives, motto: options.motto || null, booster: !!options.booster, insolvency: !!options.insolvency };
+    this.opt = { exp: !!options.exp, objectives: !!options.objectives, motto: options.motto || null, booster: !!options.booster, hotfix2: !!options.hotfix2 && !!D.booster2, insolvency: !!options.insolvency };
     const H = D.booster || {}; // mini expansion "Hotfix": awards + events; objectives/mottos join the two modules
     const HB = this.opt.booster && D.booster ? H : { awards: [], events: [], objectives: [], mottos: [] };
     this.hb = HB;
@@ -61,7 +61,9 @@ class Game {
       ...c, sectorsArr: icons(c.sectors), techArr: icons(c.tech), appeared: null, availFrom: null,
     })));
     this.events = this.shuffle(D.events.concat(this.opt.exp ? X.events : [], HB.events));
-    this.awards = this.shuffle(D.awards.concat(this.opt.exp ? X.awards : [], HB.awards)).slice(0, this.mk === "awards4" ? 4 : 3);
+    const awardPool = this.shuffle(D.awards.concat(this.opt.exp ? X.awards : [], HB.awards));
+    this.awards = awardPool.slice(0, this.mk === "awards4" ? 4 : 3);
+    this.awardPool = awardPool.slice(this.awards.length); // Management (Hotfix 2) draws 2 more from here
     this.market = [];
     this.q = 0;
     this.quarter = null;
@@ -259,7 +261,7 @@ class Game {
   async setup() {
     if (this.tut) return this.tut.setup(this);
     if (this.motto) this.log(`${T("Year motto", "Jahresmotto")}: <b>${N(this.motto)}</b> — ${N(this.motto, "rule")}`, "event");
-    const roles = this.shuffle(D.roles.concat(this.opt.exp ? D.exp.roles : []));
+    const roles = this.shuffle(D.roles.concat(this.opt.exp ? D.exp.roles : [], this.opt.hotfix2 ? D.booster2.roles : []));
     if (2 * this.n <= roles.length) {
       for (const p of this.players) {
         const offer = roles.splice(0, 2);
@@ -285,12 +287,33 @@ class Game {
       this.players.forEach((p, i) => this.assignRole(p, choice[i]));
     }
     for (const p of this.players) p.hand = this.draw(this.mk === "start7" ? 7 : 5);
+    await this.managementAward();
     if (this.opt.objectives) await this.dealObjectives();
     this.start = Math.floor(this.rnd() * this.n);
     this.log(T(`${this.pname(this.players[this.start])} most recently forgot to book their hours and starts.`, `${this.pname(this.players[this.start])} hat zuletzt vergessen, Stunden zu buchen, und beginnt.`));
     this.openingMarket();
     this.refill(1);
     this.log(`${T("This year's awards", "Auszeichnungen dieses Jahres")}: <b>${this.awards.map((a) => N(a)).join("</b>, <b>")}</b>.`);
+  }
+  // Hotfix 2, role Management: draw 2 more awards, add 1 face up, put the other back.
+  async managementAward() {
+    const p = this.players.find((q) => q.roleKey === "CEO");
+    if (!p || this.awardPool.length < 2) return;
+    const offer = this.awardPool.splice(0, 2);
+    let pick;
+    if (p.isHuman) {
+      pick = await this.ui.chooseOption({ title: T("Management sets the KPIs", "Die Geschäftsführung legt die Kennzahlen fest"),
+        text: T("Add one of these awards to this year's awards. At game end you get +1★ for each award you win.", "Lege eine dieser Auszeichnungen zu den Auszeichnungen dieses Jahres. Bei Spielende bekommst du +1★ für jede Auszeichnung, die du gewinnst."),
+        options: offer.map((a) => ({ label: `${ART(a)}<b>${N(a)}</b><br><small>${N(a, "cond")}</small>`, value: a })) });
+    } else {
+      // the AI counts as Sales: it prefers awards for selling contracts
+      const SALES = ["Customer Darling", "License Champion", "Key Account Hero", "Customer Variety", "Maintenance Champion", "Pure Standard", "Full Coverage", "Interface Pope", "Field Service Pro"];
+      const rank = (a) => (SALES.includes(a.name) ? 1 : 0) + this.rnd() * 0.5;
+      pick = rank(offer[0]) >= rank(offer[1]) ? offer[0] : offer[1];
+    }
+    this.awards.push(pick);
+    this.awardPool.push(offer.find((a) => a !== pick));
+    this.log(T(`${this.pname(p)} (Management) adds the award <b>${pick.name}</b>.`, `${this.pname(p)} (Geschäftsführung) legt die Auszeichnung <b>${pick.nameDe}</b> dazu.`), "event");
   }
   async dealObjectives() {
     const objs = this.shuffle(D.exp.objectives.concat(this.hb.objectives));
@@ -1027,7 +1050,7 @@ class Game {
       const best = Math.max(...vals);
       const winners = best > 0 || a.name === "Ticket Hero" || (a.name === "Lean Organisation" && best > -99) ? this.players.filter((p, i) => vals[i] === best) : [];
       for (const w of winners) {
-        res[w.idx].awards += winners.length === 1 ? 3 : 1;
+        res[w.idx].awards += (winners.length === 1 ? 3 : 1) + (w.roleKey === "CEO" ? 1 : 0); // Management: +1★ per award won
         res[w.idx].awardWins.push(a.name);
       }
       return { award: a, vals, winners };

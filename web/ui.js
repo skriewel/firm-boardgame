@@ -179,7 +179,7 @@
         .concat([[g.mk === "tix2" ? T("🎫 (2★ each)", "🎫 (je 2★)") : "🎫", "tickets"]]);
       const head = res.map((r) => `<th>${esc(r.p.name)}<br><small>${esc(N(r.p.role))}</small></th>`).join("");
       const body = rows.map(([lab, k]) => `<tr><td>${lab}</td>${res.map((r) => `<td>${r[k]}</td>`).join("")}</tr>`).join("");
-      const aw = awardRows.map((a) => `<li>${pic(a.award, "apic")}<b>${esc(N(a.award))}</b> (${esc(N(a.award, "cond"))}): ${a.winners.length ? a.winners.map((w) => esc(w.name)).join(", ") : T("nobody", "niemand")}</li>`).join("")
+      const aw = awardRows.map((a) => `<li>${pic(a.award, "apic")}<b>${esc(N(a.award))}</b> (${esc(N(a.award, "cond"))}): ${a.winners.length ? a.winners.map((w) => esc(w.name) + (w.roleKey === "CEO" ? T(" (+1★ Management)", " (+1★ Geschäftsführung)") : "")).join(", ") : T("nobody", "niemand")}</li>`).join("")
         + (g.opt.objectives ? res.map((r) => `<li>${pic(r.p.objective, "apic")}${esc(r.p.name)}: <b>${esc(N(r.p.objective))}</b> (${esc(N(r.p.objective, "cond"))}) — ${r.objective ? T(`met, +${r.objective}★`, `erfüllt, +${r.objective}★`) : T("missed", "verfehlt")}</li>`).join("") : "");
       const win = ranked[0].p;
       const insolv = limit == null ? "" : bankrupt
@@ -454,7 +454,7 @@
   }
   function readOptions() {
     const m = $("#opt-motto").value;
-    return { exp: $("#opt-exp").checked, objectives: $("#opt-obj").checked, motto: m === "off" ? null : m, booster: $("#opt-hotfix").checked, insolvency: $("#opt-insolv").checked };
+    return { exp: $("#opt-exp").checked, objectives: $("#opt-obj").checked, motto: m === "off" ? null : m, booster: $("#opt-hotfix").checked, hotfix2: $("#opt-hotfix2").checked, insolvency: $("#opt-insolv").checked };
   }
   function initOptions() {
     const X = D.exp;
@@ -467,6 +467,7 @@
     $("#opt-exp").checked = !!saved.exp;
     $("#opt-obj").checked = !!saved.objectives;
     $("#opt-hotfix").checked = !!saved.booster;
+    $("#opt-hotfix2").checked = !!saved.hotfix2;
     $("#opt-insolv").checked = !!saved.insolvency;
     sel.value = saved.motto && [...sel.options].some((o) => o.value === saved.motto) ? saved.motto : "off";
     // 5 players only with the expansion's new cards (the base game's 10 roles / 30 customers are not enough)
@@ -478,7 +479,7 @@
     const badge = () => {
       const o = readOptions();
       const on = [o.exp && T("New cards", "Neue Karten"), o.objectives && T("Target agreements", "Zielvereinbarungen"),
-        o.motto && T("Motto", "Jahresmotto"), o.booster && "Hotfix", o.insolvency && T("Insolvency", "Insolvenz")].filter(Boolean);
+        o.motto && T("Motto", "Jahresmotto"), o.booster && "Hotfix", o.hotfix2 && "Hotfix 2", o.insolvency && T("Insolvency", "Insolvenz")].filter(Boolean);
       $("#optbadge").textContent = on.length ? on.join(" · ") : T("base game only", "nur Grundspiel");
       $("#optbadge").classList.toggle("on", on.length > 0);
     };
@@ -521,11 +522,11 @@
     // browser and, during a game, its settings and seed. Built on click, so it shows the current quarter.
     const bugUrl = () => {
       const g = UI.game, o = g ? g.opt : null;
-      const env = [`${T("Version", "Version")}: v${D.version}${o && o.booster && D.booster ? `, Hotfix H${D.booster.version}` : ""}`,
+      const env = [`${T("Version", "Version")}: v${D.version}${o && o.booster && D.booster ? `, Hotfix H${D.booster.version}` : ""}${o && o.hotfix2 && D.booster2 ? `, Hotfix 2 H${D.booster2.version}` : ""}`,
         `${T("Language", "Sprache")}: ${window.LANG}`, `${T("Browser", "Browser")}: ${navigator.userAgent}`];
       if (g) {
         const on = [o.exp && T("New cards", "Neue Karten"), o.objectives && T("Target agreements", "Zielvereinbarungen"),
-          o.motto && `${T("Motto", "Jahresmotto")}: ${o.motto}`, o.booster && "Hotfix", o.insolvency && T("Insolvency", "Insolvenz"),
+          o.motto && `${T("Motto", "Jahresmotto")}: ${o.motto}`, o.booster && "Hotfix", o.hotfix2 && "Hotfix 2", o.insolvency && T("Insolvency", "Insolvenz"),
           g.tut && "Tutorial"].filter(Boolean);
         env.push(`${T("Players", "Personen")}: ${g.n}`, `${T("Options", "Optionen")}: ${on.join(", ") || "–"}`,
           `${T("Quarter", "Quartal")}: ${g.q ? `Q${g.q}` : T("setup", "Aufbau")}`, `Seed: ${g.seed}`);

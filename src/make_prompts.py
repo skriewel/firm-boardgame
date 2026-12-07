@@ -211,6 +211,8 @@ M = {
     "staffing-year": "A long, happy queue of new hires walks into an office building through a revolving door, each carrying a cardboard box; a recruiter at the door hands out welcome mugs.",
     "billing-year": "An office worker proudly holds up a clipboard with a fully ticked time sheet while a happy accountant behind him catches a shower of invoices falling from the ceiling.",
     "customer-year": "A busy marketplace stall where many customers from utilities queue to hand over contract scrolls to a delighted salesperson; the queue stretches far into the background.",
+    # --- Mini expansion "Hotfix 2" (booster2.py)
+    "management": "A beaming managing director in a mustard-gold suit stands at a lectern and points proudly at a large KPI chart on an easel; only one bar rises steeply and a small trophy with a ribbon sits right on top of it, while two employees in the background exchange knowing glances.",
     "year-of-interfaces": "A central blue product box with many colourful cables and plugs fanning out to small connected buildings around it, an engineer happily plugging in yet another cable.",
 
 }
@@ -222,11 +224,11 @@ KIND_LABEL = {
     "obj": "Zielvereinbarungen (Erweiterung)", "motto": "Jahresmottos (Erweiterung)",
     # mini expansion "Hotfix": always last, so new prompts are easy to copy out
     "haward": "Auszeichnungen (Hotfix)", "hevent": "Ereignisse (Hotfix)", "hobj": "Zielvereinbarungen (Hotfix)",
-    "hmotto": "Jahresmottos (Hotfix)",
+    "hmotto": "Jahresmottos (Hotfix)", "h2role": "Rollen (Hotfix 2)",
 }
 
 JS = r"""
-global.window={};eval(require('fs').readFileSync('web/data.js','utf8'));const D=window.GAME_DATA,X=D.exp||{},H=D.booster||{};
+global.window={};eval(require('fs').readFileSync('web/data.js','utf8'));const D=window.GAME_DATA,X=D.exp||{},H=D.booster||{},H2=D.booster2||{};
 const seen=new Set(),out=[];
 const add=(kind,c,group)=>{if(!c.art)return;const s=c.art.replace('art/','').replace(/\.(svg|webp|png|jpg)$/,'');if(seen.has(s))return;seen.add(s);
  out.push({kind,slug:s,name:c.name,de:c.nameDe||c.name,group:group||'',groupDe:(D.roleLabelDe||{})[group]||c.typeDe||group||''});};
@@ -236,12 +238,13 @@ D.events.forEach(c=>add('event',c));(X.events||[]).forEach(c=>add('xevent',c));
 D.awards.forEach(c=>add('award',c));(X.awards||[]).forEach(c=>add('xaward',c));
 D.quarters.forEach(c=>add('quarter',c));(X.objectives||[]).forEach(c=>add('obj',c));(X.mottos||[]).forEach(c=>add('motto',c));
 (H.awards||[]).forEach(c=>add('haward',c));(H.events||[]).forEach(c=>add('hevent',c));(H.objectives||[]).forEach(c=>add('hobj',c));(H.mottos||[]).forEach(c=>add('hmotto',c));
+(H2.roles||[]).forEach(c=>add('h2role',c,c.key));
 console.log(JSON.stringify(out));
 """
 
 
 def colour_line(kind, group):
-    if kind in ("emp", "role", "xrole"):
+    if kind in ("emp", "role", "xrole", "h2role"):
         bg, acc = ROLE[group]
         return f"Background: {bg}; main character wears {acc}."
     if kind in ("cust", "xcust"):
