@@ -97,6 +97,8 @@ CORE_TECH = Counter(c for c in B.CORE[2] if c in "🗺📊🔌📱")
 ROLE_TYPE = {r[0]: r[2] for r in B.ROLES} | {r[0]: r[2] for r in X.EXP_ROLES}
 ROLE_KEYS = {r[0]: r[2] for r in B.ROLES} | {r[0]: r[3] for r in X.EXP_ROLES}
 EXP_ROLE_TUPLES = [(r[0], r[1], r[2], r[4], r[6]) for r in X.EXP_ROLES]
+# test only: role "Management" (Geschäftsführung). Start: draw 2 extra awards, add 1 to the display. Game end: +ceo_bonus★ per award won.
+VARIANT.update(ceo_role=None, ceo_pick="random", ceo_bonus=1)  # ceo_role: employee type the role card counts as, e.g. "Sales"; ceo_pick: random | oracle (upper bound)
 
 
 def emp_from_card(card):
@@ -160,6 +162,8 @@ class Game:
             awards.append(("Most Valuable Team", "Wertvollstes Team", "Highest total hire cost of your employees."))
         self.rng.shuffle(awards)
         self.awards = awards[:4 if motto == "awards4" else 3]
+        self.award_pool = awards[len(self.awards):]
+        self.ceo_cands = []
         self.market = []
         self.q = 0
         self.event = None
@@ -168,6 +172,9 @@ class Game:
         self.stats = Counter()
 
         roles = list(B.ROLES) + (EXP_ROLE_TUPLES if exp else [])
+        if VARIANT["ceo_role"]:
+            ROLE_TYPE["Management"], ROLE_KEYS["Management"] = VARIANT["ceo_role"], "CEO"
+            roles.append(("Management", "Geschäftsführung", VARIANT["ceo_role"], "", ""))
         self.rng.shuffle(roles)
         self.players = []
         picks = []
@@ -191,6 +198,13 @@ class Game:
                     role_once=True, sold_q=Counter(), objective=None)
             self.players.append(p)
             self.log(f"- **{p.name}** is offered *{offer[0][0]}* / *{offer[1][0]}* and keeps **{pick[0]}**.")
+        ceo = [p for p in self.players if p.role_key == "CEO"]
+        if ceo and len(self.award_pool) >= 2:
+            self.ceo_cands = self.award_pool[:2]
+            if VARIANT["ceo_pick"] == "random":
+                self.awards.append(self.rng.choice(self.ceo_cands))
+                self.ceo_cands = []
+            self.stats["ceo_games"] += 1
         for i, p in enumerate(self.players):
             p.hand = self.draw((7 if motto == "start7" else 5) + i * VARIANT["seat_cards"]
                                + (VARIANT["start_bonus"][i] if VARIANT["start_bonus"] else 0))
@@ -1179,13 +1193,22 @@ class Game:
                                tickets=-p.tickets * (2 if self.motto == "tix2" else 1),
                                hand=len(p.hand) // (2 if p.role_key == "Admin" else 3), objective=obj,
                                employees=sum(self.emp_points(e.card) for e in p.team if not e.is_role))
-        for a in self.awards:
+        def winners(a):
             vals = {p.name: self.award_metric(a[0], p) for p in self.players}
             best = max(vals.values())
             ok = best > 0 or a[0] == "Ticket Hero" or (a[0] == "Lean Organisation" and best > -99)
-            win = [k for k, v in vals.items() if v == best] if ok else []
+            return vals, ([k for k, v in vals.items() if v == best] if ok else [])
+        ceo = next((p for p in self.players if p.role_key == "CEO"), None)
+        if self.ceo_cands and ceo:  # oracle: the CEO picked the candidate that turns out best for them
+            self.awards.append(max(self.ceo_cands, key=lambda a: (ceo.name in winners(a)[1]) * (3 if len(winners(a)[1]) == 1 else 1)))
+            self.ceo_cands = []
+        for a in self.awards:
+            vals, win = winners(a)
             for k in win:
                 res[k]["awards"] += 3 if len(win) == 1 else 1
+                if ceo and k == ceo.name:
+                    res[k]["awards"] += VARIANT["ceo_bonus"]
+                    self.stats["ceo_awards_won"] += 1
             self.log(f"- Award **{a[0]}** ({a[2]}): {vals} → {', '.join(win) or 'nobody (value 0)'}")
         self.log("\n| Player | Role | Contracts | Repo features | ★ tokens | Awards | 🎫 | Hand (1★ per 3 cards) | **Total** |")
         self.log("|---|---|---|---|---|---|---|---|---|")

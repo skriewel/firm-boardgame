@@ -396,3 +396,21 @@ Je 3.000 Partien mit Kernpaket, ohne optionale Module. Fair wären 50 / 33 / 25 
 | **Jahr der Wärmewende** | Etwas mehr Punkte (25), kaum Verschiebung. |
 
 Kernpaket-Kunden ohne Sparte: Zusammen mit dem Ereignis „Anwendertreffen“ steigt die Zahl der Verkäufe in Q1 in der Simulation um 30–65 %.
+
+## Idee: Rolle „Geschäftsführung“ (nur simuliert, nicht in Regeln oder Karten)
+
+**Fähigkeit (Variante A „KPIs festlegen“):** Spielbeginn: Ziehe 2 zusätzliche Auszeichnungen, lege 1 davon offen dazu. Spielende: +1★ für jede Auszeichnung, die du gewinnst. Flavor: „Die Geschäftsführung legt die Kennzahlen fest – und erfüllt sie rein zufällig selbst.“
+
+Simulation mit Change Request (`--exp --set ceo_role="Project Manager" ceo_pick=… ceo_bonus=…`), 4000 Partien je Zeile. Die gierige KI verfolgt Auszeichnungen nicht gezielt. Deshalb sind „zufällige Wahl“ (untere Grenze) und „Orakel“ (wählt die Auszeichnung, die sie am Ende tatsächlich besser holt; obere Grenze) angegeben.
+
+| Personen (fair) | Bonus 0 | **Bonus +1** zufällig / Orakel | Bonus +2 zufällig / Orakel |
+|---|---|---|---|
+| 2 (50 %) | 37 / 44 % | **46 / 52 %** | 55 / 59 % |
+| 3 (33 %) | 22 / 28 % | **31 / 35 %** | 38 / 44 % |
+| 4 (25 %) | 16 / 17 % | **21 / 24 %** | 27 / 31 % |
+| 5 (20 %) | 12 / 14 % | **18 / 20 %** | 22 / 28 % |
+
+- Ohne Bonus ist die Rolle schwach: Die zusätzliche Auszeichnung nützt allen.
+- Mit +1★ liegt sie zwischen den Grenzen genau im fairen Bereich. Menschen, die bewusst auf ihre Auszeichnung hinspielen, liegen eher am oberen Rand. +2★ ist zu stark.
+- Als welcher Mitarbeitertyp die Rollenkarte zählt, wirkt mit (2000 Partien, Bonus +1, zufällige Wahl): Projektleiter 46/31/22/17 %, Berater 49/38/28/22 %, Vertrieb 39/30/23/17 %, Standardentwickler 50/26/16/14 %. Projektleiter passt thematisch am besten und ist ausgeglichen.
+- Offen: Name gegen das Jahresmotto „Neue Geschäftsführung“ abgrenzen; KI im Browserspiel müsste die Auszeichnung wählen.
