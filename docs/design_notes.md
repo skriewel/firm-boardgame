@@ -481,3 +481,70 @@ Umgesetzt im Simulator (`--hotfix2`, Schalter `training`, `train_free`, `train_s
 - KI (Simulator und Browserspiel): nutzt die freie Beförderung, sobald sich eine lohnt, und bewertet beförderte Junioren +0,9 höher.
 - Illustration vom Projektinhaber (`art_print/training.jpg`), Prompt im Prompt-Dokument.
 - **Offen:** Playtest, ob Menschen gezielt Junioren einstellen, um sie zu befördern (dann eher stärker als in der Simulation). Cover für Hotfix 2 weiterhin offen. PDFs von H0.2 wurden unter Linux mit Chromium gebaut (Schrift Liberation Sans statt Segoe UI); bei Gelegenheit unter Windows mit `python src/make_booster2.py` neu bauen.
+
+## Entwurf: Mitarbeiterkarten für die neuen Rollen (Hotfix 2, Entwurf H0.3, nur Simulator)
+
+**Problem:** Es gibt 12 Rollen, aber nur 6 Mitarbeitertypen. Die 6 neuen Rollen (QS/Test, Technische Projektleitung, Verwaltung, Produktmanagement, Geschäftsführung, Training) zählen als ein Typ des Grundspiels, haben aber keine Mitarbeiterkarte, die thematisch zu ihnen passt.
+
+**Entwurf:** 12 zusätzliche Hauptstapelkarten (Mitarbeiter oben, Feature/Modul unten), je Rolle ein neuer Mitarbeiter. Die Kopien je Typ sind proportional zum Grundspiel (Standardentwickler 15, Projektentwickler 13, Berater 10, Vertrieb 11, Support 11, Projektleiter 6 von 66) → **3/2/2/2/2/1**. Damit bleibt das Typ-Verhältnis bei 78 Karten auf ±0,5 Prozentpunkte gleich (mit 6 Karten, also 1 je Typ, wären es bis +0,6 Prozentpunkte für Projektleiter).
+
+| Mitarbeiter (DE / EN) | Rolle → Typ | Kosten | Skills je Kopie | Fähigkeit |
+|---|---|---|---|---|
+| Product-Ownerin / Product Owner | Produktmanagement → Standardentwickler | 2 | 🗺 · 📊 · 📱 | Wenn sie eine Karte entwickelt, die die Roadmap erfüllt (ein Vertrag im Markt verlangt eines ihrer Symbole öfter, als BIS es hat): +1 Karte. |
+| Technischer Projektleiter / Tech Lead | Technische Projektleitung → Projektentwickler | 3 | 🗺🔌 · 🔌📱 | Setzt er beim Verkauf ein 🔧: +1 Karte Projektpauschale. |
+| Erfahrener Trainer / Experienced Trainer | Training → Berater | 2 | 📊 · 📱 | Abrechenbare Stunden mit ihm: 3 statt 2 Karten („Schulungstag beim Kunden“). |
+| Prokurist / Authorized Signatory | Geschäftsführung → Vertrieb | 3 | – · – | Beim Verkauf: +1 Karte. Spielende: +2★, wenn du mindestens 1 Auszeichnung gewinnst (auch bei Gleichstand). |
+| Testmanagerin / Test Manager | QS/Test → Support | 1 | – · – | Du nimmst bei Datenmodell-Upgrades kein 🎫 (sie hat die Migrationsskripte getestet). |
+| Personalreferentin / HR Officer | Verwaltung → Projektleiter | 2 | – | Einstellen und Befördern kosten dich 1 weniger (min. 0). |
+
+Skill-Symbole: die Standardentwickler-Kopien bekommen 1 Symbol statt Ø 1,6, dafür die Fähigkeit (wie die App-Entwicklerin). Die Projektentwickler-Kopien sind 🔌-lastig wie der Typ (🔌 8 von 20 Symbolen). Berater haben kein 🔌.
+
+**Unterseiten** (skaliert vom Grundspiel: 9 Module, 46 Features mit 1 Symbol, 11 mit 2 Symbolen; 🔌19 📊17 📱17 🗺15; Ø Entwicklungskosten 1,38, Ø ★1,80, 8 🧬). Ergebnis: 1 Modul, 9 Features mit 1 Symbol, 2 mit 2 Symbolen; 🔌4 📊3 📱3 🗺3; Ø Kosten 1,33, Ø ★1,83, 1 🧬.
+
+| Feature / Modul (DE / EN) | Symbole | Kosten | ★ | Flavor (DE) |
+|---|---|---|---|---|
+| Fachmodul Gas (H2-ready) / Gas Module (H2-ready) | 🔥 (Modul) | 2 | 3 | Wasserstoff kommt. Laut Folie 3. |
+| Mandantenfähigkeit / Multi-Tenancy | 🔌 🧬 | 2 | 3 | Jetzt mit bis zu 1 Mandanten. |
+| Zählerlösung / Meter Solution | 📊📱 | 2 | 2 | Zählerablesung per Foto. Vom falschen Zähler. |
+| Digitaler Zwilling / Digital Twin | 🔌🗺 | 2 | 2 | Zwilling von was eigentlich? |
+| Lizenzserver / License Server | 🔌 | 2 | 2 | Lizenz abgelaufen. Die vom Lizenzserver. |
+| Druckvorlagen-Designer / Print Template Designer | 🗺 | 1 | 2 | Logo bitte größer. |
+| Kennzahlen-Cockpit / KPI Cockpit | 📊 | 1 | 2 | Alles grün. So eingestellt. |
+| Schnittstellen-Monitoring / Interface Monitoring | 🔌 | 1 | 2 | 400 Warnmails am Tag. Landen im Ordner „Später“. |
+| Skizzenfunktion / Sketch Tool | 🗺 | 1 | 1 | |
+| Zeiterfassung / Time Tracking | 📊 | 1 | 1 | |
+| Mängelerfassung / Defect Capture | 📱 | 1 | 1 | |
+| Schulungsmodus / Training Mode | 📱 | 0 | 1 | Wie Produktion, nur ohne Folgen. |
+
+Das Modul ist ein zweites Gas-Modul, weil 🔥 neben 📡 am häufigsten verlangt wird (8 Kunden im Grundspiel) und es thematisch zu „H2“ passt. Paarung oben/unten: fester Zufall (`booster2.SEED`).
+
+**Simulation** (Simulator, `--hotfix2 --set h2_cards=12`; `h2_cards=6` = 1 Kopie je Mitarbeiter):
+
+1. *Gesamtwirkung*, 4000 Partien je Zeile, ohne → mit den 12 Karten:
+
+| Aufbau | Ø Punkte | größte Verschiebung einer Rolle |
+|---|---|---|
+| 2 P Grundspiel | 27,6 → 27,4 | ±5 Pp., Richtung wechselt mit anderen Seeds (z. B. Projektleitung −5,5 / −3,1, Standardentwicklung −0,6 / +5,5) |
+| 3 P Grundspiel | 23,4 → 23,5 | ±2,5 Pp. |
+| 4 P Grundspiel | 23,9 → 23,8 | ±1,7 Pp. |
+| 3 P mit CR | 23,7 → 23,7 | ±4,8 Pp. (zweiter Lauf mit 6000 Partien: ±3,3 Pp.) |
+| 4 P mit CR | 23,7 → 23,6 | ±2,7 Pp. |
+| 5 P mit CR | 23,3 → 23,4 | ±2,2 Pp. |
+
+Keine systematische Verschiebung: Die Abweichungen wechseln zwischen zwei Seed-Sätzen das Vorzeichen und liegen im Rauschen (Standardfehler der Differenz 1,5–2 Pp.). Der größere Stapel senkt das Neumischen des Ablagestapels von 1,2 auf 0,8 pro Partie (3 P). Datenmodell-Releases, Entwickeln, Verkaufen und Einstellen bleiben gleich häufig.
+
+2. *Stärke der einzelnen Karte:* Die gierige KI stellt Vertrieb und Projektleiter fast nie ein, deshalb ein Behandlungstest. Eine Person (wechselnder Sitz) beginnt mit der Karte kostenlos im Team. Verglichen wird mit Grundspielkarten desselben Typs; Werte sind Siegquote / Ø ★-Vorsprung vor dem Schnitt der Gegner.
+
+| Neue Karte | 3 P (3000 Partien) | 2 P (2000) | Vergleichskarten 3 P |
+|---|---|---|---|
+| Product-Ownerin | 39 % / +1,4 | 54 % / +1,2 | App-Entwicklerin 38 % / +1,3 · Junior 38 % / +1,0 · Senior 37 % / +1,0 |
+| Technischer Projektleiter | 41 % / +1,7 | 59 % / +2,5 | Feierabend-Hotfixer 36 % / +1,6 · Projektentwickler 38 % / +1,0 |
+| Erfahrener Trainer | 39 % / +1,4 | 56 % / +1,4 | Berater 40 % / +1,5 · Senior-Beraterin 43 % / +2,0 |
+| Prokurist | 45 % / +2,6 | 61 % / +2,6 | Key-Account-Managerin 46 % / +2,7 · Pre-Sales 50 % / +5,3 · Vertriebler 41 % / +1,5 |
+| Testmanagerin | 44 % / +2,3 | 56 % / +1,9 | 2nd-Level 43 % / +2,0 · Hotline-Heldin 41 % / +1,6 |
+| Personalreferentin | 32 % / +1,2 | 50 % / +1,7 | Projektleiter 38 % / +1,1 · Gantt 35 % / +2,1 · Scrum Master 30 % / +0,9 |
+
+Alle neuen Karten liegen innerhalb der Spanne ihres Typs. Am oberen Rand sind der Technische Projektleiter (wie der Feierabend-Hotfixer, beide kosten 3) und die Testmanagerin (etwas über dem 2nd-Level-Support bei gleichen Kosten 1). Falls sie im Playtest zu gut ist: Kosten 2. Der Prokurist entspricht der Key-Account-Managerin.
+
+- Test mit 6 statt 12 Karten (3 P Grundspiel, 4 P mit CR): ebenfalls keine systematische Verschiebung, Ø Punkte −0,1.
+- **Offen:** Entscheidung 12 oder 6 Karten; Umsetzung in Regeln, PnP und Browserspiel; 6 Illustrations-Prompts (Mitarbeiter, 13:5). Der Simulator bewertet Fähigkeiten beim Einstellen nicht (gierige KI), Menschen werden Prokurist und Personalreferentin gezielter nutzen.

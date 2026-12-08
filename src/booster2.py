@@ -36,3 +36,52 @@ AWARDS = [
 ]
 
 CARD_COUNT = len(ROLES) + len(AWARDS)
+
+# ---------------------------------------------------------------- main deck (draft H0.3, test only)
+# 12 extra main-deck cards, one employee per new role (counts as its employee type). Copies per type are proportional
+# to the base deck (Standard Dev 15, Project Dev 13, Consultant 10, Sales 11, Support 11, Project Manager 6 of 66):
+# 3/2/2/2/2/1 -> 78 cards keep the role ratio within ±0.5 percentage points. Same layout as build_cards.EMPLOYEES.
+EMPLOYEES = [
+    ("Product Owner", "Product-Ownerin", "Standard Dev", 2, ["🗺", "📊", "📱"],
+     "When she ships a card that delivers the roadmap (a market contract needs one of its icons more often than BIS has it): +1 card."),
+    ("Tech Lead", "Technischer Projektleiter", "Project Dev", 3, ["🗺🔌", "🔌📱"],
+     "If he places a 🔧 when selling: +1 card project payout."),
+    ("Experienced Trainer", "Erfahrener Trainer", "Consultant", 2, ["📊", "📱"],
+     "Billable hours with him: draw 3 cards instead of 2 (training day at the customer's)."),
+    ("Authorized Signatory", "Prokurist", "Sales", 3, ["", ""],
+     "When selling: +1 card. Game end: +2★ if you win at least 1 award (also when tied)."),
+    ("Test Manager", "Testmanagerin", "Support", 1, ["", ""],
+     "You take no 🎫 from data-model upgrades (she tested the migration scripts)."),
+    ("HR Officer", "Personalreferentin", "Project Manager", 2, [""],
+     "Hiring and upgrading cost you 1 less (min. 0)."),
+]
+# Bottoms scaled from the base deck (9 modules, 46 one-icon and 11 two-icon features; 🔌19 📊17 📱17 🗺15;
+# avg ship cost 1.38, avg ★1.80, 8 🧬): 1 module, 9 one-icon, 2 two-icon; 🔌4 📊3 📱3 🗺3; cost 1.33, ★1.83, 1 🧬.
+# (type, EN, DE, icons, ship cost, stars, data-model flag, flavor EN, flavor DE)
+BOTTOMS = [
+    ("Module", "Gas Module (H2-ready)", "Fachmodul Gas (H2-ready)", "🔥", 2, 3, False,
+     "Hydrogen is coming. Says slide 3.", "Wasserstoff kommt. Laut Folie 3."),
+    ("Feature", "Multi-Tenancy", "Mandantenfähigkeit", "🔌", 2, 3, True,
+     "Now supports up to 1 tenant.", "Jetzt mit bis zu 1 Mandanten."),
+    ("Feature", "Meter Solution", "Zählerlösung", "📊📱", 2, 2, False,
+     "Meter reading by photo. Of the wrong meter.", "Zählerablesung per Foto. Vom falschen Zähler."),
+    ("Feature", "Digital Twin", "Digitaler Zwilling", "🔌🗺", 2, 2, False,
+     "Twin of what, exactly?", "Zwilling von was eigentlich?"),
+    ("Feature", "License Server", "Lizenzserver", "🔌", 2, 2, False,
+     "Licence expired. The licence server's.", "Lizenz abgelaufen. Die vom Lizenzserver."),
+    ("Feature", "Print Template Designer", "Druckvorlagen-Designer", "🗺", 1, 2, False,
+     "Logo bigger, please.", "Logo bitte größer."),
+    ("Feature", "KPI Cockpit", "Kennzahlen-Cockpit", "📊", 1, 2, False,
+     "All green. Configured that way.", "Alles grün. So eingestellt."),
+    ("Feature", "Interface Monitoring", "Schnittstellen-Monitoring", "🔌", 1, 2, False,
+     "400 alert emails a day. Filtered into a folder.", "400 Warnmails am Tag. Landen im Ordner „Später“."),
+    ("Feature", "Sketch Tool", "Skizzenfunktion", "🗺", 1, 1, False,
+     "", ""),
+    ("Feature", "Time Tracking", "Zeiterfassung", "📊", 1, 1, False,
+     "", ""),
+    ("Feature", "Defect Capture", "Mängelerfassung", "📱", 1, 1, False,
+     "", ""),
+    ("Feature", "Training Mode", "Schulungsmodus", "📱", 0, 1, False,
+     "Like production, minus the consequences.", "Wie Produktion, nur ohne Folgen."),
+]
+SEED = 7  # pairing of the extra tops and bottoms
