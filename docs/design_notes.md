@@ -445,3 +445,39 @@ Die Hotfix-1-Kandidaten „Kassenwart“ und „Jahresendspurt“ (Anzahl Vertr�
 - Mit `--hotfix2` (Rolle + Auszeichnung, 2000 Partien): Ø-Punkte unverändert (±0,3), Geschäftsführung 49/30/22 % (Grundspiel 2–4), 31 % (3 Personen) und 18 % (5 Personen) mit Change Request.
 - Im Druck: Verträge aus Q4 werden versetzt abgelegt, solange der Jahresendspurt ausliegt.
 
+
+## Rolle „Training“ (Mini-Erweiterung „Hotfix 2“, H0.1 → H0.2)
+
+**Problem:** Hotfix 2 hatte nur eine Rolle. Eine zweite Rolle sollte im laufenden Spiel ansetzen (die Geschäftsführung wirkt beim Aufbau und bei Spielende) und thematisch zur realen Schulungsabteilung passen: Kolleginnen und Kollegen weiterbilden, Schulungen sind Beratertage.
+
+**Änderung:** Neue Rolle **Training**, zählt als **Berater**. Fähigkeit: **[Free]** Einmal pro Quartal darfst du befördern, ohne dafür eine Aktion auszugeben. **+1★**, wenn du einen Mitarbeiter mit Einstellungskosten 0 oder 1 beförderst (sofort als ★-Marker, keine Buchführung). Flavor: „Aus Junioren werden Senioren. Spätestens nach der dritten Pflichtschulung.“ Die Befördern-Regel selbst bleibt wie im Grundspiel (Differenz, mindestens 1; „Fachkräftemangel“ +1 gilt auch für die freie Beförderung).
+
+Getestete Varianten (Simulator-Kopie, 1500 Partien je Zeile, Training-Siegquote; 3/5 P + CR = mit Change Request):
+
+| Variante | 2 P (50 %) | 3 P (33 %) | 4 P (25 %) | 3 P + CR (33 %) | 5 P + CR (20 %) |
+|---|---|---|---|---|---|
+| ohne Fähigkeit (nur Berater-Rollenkarte) | 44 % | 29 % | 17 % | 25 % | 15 % |
+| freie Beförderung, ohne ★ | 48 % | 31 % | 19 % | 28 % | 14 % |
+| ★ je Beförderung, ohne freie Beförderung | 47 % | 29 % | 19 % | 27 % | – |
+| freie Beförderung + ★ je Beförderung | 56 % | 39 % | 24 % | 34 % | 19 % |
+| **frei + ★ nur bei Einstellungskosten 0/1 (umgesetzt)** | **53 %** | **36 %** | **22 %** | **32 %** | **16 %** |
+| verworfen: „Anwenderschulung“ ([Aktion] Rollenkarte: Wartung eines eigenen Vertrags kassieren, 1 🎫 entfernen) | 51 % | 30 % | 20 % | 29 % | 16 % |
+
+- Die Anwenderschulung nutzte die KI kaum (0,1–0,3-mal pro Partie), die Rolle spielte sich wie ohne Fähigkeit; außerdem zu nah an der Support-Rolle.
+- Die freie Aktion ist der Hauptgewinn (Tempo); der ★ für jede Beförderung macht die Rolle zu zweit und zu dritt zu stark. Mit „nur Einstellungskosten 0/1“ („Junioren“) bleibt der Anreiz, günstig einzustellen und später zu befördern.
+
+Umgesetzt im Simulator (`--hotfix2`, Schalter `training`, `train_free`, `train_star`, `train_star_maxold`), 2000 Partien je Zeile, Siegquote Training / Geschäftsführung:
+
+| Aufbau | 2 P | 3 P | 4 P | 5 P |
+|---|---|---|---|---|
+| Grundspiel + Hotfix 2 | 50 / 47 % | 34 / 29 % | 21 / 21 % | – |
+| mit Change Request | 45 / 44 % | 33 / 30 % | 23 / 24 % | 17 / 16 % |
+| mit Hotfix (3 P Grundspiel, 4 P mit CR) | – | 32 / 31 % | 23 / 22 % | – |
+
+- Ø-Punkte unverändert (3 P 23,4 statt 23,5; 4 P 23,9 statt 24,0, Vergleich mit `--set training=False`). Sitzplätze unverändert (z. B. 3 P 35/31/35 %).
+- Zum Vergleich ohne Training (`--set training=False`): Geschäftsführung 30 % (3 P), 22 % (4 P).
+- Training-★ aus Beförderungen: 0,3–0,55 pro Partie.
+- **Rollenverteilung:** Mit beiden Hotfix-2-Rollen gibt es im Grundspiel 8 Rollen. Bei 4 Personen erhalten jetzt alle 2 Rollen und behalten 1 (wie mit Change Request); die Tauschregel entfällt. Simulator und Browserspiel machen das automatisch, sobald genug Rollen da sind.
+- KI (Simulator und Browserspiel): nutzt die freie Beförderung, sobald sich eine lohnt, und bewertet beförderte Junioren +0,9 höher.
+- Illustration vom Projektinhaber (`art_print/training.jpg`), Prompt im Prompt-Dokument.
+- **Offen:** Playtest, ob Menschen gezielt Junioren einstellen, um sie zu befördern (dann eher stärker als in der Simulation). Cover für Hotfix 2 weiterhin offen. PDFs von H0.2 wurden unter Linux mit Chromium gebaut (Schrift Liberation Sans statt Segoe UI); bei Gelegenheit unter Windows mit `python src/make_booster2.py` neu bauen.

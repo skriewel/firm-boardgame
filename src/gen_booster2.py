@@ -1,4 +1,4 @@
-"""Placeholder illustrations for the mini expansion "Hotfix 2" (booster2.py): role Management, award Year-End Closer.
+"""Placeholder illustrations for the mini expansion "Hotfix 2" (booster2.py): roles Management and Training, award Year-End Closer.
 
 python src/gen_booster2.py   -> art/<slug of the English card name>.svg (190x100, same style as gen_booster.py)
 Replaced by a raster image as soon as art_print/<slug>.jpg exists (prompt: docs/illustration_prompts.md).
@@ -23,6 +23,14 @@ S[slug("Management")] = svg("#f3e6c4", flat(84, "#e2d2a6")
     + person(58, 36, GOLD, arms=[(96, 34)], skin="c", hair="grey", style="short", mood="grin", look=3)
     + star(18, 18, 6) + star(30, 30, 4))
 
+
+# Training: a trainer at a flip chart with a staircase of bars; a junior climbs the stairs, a star waits at the top
+S[slug("Training")] = svg("#d3ecdf", flat(84, "#b9dcc8")
+    + f'<rect x="18" y="16" width="56" height="50" fill="#fff" stroke="{INK}" stroke-width="1.5"/><path d="M30 84 L40 66 M62 84 L52 66" stroke="{INK}" stroke-width="1.5"/>'
+    + "".join(f'<rect x="{24 + i * 12}" y="{58 - h}" width="9" height="{h}" fill="{c}"/>' for i, (h, c) in enumerate(((8, "#4a90d9"), (16, GOLD), (26, RED), (36, GREEN))))
+    + f'<path d="M104 84 H120 V72 H136 V60 H152 V48 H176 V84 Z" fill="#fff" stroke="{INK}" stroke-width="1.2"/>'
+    + person(92, 40, "#2c8a5a", arms=[(70, 34)], skin="b", hair="brown", style="bun", mood="grin", look=-3)
+    + star(164, 38, 6) + star(178, 26, 4))
 
 # Year-End Closer: a salesperson sprints through a finish line made of a December calendar sheet, contract in hand
 S[slug("Year-End Closer")] = svg("#f3ece4", flat(84, "#e2d2a6")

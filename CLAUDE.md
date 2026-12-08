@@ -4,7 +4,7 @@ Arbeitsanweisungen für Claude-Instanzen (und Menschen), die an diesem Repo arbe
 
 Satirisches, kompetitives Kartenspiel über die fiktive Softwarefirma **FIRMA** und ihr Produkt **BIS** (Betriebsinformationssystem mit GIS und Fachmodulen für Versorger). Grundspiel, Erweiterung „Change Request“, Mini-Erweiterungen „Hotfix“ und „Hotfix 2“ (Entwurf), jeweils Deutsch und Englisch, als Print & Play, Regel-PDF, Browserspiel und Regelvideo. Überblick und Build-Befehle: [README.md](README.md). Balance-Historie und offene Punkte: [docs/design_notes.md](docs/design_notes.md).
 
-**Aktueller Stand:** Grundspiel v0.11 · Change Request E0.5 · Hotfix H0.1 · Hotfix 2 H0.1. Die Versionsnummern stehen in `src/build_cards.py` (`VERSION`), `src/make_expansion.py` (`EXP`), `src/booster.py` und `src/booster2.py` (`VERSION`).
+**Aktueller Stand:** Grundspiel v0.11 · Change Request E0.5 · Hotfix H0.1 · Hotfix 2 H0.2. Die Versionsnummern stehen in `src/build_cards.py` (`VERSION`), `src/make_expansion.py` (`EXP`), `src/booster.py` und `src/booster2.py` (`VERSION`).
 
 ---
 

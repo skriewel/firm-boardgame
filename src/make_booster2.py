@@ -1,6 +1,6 @@
 """Print-and-play sheet and rules for the second mini expansion "Hotfix 2", German + English, in the style of "Hotfix".
 
-python src/make_booster2.py -> pnp_hotfix-2_H<VERSION>_<lang>.html/.pdf    for lang de and en (the role card)
+python src/make_booster2.py -> pnp_hotfix-2_H<VERSION>_<lang>.html/.pdf    for lang de and en (role cards and award)
                             -> rules_hotfix-2_H<VERSION>_<lang>.html/.pdf  for lang de and en
                                (from booster_hotfix-2_H<VERSION>_<lang>.md, without the balance notes)
 Card data: booster2.py. Keep both languages in step.
@@ -38,15 +38,15 @@ def build_pnp(lang):
     P.LANG = lang
     cs = cards()
     if lang == "de":
-        cover = f"""<section class="page cover"><h1>Raus damit! — Hotfix 2</h1><h2>Die zweite Mini-Erweiterung · neue Rolle und Auszeichnung · Print &amp; Play H{V} (Testprototyp)</h2>
-<ul><li>{len(B2.ROLES)} Rollenkarte: Geschäftsführung</li><li>{len(B2.AWARDS)} Auszeichnung: Jahresendspurt</li></ul>
+        cover = f"""<section class="page cover"><h1>Raus damit! — Hotfix 2</h1><h2>Die zweite Mini-Erweiterung · neue Rollen und Auszeichnung · Print &amp; Play H{V} (Testprototyp)</h2>
+<ul><li>{len(B2.ROLES)} Rollenkarten: Geschäftsführung, Training</li><li>{len(B2.AWARDS)} Auszeichnung: Jahresendspurt</li></ul>
 <p>Auf A4 in <b>100 % / tatsächlicher Größe</b> drucken. Die Karten sind 63 × 88 mm, wie im Grundspiel. Die Karten-IDs beginnen mit
 <b>H2</b>, damit ihr das Paket wieder aussortieren könnt.</p>
 <p>Benötigt das Grundspiel (Regeln v0.11), „Change Request“ und „Hotfix“ sind optional. Regeln: <code>rules_{NAME}_H{V}_de.pdf</code>.</p></section>"""
         title = f"Raus damit! Hotfix 2 PnP H{V}"
     else:
-        cover = f"""<section class="page cover"><h1>Ship It! / Raus damit! — Hotfix 2</h1><h2>The second mini expansion · a new role and award · Print &amp; Play H{V} (playtest prototype)</h2>
-<ul><li>{len(B2.ROLES)} role card: Management</li><li>{len(B2.AWARDS)} award: Year-End Closer</li></ul>
+        cover = f"""<section class="page cover"><h1>Ship It! / Raus damit! — Hotfix 2</h1><h2>The second mini expansion · new roles and an award · Print &amp; Play H{V} (playtest prototype)</h2>
+<ul><li>{len(B2.ROLES)} role cards: Management, Training</li><li>{len(B2.AWARDS)} award: Year-End Closer</li></ul>
 <p>Print on A4 at <b>100% / actual size</b>. Cards are 63 × 88 mm, as in the base game. Card IDs start with
 <b>H2</b>, so you can sort the pack out again.</p>
 <p>Requires the base game (rules v0.11); "Change Request" and "Hotfix" are optional. Rules: <code>rules_{NAME}_H{V}_en.pdf</code>.</p></section>"""
@@ -62,11 +62,11 @@ def build_pnp(lang):
 
 
 RULES_TEXT = {
-    "de": dict(roles="2. Neue Rolle", awards="3. Neue Auszeichnung", title="Raus damit! — Hotfix 2",
-               sub=f"Die zweite Mini-Erweiterung · neue Rolle und Auszeichnung · Regeln H{V} · Testprototyp · für Grundspiel v0.11",
+    "de": dict(roles="2. Neue Rollen", awards="3. Neue Auszeichnung", title="Raus damit! — Hotfix 2",
+               sub=f"Die zweite Mini-Erweiterung · neue Rollen und Auszeichnung · Regeln H{V} · Testprototyp · für Grundspiel v0.11",
                doc=f"Raus damit! Hotfix 2 Regeln H{V}"),
-    "en": dict(roles="2. New role", awards="3. New award", title="Ship It! — Hotfix 2",
-               sub=f"The second mini expansion · a new role and award · Rules H{V} · playtest prototype · for base game v0.11",
+    "en": dict(roles="2. New roles", awards="3. New award", title="Ship It! — Hotfix 2",
+               sub=f"The second mini expansion · new roles and an award · Rules H{V} · playtest prototype · for base game v0.11",
                doc=f"Ship It! Hotfix 2 rules H{V}"),
 }
 

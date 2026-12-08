@@ -158,6 +158,9 @@ class Game {
     const diff = c.cost - old.card.cost;
     return (p.roleKey === "Admin" ? Math.max(0, diff - 1) : Math.max(1, diff)) + (this.event && this.event.name === "Skills Shortage" ? 1 : 0);
   }
+  // Hotfix 2, role Training: once per quarter a promotion costs no action; promoting an employee with hire cost 0 or 1 gives +1★.
+  canFreeUpgrade(p) { return p.roleKey === "Training" && p.roleOnce; }
+  trainingStar(p, old) { return p.roleKey === "Training" && old.card.cost <= 1; }
   upgradeOptions(p, c) {
     return p.team.filter((e) => !e.isRole && e.role === c.role && c.cost >= e.card.cost && this.upgradeCost(p, e, c) <= p.hand.length - 1)
       .map((e) => ({ type: "upgrade", card: c, old: e, cost: this.upgradeCost(p, e, c) }));
@@ -511,7 +514,7 @@ class Game {
             const note = this.tut.takeNote();
             if (note) { this.ui.render(); await this.ui.chooseOption({ title: note.title, text: note.text, options: [{ label: T("Continue", "Weiter"), value: true }] }); }
           } else {
-            this.aiFree(p);
+            await this.aiFree(p);
             await this.ui.aiDelay(p);
             await this.execute(p, this.aiChoose(p));
           }
@@ -672,7 +675,7 @@ class Game {
   async execute(p, a) {
     switch (a.type) {
       case "hire": return this.doHire(p, a.card);
-      case "upgrade": return this.doUpgrade(p, a.old, a.card);
+      case "upgrade": return this.doUpgrade(p, a.old, a.card, !!a.free);
       case "ship": return this.doShip(p, a.card, a.emp, a.cost);
       case "sell": return this.doSell(p, a.con, a.plan);
       case "book": return this.doBook(p, a.emp);
@@ -711,18 +714,29 @@ class Game {
     }
   }
 
-  async doUpgrade(p, old, c) {
+  async doUpgrade(p, old, c, free = false) {
     const why = T(`upgrading ${old.label} to ${c.name}`, `die Beförderung von ${old.label} zu ${c.nameDe}`);
     const chosen = await this.choosePayment(p, this.upgradeCost(p, old, c), c, why, true);
     if (chosen === null) return "cancel";
+    if (free) { // Training: can be taken back until the turn's real action is done
+      const snap = { hand: p.hand.slice(), team: p.team.slice(), dl: this.discardPile.length, s: p.stars, ro: p.roleOnce };
+      this.undoable(p, () => { p.hand = snap.hand; p.team = snap.team; this.discardPile.length = snap.dl; p.stars = snap.s; p.roleOnce = snap.ro; });
+      p.roleOnce = false;
+    }
     p.hand.splice(p.hand.indexOf(c), 1);
     const info = `<span class="dim">[${RL(c.role)}${c.skills ? ", " + c.skills : ""}]</span>`;
-    this.log(T(`${this.pname(p)} <b>upgrades</b> ${old.label} → ${c.name} ${info}.`, `${this.pname(p)} <b>befördert</b> ${old.label} → ${c.nameDe} ${info}.`));
+    const fr = free ? T(" (free, Training)", " (frei, Training)") : "";
+    this.log(T(`${this.pname(p)} <b>upgrades</b> ${old.label} → ${c.name} ${info}${fr}.`, `${this.pname(p)} <b>befördert</b> ${old.label} → ${c.nameDe} ${info}${fr}.`));
     this.commitPayment(p, chosen, why);
     const fresh = this.empFromCard(c);
     fresh.exhausted = old.exhausted;  // takes over the old desk: an exhausted employee stays exhausted
     p.team[p.team.indexOf(old)] = fresh;
     this.discardPile.push(old.card);
+    if (this.trainingStar(p, old)) {
+      p.stars += 1;
+      this.log(T(`${this.pname(p)}: Training — junior promoted, +1★.`, `${this.pname(p)}: Training — Junior befördert, +1★.`), "good");
+    }
+    if (free) return "free";
   }
 
   async doShip(p, c, e, cost) {
@@ -1115,7 +1129,13 @@ class Game {
     }
     return v;
   }
-  aiFree(p) {
+  upgradeValue(p, a) {
+    const c = a.card;
+    const gain = 0.3 * (c.skillsArr.length - a.old.skills.length) + 0.25 * (c.cost - a.old.card.cost)
+      + (c.name.startsWith("The Colleague") ? 0.5 : 0) + (a.old.name === "Working Student" ? 0.4 : 0);
+    return gain * (5 - this.q) / 4 * 2 - 0.4 * a.cost - 0.3 + (p.team.length >= 6 ? 0.6 : 0) + (this.trainingStar(p, a.old) ? 0.9 : 0);
+  }
+  async aiFree(p) {
     const sup = this.ready(p, "Support");
     if (p.freeClose && p.tickets && sup.length) // v0.11: free ticket close once per quarter
       this.doClose(p, sup.reduce((a, b) => (this.closeAmount(p, b) > this.closeAmount(p, a) ? b : a)), p, true);
@@ -1127,6 +1147,14 @@ class Game {
     for (const opt of this.freeReadyOptions(p)) {
       const t = opt.targets.find((e) => ["Standard Dev", "Project Dev", "Consultant"].includes(e.role) && e.exhausted);
       if (t) this.useFreeReady(p, opt.source, t);
+    }
+    if (this.canFreeUpgrade(p)) { // Training: free promotion once per quarter, if one is worth it
+      let best = null, bv = -0.5;
+      for (const c of p.hand) for (const a of this.upgradeOptions(p, c)) {
+        const v = this.upgradeValue(p, a);
+        if (v > bv) { bv = v; best = a; }
+      }
+      if (best) await this.doUpgrade(p, best.old, best.card, true);
     }
   }
   aiChoose(p) {
@@ -1153,12 +1181,7 @@ class Game {
       if (c.name.startsWith("The Colleague")) v += 0.5;
       opts.push([v + noise(), { type: "hire", card: c }]);
     }
-    for (const c of p.hand) for (const a of this.upgradeOptions(p, c)) {
-      const gain = 0.3 * (c.skillsArr.length - a.old.skills.length) + 0.25 * (c.cost - a.old.card.cost)
-        + (c.name.startsWith("The Colleague") ? 0.5 : 0) + (a.old.name === "Working Student" ? 0.4 : 0);
-      const v = gain * (5 - this.q) / 4 * 2 - 0.4 * a.cost - 0.3 + (p.team.length >= 6 ? 0.6 : 0);
-      opts.push([v + noise(), a]);
-    }
+    for (const c of p.hand) for (const a of this.upgradeOptions(p, c)) opts.push([this.upgradeValue(p, a) + noise(), a]);
     const billable = this.ready(p).filter((e) => e.role === "Project Dev" || e.role === "Consultant");
     opts.push([(p.roleKey === "Admin" ? 0.6 : 0.45) * (billable.length ? (this.mk === "billable3" ? 3 : 2) : 1) + Math.max(0, 4 - p.hand.length) * 0.25 + noise(), { type: "book", emp: billable[0] || null }]);
     const qa = this.qaCard(p), qaT = this.qaTargets(p);

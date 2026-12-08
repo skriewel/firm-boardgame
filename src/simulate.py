@@ -106,6 +106,10 @@ VARIANT.update(ceo_role=None, ceo_pick="random", ceo_bonus=1)
 # test: variant B "Prioritäten setzen" instead: each standup the CEO draws 2 events, plays 1, puts the other under the deck;
 # + ceo_b_bonus★ at game end. ceo_pick random | oracle (plays both events out to game end, keeps the better one for the CEO).
 VARIANT.update(ceo_mode="kpi", ceo_b_bonus=0, ceo_samples=3)
+# Role "Training" (Hotfix 2 H0.2, counts as Consultant; switched on by --hotfix2, training=False leaves it out).
+# [Free] once per quarter: promote without an action. +train_star★ per promotion of an employee with hire cost <= train_star_maxold.
+VARIANT.update(training=True, train_free=True, train_star=1, train_star_maxold=1)
+ROLE_TYPE[B2.ROLES[1][0]], ROLE_KEYS[B2.ROLES[1][0]] = B2.ROLES[1][2], B2.ROLES[1][3]
 
 
 def emp_from_card(card):
@@ -184,6 +188,8 @@ class Game:
         if VARIANT["ceo_role"]:
             ROLE_TYPE[B2.ROLES[0][0]], ROLE_KEYS[B2.ROLES[0][0]] = VARIANT["ceo_role"], "CEO"
             roles.append((B2.ROLES[0][0], B2.ROLES[0][1], VARIANT["ceo_role"], "", ""))
+        if hotfix2 and VARIANT["training"]:
+            roles.append((B2.ROLES[1][0], B2.ROLES[1][1], B2.ROLES[1][2], "", ""))
         self.rng.shuffle(roles)
         self.players = []
         picks = []
@@ -690,6 +696,7 @@ class Game:
                         v += 0.5
                     opts.append((v + noise(), "hire", c))
         if VARIANT["upgrade"]:
+            upg = []
             for c in p.hand:
                 for e in p.team:
                     if e.is_role or e.role != c.role or c.cost < e.card.cost:
@@ -700,7 +707,18 @@ class Game:
                     gain = 0.3 * (len(c.skills) - len(e.skills)) + 0.25 * (c.cost - e.card.cost)                         + (0.5 if c.name.startswith("The Colleague") else 0) + (0.4 if e.name == "Working Student" else 0)
                     v = gain * (5 - self.q) / 4 * 2 - 0.4 * pay - 0.3 + (0.6 if len(p.team) >= 6 else 0) + VARIANT["upgrade_ai_bonus"]
                     v += VARIANT["emp_score_ai"] * (self.emp_points(c) - self.emp_points(e.card))
+                    if self.training_star(p, e):
+                        v += 0.9 * VARIANT["train_star"]
                     opts.append((v + noise(), "upgrade", (e, c)))
+                    upg.append((v, (e, c)))
+            if p.role_key == "Training" and VARIANT["train_free"] and p.role_once and upg:  # free promotion, then the real action
+                bv, barg = max(upg, key=lambda o: o[0])
+                if bv > -0.5:
+                    p.role_once = False
+                    self.stats["train_free_upgrade"] += 1
+                    self.log("  - free promotion (Training role, once per quarter):")
+                    self.act_upgrade(p, barg)
+                    return self.take_action(p)
         billable = [e for e in self.ready(p) if e.role in ("Project Dev", "Consultant")]
         nb = ((3 if self.motto == "billable3" else 2) if billable else 1) + (VARIANT["consult_book_bonus"] if p.role_key == "Consultant" else 0)
         opts.append(((0.6 if p.role_key == "Admin" else 0.45) * nb + max(0, 4 - len(p.hand)) * 0.25 + noise(), "book", billable[:1]))
@@ -746,6 +764,10 @@ class Game:
         cost = max(0, diff - 1) if p.role_key == "Admin" else max(VARIANT["upgrade_min"], diff)
         return cost + (1 if self.event and self.event.name == "Skills Shortage" else 0)
 
+    def training_star(self, p, e):
+        """Training role: a promotion of an employee with hire cost 0 or 1 earns a ★."""
+        return p.role_key == "Training" and e.card.cost <= VARIANT["train_star_maxold"]
+
     def act_upgrade(self, p, arg):
         e, c = arg
         pay = self.upgrade_cost(p, e, c)
@@ -756,6 +778,11 @@ class Game:
         new.exhausted = e.exhausted  # the new colleague takes over the old one's desk, exhausted or not
         p.team[p.team.index(e)] = new
         self.discard.append(e.card)
+        self.stats["upgrades"] += 1
+        if self.training_star(p, e):
+            p.stars += VARIANT["train_star"]
+            self.stats["train_stars"] += VARIANT["train_star"]
+            self.log(f"  - Training role: +{VARIANT['train_star']}★.")
 
     def act_hire(self, p, c):
         p.hand.remove(c)
@@ -1340,7 +1367,7 @@ def main():
     ap.add_argument("--exp", action="store_true")
     ap.add_argument("--objectives", action="store_true")
     ap.add_argument("--booster", action="store_true", help="mini expansion 'Hotfix' (booster.py): awards, events; objectives/mottos with --objectives/--motto")
-    ap.add_argument("--hotfix2", action="store_true", help="mini expansion 'Hotfix 2' (booster2.py): role Management, award Year-End Closer")
+    ap.add_argument("--hotfix2", action="store_true", help="mini expansion 'Hotfix 2' (booster2.py): roles Management and Training, award Year-End Closer")
     ap.add_argument("--motto", default=None)
     ap.add_argument("--no-final-retro", action="store_true", help="no hand limit after the Q4 review (all hand cards score)")
     ap.add_argument("--projdev-sector", action="store_true", help="test: Project Devs cover missing sectors for 2 🔧 each")

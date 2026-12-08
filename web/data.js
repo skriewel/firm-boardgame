@@ -2901,7 +2901,7 @@ window.GAME_DATA = {
   ]
  },
  "booster2": {
-  "version": "0.1",
+  "version": "0.2",
   "roles": [
    {
     "art": "art/management.webp",
@@ -2914,6 +2914,19 @@ window.GAME_DATA = {
     "abilityDe": "Aufbau: Ziehe 2 weitere Auszeichnungen und lege 1 davon offen zu den Auszeichnungen dieses Jahres, die andere zurück. Spielende: +1★ für jede Auszeichnung, die du gewinnst (auch bei Gleichstand).",
     "flavor": "Management sets the KPIs. And happens to meet them.",
     "flavorDe": "Die Geschäftsführung legt die Kennzahlen fest. Und erfüllt sie zufällig selbst.",
+    "hotfix2": true
+   },
+   {
+    "art": "art/training.webp",
+    "name": "Training",
+    "nameDe": "Training",
+    "key": "Consultant",
+    "keyDe": "Berater",
+    "abil": "Training",
+    "ability": "[Free] Once per quarter you may promote without spending an action. +1★ when you promote an employee with hire cost 0 or 1.",
+    "abilityDe": "[Free] Einmal pro Quartal darfst du befördern, ohne dafür eine Aktion auszugeben. +1★, wenn du einen Mitarbeiter mit Einstellungskosten 0 oder 1 beförderst.",
+    "flavor": "Juniors become seniors. By the third mandatory training at the latest.",
+    "flavorDe": "Aus Junioren werden Senioren. Spätestens nach der dritten Pflichtschulung.",
     "hotfix2": true
    }
   ],

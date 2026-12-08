@@ -1,4 +1,4 @@
-<!doctype html><html lang='de'><head><meta charset='utf-8'><title>Raus damit! Hotfix 2 Regeln H0.1</title><style>
+<!doctype html><html lang='de'><head><meta charset='utf-8'><title>Raus damit! Hotfix 2 Regeln H0.2</title><style>
 
 * { box-sizing: border-box; }
 body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1d1d1d; }
@@ -163,9 +163,9 @@ em { color: #444; }
 
 img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline-block; object-fit: contain; }
 </style></head><body><div class="cover"><h1>Raus damit! — Hotfix 2</h1>
-<div class="sub">Die zweite Mini-Erweiterung · neue Rolle und Auszeichnung · Regeln H0.1 · Testprototyp · für Grundspiel v0.11</div></div><p><em>Eine neue Rolle und eine neue Auszeichnung. Ganz oben angesiedelt, ganz unten im Stapel.</em></p>
+<div class="sub">Die zweite Mini-Erweiterung · neue Rollen und Auszeichnung · Regeln H0.2 · Testprototyp · für Grundspiel v0.11</div></div><p><em>Zwei neue Rollen und eine neue Auszeichnung. Ganz oben angesiedelt, ganz unten im Stapel, und dazwischen eine Pflichtschulung.</em></p>
 <h2>Idee</h2>
-<p>„Hotfix 2“ bringt eine neue Rollenkarte, die <strong>Geschäftsführung</strong>, und eine neue Auszeichnung, den <strong>Jahresendspurt</strong>. Es gibt <strong>keine neuen Regeln</strong>. Alles, was eine Karte tut, steht auf ihr und nutzt Begriffe aus dem Grundspiel. Die Karten-IDs beginnen mit <strong>H2</strong>, damit ihr das Paket wieder aussortieren könnt.</p>
+<p>„Hotfix 2“ bringt zwei neue Rollenkarten, die <strong>Geschäftsführung</strong> und das <strong>Training</strong>, und eine neue Auszeichnung, den <strong>Jahresendspurt</strong>. Es gibt <strong>keine neuen Regeln</strong>. Alles, was eine Karte tut, steht auf ihr und nutzt Begriffe aus dem Grundspiel. Die Karten-IDs beginnen mit <strong>H2</strong>, damit ihr das Paket wieder aussortieren könnt.</p>
 <table>
 <thead>
 <tr>
@@ -176,8 +176,8 @@ img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline
 </thead>
 <tbody>
 <tr>
-<td>Rolle</td>
-<td>1</td>
+<td>Rollen</td>
+<td>2</td>
 <td>zu den Rollenkarten</td>
 </tr>
 <tr>
@@ -190,13 +190,13 @@ img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline
 <hr />
 <h2>1. Änderungen am Aufbau</h2>
 <ul>
-<li>Mischt die Geschäftsführung zu den übrigen Rollenkarten, bevor ihr die Rollen verteilt. Die Verteilung bleibt wie im Grundspiel (bzw. wie in „Change Request“).</li>
+<li>Mischt Geschäftsführung und Training zu den übrigen Rollenkarten, bevor ihr die Rollen verteilt. Jetzt gibt es auch im Grundspiel genug Rollen: <strong>Bei jeder Personenzahl erhalten alle 2 Rollen und behalten 1.</strong> Die Sonderregel für 4 Personen (1 Rolle + 2 offene zum Tauschen) entfällt, wie in „Change Request“.</li>
 <li>Mischt den Jahresendspurt in die Auszeichnungen. Es werden weiterhin <strong>3 Auszeichnungen</strong> aufgedeckt.</li>
 <li><strong>Verträge aus Q4:</strong> Liegt der Jahresendspurt aus, legt Verträge, die ihr in Q4 abschließt, etwas versetzt ab. So seht ihr bei Spielende, welche zählen.</li>
 <li>Wer die Geschäftsführung behält, handelt beim Aufdecken der Auszeichnungen (Aufbau, Schritt 5): Deckt wie üblich die Auszeichnungen auf. Danach zieht die Geschäftsführung <strong>2 weitere</strong>, legt <strong>1</strong> davon offen dazu und mischt die andere zurück. In dieser Partie gibt es also eine Auszeichnung mehr.</li>
 </ul>
 <hr />
-<h2>2. Neue Rolle</h2>
+<h2>2. Neue Rollen</h2>
 <table>
 <thead>
 <tr>
@@ -213,6 +213,12 @@ img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline
 <td><strong>Aufbau:</strong> Ziehe 2 weitere Auszeichnungen und lege 1 davon offen zu den Auszeichnungen dieses Jahres, die andere zurück. <strong>Spielende:</strong> +1<img class="ic" src="../icons/victory-point.png" alt="★"> für jede Auszeichnung, die du gewinnst (auch bei Gleichstand).</td>
 <td>Die Geschäftsführung legt die Kennzahlen fest. Und erfüllt sie zufällig selbst.</td>
 </tr>
+<tr>
+<td><strong>Training</strong></td>
+<td>Berater</td>
+<td><strong><b class=tag>FREI</b></strong> Einmal pro Quartal darfst du befördern, ohne dafür eine Aktion auszugeben. <strong>+1<img class="ic" src="../icons/victory-point.png" alt="★"></strong>, wenn du einen Mitarbeiter mit Einstellungskosten 0 oder 1 beförderst.</td>
+<td>Aus Junioren werden Senioren. Spätestens nach der dritten Pflichtschulung.</td>
+</tr>
 </tbody>
 </table><div class="demo row3"><div class="demo-cards">
 <div class="card simple" style="--c:#b5892f">
@@ -222,10 +228,25 @@ img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline
   <div class="pic spic withfoot"><img src="../art/management.webp" alt=""></div>
   <div class="flavor foot">„Die Geschäftsführung legt die Kennzahlen fest. Und erfüllt sie zufällig selbst.“</div>
   <div class="id">H2R1</div>
+</div>
+<div class="card simple" style="--c:#2c8a5a">
+  <div class="chead">ROLLE · BERATER</div>
+  <div class="name" style="font-size:11.0pt">Training</div>
+  <div class="body"><p>Zählt als <b>Berater</b> mit den Fähigkeiten <img class="ic" src="../icons/tech-gis.png" alt="🗺"><img class="ic" src="../icons/tech-business-app.png" alt="📊"><img class="ic" src="../icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../icons/tech-mobile.png" alt="📱">.</p><p><span class="stdblock withab"><span class="std"><b>Verkaufen:</b> deckt 1 seiner Technik-Symbole ab, das BIS schon hat (kein <img class="ic" src="../icons/customizing.png" alt="🔧">).</span><span class="std"><b>Stunden buchen:</b> ziehe 2 Karten statt 1.</span></span><b class=tag>FREI</b> Einmal pro Quartal darfst du befördern, ohne dafür eine Aktion auszugeben. +1<img class="ic" src="../icons/victory-point.png" alt="★">, wenn du einen Mitarbeiter mit Einstellungskosten 0 oder 1 beförderst.</p></div>
+  <div class="pic spic withfoot"><img src="../art/training.webp" alt=""></div>
+  <div class="flavor foot">„Aus Junioren werden Senioren. Spätestens nach der dritten Pflichtschulung.“</div>
+  <div class="id">H2R2</div>
 </div></div></div>
-<p>Die Rollenkarte ist, wie im Grundspiel, ein Mitarbeiter mit allen vier Technik-Fähigkeiten <img class="ic" src="../icons/tech-gis.png" alt="🗺"> <img class="ic" src="../icons/tech-business-app.png" alt="📊"> <img class="ic" src="../icons/tech-interfaces.png" alt="🔌"> <img class="ic" src="../icons/tech-mobile.png" alt="📱"> und zählt als <strong>Vertriebler</strong>.</p>
+<p>Jede Rollenkarte ist, wie im Grundspiel, ein Mitarbeiter mit allen vier Technik-Fähigkeiten <img class="ic" src="../icons/tech-gis.png" alt="🗺"> <img class="ic" src="../icons/tech-business-app.png" alt="📊"> <img class="ic" src="../icons/tech-interfaces.png" alt="🔌"> <img class="ic" src="../icons/tech-mobile.png" alt="📱">. Die Geschäftsführung zählt als <strong>Vertriebler</strong>, das Training als <strong>Berater</strong>.</p>
+<p><strong>Wie sie sich spielen</strong></p>
+<ul>
+<li><strong>Geschäftsführung</strong> setzt beim Aufbau an: Sie wählt eine Auszeichnung, die zu ihrem Plan passt, und spielt dann darauf hin.</li>
+<li><strong>Training</strong> setzt beim Team an: Wer günstig einstellt und später befördert, spart Aktionen und sammelt <img class="ic" src="../icons/victory-point.png" alt="★">. Befördern geht wie im Grundspiel (gleiche Art, Einstellungskosten gleich hoch oder höher, zahle die Differenz, mindestens 1). Nur die Aktion fällt einmal pro Quartal weg.</li>
+<li>Den <img class="ic" src="../icons/victory-point.png" alt="★"> für die Beförderung nimmst du dir sofort als <img class="ic" src="../icons/victory-point.png" alt="★">-Marker. Er hängt von den Einstellungskosten des <strong>bisherigen</strong> Mitarbeiters ab, nicht von denen des neuen.</li>
+</ul>
 <blockquote>
-<p><strong>Beispiel:</strong> Aufgedeckt sind Featurekönig, Ticketheld und Kundenliebling. Lena hat die Geschäftsführung, zieht Reiner Standard und Teamplayer und legt Reiner Standard dazu, weil sie ohnehin ohne <img class="ic" src="../icons/customizing.png" alt="🔧"> verkaufen will. Am Spielende gewinnt sie Kundenliebling allein (3<img class="ic" src="../icons/victory-point.png" alt="★"> + 1<img class="ic" src="../icons/victory-point.png" alt="★">) und teilt sich Reiner Standard (1<img class="ic" src="../icons/victory-point.png" alt="★"> + 1<img class="ic" src="../icons/victory-point.png" alt="★">): zusammen 6<img class="ic" src="../icons/victory-point.png" alt="★"> aus Auszeichnungen.</p>
+<p><strong>Beispiel Geschäftsführung:</strong> Aufgedeckt sind Featurekönig, Ticketheld und Kundenliebling. Lena hat die Geschäftsführung, zieht Reiner Standard und Teamplayer und legt Reiner Standard dazu, weil sie ohnehin ohne <img class="ic" src="../icons/customizing.png" alt="🔧"> verkaufen will. Am Spielende gewinnt sie Kundenliebling allein (3<img class="ic" src="../icons/victory-point.png" alt="★"> + 1<img class="ic" src="../icons/victory-point.png" alt="★">) und teilt sich Reiner Standard (1<img class="ic" src="../icons/victory-point.png" alt="★"> + 1<img class="ic" src="../icons/victory-point.png" alt="★">): zusammen 6<img class="ic" src="../icons/victory-point.png" alt="★"> aus Auszeichnungen.</p>
+<p><strong>Beispiel Training:</strong> In Bens Team arbeitet ein Junior-Entwickler (Einstellungskosten 1). Ben hat das Training und einen Senior-Entwickler (3) auf der Hand. In seinem Zug befördert er, ohne eine Aktion auszugeben: Er zahlt 3 − 1 = 2 Karten und nimmt sich 1<img class="ic" src="../icons/victory-point.png" alt="★">. Danach macht er ganz normal seine Aktion. Eine zweite Beförderung im selben Quartal kostet wie üblich die Aktion Einstellen; befördert er dabei einen Berater (Einstellungskosten 2), gibt es keinen <img class="ic" src="../icons/victory-point.png" alt="★">.</p>
 </blockquote>
 <hr />
 <h2>3. Neue Auszeichnung</h2>
@@ -258,4 +279,6 @@ img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline
 <li>Die zusätzliche Auszeichnung gilt für <strong>alle</strong>. Wer gegen die Geschäftsführung spielt, kann ihr die eigene Kennzahl wegschnappen.</li>
 <li>Mit dem Jahresmotto „Neue Geschäftsführung“ (4 Auszeichnungen) liegen 5 Auszeichnungen aus. Ja, dann hat die Firma zwei Geschäftsführungen. Das kommt vor.</li>
 <li>Ohne „Change Request“ zieht die Geschäftsführung aus den 9 Auszeichnungen des Grundspiels (mit „Hotfix“ aus 11, jeweils plus Jahresendspurt).</li>
+<li>Mitarbeiter mit Einstellungskosten 0 oder 1 im Hauptstapel: Junior-Entwickler, Werkstudent, Azubi Geoinformatik, Messestand-Held, Support-Mitarbeiter, 2nd-Level-Support, Hotline-Heldin und Scrum Master.</li>
+<li>Ereignisse, die das Befördern teurer machen (z. B. „Fachkräftemangel“ aus „Change Request“), gelten auch für die freie Beförderung.</li>
 </ul><p class="lic">© 2026 skriewel · <a href="https://github.com/skriewel/firm-boardgame">github.com/skriewel/firm-boardgame</a> · Spielinhalte unter <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>: spielen, ausdrucken, verändern und weitergeben mit Namensnennung, nicht kommerziell, unter gleicher Lizenz. Illustrationen und Icons mit KI (ChatGPT) erzeugt. FIRMA und BIS sind fiktiv.</p></body></html>

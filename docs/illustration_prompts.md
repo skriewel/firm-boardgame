@@ -1,7 +1,7 @@
 # Raus damit! — Bild-Prompts für alle Karten
 
 Erzeugt von `make_prompts.py` aus den Kartendaten (nicht von Hand bearbeiten, sondern dort ändern und neu erzeugen).
-155 Illustrationen. Stil: flache, weich schattierte Vektor-Illustration (siehe `illustrationen_probelauf.md`).
+156 Illustrationen. Stil: flache, weich schattierte Vektor-Illustration (siehe `illustrationen_probelauf.md`).
 
 ## Anleitung
 
@@ -29,7 +29,7 @@ Erzeugt von `make_prompts.py` aus den Kartendaten (nicht von Hand bearbeiten, so
 - [Ereignisse (Hotfix)](#ereignisse-hotfix) — 4
 - [Zielvereinbarungen (Hotfix)](#zielvereinbarungen-hotfix) — 4
 - [Jahresmottos (Hotfix)](#jahresmottos-hotfix) — 4
-- [Rollen (Hotfix 2)](#rollen-hotfix-2) — 1
+- [Rollen (Hotfix 2)](#rollen-hotfix-2) — 2
 - [Auszeichnungen (Hotfix 2)](#auszeichnungen-hotfix-2) — 1
 
 ## Mitarbeiter
@@ -1158,6 +1158,13 @@ Datei: `management.png` · Format 19:10 · Vertriebler
 
 ```
 A beaming managing director in a mustard-gold suit stands at a lectern and points proudly at a large KPI chart on an easel; only one bar rises steeply and a small trophy with a ribbon sits right on top of it, while two employees in the background exchange knowing glances. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light warm gold (#f3e6c4); main character wears mustard gold (#b5892f). Wide banner format 19:10.
+```
+
+### Training
+Datei: `training.png` · Format 19:10 · Berater
+
+```
+A cheerful trainer in a green cardigan stands at a flip chart showing a simple staircase of coloured bars, while a small junior developer climbs real stairs out of the chart and arrives at the top wearing a slightly bigger, more confident outfit; two colleagues in the audience take notes. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light mint green (#d3ecdf); main character wears green (#2c8a5a). Wide banner format 19:10.
 ```
 
 
