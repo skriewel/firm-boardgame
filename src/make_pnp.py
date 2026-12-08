@@ -125,11 +125,9 @@ def std_hint(role, text="", close=1):
 
 
 def names(en, de, base, sub=8.5, long=24, longer=34, cls=("name", "de")):
-    """Title block: EN title + italic DE subtitle, or only the DE title in the German edition."""
-    if LANG == "de":
-        return f'<div class="{cls[0]}" style="font-size:{fit(de, base, long, longer):.1f}pt">{E(de)}</div>'
-    return (f'<div class="{cls[0]}" style="font-size:{fit(en, base, long, longer):.1f}pt">{E(en)}</div>'
-            f'<div class="{cls[1]}" style="font-size:{fit(de, sub, long, longer):.1f}pt">{E(de)}</div>')
+    """Title block in the edition's language only: no German subtitle on English cards (and vice versa)."""
+    t = de if LANG == "de" else en
+    return f'<div class="{cls[0]}" style="font-size:{fit(t, base, long, longer):.1f}pt">{E(t)}</div>'
 
 
 SECTOR_ICONS, TECH_ICONS = "⚡🔥💧♨📡", "🗺📊🔌📱"
@@ -273,7 +271,7 @@ def score_page():
              ["Person / Rolle", "Verträge (aktive ★)", "Presales noch quer (je −3)", "Repository (★; doppelte Module und Features 1★)",
               "★-Marker", "Auszeichnung 1", "Auszeichnung 2", "Auszeichnung 3", "Hand: 1★ je 3 Karten", "Rollenbonus (Beratung)",
               "🎫 (je −1)", "SUMME"])
-    title = L("Ship It! / Raus damit! — Year-end close / Jahresabschluss", "Raus damit! — Jahresabschluss")
+    title = L("Ship It! — Year-end close", "Raus damit! — Jahresabschluss")
     foot = L("Tie-breakers: fewest 🎫, then most cards in hand. Insolvency variant: 2p 16+ / 3p 22+ / 4p 30+ 🎫 combined.",
              "Gleichstand: wenigste 🎫, dann meiste Handkarten. Variante Insolvenz: zusammen 16+ (zu zweit) / 22+ (zu dritt) / 30+ (zu viert) 🎫.")
     table = "".join(f"<tr><th>{E(r)}</th>" + "<td></td>" * 4 + "</tr>" for r in rows)
@@ -399,7 +397,7 @@ ausschneiden und zur Stabilität mit einer alten Karte in eine Hülle stecken. D
 <p>Hauptkarten: oben <b>Einstellungskosten</b> (Kreis), Rolle, Fähigkeiten. Unterer Streifen: <b>⚙ Entwicklungskosten</b>, ★ Punkte, 🧬 Datenmodelländerung.</p>
 <p>Regeln: <code>rules_v{B.VERSION}_de.pdf</code>.</p></section>"""
     else:
-        cover = f"""<section class="page cover"><h1>Ship It! / Raus damit!</h1><h2>Print &amp; play — v{B.VERSION} (playtest prototype)</h2>
+        cover = f"""<section class="page cover"><h1>Ship It!</h1><h2>Print &amp; play — v{B.VERSION} (playtest prototype)</h2>
 <ul>
 <li>{len(mc)} main cards (employee top / feature or module bottom) — pages {pages}</li>
 <li>{len(cc)} customer cards</li>

@@ -70,6 +70,7 @@ Nur die Quellen bearbeiten, dann neu bauen. Generierte Dateien nie von Hand änd
 
 - **Symbole:** Sparten auf **orangen Quadraten**, Technik auf **blauen Kreisen**. Quadrate und Kreise gleich hoch, Icons zentriert und innerhalb der Form. Gleiche Darstellung auf Karten, Kunden, BIS-Kern, im Browserspiel und im Video.
 - **Siegpunkte** immer unten am Kartenrand, durch Linie oder Hintergrundfarbe abgesetzt.
+- **Eine Sprache pro Ausgabe:** Englische Karten, Print & Play, Regeln und Titel enthalten keine deutschen Namen oder Zusätze (kein deutscher Untertitel unter dem Kartennamen, kein „/ Raus damit!“), deutsche keine englischen Übersetzungen. Ausgenommen sind die festen englischen Fachbegriffe (Abschnitt 5) und Eigennamen wie „Stadtwerke Krähwinkel“. Dasselbe gilt fürs Browserspiel (Abschnitt 7).
 - **Lange Kartennamen** umbrechen oder kleiner setzen, nie über den Rand laufen lassen. Bei Features/Modulen steht die Kartenart als eigene Kopfzeile, damit die Icons nebeneinander passen.
 - **Standardaktionen** stehen als Textzeilen auf Mitarbeiter- und Rollenkarten (Aktionsname fett), darunter die Fähigkeit. Zahl und Symbol nicht umbrechen (geschütztes Leerzeichen bzw. `nowrap`).
 - **Kartenrückseiten:** schlicht, weißes Symbol auf farbigem Grund, **ohne Schrift** (sprachneutral), unterschiedliche Farben/Symbole für Handkarten, Kunden und Sonderkarten (`card_backs.py`).

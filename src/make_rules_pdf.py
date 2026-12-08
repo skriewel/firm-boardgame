@@ -178,7 +178,7 @@ Bottom strip = feature or module (⚙ ship cost, ★ points, 🧬 data-model cha
 <div class="sub">Spielregeln · 2–4 Personen · 20–45 Min.</div></div>"""
         doc_title = "Raus damit! Spielregeln"
     else:
-        cover = f"""<div class="cover"><h1>Ship It! / Raus damit!</h1>
+        cover = f"""<div class="cover"><h1>Ship It!</h1>
 <div class="sub">Rules · 2–4 players · 20–45 min</div></div>"""
         doc_title = "Ship It! Rules"
     cover = cover_page(f"cover/cover_v{B.VERSION}_{lang}.png", cover)

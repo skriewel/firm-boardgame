@@ -138,7 +138,7 @@ def build_pnp(lang):
 <h3>Zusätzliche Ticket-Marker (für 5 Personen)</h3><div class="tokgrid">{tokens}</div></section>"""
         title = f"Raus damit! Change Request PnP E{EXP}"
     else:
-        cover = f"""<section class="page cover"><h1>Ship It! / Raus damit! — Change Request</h1><h2>The expansion · New colleagues, new customers · Print &amp; Play E{EXP} (playtest prototype)</h2>
+        cover = f"""<section class="page cover"><h1>Ship It! — Change Request</h1><h2>The expansion · New colleagues, new customers · Print &amp; Play E{EXP} (playtest prototype)</h2>
 <ul>
 <li>{n} cards: {len(rc)} roles, {len(cc)} customers, {len(X.EXP_EVENTS)} events, {len(X.EXP_AWARDS)} awards</li>
 <li>Optional modules: {len(X.OBJECTIVES)} target agreements, {len(X.MOTTOS)} year mottos</li>

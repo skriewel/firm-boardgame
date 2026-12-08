@@ -1,6 +1,6 @@
-# Ship It! / Raus damit! — Rules
+# Ship It! — Rules
 
-*A competitive card game for 2–4 colleagues at FIRM / FIRMA. 20–45 minutes. Ages: anyone who has ever filed a ticket.*
+*A competitive card game for 2–4 colleagues at FIRM. 20–45 minutes. Ages: anyone who has ever filed a ticket.*
 
 ---
 
@@ -8,7 +8,7 @@
 
 You all work at **FIRM**, maker of **BIS** — a business information system with a built-in GIS and lots of industry modules for utilities, grid operators and telecom providers.
 
-Everybody wants the same thing: **Employee of the Year / Mitarbeiter des Jahres**. Over one fiscal year (4 quarters) you hire colleagues, ship features into the **shared BIS product**, win customers and — if needed — customize the product until it barely resembles the standard.
+Everybody wants the same thing: **Employee of the Year**. Over one fiscal year (4 quarters) you hire colleagues, ship features into the **shared BIS product**, win customers and — if needed — customize the product until it barely resembles the standard.
 
 The catch: **every quarterly Service Release breaks customizations**, and data-model upgrades break *everything*. Whoever holds the most customizations collects the most **Jira tickets** 🎫.
 
@@ -131,7 +131,7 @@ Starting with the start player and going clockwise, each player takes **1 action
 | F. Standardize | Remove 1 🔧, gain 1★ |
 | G. Use an ability | Use an ability marked [Action] |
 
-**A. Hire / Einstellen**
+**A. Hire**
 
 Play a card from your hand into your team and pay its hire cost.
 - At most **5 employees** (excluding the role card). You may fire one (discard it) to make room.
@@ -140,13 +140,13 @@ Play a card from your hand into your team and pay its hire cost.
 
 > **Example:** a Junior Developer (hire cost 1) works in your team. You have a Senior Developer (hire cost 3) in hand. Instead of hiring it, you upgrade: the Senior replaces the Junior, you pay 3 − 1 = 2 cards, and the Junior is discarded.
 
-**B. Ship / Entwickeln**
+**B. Ship**
 
 Exhaust a **Standard Dev** whose skills include at least one of the feature's tech icons. Any Standard Dev can ship a **module**. Pay the ship cost and put the card **sideways** in your repository: it's **pending** until the next Service Release (Review).
 
 > **Example:** your Senior Developer has 🗺 and 📊. It can ship a feature with 🗺, but not one that only shows 📱. It can always ship the Gas module 🔥.
 
-**C. Sell / Verkaufen**
+**C. Sell**
 
 Take a contract from the market. Requirements:
 - **Sectors:** every sector icon on the contract must be in the released product. *Exceptions only through special abilities and the Project Development role.*
@@ -168,17 +168,17 @@ Place the contract in your customer area. Don't refill the market until the Retr
 >
 > You draw 2 cards license fee + 2 × 1 card project payout = **4 cards**.
 
-**D. Book hours / Stunden buchen**
+**D. Book hours**
 
 Draw **1 card**. If you exhaust a Project Dev or Consultant ("billable!"), draw **2** instead.
 
-**E. Close tickets / Tickets schließen**
+**E. Close tickets**
 
 Exhaust a **Support** employee and remove as many 🎫 from yourself as it shows.
 
 *Once per quarter for free:* you may close tickets **once per quarter without spending an action**, at any time during your turn. Exhaust a Support employee as usual; all abilities apply (e.g. the Support role's +1 🎫 and +1★ per 🎫). *"Quickly fixed it between two meetings."*
 
-**F. Standardize / Standardisieren**
+**F. Standardize**
 
 Exhaust a **Standard Dev** and pay 1 card: remove **1 🔧** from any contract, yours or another player's. Gain **1★**. *("Move it into the standard.")*
 
@@ -241,10 +241,10 @@ A player with **4+ 🎫** gets **1 action fewer** next quarter.
 
 | Quarter | Rule |
 |---|---|
-| **Q1 — Budget approval / Budgetfreigabe** | Each player draws 2 cards. |
-| **Q2 — Trade fair season / Messezeit** | Reveal 1 extra contract into the market this quarter. |
-| **Q3 — Summer holidays / Sommerurlaub** | Each player exhausts 1 employee of their choice (on vacation). |
-| **Q4 — Year-end rally / Jahresendrallye** | Project payout +1 per 🔧 (customers must spend their budget). Every 🔧 placed this quarter also gives the placer 1 🎫 (go-live on Dec 23). Migration can only be paid in 🎫. Reveal **2 extra contracts** into the market. |
+| **Q1 — Budget approval** | Each player draws 2 cards. |
+| **Q2 — Trade fair season** | Reveal 1 extra contract into the market this quarter. |
+| **Q3 — Summer holidays** | Each player exhausts 1 employee of their choice (on vacation). |
+| **Q4 — Year-end rally** | Project payout +1 per 🔧 (customers must spend their budget). Every 🔧 placed this quarter also gives the placer 1 🎫 (go-live on Dec 23). Migration can only be paid in 🎫. Reveal **2 extra contracts** into the market. |
 
 ---
 
@@ -252,17 +252,17 @@ A player with **4+ 🎫** gets **1 action fewer** next quarter.
 
 | Keyword | Effect |
 |---|---|
-| **Can't you just quickly…? / Kann man nicht mal eben…?** | When taken, place 1 🔧 even on a pure license deal (no payout for it). |
-| **Like the old system / Wie das Altsystem** | Must be taken with at least 1 🔧. |
-| **Committee / Gremium** | Enters the market sideways. Can only be taken from the next quarter on. |
-| **Funding deadline / Förderfrist** | If still in the market at the Retro of the quarter it appeared, discard it. |
-| **Public tender / Ausschreibung** | To take it, additionally discard cards equal to the number of players. |
-| **National / Bundesweit** | Each 🔧 costs double at migration. |
-| **Pays in shares / Zahlt in Anteilen** | No license fee; higher ★. |
+| **Can't you just quickly…?** | When taken, place 1 🔧 even on a pure license deal (no payout for it). |
+| **Like the old system** | Must be taken with at least 1 🔧. |
+| **Committee** | Enters the market sideways. Can only be taken from the next quarter on. |
+| **Funding deadline** | If still in the market at the Retro of the quarter it appeared, discard it. |
+| **Public tender** | To take it, additionally discard cards equal to the number of players. |
+| **National** | Each 🔧 costs double at migration. |
+| **Pays in shares** | No license fee; higher ★. |
 
 ---
 
-## 7. Game end & scoring (year-end close / Jahresabschluss)
+## 7. Game end & scoring (year-end close)
 
 Score on the pad:
 
@@ -282,7 +282,7 @@ Score on the pad:
 
 The winner is **Employee of the Year**. Everyone else gets a mug.
 
-### Optional variant: Insolvency / Insolvenz
+### Optional variant: Insolvency
 
 If at game end the players hold too many 🎫 combined (**2 players: 16+, 3 players: 22+, 4 players: 30+**), FIRM goes bankrupt. Only the player with the fewest 🎫 wins ("I always warned you").
 
@@ -294,11 +294,11 @@ Your role card is an employee of its role with all four tech skills 🗺 📊 �
 
 | Role | Ability |
 |---|---|
-| **Standard Development / Standardentwicklung** | Shipping costs you 1 less (min. 0). **+1★ for every 2nd card you ship** (take a ★ token on your 2nd, 4th, 6th … ship). |
-| **Project Development / Projektentwicklung** | **Your Project Devs may also cover a missing sector:** exhaust a Project Dev (any skill; not the Interface Specialist) per missing sector and place **2 🔧** on the contract. In data-model upgrades, your 🔧 count only **once** (not double). |
-| **Sales / Vertrieb** | May take contracts missing 1 sector, **max. 1 such contract at a time**. Put it sideways: it pays and scores only once the module is released. Still missing at game end: −3★. When selling, your role card gives **+1 card** (Sales Rep cards: +2). |
-| **Consulting / Beratung** | Your role card covers up to 2 tech icons without 🔧 (not 🔌; only icons BIS already has). **Game end: +1★ for every 3 of your contracts without 🔧** ("It's all configurable!"). |
-| **Project Management / Projektleitung** | [Free] Once per quarter: ready 1 employee. At migration: ignore up to 2 of your 🔧. |
+| **Standard Development** | Shipping costs you 1 less (min. 0). **+1★ for every 2nd card you ship** (take a ★ token on your 2nd, 4th, 6th … ship). |
+| **Project Development** | **Your Project Devs may also cover a missing sector:** exhaust a Project Dev (any skill; not the Interface Specialist) per missing sector and place **2 🔧** on the contract. In data-model upgrades, your 🔧 count only **once** (not double). |
+| **Sales** | May take contracts missing 1 sector, **max. 1 such contract at a time**. Put it sideways: it pays and scores only once the module is released. Still missing at game end: −3★. When selling, your role card gives **+1 card** (Sales Rep cards: +2). |
+| **Consulting** | Your role card covers up to 2 tech icons without 🔧 (not 🔌; only icons BIS already has). **Game end: +1★ for every 3 of your contracts without 🔧** ("It's all configurable!"). |
+| **Project Management** | [Free] Once per quarter: ready 1 employee. At migration: ignore up to 2 of your 🔧. |
 | **Support** | Each of your contracts pays +1 maintenance. Your Support employees close +1 🎫; +1★ per 🎫 you close. |
 
 > **Example Project Development:** a contract needs 🔥, but BIS has no Gas module yet. You exhaust one of your Project Devs and place 2 🔧 on the contract: the sector counts as covered, and you draw the project payout for both 🔧 right away.

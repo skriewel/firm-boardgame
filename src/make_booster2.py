@@ -45,7 +45,7 @@ def build_pnp(lang):
 <p>Benötigt das Grundspiel (Regeln v0.11), „Change Request“ und „Hotfix“ sind optional. Regeln: <code>rules_{NAME}_H{V}_de.pdf</code>.</p></section>"""
         title = f"Raus damit! Hotfix 2 PnP H{V}"
     else:
-        cover = f"""<section class="page cover"><h1>Ship It! / Raus damit! — Hotfix 2</h1><h2>The second mini expansion · new roles and an award · Print &amp; Play H{V} (playtest prototype)</h2>
+        cover = f"""<section class="page cover"><h1>Ship It! — Hotfix 2</h1><h2>The second mini expansion · new roles and an award · Print &amp; Play H{V} (playtest prototype)</h2>
 <ul><li>{len(B2.ROLES)} role cards: Management, Training</li><li>{len(B2.AWARDS)} award: Year-End Closer</li></ul>
 <p>Print on A4 at <b>100% / actual size</b>. Cards are 63 × 88 mm, as in the base game. Card IDs start with
 <b>H2</b>, so you can sort the pack out again.</p>

@@ -67,7 +67,7 @@ def build_pnp(lang):
 <p>Benötigt das Grundspiel (Regeln v0.11), „Change Request“ ist optional. Regeln: <code>rules_{NAME}_H{V}_de.pdf</code>.</p></section>"""
         title = f"Raus damit! Hotfix PnP H{V}"
     else:
-        cover = f"""<section class="page cover"><h1>Ship It! / Raus damit! — Hotfix</h1><h2>The mini expansion · 14 cards for in between · Print &amp; Play H{V} (playtest prototype)</h2>
+        cover = f"""<section class="page cover"><h1>Ship It! — Hotfix</h1><h2>The mini expansion · 14 cards for in between · Print &amp; Play H{V} (playtest prototype)</h2>
 <ul><li>{len(BO.AWARDS)} awards, {len(BO.EVENTS)} events, {len(BO.OBJECTIVES)} target agreements, {len(BO.MOTTOS)} year mottos</li>
 <li>Tally sheet for closed tickets (for "Firefighting")</li></ul>
 <p>Print on A4 at <b>100% / actual size</b>. Cards are 63 × 88 mm, as in the base game. Card IDs start with
