@@ -77,7 +77,7 @@ All other abilities work as long as the employee is in your team (even exhausted
 | **Bid Manager** | Sales | 3 | – | When selling: +1 card; for a 'Public tender' contract +2 cards and +1★ instead. |
 | **Partner Manager** | Sales | 2 | – | When selling: +1 card. Your 'Partner' contracts pay +1 maintenance. |
 | **Test Manager** | Support | 1 | – | You take no 🎫 from data-model upgrades. |
-| **Data Protection Officer** | Support | 2 | – | 'New Regulation' and 'Penetration Test' don't affect you. |
+| **Data Protection Officer** | Support | 2 | – | Once per game, when an event is revealed: it doesn't affect you this quarter. Then turn her 180°. |
 | **Release Manager** | Support | 1 | – | 'Wrong Coordinate System' and 'Intern Deletes the Test Database' skip your cards. |
 | **Test Automation Engineer** | Support | 1 | – | When he closes tickets: +1★ if you shipped this quarter. |
 | **HR Officer** | Project Manager | 2 | – | Hiring and upgrading cost you 1 less (min. 0). |
@@ -88,7 +88,8 @@ All other abilities work as long as the employee is in your team (even exhausted
 
 > **Example Head of Development:** Your Head of Development has only 📊, your UX Designer 📱. So the Head of Development may also ship a feature with 📱. The UX Designer stays ready.
 
-- Events from "Change Request" ("Penetration Test", "Intern Deletes the Test Database") and the keyword "Partner" only exist with the expansion. Without it, the abilities concerned only have their other part.
+- **Data Protection Officer:** she covers everything the event does to you, your employees, hand cards and contracts. Events that change the shared product ("Wrong Coordinate System", "Intern Deletes the Test Database", "Release Postponed") still apply to everyone. Turning her 180° reminds you she has been used; otherwise she keeps working as usual.
+- The event "Intern Deletes the Test Database" and the keyword "Partner" only exist with "Change Request". Without it, the abilities concerned only have their other part.
 - The same effect doesn't count twice: the Controller and the Administration role together still give 1★ per 2 cards in hand. The HR Officer and the Administration role, however, together reduce hiring and upgrading by 2.
 
 ## 5. New features and modules
@@ -102,10 +103,10 @@ All other abilities work as long as the employee is in your team (even exhausted
 | **Network Calculation** | Feature | 🗺📊 | 2 | 2 |
 | **Meter Solution** | Feature | 📊📱 | 2 | 2 |
 | **Mobile Measurement** | Feature | 📱🗺 | 2 | 2 |
-| **New Coordinate Reference System** | Feature | 🗺 🧬 | 2 | 3 |
+| **Tree Register** | Feature | 🗺 🧬 | 1 | 2 |
 | **Aerial Imagery** | Feature | 🗺 | 1 | 1 |
 | **Sketch Tool** | Feature | 🗺 | 1 | 1 |
-| **New Grid Area Structure** | Feature | 📊 🧬 | 2 | 3 |
+| **Fixed Asset Accounting** | Feature | 📊 🧬 | 1 | 3 |
 | **PDF Export** | Feature | 📊 | 0 | 0 |
 | **Time Tracking** | Feature | 📊 | 1 | 1 |
 | **Audit Log** | Feature | 📊 | 1 | 1 |

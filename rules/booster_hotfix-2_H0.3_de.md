@@ -77,7 +77,7 @@ Alle anderen Fähigkeiten wirken, solange der Mitarbeiter in deinem Team ist (au
 | **Bid-Managerin** | Vertriebler | 3 | – | Beim Verkaufen: +1 Karte; bei einem Vertrag mit „Ausschreibung“ stattdessen +2 Karten und +1★. |
 | **Partnermanager** | Vertriebler | 2 | – | Beim Verkaufen: +1 Karte. Deine Verträge mit „Partnerbetrieb“ zahlen +1 Wartung. |
 | **Testmanagerin** | Supportler | 1 | – | Du nimmst bei Datenmodell-Upgrades kein 🎫. |
-| **Datenschutzbeauftragte** | Supportler | 2 | – | „Neue Verordnung“ und „Pentest“ betreffen dich nicht. |
+| **Datenschutzbeauftragte** | Supportler | 2 | – | Einmal pro Partie, wenn ein Ereignis aufgedeckt wird: Es betrifft dich in diesem Quartal nicht. Dreh sie danach um 180°. |
 | **Release-Managerin** | Supportler | 1 | – | „Falsches Koordinatensystem“ und „Praktikant löscht die Testdatenbank“ treffen deine Karten nicht. |
 | **Testautomatisierer** | Supportler | 1 | – | Schließt er Tickets: +1★, wenn du in diesem Quartal entwickelt hast. |
 | **Personalreferentin** | Projektleiter | 2 | – | Einstellen und Befördern kosten dich 1 weniger (min. 0). |
@@ -88,7 +88,8 @@ Alle anderen Fähigkeiten wirken, solange der Mitarbeiter in deinem Team ist (au
 
 > **Beispiel Entwicklungsleiter:** Dein Entwicklungsleiter beherrscht nur 📊, deine UX-Designerin 📱. Der Entwicklungsleiter darf deshalb auch ein Feature mit 📱 entwickeln. Die UX-Designerin bleibt dabei bereit.
 
-- Ereignisse aus „Change Request“ („Pentest“, „Praktikant löscht die Testdatenbank“) und das Stichwort „Partnerbetrieb“ gibt es nur mit der Erweiterung. Ohne sie haben die betroffenen Fähigkeiten nur ihren anderen Teil.
+- **Datenschutzbeauftragte:** Sie wirkt auf alles, was das Ereignis mit dir, deinen Mitarbeitern, Handkarten und Verträgen macht. Ereignisse, die das gemeinsame Produkt verändern („Falsches Koordinatensystem“, „Praktikant löscht die Testdatenbank“, „Release verschoben“), gelten weiter für alle. Die Drehung um 180° erinnert daran, dass sie schon eingesetzt wurde; sie arbeitet ansonsten normal weiter.
+- Das Ereignis „Praktikant löscht die Testdatenbank“ und das Stichwort „Partnerbetrieb“ gibt es nur mit „Change Request“. Ohne die Erweiterung haben die betroffenen Fähigkeiten nur ihren anderen Teil.
 - Gleiche Effekte wirken nicht doppelt: Controllerin und Rolle Verwaltung zusammen bleiben bei 1★ je 2 Handkarten. Personalreferentin und Rolle Verwaltung senken Einstellen und Befördern dagegen zusammen um 2.
 
 ## 5. Neue Features und Module
@@ -102,10 +103,10 @@ Alle anderen Fähigkeiten wirken, solange der Mitarbeiter in deinem Team ist (au
 | **Netzberechnung** | Feature | 🗺📊 | 2 | 2 |
 | **Zählerlösung** | Feature | 📊📱 | 2 | 2 |
 | **Mobiles Aufmaß** | Feature | 📱🗺 | 2 | 2 |
-| **Neues Koordinatenreferenzsystem** | Feature | 🗺 🧬 | 2 | 3 |
+| **Baumkataster** | Feature | 🗺 🧬 | 1 | 2 |
 | **Luftbild-Hintergrund** | Feature | 🗺 | 1 | 1 |
 | **Skizzenfunktion** | Feature | 🗺 | 1 | 1 |
-| **Neue Netzgebietsstruktur** | Feature | 📊 🧬 | 2 | 3 |
+| **Anlagenbuchhaltung** | Feature | 📊 🧬 | 1 | 3 |
 | **PDF-Export** | Feature | 📊 | 0 | 0 |
 | **Zeiterfassung** | Feature | 📊 | 1 | 1 |
 | **Audit-Log** | Feature | 📊 | 1 | 1 |

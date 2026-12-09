@@ -94,8 +94,8 @@ EMPLOYEES = [
      "You take no 🎫 from data-model upgrades.",
      "Du nimmst bei Datenmodell-Upgrades kein 🎫."),
     ("Data Protection Officer", "Datenschutzbeauftragte", "Support", 2, [""],
-     "'New Regulation' and 'Penetration Test' don't affect you.",
-     "„Neue Verordnung“ und „Pentest“ betreffen dich nicht."),
+     "Once per game, when an event is revealed: it doesn't affect you this quarter. Then turn her 180°.",
+     "Einmal pro Partie, wenn ein Ereignis aufgedeckt wird: Es betrifft dich in diesem Quartal nicht. Dreh sie danach um 180°."),
     ("Release Manager", "Release-Managerin", "Support", 1, [""],
      "'Wrong Coordinate System' and 'Intern Deletes the Test Database' skip your cards.",
      "„Falsches Koordinatensystem“ und „Praktikant löscht die Testdatenbank“ treffen deine Karten nicht."),
@@ -116,7 +116,7 @@ EMPLOYEES = [
 
 # Bottom strips: (type, EN, DE, icons, ship cost, stars, data-model flag, flavor EN, flavor DE).
 # Distribution close to the base game (66 bottoms: 9 modules, 46 one-icon and 11 two-icon features, 🔌19 📊17 📱17 🗺15,
-# Ø ship cost 1.38, Ø ★1.80, 8× 🧬, 4× 0/0): here 3 modules, 17 + 4 features, 🔌7 📊6 📱6 🗺6, Ø 1.42 / ★1.83, 3× 🧬, 1× 0/0.
+# Ø ship cost 1.38, Ø ★1.80, 8× 🧬, 4× 0/0): here 3 modules, 17 + 4 features, 🔌7 📊6 📱6 🗺6, Ø 1.33 / ★1.79, 3× 🧬, 1× 0/0.
 M, F = "Module", "Feature"
 BOTTOMS = [
     (M, "Gas Module (H2-ready)", "Fachmodul Gas (H2-ready)", "🔥", 2, 3, False, "Hydrogen is coming. Says slide 3.", "Wasserstoff kommt. Laut Folie 3."),
@@ -128,12 +128,13 @@ BOTTOMS = [
     (F, "Meter Solution", "Zählerlösung", "📊📱", 2, 2, False, "Meter reading by photo. Of the wrong meter.", "Zählerablesung per Foto. Vom falschen Zähler."),
     (F, "Mobile Measurement", "Mobiles Aufmaß", "📱🗺", 2, 2, False,
      "Accurate to the centimetre. Give or take a metre.", "Auf den Zentimeter genau. Plus/minus ein Meter."),
-    (F, "New Coordinate Reference System", "Neues Koordinatenreferenzsystem", "🗺", 2, 3, True, "", ""),
+    (F, "Tree Register", "Baumkataster", "🗺", 1, 2, True,
+     "Now with 3 trees. The rest are still in the shapefile.", "Jetzt mit 3 Bäumen. Der Rest ist noch im Shapefile."),
     (F, "Aerial Imagery", "Luftbild-Hintergrund", "🗺", 1, 1, False,
      "From 2009. The new housing estate is still a field.", "Stand 2009. Das Neubaugebiet ist noch ein Acker."),
     (F, "Sketch Tool", "Skizzenfunktion", "🗺", 1, 1, False, "Stick figures, now georeferenced.", "Strichmännchen jetzt georeferenziert."),
-    (F, "New Grid Area Structure", "Neue Netzgebietsstruktur", "📊", 2, 3, True,
-     "After the merger. And before the next one.", "Nach der Fusion. Und vor der nächsten."),
+    (F, "Fixed Asset Accounting", "Anlagenbuchhaltung", "📊", 1, 3, True,
+     "The hydrant is fully depreciated. It's still standing.", "Der Hydrant ist abgeschrieben. Er steht noch."),
     (F, "PDF Export", "PDF-Export", "📊", 0, 0, False, "Gets printed and scanned back in.", "Wird ausgedruckt und wieder eingescannt."),
     (F, "Time Tracking", "Zeiterfassung", "📊", 1, 1, False,
      "Hours to the minute, please. Rounded to half days.", "Stunden bitte minutengenau. Gerundet auf halbe Tage."),

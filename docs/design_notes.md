@@ -489,11 +489,11 @@ Umgesetzt im Simulator (`--hotfix2`, Schalter `training`, `train_free`, `train_s
 **Umfang:** 24 Hauptkarten (IDs H2M01–H2M24, `booster2.py`), Paarung oben/unten per Zufall mit `SEED = 2`. Mit Hotfix 2 hat der Hauptstapel 90 statt 66 Karten.
 
 - **Mitarbeiter (oben):** 21 Mitarbeiter, der Technische Projektleiter 4× mit verschiedenen Skills (🗺🔌, 🔌📱, 📊🔌, 🗺📱). Verteilung 5 Standardentwickler / 4 Projektentwickler / 4 Berater / 4 Vertriebler / 4 Supportler / 3 Projektleiter, nah an den Anteilen des Grundspiels (15/13/10/11/11/6 von 66, auf 24 umgerechnet 5,5/4,7/3,6/4,0/4,0/2,2). Ohne Flavortexte (Vorgabe).
-- **Features und Module (unten):** 3 Module (🔥 ♨ 📡), 17 Features mit 1 Symbol, 4 mit 2 Symbolen; Technik 🔌7 📊6 📱6 🗺6; Ø Entwicklungskosten 1,42 (Grundspiel 1,38), Ø ★ 1,83 (1,80); 3× 🧬 (auf 24 Karten umgerechnet 2,9); 1× 0/0. Alle ★-Favoriten außer „Automatisierte Tests“, „Druckvorlagen-Designer“, „Baumkataster“, „Höhenprofil“, „Genehmigungsverfahren“, „Anlagenbuchhaltung“, „Marktkommunikation“, „Schichtplan-App“ (zu viel 🗺/📊, ★-Schnitt). Zwei Nicht-Favoriten kamen dazu, weil unter den Favoriten nur ein 🧬 war: „Neues Koordinatenreferenzsystem“ und „Neue Netzgebietsstruktur“.
-- **Flavortexte Features:** übernommen, wo sie eine klare Pointe haben. Gestrichen: „Kalte Nahwärme“ (sachlich schief: kalte Nahwärme ist kalt und nah), „Netzberechnung“ (Pointe unklar), „Neues Koordinatenreferenzsystem“ (doppelt zu „Koordinatentransformation: Jetzt nur noch 0 km daneben“), „Audit-Log“ (keine Pointe).
+- **Features und Module (unten):** 3 Module (🔥 ♨ 📡), 17 Features mit 1 Symbol, 4 mit 2 Symbolen; Technik 🔌7 📊6 📱6 🗺6; Ø Entwicklungskosten 1,33 (Grundspiel 1,38), Ø ★ 1,79 (1,80); 3× 🧬 (auf 24 Karten umgerechnet 2,9); 1× 0/0. Nur ★-Favoriten; nicht dabei sind „Automatisierte Tests“, „Druckvorlagen-Designer“, „Höhenprofil“, „Genehmigungsverfahren“, „Marktkommunikation“, „Schichtplan-App“ (zu viel 🗺/📊, ★-Schnitt). Unter den Favoriten hatte nur „Mandantenfähigkeit“ ein 🧬. Zwei Favoriten bekommen deshalb eines, mit +1★ nach der Faustregel: „Baumkataster“ (🗺, 1/2 🧬; ein Baumkataster bringt eine neue Objektklasse ins Datenmodell) und „Anlagenbuchhaltung“ (📊, 1/3 🧬; Anlagen brauchen neue kaufmännische Attribute). In einem ersten Entwurf standen dafür die Nicht-Favoriten „Neues Koordinatenreferenzsystem“ und „Neue Netzgebietsstruktur“; auf Wunsch ersetzt.
+- **Flavortexte Features:** übernommen, wo sie eine klare Pointe haben. Gestrichen: „Kalte Nahwärme“ (sachlich schief: kalte Nahwärme ist kalt und nah), „Netzberechnung“ (Pointe unklar), „Audit-Log“ (keine Pointe).
 
 **Anpassungen gegenüber den Ideenlisten (Einfachheit, keine Buchführung, Thema):**
-- Datenschutzbeauftragte: statt „einmal pro Partie ein Ereignis ignorieren“ (müsste man sich merken) „Neue Verordnung“ und „Pentest“ betreffen dich nicht.
+- Datenschutzbeauftragte: wie in der Ideenliste einmal pro Partie ein Ereignis ignorieren (Entscheidung beim Aufdecken, gilt für das Quartal); als Erinnerung wird die Karte danach um 180° gedreht. Ausgenommen sind Ereignisse, die das gemeinsame Produkt verändern. Ein Zwischenstand („Neue Verordnung“ und „Pentest“ betreffen dich nicht) wurde auf Rückmeldung verworfen: kein erkennbarer Bezug.
 - Release-Managerin: „Merge-Konflikt“ hatte schon der DevOps-Engineer; stattdessen schützt sie deine Karten vor „Falsches Koordinatensystem“ und „Praktikant löscht die Testdatenbank“.
 - Bid-Managerin und Partnermanager: zusätzlich „Beim Verkaufen: +1 Karte“, sonst wären sie fast ohne Wirkung (Ausschreibung: 3 Kunden; Partnerbetrieb nur mit Change Request).
 - E-Learning-Autor: „[Frei] Erschöpfen: ziehe 1 Karte“ statt „einmal pro Quartal“ (das Erschöpfen ersetzt die Strichliste).
@@ -514,5 +514,25 @@ Umgesetzt im Simulator (`--hotfix2`, Schalter `training`, `train_free`, `train_s
 - Die Karten verschieben Ø-Punkte um höchstens 0,4 (etwas weniger Verträge, etwas weniger 🎫) und Siegquoten nur im Rauschen (±2–3 Prozentpunkte bei 2000 Partien). Projektentwicklung liegt mit und ohne die Karten oben (bekannter Punkt).
 - **Grenze der Simulation:** Die gierige KI stellt Vertriebler und Projektleiter fast nie ein (auch keine Vertriebler des Grundspiels). Prokurist, Hausjuristin, Bid-Managerin, Partnermanager, Personalreferentin, Kaufmännischer Leiter und Controllerin sind daher praktisch ungetestet; ihre Stärke muss der Playtest zeigen. Gut abgedeckt sind Standardentwickler, Technischer Projektleiter, Berater und Supportler.
 - Browserspiel: Option „Hotfix-2-Karten“ mischt die 24 Karten ein; der E-Learning-Autor hat einen eigenen Knopf (frei), die Webinar-Moderatorin einen eigenen Knopf beim Stundenbuchen; Kartenliste mit Schalter „+ Hotfix 2“.
-- **Beobachten:** Mit Change Request steigt die Rolle Projektentwicklung zu zweit und zu dritt um etwa 6 Prozentpunkte (2 P 63 % statt 56 %, 3 P 42 % statt 36 %; ohne Change Request und ab 4 Personen keine Änderung). Wahrscheinlich die vier Technischen Projektleiter (+1 Karte je 🔧, zusammen mit dem Rollenbonus). Falls sich das bestätigt: einen Technischen Projektleiter durch eine zweite Kopie eines anderen Mitarbeiters ersetzen oder seinen Bonus auf „+1 Karte, wenn der Vertrag nur 1 🔧 bekommt“ begrenzen.
-- **Offen:** Playtest der Vertriebler- und Projektleiter-Karten; ggf. Kosten senken, falls niemand sie einstellt. Die Kartenliste (`web/cards.html`) zeigt in der deutschen Ansicht noch englische Namen unter den deutschen (CLAUDE.md, Abschnitt 6, „Eine Sprache pro Ausgabe“). PDFs von H0.3 hier mit Chromium gebaut; unter Windows mit Edge neu bauen.
+- **Projektentwicklung (Analyse 9.12.2026):** Mit den H2-Karten steigt die Rolle Projektentwicklung. Testläufe mit je 4000 Partien (Siegquote der Rolle Projektentwicklung; fair 50 / 33 / 33 / 25 %):
+
+  | Variante | 2 P + CR | 3 P + CR | 3 P | 4 P + CR |
+  |---|---|---|---|---|
+  | ohne H2-Karten | 57 % | 37 % | 38 % | 34 % |
+  | mit H2-Karten (Entwurf) | 61 % | 42 % | 41 % | 33 % |
+  | Technischer Projektleiter ohne Kartenbonus | 62 % | 42 % | 40 % | – |
+  | Bonus nur bei höchstens 1 🔧 | 61 % | 42 % | 41 % | – |
+  | Technischer Projektleiter kostet 4 | 62 % | 41 % | 42 % | – |
+  | nur 3 Technische Projektleiter | 58 % | 42 % | 40 % | – |
+  | nur 2 Technische Projektleiter | 56 % | 42 % | 41 % | – |
+  | H2-Mitarbeiter ohne Fähigkeiten | 59 % | 43 % | 42 % | – |
+  | H2-Unterseiten durch Grundspiel-Unterseiten ersetzt | 61 % | 43 % | 44 % | – |
+  | statt H2-Karten 24 zufällige Grundspielkarten mehr | 57 % | 41 % | 38 % | – |
+  | statt H2-Karten 12 zufällige Grundspielkarten mehr | 57 % | 37 % | 38 % | – |
+  | 2 Features → Module (🔥 ♨) | 58 % | 40 % | 41 % | – |
+  | 3 Features → Module (🔥 ♨ 📡) | 57 % | 39 % | 41 % | – |
+  | 2 Module mehr und nur 2 Technische Projektleiter | 54 % | 40 % | 41 % | 33 % |
+
+  Befund: Der Kartenbonus des Technischen Projektleiters ist nicht die Ursache, die Fähigkeiten der neuen Karten insgesamt auch nicht. Ein großer Teil kommt vom größeren Stapel (90 statt 66 Karten): Schon 24 zusätzliche Kopien von Grundspielkarten heben die Rolle mit Change Request zu dritt um 4 Punkte, 12 Kopien nicht. Weniger Technische Projektleiter helfen nur zu zweit, mehr Module nur mit Change Request. Die Rolle Projektentwicklung lag schon ohne H2-Karten über dem fairen Wert (3 P 38 %, 2 P mit CR 57 %).
+- **Offen:** Release-Managerin (Bezug zu den Ereignissen fehlt, Rückmeldung Projektinhaber); Gegenmaßnahme Projektentwicklung (siehe oben) entscheiden; danach vollständige Simulation nach Checkliste.
+- **Offen:** Playtest der Vertriebler- und Projektleiter-Karten; ggf. Kosten senken, falls niemand sie einstellt. PDFs von H0.3 hier mit Chromium gebaut; unter Windows mit Edge neu bauen.

@@ -151,14 +151,14 @@ class Game {
   handLimit(p) { return (this.mk === "hand5" ? 5 : 7) + (p.roleKey === "Admin" ? 2 : 0); }
   hireCost(p, c) {
     return Math.max(0, c.cost - (p.roleKey === "Admin" ? 1 : 0) - (this.has(p, "HR Officer") ? 1 : 0) - (this.mk === "hirecut" ? 1 : 0) - (this.event && this.event.name === "Back from Parental Leave" ? 1 : 0))
-      + (this.event && this.event.name === "Skills Shortage" ? 1 : 0);
+      + (this.evHits(p, "Skills Shortage") ? 1 : 0);
   }
   // v0.10: upgrade an employee to a hand card of the same role with equal or higher hire cost.
   // Pay the difference, min. 1; Administration: its −1 applies, min. 0. Skills Shortage: +1.
   upgradeCost(p, old, c) {
     const diff = c.cost - old.card.cost;
     const red = (p.roleKey === "Admin" ? 1 : 0) + (this.has(p, "HR Officer") ? 1 : 0); // Administration role, HR Officer (Hotfix 2)
-    return (red ? Math.max(0, diff - red) : Math.max(1, diff)) + (this.event && this.event.name === "Skills Shortage" ? 1 : 0);
+    return (red ? Math.max(0, diff - red) : Math.max(1, diff)) + (this.evHits(p, "Skills Shortage") ? 1 : 0);
   }
   // Hotfix 2, role Training: once per quarter a promotion costs no action; promoting an employee with hire cost 0 or 1 gives +1★.
   canFreeUpgrade(p) { return p.roleKey === "Training" && p.roleOnce; }
@@ -167,13 +167,13 @@ class Game {
     return p.team.filter((e) => !e.isRole && e.role === c.role && c.cost >= e.card.cost && this.upgradeCost(p, e, c) <= p.hand.length - 1)
       .map((e) => ({ type: "upgrade", card: c, old: e, cost: this.upgradeCost(p, e, c) }));
   }
-  product(withPending = false) {
+  product(withPending = false, p = null) {
     const cnt = countOf(icons(D.core.icons).concat(this.mk === "cloud" ? ["🔌"] : []));
     for (const p of this.players) for (const r of p.repo) {
       if (r.facedown || (r.pending && !withPending)) continue;
       for (const i of r.card.biconsArr) cnt[i] = (cnt[i] || 0) + 1;
     }
-    if (this.event && this.event.name === "Dead Zone" && !this.released("Offline Mode")) cnt["📱"] = 0;
+    if (this.event && this.event.name === "Dead Zone" && !this.released("Offline Mode") && (!p || this.evHits(p, "Dead Zone"))) cnt["📱"] = 0;
     return cnt;
   }
   tableStars(p) {
@@ -182,10 +182,39 @@ class Game {
   hasOldColleague(p) { return p.team.some((e) => e.name.startsWith("The Colleague Who Understands")); }
   // ---------------------------------------------------------------- Hotfix 2 H0.3: main-deck employees
   has(p, name) { return p.team.some((e) => e.name === name); }
-  // The current event is `name` and affects p (DevOps Engineer and Data Protection Officer shield their owner from some events).
+  // The current event is `name` and affects p. DevOps Engineer shields two events; the Data Protection Officer once per game any
+  // event (except those that change the shared product: Release Postponed, Wrong Coordinate System, Intern Deletes the Test Database).
   evHits(p, name) {
-    const shield = { "Merge Conflict": "DevOps Engineer", "Update During the Customer Demo": "DevOps Engineer", "New Regulation": "Data Protection Officer", "Penetration Test": "Data Protection Officer" };
-    return !!(this.event && this.event.name === name) && !(shield[name] && this.has(p, shield[name]));
+    const shield = { "Merge Conflict": "DevOps Engineer", "Update During the Customer Demo": "DevOps Engineer" };
+    return !!(this.event && this.event.name === name) && !(shield[name] && this.has(p, shield[name])) && p.evImmuneQ !== this.q;
+  }
+  // AI: use the Data Protection Officer on this event? Only when it clearly hurts p.
+  dpoWorth(p, ev) {
+    const max = (f) => Math.max(...this.players.map(f));
+    switch (ev) {
+      case "Headhunter Calls": return p.team.length === max((o) => o.team.length) && p.team.length > 1;
+      case "License Audit": return p.contracts.length > 0 && p.contracts.length === max((o) => o.contracts.length) && p.hand.length >= 2;
+      case "Budget Cut": return p.hand.length >= 6;
+      case "Penetration Test": return p.contracts.some((c) => c.c.techArr.includes("🔌")) && !this.released("Single Sign-On");
+      case "Excavator Finds the Cable": return p.contracts.some((c) => c.c.techArr.includes("🗺")) && this.q >= 3;
+      case "Autumn Storm": return p.contracts.some((c) => c.c.sectorsArr.some((s) => s === "⚡" || s === "📡")) && !p.contracts.some((c) => c.c.kw.includes("Tree assessment"));
+      default: return (ev === "New Regulation" || ev === "Dead Zone") && this.q >= 3;
+    }
+  }
+  async dataProtection() {
+    const ev = this.event.name;
+    if (["Release Postponed", "Wrong Coordinate System", "Intern Deletes the Test Database"].includes(ev)) return;
+    for (const p of this.players) {
+      if (!this.has(p, "Data Protection Officer") || p.dpoUsed) continue;
+      const use = p.isHuman
+        ? await this.ui.chooseOption({ title: NM("Data Protection Officer"), text: T(`Once per game: shall <b>${N(this.event)}</b> not affect you this quarter?`, `Einmal pro Partie: Soll <b>${N(this.event)}</b> dich in diesem Quartal nicht betreffen?`),
+            options: [{ label: T("Yes, use it now", "Ja, jetzt einsetzen"), value: true }, { label: T("No, save it", "Nein, aufheben"), value: false }] })
+        : this.dpoWorth(p, ev);
+      if (!use) continue;
+      p.dpoUsed = true;
+      p.evImmuneQ = this.q;
+      this.log(T(`${this.pname(p)}: ${NM("Data Protection Officer")} — ${N(this.event)} doesn't affect you this quarter.`, `${this.pname(p)}: ${NM("Data Protection Officer")} — ${N(this.event)} betrifft dich in diesem Quartal nicht.`), "good");
+    }
   }
   tenderCost(p, con) { return con.kw.includes("Public tender") && !this.has(p, "In-House Counsel") ? this.n : 0; }
   // [cards, ★] a ready Sales employee (or Sales role card) adds when you sell `con`
@@ -453,7 +482,9 @@ class Game {
     if (this.q === 4) for (let i = 0; i < 2 && this.cdeck.length; i++) this.reveal(4);
     if (this.q === 3) for (const p of this.players) await this.exhaustLeast(p, T("summer holidays", "Sommerurlaub"));
     const ev = this.event.name;
+    await this.dataProtection();
     for (const p of this.players) {
+      if (!this.evHits(p, ev)) continue;
       if (ev === "Meeting That Could Have Been an Email") await this.exhaustLeast(p, T("meeting", "Meeting"));
       else if (ev === "Excavator Finds the Cable" && p.contracts.some((c) => c.c.techArr.includes("🗺"))) {
         let payCard = p.hand.length >= 3;
@@ -465,7 +496,7 @@ class Game {
         p.tickets -= 1;
         this.log(T(`${this.pname(p)}: 1 🎫 lost in migration → ${p.tickets}.`, `${this.pname(p)}: 1 🎫 bei der Migration verloren → ${p.tickets}.`), "good");
       } else if (ev === "Month-End Close") this.give(p, this.tools(p), T("month-end close", "Monatsabschluss"));
-      else if (ev === "Penetration Test" && this.evHits(p, ev) && p.contracts.some((c) => c.c.techArr.includes("🔌")) && !this.released("Single Sign-On")) this.takeTickets(p, 1, N(this.event));
+      else if (ev === "Penetration Test" && p.contracts.some((c) => c.c.techArr.includes("🔌")) && !this.released("Single Sign-On")) this.takeTickets(p, 1, N(this.event));
       else if (ev === "Christmas Party" && p.tickets) {
         p.tickets -= 1;
         this.log(T(`${this.pname(p)}: Christmas party, 1 🎫 forgotten → ${p.tickets}.`, `${this.pname(p)}: Weihnachtsfeier, 1 🎫 vergessen → ${p.tickets}.`), "good");
@@ -480,7 +511,7 @@ class Game {
     }
     if (ev === "License Audit") {
       const m = Math.max(...this.players.map((p) => p.contracts.length));
-      for (const p of this.players) if (m && p.contracts.length === m) await this.pay(p, Math.min(2, p.hand.length), null, T("the license audit", "das Lizenzaudit"));
+      for (const p of this.players) if (m && p.contracts.length === m && this.evHits(p, ev)) await this.pay(p, Math.min(2, p.hand.length), null, T("the license audit", "das Lizenzaudit"));
     }
     if (ev === "Intern Deletes the Test Database") {
       const rel = this.players.flatMap((o) => (this.has(o, "Release Manager") ? [] : o.repo)).filter((r) => !r.pending && !r.facedown);
@@ -494,7 +525,7 @@ class Game {
     if (ev === "Headhunter Calls") {
       const m = Math.max(...this.players.map((p) => p.team.length));
       for (const p of this.players) {
-        if (p.team.length !== m || m <= 1) continue;
+        if (p.team.length !== m || m <= 1 || !this.evHits(p, ev)) continue;
         const cand = p.team.filter((e) => !e.isRole && !e.name.startsWith("The Colleague"));
         if (!cand.length) continue;
         const ai = cand.slice().sort((a, b) => (this.roleNeed(p, a.role) + a.card.cost * 0.1) - (this.roleNeed(p, b.role) + b.card.cost * 0.1))[0];
@@ -564,7 +595,7 @@ class Game {
     if (p.roleKey === "Standard Dev") cost -= 1;
     if (e.name === "Data Model Architect" && c.dm) cost = 0;
     if (e.name === "App Developer" && c.biconsArr.includes("📱")) cost -= 1;
-    cost = Math.max(0, cost) + (this.event && this.event.name === "Feature Freeze" ? 1 : 0);
+    cost = Math.max(0, cost) + (this.evHits(p, "Feature Freeze") ? 1 : 0);
     if (this.hackathonFree(p)) cost = 0;
     return cost;
   }
@@ -596,7 +627,7 @@ class Game {
     if (this.q < (con.availFrom || 0) && !this.has(p, "In-House Counsel")) return null;
     if (p.hand.length < this.tenderCost(p, con)) return null;
     const presales = this.ready(p).filter((e) => e.name === "Pre-Sales Demo Magician");
-    const prod = this.product(presales.length > 0 || con.kw.includes("Pilot customer"));
+    const prod = this.product(presales.length > 0 || con.kw.includes("Pilot customer"), p);
     const req = con.techArr.concat(this.evHits(p, "New Regulation") ? ["📊"] : []);
     const reqC = countOf(req);
     const missing = [];
