@@ -631,3 +631,31 @@ Alle neuen Karten liegen innerhalb der Spanne ihres Typs. Am oberen Rand sind de
   Geschäftsführung / Training mit H2-Karten: 50/51 % (2 P), 33/30 % (3 P), 21/23 % (4 P), 17/19 % (5 P mit CR).
 - **Offen:** Die Projektentwicklung gewinnt mit den H2-Karten im Mittel noch etwa 2 Prozentpunkte, zu dritt mit Change Request 4–5. Sie ist aber schon ohne Hotfix 2 die stärkste Rolle (2 P 55–57 %, 3 P 37–38 %). Eine Anpassung der Rolle im Grundspiel (v0.12) würde beides angehen; danach vollständige Simulation nach Checkliste.
 - **Offen:** Playtest der Vertriebler- und Projektleiter-Karten; ggf. Kosten senken, falls niemand sie einstellt. PDFs von H0.3 hier mit Chromium gebaut; unter Windows mit Edge neu bauen.
+
+## Rolle Projektentwicklung: Balance-Varianten (Analyse 9.12.2026, nur simuliert)
+
+**Problem:** Die Projektentwicklung ist im Grundspiel die stärkste Rolle (fair 50/33/25 %, gemessen 54/37/30 % bei 2/3/4 Personen, mit Change Request bis 58 % zu zweit), mit Testfall noch etwas stärker. Außerdem ist der Technische Projektleiter (Testfall, Kosten 2, zwei Symbole, +1 Karte je 🔧) dem Projektentwickler des Grundspiels (Kosten 2, ein Symbol) klar überlegen.
+
+Siegquote der Rolle Projektentwicklung, je 4000 Partien (`--set …`; TF = Testfall `--hotfix2`):
+
+| Variante | 2 P | 3 P | 4 P | 2 P + CR | 3 P + CR | 4 P + CR | 5 P + CR |
+|---|---|---|---|---|---|---|---|
+| fair | 50 | 33 | 25 | 50 | 33 | 25 | 20 |
+| aktuelle Regel | 54 | 37 | 30 | 58 | 38 | 29 | 27 |
+| Sparten-🔧 ohne Projekterlös (`sector_no_payout`) | 53 | 36 | 27 | – | 36 | – | – |
+| 1 von 2 Sparten-🔧 mit Erlös (`sector_paid=1`) | 54 | 37 | 29 | – | 37 | – | – |
+| Sparte höchstens 1× pro Quartal (`sector_once_per_q`) | 54 | 37 | 29 | – | 37 | – | – |
+| Datenmodell-Upgrade doppelt wie bei allen (`projdev_dm_single=False`) | 38 | 20 | 11 | – | 20 | – | – |
+| Datenmodell doppelt, aber kein Skript-🎫 (`projdev_dm_mode="noscript"`) | 41 | 24 | 16 | – | 25 | – | – |
+| Datenmodell: nur jedes 2. 🔧 doppelt (`projdev_dm_mode="half"`) | 46 | 28 | 20 | – | 30 | – | – |
+| **3 🔧 je Sparte** (`projdev_sector_tools=3`) | 47 | 29 | 22 | 48 | 31 | 23 | 20 |
+| **2 🔧 + 1 🎫 je Sparte** (`sector_tix=1`) | 49 | 35 | 27 | 52 | 34 | 25 | 23 |
+| mit TF (aktuell, Technischer PL kostet 2) | 55 | 40 | 35 | 58 | 42 | 33 | 30 |
+| mit TF: 3 🔧 je Sparte, Technischer PL kostet 3 | 50 | 33 | 27 | 50 | 34 | 27 | 21 |
+| mit TF: 2 🔧 + 1 🎫 je Sparte, Technischer PL kostet 3 | 53 | 39 | 31 | 54 | 39 | 31 | 26 |
+
+- Die eigentliche Stärke der Rolle ist der Schutz bei Datenmodell-Upgrades; ihn zu schwächen ist durchweg zu hart. Die Sparten-Abdeckung selbst ist der bessere Hebel.
+- **3 🔧 je Sparte:** mit Testfall fast genau fair (mittlere Abweichung 0,9 Punkte), ohne Testfall etwas zu schwach (2,3 Punkte; 3 P 29 %, 4 P 22 %).
+- **2 🔧 + 1 🎫 je Sparte:** ohne Testfall am besten (1,6 Punkte), mit Testfall wieder zu stark (5,3 Punkte, wie heute).
+- **Technischer Projektleiter:** Kosten 3, ein Symbol, ohne Bonus oder nicht abrechenbar ändern die Rolle Projektentwicklung nicht messbar (je ±2 Punkte, 3 P mit TF 40–42 %). Mit Kosten 3 (zwei Symbole, +1 Karte je 🔧) ist er nicht mehr strikt besser als der Projektentwickler, sondern eine teurere Fachkraft wie die Senior-Beraterin.
+- **Offen:** Entscheidung Projektinhaber; danach Regeln (Grundspiel v0.12, Testfall T0.4), Simulator-Standard, Browserspiel, Regelvideo prüfen.

@@ -150,6 +150,14 @@ VARIANT.update(h2_mods={})
 VARIANT.update(seed_offset=0)
 # Test: h2_cost = {employee name: hire cost}, h2_skills = {card id: skills} for Testfall cards.
 VARIANT.update(h2_cost={}, h2_skills={})
+# Test: tl_nobill = the Tech Lead (Testfall) can't book billable hours.
+VARIANT.update(tl_nobill=False)
+# Tests (balance of the Project Development role): projdev_dm_mode = "single" (rule: your 🔧 count once at data-model upgrades)
+# | "noscript" (they count double like everyone's, but you take no 🎫 for migration scripts) | "half" (only every 2nd 🔧 of yours
+# counts double, rounded down); sector_paid = how many of the sector 🔧 earn project payout (None = all).
+VARIANT.update(projdev_dm_mode="single", sector_paid=None)
+# Test: sector_tix = 🎫 the Project Development role takes per sector it covers.
+VARIANT.update(sector_tix=0)
 # events an employee shields its owner from (Testfall main-deck cards)
 EVENT_SHIELD = {"Merge Conflict": "DevOps Engineer", "Update During the Customer Demo": "DevOps Engineer"}
 # Data Protection Officer (Testfall): once per game an event doesn't affect you (events that change the shared product,
@@ -493,7 +501,7 @@ class Game:
                 cap[id(e)] -= 1
                 mark(e)
                 tools += VARIANT["projdev_sector_tools"]
-                tix += e.name == "Script Wizard"
+                tix += (e.name == "Script Wizard") + VARIANT["sector_tix"]
                 sect_cov += 1
             miss_sect = []
         elif sector_by_pd:
@@ -552,6 +560,8 @@ class Game:
         """🔧 that earn project payout (variant: sector 🔧 may earn none)."""
         if VARIANT["sector_no_payout"]:
             return plan.tools - getattr(plan, "sect_cov", 0) * VARIANT["projdev_sector_tools"]
+        if VARIANT["sector_paid"] is not None:
+            return plan.tools - getattr(plan, "sect_cov", 0) * (VARIANT["projdev_sector_tools"] - VARIANT["sector_paid"])
         return plan.tools
 
     def payout_rate(self, con):
@@ -851,7 +861,8 @@ class Game:
                     self.log("  - free promotion (Training role, once per quarter):")
                     self.act_upgrade(p, barg)
                     return self.take_action(p)
-        billable = sorted((e for e in self.ready(p) if e.role in ("Project Dev", "Consultant") and e.name != "E-Learning Author"),
+        billable = sorted((e for e in self.ready(p) if e.role in ("Project Dev", "Consultant") and e.name != "E-Learning Author"
+                           and not (VARIANT["tl_nobill"] and e.name == "Tech Lead")),
                           key=lambda e: -self.book_extra(e)[0] + (0.3 * (self.n - 1) if self.book_extra(e)[1] else 0))
         nb = ((3 if self.motto == "billable3" else 2) if billable else 1) + (VARIANT["consult_book_bonus"] if p.role_key == "Consultant" else 0) \
             + (self.book_extra(billable[0])[0] if billable else 0)
@@ -1213,7 +1224,11 @@ class Game:
             self.stats["releases"] += 1
             self.stats["dm_releases"] += dm
             for p in self.players:
-                units = self.mig_units(p) * (2 if dm and not (VARIANT["projdev_dm_single"] and p.role_key == "Project Dev") else 1)
+                pd_single = VARIANT["projdev_dm_single"] and p.role_key == "Project Dev"
+                if pd_single and dm and VARIANT["projdev_dm_mode"] == "half":
+                    units = self.mig_units(p) + self.mig_units(p) // 2
+                else:
+                    units = self.mig_units(p) * (2 if dm and not (pd_single and VARIANT["projdev_dm_mode"] == "single") else 1)
                 ignore = 0
                 if any(e.name == "Gantt Artist" for e in p.team):
                     ignore += 2
@@ -1234,7 +1249,8 @@ class Game:
                     self.pay(p, pay_n, why="migration")
                     self.take_tickets(p, units - pay_n, "migration")
                     self.stats["migration_units"] += units
-                if dm and p.contracts and not any(e.name.startswith("The Colleague") or e.name == "Test Manager" for e in p.team) \
+                if dm and p.contracts and not (p.role_key == "Project Dev" and VARIANT["projdev_dm_mode"] == "noscript") \
+                        and not any(e.name.startswith("The Colleague") or e.name == "Test Manager" for e in p.team) \
                         and not (p.role_key == "QA" and VARIANT["qa_dm_immune"]) and not getattr(p, "arch_safe", False):
                     self.take_tickets(p, 1, "data-model migration scripts")
                 if not self.has(p, "In-House Counsel"):
