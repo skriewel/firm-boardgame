@@ -338,7 +338,6 @@ img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline
 .moreopts .expopts { background: #fff; }
 .optbadge { display: inline-block; font-weight: 600; font-size: 12px; color: var(--muted); margin-left: 6px; }
 .optbadge.on { color: #fff; background: var(--accent); border-radius: 999px; padding: 1px 8px; }
-.pcq { margin: 0 0 8px; }
 .setupbox .pcs { margin: 0; }
 .setupbox .pc { background: var(--accent); color: #fff; padding: 12px 10px; min-width: 120px; }
 .setupbox .pc:hover { background: #2b4c86; }
