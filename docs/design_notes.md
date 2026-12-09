@@ -693,4 +693,5 @@ Ausgangslage v0.12 (Change Request, 4000 Partien je Zeile; Technische Projektlei
 
 - Das Gratis-Symbol spielt kaum eine Rolle; die Stärke ist die Obergrenze bei der Migration. Eine allgemein höhere Obergrenze trifft alle Personenzahlen (zu viert/fünft dann zu schwach).
 - Nur zu zweit wirkt eine eigene Obergrenze: „(zu zweit: keine Obergrenze)“ bringt 49 %, „(zu zweit: 8)“ 51 %. Mit Testfall bleibt die Rolle zu zweit trotzdem bei 55–57 %: Die vier Technischen Projektleiter (Projektentwickler) stärken sie zusätzlich.
+- Einwand Projektinhaber: „zu zweit keine Obergrenze“ ließe der Rolle zu zweit kaum eine Fähigkeit. Geprüft: feste Ersparnis statt Obergrenze („Ignoriere bis zu X deiner 🔧“, `tpl_ignore`) → viel zu stark: X = 2: 67/51/41/31 %, X = 3: 71/55/47/36 %, X = 4: 73/58/49/38 % (2/3/4/5 P). Verworfen. Die Obergrenze ist also die mildere Form; zu zweit ist sie etwa 7 Punkte wert (56 % mit, 49 % ohne).
 - **Offen:** Entscheidung Projektinhaber; ggf. zusätzlich ein Testfall-Hebel (z. B. Ersatzkarte wie bei der Projektentwicklung), noch nicht simuliert.

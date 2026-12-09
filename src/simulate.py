@@ -165,6 +165,8 @@ VARIANT.update(tpl_mig_per_contract=False)
 VARIANT.update(tpl_free_per_sale=None, tpl_free_per_q=None)
 # Test: tpl_mig_cap_2p = migration cap of the Technical Project Lead role with 2 players only (None = tpl_mig_cap; 99 = no cap).
 VARIANT.update(tpl_mig_cap_2p=None)
+# Test: tpl_ignore = instead of the cap, the Technical Project Lead role ignores up to this many of its 🔧 at migration (like Gantt Artist).
+VARIANT.update(tpl_ignore=None)
 # events an employee shields its owner from (Testfall main-deck cards)
 EVENT_SHIELD = {"Merge Conflict": "DevOps Engineer", "Update During the Customer Demo": "DevOps Engineer"}
 # Data Protection Officer (Testfall): once per game an event doesn't affect you (events that change the shared product,
@@ -1257,7 +1259,9 @@ class Game:
                 if p.role_key == "Project Dev":
                     ignore += VARIANT["projdev_ignore"]
                 units = max(0, units - ignore * (2 if dm else 1))
-                if p.role_key == "TPL":
+                if p.role_key == "TPL" and VARIANT["tpl_ignore"] is not None:
+                    units = max(0, units - VARIANT["tpl_ignore"] * (2 if dm else 1))
+                elif p.role_key == "TPL":
                     cap = sum(1 for c in p.contracts if c.active) if VARIANT["tpl_mig_per_contract"] else VARIANT.get("tpl_mig_cap", 3)
                     if self.n == 2 and VARIANT["tpl_mig_cap_2p"] is not None:
                         cap = VARIANT["tpl_mig_cap_2p"]
