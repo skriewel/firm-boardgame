@@ -28,16 +28,16 @@ BACKS = ASSETS / "backs"
 
 PRINT = ROOT / "print"
 PRINT_PARTS = {"base": PRINT / "base", "change-request": PRINT / "change-request",
-               "hotfix": PRINT / "hotfix", "hotfix-2": PRINT / "hotfix-2", "drafts": PRINT / "drafts"}
+               "hotfix": PRINT / "hotfix", "test-case": PRINT / "test-case", "drafts": PRINT / "drafts"}
 
 
 def out_path(name):
-    """Output file in print/<part>/, chosen by its name (pnp_v…/rules_v… = base game, …change-request…, …hotfix…, …hotfix-2…,
+    """Output file in print/<part>/, chosen by its name (pnp_v…/rules_v… = base game, …change-request…, …hotfix…, …test-case…,
     everything else = drafts)."""
     if "change-request" in name:
         part = "change-request"
-    elif "hotfix-2" in name:
-        part = "hotfix-2"
+    elif "test-case" in name:
+        part = "test-case"
     elif "hotfix" in name:
         part = "hotfix"
     elif re.match(r"(pnp|rules)_v\d", name):

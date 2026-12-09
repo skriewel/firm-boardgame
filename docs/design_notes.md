@@ -397,6 +397,8 @@ Je 3.000 Partien mit Kernpaket, ohne optionale Module. Fair wären 50 / 33 / 25 
 
 Kernpaket-Kunden ohne Sparte: Zusammen mit dem Ereignis „Anwendertreffen“ steigt die Zahl der Verkäufe in Q1 in der Simulation um 30–65 %.
 
+> **Hinweis (9.12.2026):** Die Mini-Erweiterung „Hotfix 2“ heißt seit T0.3 **„Testfall“ / „Test Case“** (Versionen `T0.x`, Karten-IDs `TR`, `TA`, `TM`). Die folgenden Abschnitte verwenden noch den alten Namen.
+
 ## Rolle „Geschäftsführung“ (Mini-Erweiterung „Hotfix 2“, H0.1)
 
 **Fähigkeit (Variante A „KPIs festlegen“):** Spielbeginn: Ziehe 2 zusätzliche Auszeichnungen, lege 1 davon offen dazu. Spielende: +1★ für jede Auszeichnung, die du gewinnst. Flavor: „Die Geschäftsführung legt die Kennzahlen fest – und erfüllt sie rein zufällig selbst.“
@@ -548,3 +550,84 @@ Alle neuen Karten liegen innerhalb der Spanne ihres Typs. Am oberen Rand sind de
 
 - Test mit 6 statt 12 Karten (3 P Grundspiel, 4 P mit CR): ebenfalls keine systematische Verschiebung, Ø Punkte −0,1.
 - **Offen:** Entscheidung 12 oder 6 Karten; Umsetzung in Regeln, PnP und Browserspiel; 6 Illustrations-Prompts (Mitarbeiter, 13:5). Der Simulator bewertet Fähigkeiten beim Einstellen nicht (gierige KI), Menschen werden Prokurist und Personalreferentin gezielter nutzen.
+
+## Hotfix 2: neue Hauptdeck-Karten (H0.2 → H0.3)
+
+**Ziel:** Mehr Abwechslung im Hauptstapel, ohne neue Regeln. Grundlage: Ideenlisten des Projektinhabers (Mitarbeiter und Features, jeweils ★-Favoriten) und 21 gelieferte Illustrationen. Ins Spiel kommen genau die Mitarbeiter mit Bild.
+
+**Umfang:** 24 Hauptkarten (IDs H2M01–H2M24, `booster2.py`), Paarung oben/unten per Zufall mit `SEED = 2`. Mit Hotfix 2 hat der Hauptstapel 90 statt 66 Karten.
+
+- **Mitarbeiter (oben):** 21 Mitarbeiter, der Technische Projektleiter 4× mit verschiedenen Skills (🗺🔌, 🔌📱, 📊🔌, 🗺📱). Verteilung 5 Standardentwickler / 4 Projektentwickler / 4 Berater / 4 Vertriebler / 4 Supportler / 3 Projektleiter, nah an den Anteilen des Grundspiels (15/13/10/11/11/6 von 66, auf 24 umgerechnet 5,5/4,7/3,6/4,0/4,0/2,2). Ohne Flavortexte (Vorgabe).
+- **Features und Module (unten):** 3 Module (🔥 ♨ 📡), 17 Features mit 1 Symbol, 4 mit 2 Symbolen; Technik 🔌7 📊6 📱6 🗺6; Ø Entwicklungskosten 1,33 (Grundspiel 1,38), Ø ★ 1,79 (1,80); 3× 🧬 (auf 24 Karten umgerechnet 2,9); 1× 0/0. Nur ★-Favoriten; nicht dabei sind „Automatisierte Tests“, „Druckvorlagen-Designer“, „Höhenprofil“, „Genehmigungsverfahren“, „Marktkommunikation“, „Schichtplan-App“ (zu viel 🗺/📊, ★-Schnitt). Unter den Favoriten hatte nur „Mandantenfähigkeit“ ein 🧬. Zwei Favoriten bekommen deshalb eines, mit +1★ nach der Faustregel: „Baumkataster“ (🗺, 1/2 🧬; ein Baumkataster bringt eine neue Objektklasse ins Datenmodell) und „Anlagenbuchhaltung“ (📊, 1/3 🧬; Anlagen brauchen neue kaufmännische Attribute). In einem ersten Entwurf standen dafür die Nicht-Favoriten „Neues Koordinatenreferenzsystem“ und „Neue Netzgebietsstruktur“; auf Wunsch ersetzt.
+- **Flavortexte Features:** übernommen, wo sie eine klare Pointe haben. Gestrichen: „Kalte Nahwärme“ (sachlich schief: kalte Nahwärme ist kalt und nah), „Netzberechnung“ (Pointe unklar), „Audit-Log“ (keine Pointe).
+
+**Anpassungen gegenüber den Ideenlisten (Einfachheit, keine Buchführung, Thema):**
+- Datenschutzbeauftragte: wie in der Ideenliste einmal pro Partie ein Ereignis ignorieren (Entscheidung beim Aufdecken, gilt für das Quartal); als Erinnerung wird die Karte danach um 180° gedreht. Ausgenommen sind Ereignisse, die das gemeinsame Produkt verändern. Ein Zwischenstand („Neue Verordnung“ und „Pentest“ betreffen dich nicht) wurde auf Rückmeldung verworfen: kein erkennbarer Bezug.
+- Release-Managerin: „Merge-Konflikt“ hatte schon der DevOps-Engineer. Umgesetzt (Entscheidung Projektinhaber 9.12.2026): „Beim Service Release: Ist mindestens eine deiner Karten dabei, entferne 1 🎫“ (Release sauber abgenommen). Verworfen: Schutz vor „Falsches Koordinatensystem“ und „Praktikant löscht die Testdatenbank“ (kein erkennbarer Bezug), „Release verschoben betrifft dich nicht“ (nur mit Change Request, Migrationsfrage zu kompliziert).
+- Bid-Managerin und Partnermanager: zusätzlich „Beim Verkaufen: +1 Karte“, sonst wären sie fast ohne Wirkung (Ausschreibung: 3 Kunden; Partnerbetrieb nur mit Change Request).
+- E-Learning-Autor: „[Frei] Erschöpfen: ziehe 1 Karte“ statt „einmal pro Quartal“ (das Erschöpfen ersetzt die Strichliste).
+- Hausjuristin wirkt ohne Erschöpfen; „Gremium gilt für dich nicht“ heißt: sie darf Gremium-Verträge sofort nehmen.
+- Entwicklungsleiter: „delegiert“ ohne den anderen Standardentwickler zu erschöpfen.
+
+**Simulation** (`--hotfix2`, 2000 Partien je Zeile, Vergleich mit `--set h2_cards=False`):
+
+| Aufbau | Ø Punkte mit / ohne | Sitzplätze mit H2-Karten | Rollen (Spanne) mit / ohne |
+|---|---|---|---|
+| 2 P | 27,4 / 27,6 | 51/49 % | 46–56 % / 46–58 % |
+| 3 P | 23,2 / 23,4 | 35/32/33 % | 29–41 % / 29–39 % |
+| 4 P | 23,5 / 23,9 | 26/22/25/28 % | 21–33 % / 21–32 % |
+| 3 P + CR | 23,5 / 23,5 | 34/31/35 % | 27–42 % / 27–39 % |
+| 5 P + CR | 23,2 / 23,2 | 22/16/19/21/22 % | 15–29 % / 16–28 % |
+| 3 P + Hotfix | 23,3 / 23,8 | 34/32/34 % | 28–41 % / 29–39 % |
+
+- Die Karten verschieben Ø-Punkte um höchstens 0,4 (etwas weniger Verträge, etwas weniger 🎫) und Siegquoten nur im Rauschen (±2–3 Prozentpunkte bei 2000 Partien). Projektentwicklung liegt mit und ohne die Karten oben (bekannter Punkt).
+- **Grenze der Simulation:** Die gierige KI stellt Vertriebler und Projektleiter fast nie ein (auch keine Vertriebler des Grundspiels). Prokurist, Hausjuristin, Bid-Managerin, Partnermanager, Personalreferentin, Kaufmännischer Leiter und Controllerin sind daher praktisch ungetestet; ihre Stärke muss der Playtest zeigen. Gut abgedeckt sind Standardentwickler, Technischer Projektleiter, Berater und Supportler.
+- Browserspiel: Option „Hotfix-2-Karten“ mischt die 24 Karten ein; der E-Learning-Autor hat einen eigenen Knopf (frei), die Webinar-Moderatorin einen eigenen Knopf beim Stundenbuchen; Kartenliste mit Schalter „+ Hotfix 2“.
+- **Projektentwicklung (Analyse 9.12.2026):** Mit den H2-Karten steigt die Rolle Projektentwicklung. Testläufe mit je 4000 Partien (Siegquote der Rolle Projektentwicklung; fair 50 / 33 / 33 / 25 %):
+
+  | Variante | 2 P + CR | 3 P + CR | 3 P | 4 P + CR |
+  |---|---|---|---|---|
+  | ohne H2-Karten | 57 % | 37 % | 38 % | 34 % |
+  | mit H2-Karten (Entwurf) | 61 % | 42 % | 41 % | 33 % |
+  | Technischer Projektleiter ohne Kartenbonus | 62 % | 42 % | 40 % | – |
+  | Bonus nur bei höchstens 1 🔧 | 61 % | 42 % | 41 % | – |
+  | Technischer Projektleiter kostet 4 | 62 % | 41 % | 42 % | – |
+  | nur 3 Technische Projektleiter | 58 % | 42 % | 40 % | – |
+  | nur 2 Technische Projektleiter | 56 % | 42 % | 41 % | – |
+  | H2-Mitarbeiter ohne Fähigkeiten | 59 % | 43 % | 42 % | – |
+  | H2-Unterseiten durch Grundspiel-Unterseiten ersetzt | 61 % | 43 % | 44 % | – |
+  | statt H2-Karten 24 zufällige Grundspielkarten mehr | 57 % | 41 % | 38 % | – |
+  | statt H2-Karten 12 zufällige Grundspielkarten mehr | 57 % | 37 % | 38 % | – |
+  | 2 Features → Module (🔥 ♨) | 58 % | 40 % | 41 % | – |
+  | 3 Features → Module (🔥 ♨ 📡) | 57 % | 39 % | 41 % | – |
+  | 2 Module mehr und nur 2 Technische Projektleiter | 54 % | 40 % | 41 % | 33 % |
+
+  **Korrektur (größere Stichproben):** Die Läufe mit 4000 Partien schwanken untereinander um etwa ±2 Prozentpunkte; der Schluss „der größere Stapel ist die Ursache“ war damit nicht belastbar. Nachmessung mit je 8000 Partien, 3 P mit Change Request, mehrere Startwerte (`seed_offset`):
+
+  | Variante | Projektentwicklung |
+  |---|---|
+  | ohne H2-Karten (4 Läufe) | 39 / 35 / 36 / 39 % |
+  | mit H2-Karten (4 Läufe) | 44 / 43 / 43 / 41 % |
+  | +24 Grundspielkarten statt H2-Karten | 40 % |
+  | H2-Mitarbeiter ohne Fähigkeiten / H2-Unterseiten durch Grundspiel ersetzt / beides | 43 / 44 / 43 % |
+  | Technischer Projektleiter kostet 2 (3 Läufe) | 41 / 41 / 41 % |
+  | 3 P ohne CR: ohne H2 / mit H2, Technischer Projektleiter kostet 2 | 38–39 % / 39 % |
+
+  Befund: Der Effekt (+5 Punkte mit CR zu dritt) ist echt. Er kommt weder vom größeren Stapel noch von den Fähigkeiten oder Unterseiten, sondern von der Zusammensetzung der neuen Mitarbeiter. Die Projektentwicklung selbst punktet nicht mehr (Ø 25,4 mit und ohne H2, 3000 Partien), die anderen Rollen punkten weniger (Ø 23,5 → 23,3, Verträge 3,20 → 3,10 je Person) und stellen weniger Projektentwickler ein (0,59 → 0,53). Erklärung: Die anderen Rollen brauchen günstige Projektentwickler und Berater, um Technik-Symbole beim Verkauf abzudecken. Unter den H2-Karten sind kaum günstige Abdecker (alle vier Technischen Projektleiter kosten 3, die Berater haben nur ein Symbol oder können nicht abrechnen), ihr Anteil im Stapel sinkt (günstige Abdecker mit Kosten ≤ 2: Grundspiel 15 von 66 = 23 %, mit H2 18 von 90 = 20 %). Die Projektentwicklung hängt weniger davon ab (Rollenkarte mit allen Symbolen, Sparten-Abdeckung). Ein günstigerer Technischer Projektleiter (Kosten 2) beseitigt den Effekt ohne CR und halbiert ihn mit CR. Die Rolle lag schon ohne H2-Karten über dem fairen Wert (3 P 38 %, 2 P mit CR 57 %).
+- **Umgesetzt (Entscheidung Projektinhaber 9.12.2026):** Technischer Projektleiter und Change-Managerin kosten 2 statt 3. Die zweite Lesart („Erfahrener Trainer mit 📊📱“) wirkte gleich (3 P mit CR, je 3 × 8000 Partien: 40/42/41 % gegenüber 41/42/41 %). Vollständige Simulation (4000 Partien je Zeile, `--hotfix2`, Vergleich `--set h2_cards=False`):
+
+  | Aufbau | Projektentwicklung mit / ohne H2-Karten | Ø Punkte mit / ohne | Rollen mit H2 (Spanne) | Sitzplätze mit H2 |
+  |---|---|---|---|---|
+  | 2 P | 55 / 55 % | 27,5 / 27,6 | 45–55 % | 52/48 % |
+  | 3 P | 40 / 38 % | 23,3 / 23,4 | 30–40 % | 34/32/34 % |
+  | 4 P | 35 / 32 % | 23,5 / 23,9 | 20–35 % | 26/23/25/27 % |
+  | 2 P + CR | 58 / 57 % | 28,1 / 28,2 | 42–60 % | 51/49 % |
+  | 3 P + CR | 42 / 37 % | 23,6 / 23,7 | 29–42 % | 35/32/34 % |
+  | 4 P + CR | 33 / 34 % | 23,5 / 23,7 | 21–33 % | 27/23/23/27 % |
+  | 5 P + CR | 30 / 27 % | 23,1 / 23,3 | 16–30 % | 23/17/19/20/21 % |
+  | 3 P + Hotfix | 38 / 38 % | 23,4 / 23,7 | 29–38 % | 35/31/34 % |
+  | 4 P + CR + Hotfix | 33 / 30 % | 23,3 / 23,7 | 21–33 % | 26/23/25/27 % |
+
+  Geschäftsführung / Training mit H2-Karten: 50/51 % (2 P), 33/30 % (3 P), 21/23 % (4 P), 17/19 % (5 P mit CR).
+- **Offen:** Die Projektentwicklung gewinnt mit den H2-Karten im Mittel noch etwa 2 Prozentpunkte, zu dritt mit Change Request 4–5. Sie ist aber schon ohne Hotfix 2 die stärkste Rolle (2 P 55–57 %, 3 P 37–38 %). Eine Anpassung der Rolle im Grundspiel (v0.12) würde beides angehen; danach vollständige Simulation nach Checkliste.
+- **Offen:** Playtest der Vertriebler- und Projektleiter-Karten; ggf. Kosten senken, falls niemand sie einstellt. PDFs von H0.3 hier mit Chromium gebaut; unter Windows mit Edge neu bauen.

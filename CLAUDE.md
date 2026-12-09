@@ -2,9 +2,9 @@
 
 Arbeitsanweisungen für Claude-Instanzen (und Menschen), die an diesem Repo arbeiten. Was hier steht, ist mit dem Projektinhaber abgestimmt. Wer davon abweichen will, fragt vorher nach.
 
-Satirisches, kompetitives Kartenspiel über die fiktive Softwarefirma **FIRMA** und ihr Produkt **BIS** (Betriebsinformationssystem mit GIS und Fachmodulen für Versorger). Grundspiel, Erweiterung „Change Request“, Mini-Erweiterungen „Hotfix“ und „Hotfix 2“ (Entwurf), jeweils Deutsch und Englisch, als Print & Play, Regel-PDF, Browserspiel und Regelvideo. Überblick und Build-Befehle: [README.md](README.md). Balance-Historie und offene Punkte: [docs/design_notes.md](docs/design_notes.md).
+Satirisches, kompetitives Kartenspiel über die fiktive Softwarefirma **FIRMA** und ihr Produkt **BIS** (Betriebsinformationssystem mit GIS und Fachmodulen für Versorger). Grundspiel, Erweiterung „Change Request“, Mini-Erweiterungen „Hotfix“ und „Testfall“ / „Test Case“ (Entwurf, früher „Hotfix 2“), jeweils Deutsch und Englisch, als Print & Play, Regel-PDF, Browserspiel und Regelvideo. Überblick und Build-Befehle: [README.md](README.md). Balance-Historie und offene Punkte: [docs/design_notes.md](docs/design_notes.md).
 
-**Aktueller Stand:** Grundspiel v0.11 · Change Request E0.5 · Hotfix H0.1 · Hotfix 2 H0.2. Die Versionsnummern stehen in `src/build_cards.py` (`VERSION`), `src/make_expansion.py` (`EXP`), `src/booster.py` und `src/booster2.py` (`VERSION`).
+**Aktueller Stand:** Grundspiel v0.11 · Change Request E0.5 · Hotfix H0.1 · Testfall T0.3. Die Versionsnummern stehen in `src/build_cards.py` (`VERSION`), `src/make_expansion.py` (`EXP`), `src/booster.py` und `src/booster2.py` (`VERSION`). Im Code heißt der Testfall weiter `booster2` bzw. `hotfix2` (Datei `booster2.py`, Simulator-Schalter `--hotfix2`, Browser-Option `hotfix2`), damit gespeicherte Einstellungen gültig bleiben; Dateien, Druck und alles Sichtbare heißen `test-case` bzw. Testfall / Test Case.
 
 ---
 
@@ -25,7 +25,7 @@ Nur die Quellen bearbeiten, dann neu bauen. Generierte Dateien nie von Hand änd
 | Quelle (bearbeiten) | Daraus erzeugt (nicht bearbeiten) |
 |---|---|
 | `src/build_cards.py` (Grundspiel-Karten, EN + DE-Namen), `src/i18n_de.py` (deutsche Texte, Schlüssel = exakter englischer Text) | `docs/cards_v*.xlsx`, `print/base/pnp_*`, Teile von `web/data.js` |
-| `src/expansion.py`, `src/booster.py`, `src/booster2.py` (Karten der Erweiterungen, EN/DE) | `print/change-request/*`, `print/hotfix/*`, `print/hotfix-2/*`, Teile von `web/data.js` |
+| `src/expansion.py`, `src/booster.py`, `src/booster2.py` (Karten der Erweiterungen, EN/DE) | `print/change-request/*`, `print/hotfix/*`, `print/test-case/*`, Teile von `web/data.js` |
 | `rules/*.md` (Regeln, DE + EN) | `print/*/rules_*.html/.pdf`, `web/rules/` |
 | Kartendaten | `docs/illustration_prompts.md` (`make_prompts.py`), `docs/icon_prompts.md` (`make_icon_prompts.py`) |
 | `assets/art_raster/` (Originalbilder) | `assets/art_print/*.jpg` (`make_art.py`), `web/art/*.webp` (`export_web_data.py`) |
@@ -38,12 +38,12 @@ Nur die Quellen bearbeiten, dann neu bauen. Generierte Dateien nie von Hand änd
 
 ## 3. Checkliste für jede Regel- oder Kartenänderung
 
-1. **Immer alle Teile mitdenken:** Grundspiel, Change Request, Hotfix **und** Hotfix 2. Auch wenn sich nur das Grundspiel ändert, prüfen, ob Karten oder Regeltexte der Erweiterungen betroffen sind (Beispiel: Befördern änderte die Texte von „Verwaltung“ und „Fachkräftemangel“).
+1. **Immer alle Teile mitdenken:** Grundspiel, Change Request, Hotfix **und** Testfall. Auch wenn sich nur das Grundspiel ändert, prüfen, ob Karten oder Regeltexte der Erweiterungen betroffen sind (Beispiel: Befördern änderte die Texte von „Verwaltung“ und „Fachkräftemangel“).
 2. **Immer Deutsch und Englisch** synchron halten: Regeln (`rules/*_de.md` und `rules/*.md` bzw. `*_en.md`), Kartentexte, Cover-Texte, Browserspiel (`web/i18n.js` und Texte in `ui.js`).
-3. **Simulieren**, bevor eine Balance-Änderung übernommen wird: je Personenzahl mindestens 1.500–2.000 Partien, Grundspiel 2–4, mit `--exp` 2–5, zusätzlich mit `--booster` und `--hotfix2`. Ergebnisse für Erweiterungen immer mitberichten.
+3. **Simulieren**, bevor eine Balance-Änderung übernommen wird: je Personenzahl mindestens 1.500–2.000 Partien, Grundspiel 2–4, mit `--exp` 2–5, zusätzlich mit `--booster` und `--hotfix2` (Testfall). Ergebnisse für Erweiterungen immer mitberichten.
 4. **Regeltexte, Karten, Simulator, Browserspiel** anpassen, dann `python src/build_all.py`.
 5. **Dokumentieren** in `docs/design_notes.md`: Problem → Änderung, Simulationstabelle, getestete und verworfene Alternativen, offene Punkte.
-6. **Version erhöhen**, wenn sich Regeln oder Karten ändern (Grundspiel `v0.x`, Change Request `E0.x`, Hotfix und Hotfix 2 `H0.x`). Alte Regeln/PnP/Videos nach `archive/` verschieben, README-Tabelle und „Stand“ anpassen.
+6. **Version erhöhen**, wenn sich Regeln oder Karten ändern (Grundspiel `v0.x`, Change Request `E0.x`, Hotfix `H0.x`, Testfall `T0.x`). Alte Regeln/PnP/Videos nach `archive/` verschieben, README-Tabelle und „Stand“ anpassen.
 7. **Regelvideo** prüfen: Muss `src/make_video.py` angepasst werden? (siehe Abschnitt 8)
 8. **Committen.**
 
@@ -70,7 +70,7 @@ Nur die Quellen bearbeiten, dann neu bauen. Generierte Dateien nie von Hand änd
 
 - **Symbole:** Sparten auf **orangen Quadraten**, Technik auf **blauen Kreisen**. Quadrate und Kreise gleich hoch, Icons zentriert und innerhalb der Form. Gleiche Darstellung auf Karten, Kunden, BIS-Kern, im Browserspiel und im Video.
 - **Siegpunkte** immer unten am Kartenrand, durch Linie oder Hintergrundfarbe abgesetzt.
-- **Eine Sprache pro Ausgabe:** Englische Karten, Print & Play, Regeln und Titel enthalten keine deutschen Namen oder Zusätze (kein deutscher Untertitel unter dem Kartennamen, kein „/ Raus damit!“), deutsche keine englischen Übersetzungen. Ausgenommen sind die festen englischen Fachbegriffe (Abschnitt 5) und Eigennamen wie „Stadtwerke Krähwinkel“. Dasselbe gilt fürs Browserspiel (Abschnitt 7).
+- **Eine Sprache pro Ausgabe:** Englische Karten, Print & Play, Regeln und Titel enthalten keine deutschen Namen oder Zusätze (kein deutscher Untertitel unter dem Kartennamen, kein „/ Raus damit!“), deutsche keine englischen Übersetzungen. Ausgenommen sind die festen englischen Fachbegriffe (Abschnitt 5) und Eigennamen wie „Stadtwerke Krähwinkel“. Dasselbe gilt fürs Browserspiel (Abschnitt 7). Reine Kartenlisten (`web/cards.html`, `docs/cards_v*.xlsx`) dürfen zweisprachig sein, solange die Spielkomponenten selbst einsprachig sind.
 - **Lange Kartennamen** umbrechen oder kleiner setzen, nie über den Rand laufen lassen. Bei Features/Modulen steht die Kartenart als eigene Kopfzeile, damit die Icons nebeneinander passen.
 - **Standardaktionen** stehen als Textzeilen auf Mitarbeiter- und Rollenkarten (Aktionsname fett), darunter die Fähigkeit. Zahl und Symbol nicht umbrechen (geschütztes Leerzeichen bzw. `nowrap`).
 - **Kartenrückseiten:** schlicht, weißes Symbol auf farbigem Grund, **ohne Schrift** (sprachneutral), unterschiedliche Farben/Symbole für Handkarten, Kunden und Sonderkarten (`card_backs.py`).
@@ -81,7 +81,7 @@ Nur die Quellen bearbeiten, dann neu bauen. Generierte Dateien nie von Hand änd
 
 - Läuft ohne Server direkt aus `web/index.html`; lokale Vorschau über `.claude/launch.json` (Konfiguration `web-game`, Port 8765).
 - Daten kommen aus `python src/export_web_data.py` (`web/data.js`, Bilder, Regelseiten); Regeln und KI in `engine.js`, Oberfläche in `ui.js`, Tutorial in `tutorial.js`, Sprache in `i18n.js` (`?lang=de|en`).
-- **Bedienkonventionen:** Knöpfe kurz beschriften („Abbrechen“ statt Satz), Erklärungen in Tooltips. Links zu den vollständigen Regeln immer sichtbar, als **HTML** (nicht PDF) und **nur in der aktiven Sprache**; daneben der Link zum Regelvideo und „💬 Feedback“ (neues GitHub-Issue für Fehler, Regelfragen und Ideen, im Spiel vorausgefüllt mit Version, Optionen, Quartal und Seed). Hovern über ein Kartenbild zeigt es groß. Optionen (Neue Karten, Zielvereinbarungen, Jahresmotto, Hotfix-Karten, Hotfix-2-Karten, Variante Insolvenz) sind vor dem Start zuschaltbar; 5 Personen nur mit „Neue Karten“.
+- **Bedienkonventionen:** Knöpfe kurz beschriften („Abbrechen“ statt Satz), Erklärungen in Tooltips. Links zu den vollständigen Regeln immer sichtbar, als **HTML** (nicht PDF) und **nur in der aktiven Sprache**; daneben der Link zum Regelvideo und „💬 Feedback“ (neues GitHub-Issue für Fehler, Regelfragen und Ideen, im Spiel vorausgefüllt mit Version, Optionen, Quartal und Seed). Hovern über ein Kartenbild zeigt es groß. Optionen (Neue Karten, Zielvereinbarungen, Jahresmotto, Hotfix-Karten, Testfall-Karten, Variante Insolvenz) sind vor dem Start zuschaltbar; 5 Personen nur mit „Neue Karten“.
 - **Startseite** (führt neue Personen): Kopfbereich im Cover-Look mit Eckdaten → „Neu hier?“ (Tutorial, Kurzregeln, Regelvideo) → „Direkt losspielen“ (Name, eingeklappte Erweiterungen mit Plakette der aktiven Optionen, Personen-Knöpfe starten sofort) → Regeln/Kartenliste, Feedback als eigener oranger Kasten, Lizenz. Wer schon eine Partie gestartet hat, sieht „Direkt losspielen“ zuerst. Die englische Ansicht enthält keine deutschen Zusätze (und umgekehrt).
 - **Tutorial-Hinweise** stehen als gelber Balken fixiert unter der Kopfzeile (bleiben beim Scrollen und auf schmalen Bildschirmen sichtbar); die Höhe von Kopfzeile + Balken steht in `--topbar-h`.
 - Nach Änderungen im Browser prüfen (Konsole, Darstellung DE und EN), bevor committet wird.

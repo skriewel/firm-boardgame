@@ -245,7 +245,8 @@
       return `<div class="chip emp ${e.exhausted ? "ex" : ""} ${e.isRole ? "rolecard" : ""}" style="--c:${ROLE_COLOR[e.role]}" data-tip="${esc(ab)}">
         ${pic(e.card || e.role_, "cpic")}<div class="cr">${esc(RL(e.role))}${e.isRole ? T(" · ROLE", " · ROLLE") : ""}</div><div class="cn">${esc(e.label)}</div>
         <div class="cs">${ic(e.isRole ? "🗺📊🔌📱" : e.card.skills, "skill")}</div>${ab || D.stdLines[e.role] ? `<div class="ca">${withStd(e.role, tag(ab), e.card ? closeN(e.card.name) : 1)}</div>` : ""}
-        ${free.length ? `<button class="mini free" data-free="${e.uid}">${T("Ready a colleague", "Kollegen bereit machen")}</button>` : ""}</div>`;
+        ${free.length ? `<button class="mini free" data-free="${e.uid}">${T("Ready a colleague", "Kollegen bereit machen")}</button>` : ""}
+        ${p.isHuman && UI.turnResolve && g.freeDrawOptions(p).includes(e) ? `<button class="mini freedraw" data-fd="${e.uid}" data-tip="${T("Free: exhaust, draw 1 card (no action)", "Frei: erschöpfen, 1 Karte ziehen (keine Aktion)")}">${T("Draw 1 card", "1 Karte ziehen")}</button>` : ""}</div>`;
     },
     repoChip(r) {
       return `<div class="chip repo ${r.pending ? "pending" : ""} ${r.facedown ? "down" : ""} ${r.card.btype === "Module" ? "mod" : ""}" data-tip="${esc(N(r.card, "flavor") || "")}">
@@ -349,10 +350,13 @@
             || `<div class="hint">${T(`To ship this, you need a ready Standard Dev with ${c.btype === "Module" ? "any skill" : c.bicons}.`, `Zum Entwickeln brauchst du einen bereiten Standardentwickler mit ${c.btype === "Module" ? "beliebiger Fähigkeit" : c.bicons}.`)}</div>`}
           <button class="ghost" data-a="unselect">${T("Cancel", "Abbrechen")}</button></div>`;
       } else html += `<div class="hint">${T("Click a hand card to hire or ship it. Sell from the market. Hover cards for details.", "Klicke eine Handkarte an, um sie einzustellen oder zu entwickeln. Verkaufen geht über den Markt. Details beim Überfahren der Karten.")}</div>`;
-      const billable = g.ready(me).filter((e) => e.role === "Project Dev" || e.role === "Consultant");
+      const billable = g.billable(me).filter((e) => e.name !== "Webinar Host").sort((a, b) => g.bookExtra(b)[0] - g.bookExtra(a)[0]);
+      const webinar = g.billable(me).find((e) => e.name === "Webinar Host");
       html += `<div class="gen">`;
       html += `<button class="act" data-a="book">${T("Book hours (+1 card)", "Stunden buchen (+1 Karte)")}</button>`;
-      if (billable.length) html += `<button class="act" data-a="bookb">${T(`Book billable hours with ${esc(billable[0].label)} (+2)`, `Abrechenbare Stunden mit ${esc(billable[0].label)} buchen (+2)`)}</button>`;
+      const nb = (e) => (g.mk === "billable3" ? 3 : 2) + g.bookExtra(e)[0];
+      if (billable.length) html += `<button class="act" data-a="bookb" data-e="${billable[0].uid}">${T(`Book billable hours with ${esc(billable[0].label)} (+${nb(billable[0])})`, `Abrechenbare Stunden mit ${esc(billable[0].label)} buchen (+${nb(billable[0])})`)}</button>`;
+      if (webinar) html += `<button class="act" data-a="bookb" data-e="${webinar.uid}">${T(`Webinar with ${esc(webinar.label)} (+${nb(webinar)}, everyone else +1)`, `Webinar mit ${esc(webinar.label)} (+${nb(webinar)}, alle anderen +1)`)}</button>`;
       for (const e of g.ready(me, "Support")) {
         const others = g.canCloseOthers(me, e) && g.others(me).some((o) => o.tickets);
         if (me.tickets || others) {
@@ -396,6 +400,10 @@
         g.useFreeReady(me, opt.source, t);
         UI.render();
       }));
+      document.querySelectorAll("button.freedraw").forEach((b) => (b.onclick = () => {
+        const e = me.team.find((x) => x.uid === +b.dataset.fd);
+        if (e) { g.useFreeDraw(me, e); UI.render(); }
+      }));
       document.querySelectorAll("#actions button").forEach((b) => (b.onclick = () => UI.onAction(b)));
     },
     async onAction(b) {
@@ -410,7 +418,7 @@
       if (a === "upgrade") return UI.finish({ ...g.upgradeOptions(me, UI.selected)[+b.dataset.k], free: b.dataset.free === "1" });
       if (a === "ship") return UI.finish(g.shipOptions(me, UI.selected)[+b.dataset.k]);
       if (a === "book") return UI.finish({ type: "book", emp: null });
-      if (a === "bookb") return UI.finish({ type: "book", emp: g.ready(me).find((e) => e.role === "Project Dev" || e.role === "Consultant") });
+      if (a === "bookb") return UI.finish({ type: "book", emp: emp(b.dataset.e) });
       if (a === "close") {
         const e = emp(b.dataset.e);
         let target = me;
@@ -480,7 +488,7 @@
     const badge = () => {
       const o = readOptions();
       const on = [o.exp && T("New cards", "Neue Karten"), o.objectives && T("Target agreements", "Zielvereinbarungen"),
-        o.motto && T("Motto", "Jahresmotto"), o.booster && "Hotfix", o.hotfix2 && "Hotfix 2", o.insolvency && T("Insolvency", "Insolvenz")].filter(Boolean);
+        o.motto && T("Motto", "Jahresmotto"), o.booster && "Hotfix", o.hotfix2 && T("Test Case", "Testfall"), o.insolvency && T("Insolvency", "Insolvenz")].filter(Boolean);
       $("#optbadge").textContent = on.length ? on.join(" · ") : T("base game only", "nur Grundspiel");
       $("#optbadge").classList.toggle("on", on.length > 0);
     };
@@ -523,11 +531,11 @@
     // browser and, during a game, its settings and seed. Built on click, so it shows the current quarter.
     const bugUrl = () => {
       const g = UI.game, o = g ? g.opt : null;
-      const env = [`${T("Version", "Version")}: v${D.version}${o && o.booster && D.booster ? `, Hotfix H${D.booster.version}` : ""}${o && o.hotfix2 && D.booster2 ? `, Hotfix 2 H${D.booster2.version}` : ""}`,
+      const env = [`${T("Version", "Version")}: v${D.version}${o && o.booster && D.booster ? `, Hotfix H${D.booster.version}` : ""}${o && o.hotfix2 && D.booster2 ? `, ${T("Test Case", "Testfall")} T${D.booster2.version}` : ""}`,
         `${T("Language", "Sprache")}: ${window.LANG}`, `${T("Browser", "Browser")}: ${navigator.userAgent}`];
       if (g) {
         const on = [o.exp && T("New cards", "Neue Karten"), o.objectives && T("Target agreements", "Zielvereinbarungen"),
-          o.motto && `${T("Motto", "Jahresmotto")}: ${o.motto}`, o.booster && "Hotfix", o.hotfix2 && "Hotfix 2", o.insolvency && T("Insolvency", "Insolvenz"),
+          o.motto && `${T("Motto", "Jahresmotto")}: ${o.motto}`, o.booster && "Hotfix", o.hotfix2 && T("Test Case", "Testfall"), o.insolvency && T("Insolvency", "Insolvenz"),
           g.tut && "Tutorial"].filter(Boolean);
         env.push(`${T("Players", "Personen")}: ${g.n}`, `${T("Options", "Optionen")}: ${on.join(", ") || "–"}`,
           `${T("Quarter", "Quartal")}: ${g.q ? `Q${g.q}` : T("setup", "Aufbau")}`, `Seed: ${g.seed}`);

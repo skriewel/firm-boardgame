@@ -150,15 +150,10 @@ def fit(name, base, long=24, longer=34):
 
 
 # ---------------------------------------------------------------- card builders
-def main_cards():
-    tops = [(en, de, role, cost, s, ability) for en, de, role, cost, skills, ability in B.EMPLOYEES for s in skills]
-    bots = B.BOTTOMS[:]
-    random.Random(B.SEED).shuffle(bots)  # identical pairing to the spreadsheet / simulator
-    out = []
-    for i, ((en, de, role, cost, skills, ability), b) in enumerate(zip(tops, bots), 1):
-        btype, ben, bde, bic, ship, stars, dm, flavor = b
-        col = ROLE_COLOR[role]
-        out.append(f"""
+def main_card(en, de, role, cost, skills, ability_html, btype, ben, bde, bic, ship, stars, dm, flavor_text, cid):
+    """One main-deck card (employee on top, feature or module at the bottom). Also used by make_booster2.py."""
+    col = ROLE_COLOR[role]
+    return f"""
 <div class="card main" style="--c:{col}">
   <div class="top">
     <div class="cost" title="Hire cost">{cost}</div>
@@ -167,15 +162,26 @@ def main_cards():
   </div>
   {names(en, de, 10.5)}
   {f'<div class="art pic">{art(en)}</div>' if art(en) else f'<div class="art">{L("art", "Bild")}</div>'}
-  <div class="ability">{std_hint(role, ab(ability), B.CLOSE.get(en, 1))}</div>
+  <div class="ability">{ability_html}</div>
   <div class="bottom {'module' if btype == 'Module' else ''}">
     <div class="brow"><span class="btype">{L(btype, 'Modul' if btype == 'Module' else 'Feature').upper()}</span><span class="bicons">{chips(bic)}{' 🧬' if dm else ''}</span>
       <span class="ship" title="Ship cost">⚙{ship}</span><span class="stars">★{stars}</span></div>
     {names(ben, bde, 8.5, 7, 26, 36, ("bname", "bde"))}
-    {f'<div class="flavor">{E(tr(flavor))}</div>' if flavor else ''}
+    {f'<div class="flavor">{E(flavor_text)}</div>' if flavor_text else ''}
   </div>
-  <div class="id">M{i:02d}</div>
-</div>""")
+  <div class="id">{cid}</div>
+</div>"""
+
+
+def main_cards():
+    tops = [(en, de, role, cost, s, ability) for en, de, role, cost, skills, ability in B.EMPLOYEES for s in skills]
+    bots = B.BOTTOMS[:]
+    random.Random(B.SEED).shuffle(bots)  # identical pairing to the spreadsheet / simulator
+    out = []
+    for i, ((en, de, role, cost, skills, ability), b) in enumerate(zip(tops, bots), 1):
+        btype, ben, bde, bic, ship, stars, dm, flavor = b
+        out.append(main_card(en, de, role, cost, skills, std_hint(role, ab(ability), B.CLOSE.get(en, 1)),
+                             btype, ben, bde, bic, ship, stars, dm, tr(flavor), f"M{i:02d}"))
     return out
 
 

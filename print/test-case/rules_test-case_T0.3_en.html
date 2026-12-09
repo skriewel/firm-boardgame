@@ -1,0 +1,645 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><title>Ship It! Test Case rules T0.3</title><style>
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1d1d1d; }
+.page { width: 210mm; height: 297mm; page-break-after: always; position: relative; overflow: hidden; }
+.sheet { display: grid; grid-template-columns: repeat(3, 63mm); grid-template-rows: repeat(3, 88mm);
+         width: 189mm; margin: 16.5mm auto 0; }
+.card { width: 63mm; height: 88mm; border: 0.2mm dashed #999; position: relative; overflow: hidden;
+        padding: 2.6mm 3mm; background: #fff; }
+.card::before { content: ""; position: absolute; inset: 1.2mm; border: 0.6mm solid var(--c); border-radius: 2.5mm; pointer-events: none; }
+.id { position: absolute; right: 3mm; bottom: 1.7mm; font-size: 5pt; color: #999; }
+.name { font-weight: 700; line-height: 1.1; margin-top: 0.6mm; }
+.de { font-style: italic; color: #555; line-height: 1.1; font-size: 8.5pt; }
+.tag { background: #1d1d1d; color: #fff; font-size: 5.5pt; padding: 0 0.8mm; border-radius: 0.6mm; }
+/* main */
+.main .top { display: flex; align-items: center; gap: 1.5mm; }
+.main .cost { width: 7mm; height: 7mm; border-radius: 50%; background: var(--c); color: #fff; font-weight: 700;
+              display: flex; align-items: center; justify-content: center; font-size: 11pt; flex: none; }
+.main .role { font-size: 6.5pt; font-weight: 700; color: var(--c); letter-spacing: .3px; flex: 1; }
+.main .skills { font-size: 11pt; white-space: nowrap; }
+.main .art { height: 13mm; margin: 1mm 0; border-radius: 1.5mm; background: repeating-linear-gradient(45deg,#f1f1f1,#f1f1f1 2mm,#e8e8e8 2mm,#e8e8e8 4mm);
+             color: #bbb; font-size: 6pt; display: flex; align-items: center; justify-content: center; }
+.main .art.pic { height: 22mm; background: none; padding: 0; }
+.pic svg { width: 100%; height: 100%; display: block; border-radius: 1.5mm; }
+.pic img { width: 100%; height: 100%; display: block; border-radius: 1.5mm; object-fit: cover; object-position: 50% 30%; }
+/* customer: art grows into the free space; payouts, keywords and ★ sit in a tinted footer on the bottom edge */
+.card.cust { display: flex; flex-direction: column; }
+.cpic { flex: 1 1 0; min-height: 10mm; margin-top: 1.2mm; }
+.cfoot { margin: auto -1.8mm -1.4mm; padding: 1mm 2mm 1.2mm; background: #f3f5f8; border-top: 0.5mm dashed #888;
+         border-radius: 0 0 2mm 2mm; }
+.frow { display: flex; align-items: flex-end; gap: 2mm; margin-top: 0.8mm; }
+.cfoot .kw { margin: 0; flex: 1; padding-bottom: 1.6mm; }
+.spic.withfoot { bottom: 12.5mm; height: 24mm; }
+.spic { position: absolute; left: 3.2mm; right: 3.2mm; bottom: 9mm; height: 30mm; }
+.main .ability { font-size: 7pt; line-height: 1.2; min-height: 8mm; }
+.main .bottom { position: absolute; left: 1.2mm; right: 1.2mm; bottom: 1.2mm; height: 30mm; background: #f3f5f8;
+                border-top: 0.5mm dashed #888; padding: 1.5mm 2mm 0; border-radius: 0 0 2mm 2mm; }
+.main .bottom.module { background: #eaf4ec; }
+.brow { display: flex; align-items: center; gap: 1.5mm; }
+.btype { font-size: 6pt; font-weight: 700; color: #666; flex: 1; }
+.bicons { font-size: 12pt; }
+/* sector vs tech plates (v0.10 playtest feedback) */
+.chip { display: inline-flex; align-items: center; justify-content: center; width: 1.32em; height: 1.32em;
+        margin: 0 0.06em; line-height: 1; vertical-align: middle; }
+/* the emoji glyph is scaled down inside its plate: wide glyphs (🗺, 📡) stuck out of the circle and sat off-centre */
+.chip .gl { font-size: 0.74em; line-height: 1; display: block; text-align: center; letter-spacing: 0; }  /* the rows' letter-spacing added space after the glyph and pushed it left */
+.chip.sec .gl { font-size: 0.86em; }  /* square plates have room for a bigger glyph */
+.chip.sec { background: #fde3bf; border: 0.35mm solid #c47a1c; border-radius: 0.22em; }
+.chip.tec { background: #e2edfb; border: 0.35mm solid #4f7fbf; border-radius: 50%; }
+.cust .sect .chip, .coreicons .chip { margin: 0 0.12em; }
+.ship { font-size: 8pt; font-weight: 700; background: #fff; border: 0.3mm solid #888; border-radius: 1mm; padding: 0 1mm; }
+.stars { font-size: 10pt; font-weight: 700; color: #b08a1e; }
+.bname { font-weight: 700; line-height: 1.1; margin-top: 0.8mm; }
+.bde { font-style: italic; font-size: 7pt; color: #555; }
+.flavor { font-size: 6.3pt; font-style: italic; color: #666; margin-top: 0.8mm; line-height: 1.15; }
+/* customer */
+.chead { font-size: 6pt; font-weight: 700; color: #fff; background: var(--c); margin: -0.4mm -0.6mm 0; padding: 0.8mm 1.5mm; border-radius: 1.5mm; }
+.cust .req { margin: 1.2mm 0 1.2mm; text-align: center; }
+.cust .sect { font-size: 14pt; letter-spacing: 1mm; margin-bottom: 0.8mm; }  /* same plate height as the tech circles */
+.cust .tech { font-size: 14pt; letter-spacing: 0.6mm; }
+.stats { width: 100%; font-size: 7.5pt; border-collapse: collapse; }
+.stats td { padding: 0.4mm 0; border-bottom: 0.2mm solid #ddd; }
+.stats td:last-child { text-align: right; font-weight: 700; }
+.kw { font-size: 6.5pt; margin-top: 1.5mm; line-height: 1.25; color: #333; }
+.bigstar { font-size: 18pt; font-weight: 800; color: #b08a1e; line-height: 1; flex: none; }
+.std { display: block; font-size: 6pt; line-height: 1.15; color: #333; padding-left: 2mm; text-indent: -2mm; }
+.std b { color: var(--c); }
+.stdblock { display: block; }
+.stdblock.withab { border-bottom: 0.2mm solid #ccc; padding-bottom: 0.5mm; margin-bottom: 0.6mm; }
+/* simple */
+.simple .body { font-size: 8pt; line-height: 1.3; margin-top: 2mm; }
+.simple .body p { margin: 0 0 1.5mm; }
+.simple .foot { position: absolute; left: 3.5mm; right: 3.5mm; bottom: 4mm; }
+.small { font-size: 6.5pt; color: #555; }
+.coreicons { font-size: 22pt; text-align: center; margin: 3mm 0; letter-spacing: 1.5mm; }
+.aid { font-size: 6.6pt; padding-left: 4mm; margin: 0; line-height: 1.3; }
+.aid li { margin-bottom: 1.2mm; }
+/* tokens / score */
+.tokens h2, .score h1 { font-size: 12pt; text-align: center; margin: 10mm 0 4mm; }
+.tokgrid { display: grid; grid-template-columns: repeat(10, 17mm); gap: 1.5mm; justify-content: center; }
+.tok { width: 17mm; height: 17mm; border-radius: 50%; border: 0.4mm dashed #888; display: flex; align-items: center;
+       justify-content: center; font-size: 15pt; font-weight: 800; }
+.tok.tk { background: #fff3c4; } .tok.wr { background: #dbe8f7; font-size: 20pt; }
+.tok.s1 { background: #fbf1d3; color: #8a6a10; } .tok.s3 { background: #f2d98c; color: #6b5009; }
+.pad { width: 180mm; margin: 0 auto 6mm; border-collapse: collapse; font-size: 9pt; }
+.pad th, .pad td { border: 0.3mm solid #555; height: 8.5mm; padding: 0 2mm; }
+.pad th { text-align: left; width: 72mm; background: #f1f1f1; }
+.score p { text-align: center; }
+.cover { padding: 25mm 22mm; }
+.cover h1 { font-size: 26pt; margin: 0; } .cover h2 { font-weight: 400; margin-top: 2mm; }
+.cover li { margin-bottom: 2mm; }
+
+@page { size: A4; margin: 16mm 17mm 18mm; }
+body { font-size: 10.5pt; line-height: 1.5; color: #1d2433; }
+/* on screen (HTML rules, browser game links): readable column with margins; print keeps the @page margins */
+@media screen {
+  html { background: #eef1f6; }
+  body { max-width: 180mm; margin: 0 auto; padding: 12mm 14mm 20mm; background: #fff; box-sizing: border-box;
+         min-height: 100vh; box-shadow: 0 0 6mm rgba(31, 56, 100, .12); }
+  img { max-width: 100%; }
+  table { max-width: 100%; }
+}
+@media screen and (max-width: 600px) {
+  body { padding: 6mm 5mm 14mm; }
+}
+.cover { padding: 0; margin-bottom: 4mm; border-bottom: 1mm solid #1f3864; }
+.cover h1 { font-size: 28pt; margin: 0; color: #1f3864; }
+.cover .sub { font-size: 12pt; color: #555; margin: 1mm 0 3mm; }
+h2 { font-size: 15pt; color: #1f3864; border-bottom: 0.4mm solid #c9d3e3; padding-bottom: 1mm; margin: 6mm 0 2.5mm; }
+h2.newpage { page-break-before: always; margin-top: 0; }
+h3 { font-size: 11.5pt; color: #2f6fb5; margin: 4mm 0 1.5mm; }
+h4 { font-size: 11pt; margin: 4.5mm 0 1.2mm; color: #1f3864; }
+h5 { font-size: 10.5pt; margin: 4.5mm 0 1.2mm; color: #fff; background: #2f6fb5; display: table; padding: 0.4mm 2.5mm; border-radius: 1.5mm; }
+h2, h3, h4, h5 { break-after: avoid; page-break-after: avoid; }
+p { margin: 0 0 2mm; }
+ul, ol { margin: 0 0 2mm; padding-left: 6mm; }
+li { margin-bottom: 0.8mm; }
+.lic { margin-top: 8mm; padding-top: 2mm; border-top: 0.3mm solid #c9d3e3; font-size: 8pt; color: #667; line-height: 1.4; }
+.lic a { color: inherit; }
+table { border-collapse: collapse; width: 100%; margin: 1mm 0 3mm; page-break-inside: avoid; font-size: 9pt; }
+th { background: #1f3864; color: #fff; text-align: left; padding: 1.2mm 2mm; }
+td { border-bottom: 0.25mm solid #d5d9e0; padding: 1.2mm 2mm; vertical-align: top; }
+tr:nth-child(even) td { background: #f6f8fb; }
+hr { display: none; }
+/* examples: "> **Beispiel:** ..." in the Markdown -> tinted box with rounded corners, italic */
+blockquote { margin: 2.5mm 0 4mm; padding: 2.8mm 4.5mm; background: #e8f1fb; border: none; border-radius: 3mm;
+  font-style: italic; color: #1f3350; page-break-inside: avoid; break-inside: avoid; }
+blockquote p { margin: 0 0 1.6mm; } blockquote p:last-child { margin-bottom: 0; }
+blockquote strong:first-child { color: #2f6fb5; }
+blockquote em { font-style: normal; }
+em { color: #444; }
+.tag { background: #1d1d1d; color: #fff; font-size: 7pt; padding: 0 1mm; border-radius: 0.8mm; }
+.demo { display: flex; gap: 5mm; align-items: center; margin: 2mm 0 4mm; page-break-inside: avoid; }
+.demo-cards { display: flex; gap: 3mm; flex: none; }
+.demo-cards .card { border: none; }
+.demo-legend { font-size: 8.5pt; color: #333; }
+.area { border: 0.3mm solid #c9d3e3; border-radius: 2mm; padding: 3mm; margin: 2mm 0 3mm; background: #fafbfd; page-break-inside: avoid; }
+.area .row { display: flex; gap: 2mm; align-items: center; margin-bottom: 2mm; }
+.area .lab { width: 24mm; font-weight: 700; font-size: 8.5pt; color: #1f3864; }
+.area .c { border: 0.4mm solid #888; border-radius: 1.5mm; padding: 2mm 3mm; font-size: 8pt; background: #fff; min-width: 22mm; text-align: center; }
+.area .role { border-color: #2f6fb5; color: #2f6fb5; font-weight: 700; }
+.area .feat { background: #f3f5f8; }
+.area .side { transform: rotate(-6deg); background: #eaf4ec; }
+.area .cust { background: #eef6f1; border-color: #3a8f6b; }
+.area .ghost { border-style: dashed; color: #888; }
+.area .note { font-size: 8pt; color: #555; }
+.backpage { page-break-before: always; }
+.keep { break-inside: avoid; page-break-inside: avoid; }
+.coverpage { page-break-after: always; }
+.coverpage img { display: block; width: 176mm; height: 176mm; border-radius: 3mm; margin: 0 0 8mm; }
+.coverpage .cover { border-bottom: none; }
+
+.nosect { font-size: 7.5pt; color: #777; letter-spacing: 0; font-style: italic; }
+.objstars { font-size: 20pt; font-weight: 800; color: #b08a1e; text-align: center; margin: 2mm 0; }
+.score .pad th, .score .pad td { height: 7.4mm; }
+.score .pad th { width: 66mm; }
+.cover h3 { margin-top: 8mm; font-size: 11pt; }
+
+.tally th { width: 40mm; } .tally td { height: 14mm; }
+
+.row3 .demo-cards { zoom: 0.86; gap: 2.5mm; }
+.row3 { justify-content: center; margin: 2mm 0 5mm; }
+
+img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline-block; object-fit: contain; }
+</style></head><body><div class="cover"><h1>Ship It! — Test Case</h1>
+<div class="sub">The second mini expansion · new roles, employees and features · Rules T0.3 · playtest prototype · for base game v0.11</div></div><p><em>Two new roles, one new award and 24 new colleagues. Right at the top, right at the bottom of the deck, and a mandatory training in between.</em></p>
+<h2>Idea</h2>
+<p>"Test Case" adds two new role cards, <strong>Management</strong> and <strong>Training</strong>, a new award, <strong>Year-End Closer</strong>, and <strong>24 new main cards</strong> with new employees and features. There are <strong>no new rules</strong>. Everything a card does is printed on it and uses terms from the base game. The card IDs start with <strong>T</strong>, so you can sort the pack out again.</p>
+<table>
+<thead>
+<tr>
+<th>Card type</th>
+<th>Count</th>
+<th>Shuffle into</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Roles</td>
+<td>2</td>
+<td>the role cards</td>
+</tr>
+<tr>
+<td>Award</td>
+<td>1</td>
+<td>the award deck</td>
+</tr>
+<tr>
+<td>Main cards</td>
+<td>24</td>
+<td>the main deck</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>1. Changes to setup</h2>
+<ul>
+<li>Shuffle Management and Training into the other role cards before you deal the roles. Now there are enough roles in the base game, too: <strong>at every player count, everyone is dealt 2 roles and keeps 1.</strong> The special rule for 4 players (1 role + 2 face up to swap) no longer applies, as in "Change Request".</li>
+<li>Shuffle the 24 main cards (IDs <strong>TM01–TM24</strong>) into the main deck. Like every main card, each is an employee, a feature or module, and money at the same time.</li>
+<li>Shuffle Year-End Closer into the awards. You still reveal <strong>3 awards</strong>.</li>
+<li><strong>Contracts from Q4:</strong> if Year-End Closer is in play, place contracts you take in Q4 slightly offset, so you can tell at game end which ones count.</li>
+<li>Whoever keeps Management acts when the awards are revealed (setup, step 5): reveal the awards as usual. Then Management draws <strong>2 more</strong>, adds <strong>1</strong> of them face up and shuffles the other back. So this game has one more award.</li>
+</ul>
+<hr />
+<h2>2. New roles</h2>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Counts as</th>
+<th>Ability</th>
+<th>Quote</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Management</strong></td>
+<td>Sales</td>
+<td><strong>Setup:</strong> draw 2 more awards and add 1 of them face up to this year's awards; put the other back. <strong>Game end:</strong> +1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> for each award you win (also when tied).</td>
+<td>Management sets the KPIs. And happens to meet them.</td>
+</tr>
+<tr>
+<td><strong>Training</strong></td>
+<td>Consultant</td>
+<td><strong><b class=tag>FREE</b></strong> Once per quarter you may promote without spending an action. <strong>+1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"></strong> when you promote an employee with hire cost 0 or 1.</td>
+<td>Juniors become seniors. By the third mandatory training at the latest.</td>
+</tr>
+</tbody>
+</table><div class="demo row3"><div class="demo-cards">
+<div class="card simple" style="--c:#b5892f">
+  <div class="chead">ROLE · SALES</div>
+  <div class="name" style="font-size:11.0pt">Management</div>
+  <div class="body"><p>Counts as <b>Sales</b> with the skills <img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱">.</p><p>Setup: draw 2 more awards and add 1 of them face up to this year&#x27;s awards; put the other back. Game end: +1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> for each award you win (also when tied).</p></div>
+  <div class="pic spic withfoot"><img src="../../assets/art_print/management.jpg" alt=""></div>
+  <div class="flavor foot">“Management sets the KPIs. And happens to meet them.”</div>
+  <div class="id">TR1</div>
+</div>
+<div class="card simple" style="--c:#2c8a5a">
+  <div class="chead">ROLE · CONSULTANT</div>
+  <div class="name" style="font-size:11.0pt">Training</div>
+  <div class="body"><p>Counts as <b>Consultant</b> with the skills <img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱">.</p><p><span class="stdblock withab"><span class="std"><b>Sell:</b> covers 1 of its tech icons BIS already has (no <img class="ic" src="../../assets/icons/customizing.png" alt="🔧">).</span><span class="std"><b>Book hours:</b> draw 2 cards instead of 1.</span></span><b class=tag>FREE</b> Once per quarter you may promote without spending an action. +1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> when you promote an employee with hire cost 0 or 1.</p></div>
+  <div class="pic spic withfoot"><img src="../../assets/art_print/training.jpg" alt=""></div>
+  <div class="flavor foot">“Juniors become seniors. By the third mandatory training at the latest.”</div>
+  <div class="id">TR2</div>
+</div></div></div>
+<p>As in the base game, each role card is an employee with all four tech skills <img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"> <img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"> <img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"> <img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱">. Management counts as <strong>Sales</strong>, Training as <strong>Consultant</strong>.</p>
+<p><strong>How they play</strong></p>
+<ul>
+<li><strong>Management</strong> starts at setup: it picks an award that fits its plan and then plays towards it.</li>
+<li><strong>Training</strong> works on the team: hire cheap, promote later, save actions and collect <img class="ic" src="../../assets/icons/victory-point.png" alt="★">. Promoting works as in the base game (same type, equal or higher hire cost, pay the difference, at least 1). Only the action is skipped once per quarter.</li>
+<li>Take the <img class="ic" src="../../assets/icons/victory-point.png" alt="★"> for the promotion right away as a <img class="ic" src="../../assets/icons/victory-point.png" alt="★"> token. It depends on the hire cost of the <strong>previous</strong> employee, not the new one.</li>
+</ul>
+<blockquote>
+<p><strong>Example Management:</strong> Feature King, Ticket Hero and Customer Darling are revealed. Lena has Management, draws Pure Standard and Team Player and adds Pure Standard, because she plans to sell without <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> anyway. At game end she wins Customer Darling alone (3<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> + 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★">) and ties for Pure Standard (1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> + 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★">): 6<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> from awards in total.</p>
+<p><strong>Example Training:</strong> Ben's team includes a Junior Developer (hire cost 1). Ben has Training and a Senior Developer (3) in hand. On his turn he promotes without spending an action: he pays 3 − 1 = 2 cards and takes 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★">. Then he takes his action as usual. A second promotion in the same quarter costs the Hire action as usual; if he promotes a Consultant (hire cost 2), there is no <img class="ic" src="../../assets/icons/victory-point.png" alt="★">.</p>
+</blockquote>
+<hr />
+<h2>3. New award</h2>
+<table>
+<thead>
+<tr>
+<th>Award</th>
+<th>Condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Year-End Closer</strong></td>
+<td>Most <img class="ic" src="../../assets/icons/victory-point.png" alt="★"> on your active contracts taken in Q4.</td>
+</tr>
+</tbody>
+</table><div class="demo row3"><div class="demo-cards">
+<div class="card simple" style="--c:#b08a1e">
+  <div class="chead">AWARD · EMPLOYEE OF THE YEAR</div>
+  <div class="name" style="font-size:11.0pt">Year-End Closer</div>
+  <div class="body"><p>Most <img class="ic" src="../../assets/icons/victory-point.png" alt="★"> on your active contracts taken in Q4.</p><p class=small>Winner 3<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> · ties 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> each · a value of 0 never wins (except Ticket Hero).</p></div>
+  <div class="pic spic"><img src="../../assets/art_print/year-end-closer.jpg" alt=""></div>
+  
+  <div class="id">TA1</div>
+</div></div></div>
+<p>As with all awards: winner 3<img class="ic" src="../../assets/icons/victory-point.png" alt="★">, ties 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> each, a value of 0 never wins. A presale from Q4 only counts if it is active at game end. <em>"The year is decided in December."</em></p>
+<h2>4. New employees</h2>
+<p>The new employees are normal employees of their type: they have the standard actions (at the top of the card) and the ability below. Sales employees with "When selling" are exhausted when you sell, as usual, to use their bonus.</p>
+<p>All other abilities work as long as the employee is in your team (even exhausted), unless the card says otherwise.</p>
+<table>
+<thead>
+<tr>
+<th>Employee</th>
+<th>Type</th>
+<th>Cost</th>
+<th>Skills</th>
+<th>Ability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Product Owner</strong></td>
+<td>Standard Dev</td>
+<td>2</td>
+<td><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"></td>
+<td>When she ships a card for the roadmap (a market contract needs one of the card's icons more often than BIS has it): +1 card.</td>
+</tr>
+<tr>
+<td><strong>Software Architect</strong></td>
+<td>Standard Dev</td>
+<td>3</td>
+<td><img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"></td>
+<td>If she ships a <img class="ic" src="../../assets/icons/data-model-change.png" alt="🧬"> card, you take no <img class="ic" src="../../assets/icons/ticket.png" alt="🎫"> for migration scripts when it is released.</td>
+</tr>
+<tr>
+<td><strong>Head of Development</strong></td>
+<td>Standard Dev</td>
+<td>3</td>
+<td><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"></td>
+<td>May also ship features with an icon that another of your Standard Devs has.</td>
+</tr>
+<tr>
+<td><strong>UX Designer</strong></td>
+<td>Standard Dev</td>
+<td>2</td>
+<td><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"></td>
+<td>When she ships a feature with <img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱">: +1 card.</td>
+</tr>
+<tr>
+<td><strong>DevOps Engineer</strong></td>
+<td>Standard Dev</td>
+<td>2</td>
+<td><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"></td>
+<td>'Merge Conflict' and 'Update During the Customer Demo' don't affect you.</td>
+</tr>
+<tr>
+<td><strong>Tech Lead</strong> (4×)</td>
+<td>Project Dev</td>
+<td>2</td>
+<td><img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"> · <img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"> · <img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"> · <img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"></td>
+<td>When he places a <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> in a sale: +1 card.</td>
+</tr>
+<tr>
+<td><strong>Experienced Trainer</strong></td>
+<td>Consultant</td>
+<td>2</td>
+<td><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"></td>
+<td>Billable hours with him: draw 3 cards instead of 2.</td>
+</tr>
+<tr>
+<td><strong>Webinar Host</strong></td>
+<td>Consultant</td>
+<td>2</td>
+<td><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"></td>
+<td>Billable hours with her: draw 3 cards instead of 2; every other player draws 1.</td>
+</tr>
+<tr>
+<td><strong>Change Manager</strong></td>
+<td>Consultant</td>
+<td>2</td>
+<td><img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"></td>
+<td>When she covers an icon in a sale: also remove 1 <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> from one of your contracts.</td>
+</tr>
+<tr>
+<td><strong>E-Learning Author</strong></td>
+<td>Consultant</td>
+<td>1</td>
+<td><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"></td>
+<td><strong><b class=tag>FREE</b></strong> Exhaust: draw 1 card. Can't book billable hours.</td>
+</tr>
+<tr>
+<td><strong>Authorized Signatory</strong></td>
+<td>Sales</td>
+<td>3</td>
+<td>–</td>
+<td>When selling: +1 card. Game end: +2<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> if you win at least 1 award (ties count).</td>
+</tr>
+<tr>
+<td><strong>In-House Counsel</strong></td>
+<td>Sales</td>
+<td>2</td>
+<td>–</td>
+<td>'Public tender', 'Committee' and 'Partner' don't apply to you.</td>
+</tr>
+<tr>
+<td><strong>Bid Manager</strong></td>
+<td>Sales</td>
+<td>3</td>
+<td>–</td>
+<td>When selling: +1 card; for a 'Public tender' contract +2 cards and +1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> instead.</td>
+</tr>
+<tr>
+<td><strong>Partner Manager</strong></td>
+<td>Sales</td>
+<td>2</td>
+<td>–</td>
+<td>When selling: +1 card. Your 'Partner' contracts pay +1 maintenance.</td>
+</tr>
+<tr>
+<td><strong>Test Manager</strong></td>
+<td>Support</td>
+<td>1</td>
+<td>–</td>
+<td>You take no <img class="ic" src="../../assets/icons/ticket.png" alt="🎫"> from data-model upgrades.</td>
+</tr>
+<tr>
+<td><strong>Data Protection Officer</strong></td>
+<td>Support</td>
+<td>2</td>
+<td>–</td>
+<td>Once per game, when an event is revealed: it doesn't affect you this quarter. Then turn her 180°.</td>
+</tr>
+<tr>
+<td><strong>Release Manager</strong></td>
+<td>Support</td>
+<td>1</td>
+<td>–</td>
+<td>At the Service Release: if at least one of your cards is released, remove 1 <img class="ic" src="../../assets/icons/ticket.png" alt="🎫">.</td>
+</tr>
+<tr>
+<td><strong>Test Automation Engineer</strong></td>
+<td>Support</td>
+<td>1</td>
+<td>–</td>
+<td>When he closes tickets: +1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> if you shipped this quarter.</td>
+</tr>
+<tr>
+<td><strong>HR Officer</strong></td>
+<td>Project Manager</td>
+<td>2</td>
+<td>–</td>
+<td>Hiring and upgrading cost you 1 less (min. 0).</td>
+</tr>
+<tr>
+<td><strong>Head of Finance</strong></td>
+<td>Project Manager</td>
+<td>3</td>
+<td>–</td>
+<td>In Q4 you may also pay migration with cards.</td>
+</tr>
+<tr>
+<td><strong>Controller</strong></td>
+<td>Project Manager</td>
+<td>2</td>
+<td>–</td>
+<td>Game end: 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> per 2 cards in hand (instead of per 3).</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Example Change Manager:</strong> You sell a contract and have the Change Manager cover a <img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"> (no <img class="ic" src="../../assets/icons/customizing.png" alt="🔧">, like every Consultant). Then you remove 1 <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> from your national contract. That saves you 2 units at the next migration.</p>
+<p><strong>Example Head of Development:</strong> Your Head of Development has only <img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊">, your UX Designer <img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱">. So the Head of Development may also ship a feature with <img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱">. The UX Designer stays ready.</p>
+</blockquote>
+<ul>
+<li><strong>Data Protection Officer:</strong> she covers everything the event does to you, your employees, hand cards and contracts. Events that change the shared product ("Wrong Coordinate System", "Intern Deletes the Test Database", "Release Postponed") still apply to everyone. Turning her 180° reminds you she has been used; otherwise she keeps working as usual.</li>
+<li>The keyword "Partner" only exists with "Change Request". Without it, the In-House Counsel and the Partner Manager only have their other part.</li>
+<li>The same effect doesn't count twice: the Controller and the Administration role together still give 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> per 2 cards in hand. The HR Officer and the Administration role, however, together reduce hiring and upgrading by 2.</li>
+</ul>
+<h2>5. New features and modules</h2>
+<table>
+<thead>
+<tr>
+<th>Feature / module</th>
+<th>Type</th>
+<th>Icons</th>
+<th>Ship cost</th>
+<th><img class="ic" src="../../assets/icons/victory-point.png" alt="★"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Gas Module (H2-ready)</strong></td>
+<td>Module</td>
+<td><img class="ic" src="../../assets/icons/sector-gas.png" alt="🔥"></td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>Cold Local Heating</strong></td>
+<td>Module</td>
+<td><img class="ic" src="../../assets/icons/sector-heat.png" alt="♨"></td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>Fibre Module (FTTH)</strong></td>
+<td>Module</td>
+<td><img class="ic" src="../../assets/icons/sector-telecom.png" alt="📡"></td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>Digital Twin</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"></td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Network Calculation</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"></td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Meter Solution</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"></td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Mobile Measurement</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"><img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"></td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Tree Register</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"> <img class="ic" src="../../assets/icons/data-model-change.png" alt="🧬"></td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Aerial Imagery</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"></td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Sketch Tool</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"></td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Fixed Asset Accounting</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"> <img class="ic" src="../../assets/icons/data-model-change.png" alt="🧬"></td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>PDF Export</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"></td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>Time Tracking</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"></td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Audit Log</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"></td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Defect Capture</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"></td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Hydrant Inspection</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"></td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Voice Notes</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"></td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>On-Call App</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"></td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Multi-Tenancy</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"> <img class="ic" src="../../assets/icons/data-model-change.png" alt="🧬"></td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>License Server</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"></td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Interface Monitoring</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"></td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Smart Meter Gateway</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"></td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Permission Management</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"></td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>API Gateway</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"></td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>New industry modules count like those of the base game: "Gas Module (H2-ready)" is a Gas module <img class="ic" src="../../assets/icons/sector-gas.png" alt="🔥">, "Cold Local Heating" one for District heating <img class="ic" src="../../assets/icons/sector-heat.png" alt="♨">, "Fibre Module (FTTH)" one for Fibre <img class="ic" src="../../assets/icons/sector-telecom.png" alt="📡">. Whoever releases a second module of the same sector gets only 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★">, as usual.</p>
+<hr />
+<h2>6. Notes</h2>
+<ul>
+<li>The extra award counts for <strong>everyone</strong>. Playing against Management means snatching its own KPI away.</li>
+<li>With the year motto "New Management" (4 awards) there are 5 awards on the table. Yes, the firm then has two managements. It happens.</li>
+<li>Without "Change Request", Management draws from the base game's 9 awards (11 with "Hotfix"; plus Year-End Closer in both cases).</li>
+<li>Employees with hire cost 0 or 1 in the main deck: Junior Developer, Working Student, GIS Apprentice, Trade Fair Booth Hero, Support Agent, 2nd-Level Support, Hotline Hero and Scrum Master.</li>
+<li>Events that make promoting more expensive (e.g. "Skills Shortage" from "Change Request") also apply to the free promotion.</li>
+</ul><p class="lic">© 2026 skriewel · <a href="https://github.com/skriewel/firm-boardgame">github.com/skriewel/firm-boardgame</a> · Game content licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>: play, print, adapt and share with attribution, non-commercially, under the same license. Illustrations and icons generated with AI (ChatGPT). FIRMA and BIS are fictional.</p></body></html>
