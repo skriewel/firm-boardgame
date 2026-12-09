@@ -46,6 +46,7 @@
   <span id="lbl-sort"></span>
   <button data-mode="emp"></button>
   <button data-mode="feat"></button>
+  <button id="h2"></button>
   <input id="q" type="search">
   <span class="count" id="count"></span>
   <span class="sp"></span>
@@ -71,6 +72,8 @@
   try { if (!lang) lang = localStorage.getItem("shipit-lang"); } catch (e) { /* private mode */ }
   if (lang !== "en") lang = "de";
   let mode = "emp", sortKey = null, sortDir = 1;
+  let withH2 = params.get("h2") === "1"; // Hotfix 2: 24 more main-deck cards (IDs H2M…)
+  const allCards = () => D.main.concat(withH2 && D.booster2 && D.booster2.main ? D.booster2.main : []);
   const T = (en, de) => (lang === "de" ? de : en);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const tag = (s) => esc(s).replace("[Action]", `<b class=tag>${T("ACTION", "AKTION")}</b>`).replace("[Free]", `<b class=tag>${T("FREE", "FREI")}</b>`)
@@ -119,6 +122,10 @@
     document.getElementById("lbl-sort").textContent = T("Sort:", "Sortieren:");
     document.querySelector('[data-mode="emp"]').textContent = T("by employee", "nach Mitarbeiter");
     document.querySelector('[data-mode="feat"]').textContent = T("by feature", "nach Feature");
+    const h2 = document.getElementById("h2");
+    h2.textContent = T("+ Hotfix 2", "+ Hotfix 2");
+    h2.title = T("Also show the 24 main cards of the mini expansion Hotfix 2", "Auch die 24 Hauptkarten der Mini-Erweiterung Hotfix 2 zeigen");
+    h2.classList.toggle("on", withH2);
     q.placeholder = T("Search…", "Suchen…");
     document.getElementById("g-emp").textContent = T("Employee (top)", "Mitarbeiter (oben)");
     document.getElementById("g-feat").textContent = T("Feature / module (bottom)", "Feature / Modul (unten)");
@@ -127,7 +134,7 @@
     cols.innerHTML = COLS.map((c) => `<th data-k="${c.k}" class="${c.cls === "sep" ? "sep " : ""}${sortKey === c.k ? "sorted" : ""}">${c.h()}<span class="arr">${sortKey === c.k ? (sortDir > 0 ? "▲" : "▼") : "↕"}</span></th>`).join("");
 
     const needle = q.value.trim().toLowerCase();
-    let list = D.main.filter((c) => !needle || COLS.map((x) => x.v(c)).concat([c.name, c.bname]).join(" ").toLowerCase().includes(needle));
+    let list = allCards().filter((c) => !needle || COLS.map((x) => x.v(c)).concat([c.name, c.bname]).join(" ").toLowerCase().includes(needle));
     const keys = sortKey ? [sortKey, "id"] : PRESET[mode].keys;
     list = list.slice().sort((a, b) => {
       for (const k of keys) { const d = cmp(col(k).v(a), col(k).v(b)); if (d) return k === sortKey ? d * sortDir : d; }
@@ -143,7 +150,7 @@
       html += `<tr>${COLS.map((x) => `<td class="${x.cls || ""}">${x.r(c)}</td>`).join("")}</tr>`;
     }
     rows.innerHTML = html;
-    count.textContent = T(`${list.length} of ${D.main.length} cards`, `${list.length} von ${D.main.length} Karten`);
+    count.textContent = T(`${list.length} of ${allCards().length} cards`, `${list.length} von ${allCards().length} Karten`);
   }
 
   cols.addEventListener("click", (e) => {
@@ -153,6 +160,7 @@
     render();
   });
   document.querySelectorAll("[data-mode]").forEach((b) => (b.onclick = () => { mode = b.dataset.mode; sortKey = null; render(); }));
+  document.getElementById("h2").onclick = () => { withH2 = !withH2; render(); };
   document.querySelectorAll("[data-lang]").forEach((b) => (b.onclick = () => {
     lang = b.dataset.lang;
     try { localStorage.setItem("shipit-lang", lang); } catch (e) { /* ignore */ }

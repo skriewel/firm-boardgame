@@ -215,6 +215,28 @@ M = {
     "management": "A beaming managing director in a mustard-gold suit stands at a lectern and points proudly at a large KPI chart on an easel; only one bar rises steeply and a small trophy with a ribbon sits right on top of it, while two employees in the background exchange knowing glances.",
     "training": "A cheerful trainer in a green cardigan stands at a flip chart showing a simple staircase of coloured bars, while a small junior developer climbs real stairs out of the chart and arrives at the top wearing a slightly bigger, more confident outfit; two colleagues in the audience take notes.",
     "year-end-closer": "A breathless salesperson in a gold tie sprints through a finish-line tape stretched across an office corridor, waving a signed contract scroll above his head; a giant wall calendar behind him shows the last page of the year, and colleagues cheer with confetti and party hats.",
+    # --- Hotfix 2 H0.3: main-deck employees (images delivered 9.12.2026)
+    "product-owner": 'A cheerful product owner woman with short curly hair holds up a sticky note like a winning lottery ticket in front of a wall-sized board of colourful sticky notes in neat columns; one column of notes curls up and almost falls off, and she does not notice.',
+    "software-architect": "A thoughtful software architect woman in her fifties with grey bob hair and reading glasses stands at a large whiteboard, pointing at a diagram of neat boxes and arrows; behind her a colleague's sticky-tape bridge connects two of the boxes in a wobbly way, and she raises one eyebrow.",
+    "head-of-development": 'A smiling head of development with a neat beard and a lanyard walks briskly past a row of desks, handing a single glowing task card over his shoulder to a surprised developer without looking back, a coffee cup in his other hand.',
+    "ux-designer": 'A young UX designer woman with a colourful hair clip holds a large smartphone mock-up and nudges one button on its screen a tiny bit to the left with a fingertip, squinting with total concentration; colour swatches and wireframe sketches are pinned on a board behind her.',
+    "devops-engineer": 'A calm DevOps engineer with a hoodie and a headset sits cross-legged on top of a humming server rack, balancing a laptop on the knees, while small cartoon flames on a cable behind are casually put out with a tiny fire extinguisher held in the other hand; a pipeline of conveyor-belt boxes runs past below.',
+    "tech-lead": 'A confident tech lead in his thirties with rolled-up sleeves stands between a customer and two developers, holding a large network diagram scroll with one hand and an orange wrench in the other, giving a thumbs-up to the customer while glancing sideways at a big wall clock.',
+    "experienced-trainer": "A seasoned trainer in his sixties with a grey moustache and a green cardigan stands in a customer's meeting room in front of a projected screen with a simple map, holding a laser pointer like a conductor's baton; in front of him a row of utility staff in high-visibility vests sit at laptops, one hiding a phone under the table.",
+    "webinar-host": 'A friendly webinar host woman with a headset sits in front of a laptop and a ring light, waving enthusiastically at a screen that shows a grid of small video tiles, most of them dark or showing only a nameless grey silhouette; a cup of tea steams next to her.',
+    "change-manager": 'A patient change manager woman with braided hair gently leads a small group of office workers by the hand across a narrow wooden bridge from an old grey office with a typewriter to a bright new office with a big screen showing a simple map; one worker still clutches a stack of paper forms.',
+    "e-learning-author": 'A cheerful young e-learning author with a beanie sits at a desk with a microphone on a stand and a big monitor showing a long row of identical video thumbnails stretching far off the edge of the screen; he records with great enthusiasm while a progress bar crawls along.',
+    "authorized-signatory": 'A well-dressed authorized signatory in his fifties in a mustard-gold suit signs a tall stack of contracts with a big fountain pen without looking, eyes closed and smiling contentedly, while an assistant keeps sliding more sheets under the pen from the side.',
+    "in-house-counsel": 'A sharp in-house counsel woman with a neat bun and rectangular glasses holds up a contract scroll so long it unrolls across the floor of the office, pointing with a magnifying glass at one tiny line of fine print while a salesperson behind her sweats nervously.',
+    "bid-manager": "A breathless bid manager woman in a mustard-gold blazer slams her finger on a laptop's enter key at the last second, a large wall clock behind her with both hands pointing straight up to midnight, papers flying around her and an empty coffee pot on the desk.",
+    "partner-manager": "A beaming partner manager with slicked-back hair shakes hands with a smiling partner across a desk, both holding a giant blank cardboard cheque with only a big star symbol on it; the partner holds a much bigger piece of it, and the partner manager doesn't notice.",
+    "test-manager": 'A meticulous test manager woman with a purple cardigan and a clipboard ticks off a very long checklist that unrolls down to the floor; a tiny robot next to her runs in circles holding a green flag, and a magnifying glass hangs from her belt.',
+    "data-protection-officer": 'A serious data protection officer woman with a purple scarf stands in front of a filing cabinet, holding up one hand in a firm stop gesture to a colleague who is carrying a big box of papers; a large padlock hangs on the cabinet, and a small shield badge is pinned to her jacket.',
+    "release-manager": 'A determined release manager woman with a purple headset stands like a crossing guard in front of a big red release button, holding up a round stop sign without text, while a developer behind her tries to sneak past with a box labelled only with a rocket symbol; an office window behind them shows a late-afternoon sunset before the weekend.',
+    "test-automation-engineer": 'A proud test automation engineer with a purple t-shirt and big headphones points at a monitor showing exactly two large green check marks and a lot of empty space; a small toy robot on the desk gives a thumbs-up.',
+    "hr-officer": 'A friendly HR officer woman with a slate-grey blazer sits behind a desk with a tall stack of job applications and a small potted plant, holding up a welcome mug with a heart symbol towards an empty chair, waiting hopefully.',
+    "head-of-finance": 'A calm head of finance in his fifties with a slate-grey waistcoat and half-moon glasses carefully pushes a heavy box labelled only with a coin symbol across a line on the floor marked by a calendar page into the next year, a large calculator tucked under his arm.',
+    "controller": 'A precise controller woman with a slate-grey suit and a sleek bob holds a single receipt up to the light with tweezers, a huge spreadsheet of coloured cells glowing on the monitor behind her and a row of neatly labelled folders without text on the shelf.',
     "year-of-interfaces": "A central blue product box with many colourful cables and plugs fanning out to small connected buildings around it, an engineer happily plugging in yet another cable.",
 
 }
@@ -227,6 +249,7 @@ KIND_LABEL = {
     # mini expansion "Hotfix": always last, so new prompts are easy to copy out
     "haward": "Auszeichnungen (Hotfix)", "hevent": "Ereignisse (Hotfix)", "hobj": "Zielvereinbarungen (Hotfix)",
     "hmotto": "Jahresmottos (Hotfix)", "h2role": "Rollen (Hotfix 2)", "h2award": "Auszeichnungen (Hotfix 2)",
+    "h2emp": "Mitarbeiter (Hotfix 2)",
 }
 
 JS = r"""
@@ -240,13 +263,13 @@ D.events.forEach(c=>add('event',c));(X.events||[]).forEach(c=>add('xevent',c));
 D.awards.forEach(c=>add('award',c));(X.awards||[]).forEach(c=>add('xaward',c));
 D.quarters.forEach(c=>add('quarter',c));(X.objectives||[]).forEach(c=>add('obj',c));(X.mottos||[]).forEach(c=>add('motto',c));
 (H.awards||[]).forEach(c=>add('haward',c));(H.events||[]).forEach(c=>add('hevent',c));(H.objectives||[]).forEach(c=>add('hobj',c));(H.mottos||[]).forEach(c=>add('hmotto',c));
-(H2.roles||[]).forEach(c=>add('h2role',c,c.key));(H2.awards||[]).forEach(c=>add('h2award',c));
+(H2.roles||[]).forEach(c=>add('h2role',c,c.key));(H2.awards||[]).forEach(c=>add('h2award',c));(H2.main||[]).forEach(c=>add('h2emp',c,c.role));
 console.log(JSON.stringify(out));
 """
 
 
 def colour_line(kind, group):
-    if kind in ("emp", "role", "xrole", "h2role"):
+    if kind in ("emp", "role", "xrole", "h2role", "h2emp"):
         bg, acc = ROLE[group]
         return f"Background: {bg}; main character wears {acc}."
     if kind in ("cust", "xcust"):
@@ -287,7 +310,7 @@ def main():
             continue
         lines += ["", f"## {KIND_LABEL[k]}", ""]
         for c in group:
-            fmt = "13:5" if k == "emp" else "19:10"
+            fmt = "13:5" if k in ("emp", "h2emp") else "19:10"
             motif = M.get(c["slug"])
             if not motif:
                 missing.append(c["slug"])

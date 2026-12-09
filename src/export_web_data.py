@@ -105,6 +105,8 @@ def export_booster2():
         roles=[dict(art=art(r[0]), name=r[0], nameDe=r[1], key=r[2], keyDe=T.ROLE_LABEL[r[2]], abil=r[3], ability=r[4], abilityDe=r[5],
                     flavor=r[6], flavorDe=r[7], hotfix2=True) for r in B2.ROLES],
         awards=[dict(art=art(a[0]), name=a[0], nameDe=a[1], cond=a[2], condDe=a[3], hotfix2=True) for a in B2.AWARDS],
+        # H0.3: 24 main-deck cards, same fields as the base game's main cards
+        main=[dict(c, art=art(c["name"]), roleDe=T.ROLE_LABEL[c["role"]], hotfix2=True) for c in B2.main_cards()],
     )
 
 

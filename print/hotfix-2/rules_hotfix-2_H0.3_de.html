@@ -1,0 +1,644 @@
+<!doctype html><html lang='de'><head><meta charset='utf-8'><title>Raus damit! Hotfix 2 Regeln H0.3</title><style>
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1d1d1d; }
+.page { width: 210mm; height: 297mm; page-break-after: always; position: relative; overflow: hidden; }
+.sheet { display: grid; grid-template-columns: repeat(3, 63mm); grid-template-rows: repeat(3, 88mm);
+         width: 189mm; margin: 16.5mm auto 0; }
+.card { width: 63mm; height: 88mm; border: 0.2mm dashed #999; position: relative; overflow: hidden;
+        padding: 2.6mm 3mm; background: #fff; }
+.card::before { content: ""; position: absolute; inset: 1.2mm; border: 0.6mm solid var(--c); border-radius: 2.5mm; pointer-events: none; }
+.id { position: absolute; right: 3mm; bottom: 1.7mm; font-size: 5pt; color: #999; }
+.name { font-weight: 700; line-height: 1.1; margin-top: 0.6mm; }
+.de { font-style: italic; color: #555; line-height: 1.1; font-size: 8.5pt; }
+.tag { background: #1d1d1d; color: #fff; font-size: 5.5pt; padding: 0 0.8mm; border-radius: 0.6mm; }
+/* main */
+.main .top { display: flex; align-items: center; gap: 1.5mm; }
+.main .cost { width: 7mm; height: 7mm; border-radius: 50%; background: var(--c); color: #fff; font-weight: 700;
+              display: flex; align-items: center; justify-content: center; font-size: 11pt; flex: none; }
+.main .role { font-size: 6.5pt; font-weight: 700; color: var(--c); letter-spacing: .3px; flex: 1; }
+.main .skills { font-size: 11pt; white-space: nowrap; }
+.main .art { height: 13mm; margin: 1mm 0; border-radius: 1.5mm; background: repeating-linear-gradient(45deg,#f1f1f1,#f1f1f1 2mm,#e8e8e8 2mm,#e8e8e8 4mm);
+             color: #bbb; font-size: 6pt; display: flex; align-items: center; justify-content: center; }
+.main .art.pic { height: 22mm; background: none; padding: 0; }
+.pic svg { width: 100%; height: 100%; display: block; border-radius: 1.5mm; }
+.pic img { width: 100%; height: 100%; display: block; border-radius: 1.5mm; object-fit: cover; object-position: 50% 30%; }
+/* customer: art grows into the free space; payouts, keywords and ★ sit in a tinted footer on the bottom edge */
+.card.cust { display: flex; flex-direction: column; }
+.cpic { flex: 1 1 0; min-height: 10mm; margin-top: 1.2mm; }
+.cfoot { margin: auto -1.8mm -1.4mm; padding: 1mm 2mm 1.2mm; background: #f3f5f8; border-top: 0.5mm dashed #888;
+         border-radius: 0 0 2mm 2mm; }
+.frow { display: flex; align-items: flex-end; gap: 2mm; margin-top: 0.8mm; }
+.cfoot .kw { margin: 0; flex: 1; padding-bottom: 1.6mm; }
+.spic.withfoot { bottom: 12.5mm; height: 24mm; }
+.spic { position: absolute; left: 3.2mm; right: 3.2mm; bottom: 9mm; height: 30mm; }
+.main .ability { font-size: 7pt; line-height: 1.2; min-height: 8mm; }
+.main .bottom { position: absolute; left: 1.2mm; right: 1.2mm; bottom: 1.2mm; height: 30mm; background: #f3f5f8;
+                border-top: 0.5mm dashed #888; padding: 1.5mm 2mm 0; border-radius: 0 0 2mm 2mm; }
+.main .bottom.module { background: #eaf4ec; }
+.brow { display: flex; align-items: center; gap: 1.5mm; }
+.btype { font-size: 6pt; font-weight: 700; color: #666; flex: 1; }
+.bicons { font-size: 12pt; }
+/* sector vs tech plates (v0.10 playtest feedback) */
+.chip { display: inline-flex; align-items: center; justify-content: center; width: 1.32em; height: 1.32em;
+        margin: 0 0.06em; line-height: 1; vertical-align: middle; }
+/* the emoji glyph is scaled down inside its plate: wide glyphs (🗺, 📡) stuck out of the circle and sat off-centre */
+.chip .gl { font-size: 0.74em; line-height: 1; display: block; text-align: center; letter-spacing: 0; }  /* the rows' letter-spacing added space after the glyph and pushed it left */
+.chip.sec .gl { font-size: 0.86em; }  /* square plates have room for a bigger glyph */
+.chip.sec { background: #fde3bf; border: 0.35mm solid #c47a1c; border-radius: 0.22em; }
+.chip.tec { background: #e2edfb; border: 0.35mm solid #4f7fbf; border-radius: 50%; }
+.cust .sect .chip, .coreicons .chip { margin: 0 0.12em; }
+.ship { font-size: 8pt; font-weight: 700; background: #fff; border: 0.3mm solid #888; border-radius: 1mm; padding: 0 1mm; }
+.stars { font-size: 10pt; font-weight: 700; color: #b08a1e; }
+.bname { font-weight: 700; line-height: 1.1; margin-top: 0.8mm; }
+.bde { font-style: italic; font-size: 7pt; color: #555; }
+.flavor { font-size: 6.3pt; font-style: italic; color: #666; margin-top: 0.8mm; line-height: 1.15; }
+/* customer */
+.chead { font-size: 6pt; font-weight: 700; color: #fff; background: var(--c); margin: -0.4mm -0.6mm 0; padding: 0.8mm 1.5mm; border-radius: 1.5mm; }
+.cust .req { margin: 1.2mm 0 1.2mm; text-align: center; }
+.cust .sect { font-size: 14pt; letter-spacing: 1mm; margin-bottom: 0.8mm; }  /* same plate height as the tech circles */
+.cust .tech { font-size: 14pt; letter-spacing: 0.6mm; }
+.stats { width: 100%; font-size: 7.5pt; border-collapse: collapse; }
+.stats td { padding: 0.4mm 0; border-bottom: 0.2mm solid #ddd; }
+.stats td:last-child { text-align: right; font-weight: 700; }
+.kw { font-size: 6.5pt; margin-top: 1.5mm; line-height: 1.25; color: #333; }
+.bigstar { font-size: 18pt; font-weight: 800; color: #b08a1e; line-height: 1; flex: none; }
+.std { display: block; font-size: 6pt; line-height: 1.15; color: #333; padding-left: 2mm; text-indent: -2mm; }
+.std b { color: var(--c); }
+.stdblock { display: block; }
+.stdblock.withab { border-bottom: 0.2mm solid #ccc; padding-bottom: 0.5mm; margin-bottom: 0.6mm; }
+/* simple */
+.simple .body { font-size: 8pt; line-height: 1.3; margin-top: 2mm; }
+.simple .body p { margin: 0 0 1.5mm; }
+.simple .foot { position: absolute; left: 3.5mm; right: 3.5mm; bottom: 4mm; }
+.small { font-size: 6.5pt; color: #555; }
+.coreicons { font-size: 22pt; text-align: center; margin: 3mm 0; letter-spacing: 1.5mm; }
+.aid { font-size: 6.6pt; padding-left: 4mm; margin: 0; line-height: 1.3; }
+.aid li { margin-bottom: 1.2mm; }
+/* tokens / score */
+.tokens h2, .score h1 { font-size: 12pt; text-align: center; margin: 10mm 0 4mm; }
+.tokgrid { display: grid; grid-template-columns: repeat(10, 17mm); gap: 1.5mm; justify-content: center; }
+.tok { width: 17mm; height: 17mm; border-radius: 50%; border: 0.4mm dashed #888; display: flex; align-items: center;
+       justify-content: center; font-size: 15pt; font-weight: 800; }
+.tok.tk { background: #fff3c4; } .tok.wr { background: #dbe8f7; font-size: 20pt; }
+.tok.s1 { background: #fbf1d3; color: #8a6a10; } .tok.s3 { background: #f2d98c; color: #6b5009; }
+.pad { width: 180mm; margin: 0 auto 6mm; border-collapse: collapse; font-size: 9pt; }
+.pad th, .pad td { border: 0.3mm solid #555; height: 8.5mm; padding: 0 2mm; }
+.pad th { text-align: left; width: 72mm; background: #f1f1f1; }
+.score p { text-align: center; }
+.cover { padding: 25mm 22mm; }
+.cover h1 { font-size: 26pt; margin: 0; } .cover h2 { font-weight: 400; margin-top: 2mm; }
+.cover li { margin-bottom: 2mm; }
+
+@page { size: A4; margin: 16mm 17mm 18mm; }
+body { font-size: 10.5pt; line-height: 1.5; color: #1d2433; }
+/* on screen (HTML rules, browser game links): readable column with margins; print keeps the @page margins */
+@media screen {
+  html { background: #eef1f6; }
+  body { max-width: 180mm; margin: 0 auto; padding: 12mm 14mm 20mm; background: #fff; box-sizing: border-box;
+         min-height: 100vh; box-shadow: 0 0 6mm rgba(31, 56, 100, .12); }
+  img { max-width: 100%; }
+  table { max-width: 100%; }
+}
+@media screen and (max-width: 600px) {
+  body { padding: 6mm 5mm 14mm; }
+}
+.cover { padding: 0; margin-bottom: 4mm; border-bottom: 1mm solid #1f3864; }
+.cover h1 { font-size: 28pt; margin: 0; color: #1f3864; }
+.cover .sub { font-size: 12pt; color: #555; margin: 1mm 0 3mm; }
+h2 { font-size: 15pt; color: #1f3864; border-bottom: 0.4mm solid #c9d3e3; padding-bottom: 1mm; margin: 6mm 0 2.5mm; }
+h2.newpage { page-break-before: always; margin-top: 0; }
+h3 { font-size: 11.5pt; color: #2f6fb5; margin: 4mm 0 1.5mm; }
+h4 { font-size: 11pt; margin: 4.5mm 0 1.2mm; color: #1f3864; }
+h5 { font-size: 10.5pt; margin: 4.5mm 0 1.2mm; color: #fff; background: #2f6fb5; display: table; padding: 0.4mm 2.5mm; border-radius: 1.5mm; }
+h2, h3, h4, h5 { break-after: avoid; page-break-after: avoid; }
+p { margin: 0 0 2mm; }
+ul, ol { margin: 0 0 2mm; padding-left: 6mm; }
+li { margin-bottom: 0.8mm; }
+.lic { margin-top: 8mm; padding-top: 2mm; border-top: 0.3mm solid #c9d3e3; font-size: 8pt; color: #667; line-height: 1.4; }
+.lic a { color: inherit; }
+table { border-collapse: collapse; width: 100%; margin: 1mm 0 3mm; page-break-inside: avoid; font-size: 9pt; }
+th { background: #1f3864; color: #fff; text-align: left; padding: 1.2mm 2mm; }
+td { border-bottom: 0.25mm solid #d5d9e0; padding: 1.2mm 2mm; vertical-align: top; }
+tr:nth-child(even) td { background: #f6f8fb; }
+hr { display: none; }
+/* examples: "> **Beispiel:** ..." in the Markdown -> tinted box with rounded corners, italic */
+blockquote { margin: 2.5mm 0 4mm; padding: 2.8mm 4.5mm; background: #e8f1fb; border: none; border-radius: 3mm;
+  font-style: italic; color: #1f3350; page-break-inside: avoid; break-inside: avoid; }
+blockquote p { margin: 0 0 1.6mm; } blockquote p:last-child { margin-bottom: 0; }
+blockquote strong:first-child { color: #2f6fb5; }
+blockquote em { font-style: normal; }
+em { color: #444; }
+.tag { background: #1d1d1d; color: #fff; font-size: 7pt; padding: 0 1mm; border-radius: 0.8mm; }
+.demo { display: flex; gap: 5mm; align-items: center; margin: 2mm 0 4mm; page-break-inside: avoid; }
+.demo-cards { display: flex; gap: 3mm; flex: none; }
+.demo-cards .card { border: none; }
+.demo-legend { font-size: 8.5pt; color: #333; }
+.area { border: 0.3mm solid #c9d3e3; border-radius: 2mm; padding: 3mm; margin: 2mm 0 3mm; background: #fafbfd; page-break-inside: avoid; }
+.area .row { display: flex; gap: 2mm; align-items: center; margin-bottom: 2mm; }
+.area .lab { width: 24mm; font-weight: 700; font-size: 8.5pt; color: #1f3864; }
+.area .c { border: 0.4mm solid #888; border-radius: 1.5mm; padding: 2mm 3mm; font-size: 8pt; background: #fff; min-width: 22mm; text-align: center; }
+.area .role { border-color: #2f6fb5; color: #2f6fb5; font-weight: 700; }
+.area .feat { background: #f3f5f8; }
+.area .side { transform: rotate(-6deg); background: #eaf4ec; }
+.area .cust { background: #eef6f1; border-color: #3a8f6b; }
+.area .ghost { border-style: dashed; color: #888; }
+.area .note { font-size: 8pt; color: #555; }
+.backpage { page-break-before: always; }
+.keep { break-inside: avoid; page-break-inside: avoid; }
+.coverpage { page-break-after: always; }
+.coverpage img { display: block; width: 176mm; height: 176mm; border-radius: 3mm; margin: 0 0 8mm; }
+.coverpage .cover { border-bottom: none; }
+
+.nosect { font-size: 7.5pt; color: #777; letter-spacing: 0; font-style: italic; }
+.objstars { font-size: 20pt; font-weight: 800; color: #b08a1e; text-align: center; margin: 2mm 0; }
+.score .pad th, .score .pad td { height: 7.4mm; }
+.score .pad th { width: 66mm; }
+.cover h3 { margin-top: 8mm; font-size: 11pt; }
+
+.tally th { width: 40mm; } .tally td { height: 14mm; }
+
+.row3 .demo-cards { zoom: 0.86; gap: 2.5mm; }
+.row3 { justify-content: center; margin: 2mm 0 5mm; }
+
+img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline-block; object-fit: contain; }
+</style></head><body><div class="cover"><h1>Raus damit! — Hotfix 2</h1>
+<div class="sub">Die zweite Mini-Erweiterung · neue Rollen, Mitarbeiter und Features · Regeln H0.3 · Testprototyp · für Grundspiel v0.11</div></div><p><em>Zwei neue Rollen, eine neue Auszeichnung und 24 neue Kolleginnen und Kollegen. Ganz oben angesiedelt, ganz unten im Stapel, und dazwischen eine Pflichtschulung.</em></p>
+<h2>Idee</h2>
+<p>„Hotfix 2“ bringt zwei neue Rollenkarten, die <strong>Geschäftsführung</strong> und das <strong>Training</strong>, eine neue Auszeichnung, den <strong>Jahresendspurt</strong>, und <strong>24 neue Hauptkarten</strong> mit neuen Mitarbeitern und Features. Es gibt <strong>keine neuen Regeln</strong>. Alles, was eine Karte tut, steht auf ihr und nutzt Begriffe aus dem Grundspiel. Die Karten-IDs beginnen mit <strong>H2</strong>, damit ihr das Paket wieder aussortieren könnt.</p>
+<table>
+<thead>
+<tr>
+<th>Kartenart</th>
+<th>Anzahl</th>
+<th>Einmischen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rollen</td>
+<td>2</td>
+<td>zu den Rollenkarten</td>
+</tr>
+<tr>
+<td>Auszeichnung</td>
+<td>1</td>
+<td>in den Auszeichnungsstapel</td>
+</tr>
+<tr>
+<td>Hauptkarten</td>
+<td>24</td>
+<td>in den Hauptstapel</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>1. Änderungen am Aufbau</h2>
+<ul>
+<li>Mischt Geschäftsführung und Training zu den übrigen Rollenkarten, bevor ihr die Rollen verteilt. Jetzt gibt es auch im Grundspiel genug Rollen: <strong>Bei jeder Personenzahl erhalten alle 2 Rollen und behalten 1.</strong> Die Sonderregel für 4 Personen (1 Rolle + 2 offene zum Tauschen) entfällt, wie in „Change Request“.</li>
+<li>Mischt die 24 Hauptkarten (IDs <strong>H2M01–H2M24</strong>) in den Hauptstapel. Wie alle Hauptkarten sind sie Mitarbeiter, Feature oder Modul und Geld zugleich.</li>
+<li>Mischt den Jahresendspurt in die Auszeichnungen. Es werden weiterhin <strong>3 Auszeichnungen</strong> aufgedeckt.</li>
+<li><strong>Verträge aus Q4:</strong> Liegt der Jahresendspurt aus, legt Verträge, die ihr in Q4 abschließt, etwas versetzt ab. So seht ihr bei Spielende, welche zählen.</li>
+<li>Wer die Geschäftsführung behält, handelt beim Aufdecken der Auszeichnungen (Aufbau, Schritt 5): Deckt wie üblich die Auszeichnungen auf. Danach zieht die Geschäftsführung <strong>2 weitere</strong>, legt <strong>1</strong> davon offen dazu und mischt die andere zurück. In dieser Partie gibt es also eine Auszeichnung mehr.</li>
+</ul>
+<hr />
+<h2>2. Neue Rollen</h2>
+<table>
+<thead>
+<tr>
+<th>Rolle</th>
+<th>Zählt als</th>
+<th>Fähigkeit</th>
+<th>Spruch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Geschäftsführung</strong></td>
+<td>Vertriebler</td>
+<td><strong>Aufbau:</strong> Ziehe 2 weitere Auszeichnungen und lege 1 davon offen zu den Auszeichnungen dieses Jahres, die andere zurück. <strong>Spielende:</strong> +1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> für jede Auszeichnung, die du gewinnst (auch bei Gleichstand).</td>
+<td>Die Geschäftsführung legt die Kennzahlen fest. Und erfüllt sie zufällig selbst.</td>
+</tr>
+<tr>
+<td><strong>Training</strong></td>
+<td>Berater</td>
+<td><strong><b class=tag>FREI</b></strong> Einmal pro Quartal darfst du befördern, ohne dafür eine Aktion auszugeben. <strong>+1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"></strong>, wenn du einen Mitarbeiter mit Einstellungskosten 0 oder 1 beförderst.</td>
+<td>Aus Junioren werden Senioren. Spätestens nach der dritten Pflichtschulung.</td>
+</tr>
+</tbody>
+</table><div class="demo row3"><div class="demo-cards">
+<div class="card simple" style="--c:#b5892f">
+  <div class="chead">ROLLE · VERTRIEBLER</div>
+  <div class="name" style="font-size:11.0pt">Geschäftsführung</div>
+  <div class="body"><p>Zählt als <b>Vertriebler</b> mit den Fähigkeiten <img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱">.</p><p>Aufbau: Ziehe 2 weitere Auszeichnungen und lege 1 davon offen zu den Auszeichnungen dieses Jahres, die andere zurück. Spielende: +1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> für jede Auszeichnung, die du gewinnst (auch bei Gleichstand).</p></div>
+  <div class="pic spic withfoot"><img src="../../assets/art_print/management.jpg" alt=""></div>
+  <div class="flavor foot">„Die Geschäftsführung legt die Kennzahlen fest. Und erfüllt sie zufällig selbst.“</div>
+  <div class="id">H2R1</div>
+</div>
+<div class="card simple" style="--c:#2c8a5a">
+  <div class="chead">ROLLE · BERATER</div>
+  <div class="name" style="font-size:11.0pt">Training</div>
+  <div class="body"><p>Zählt als <b>Berater</b> mit den Fähigkeiten <img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱">.</p><p><span class="stdblock withab"><span class="std"><b>Verkaufen:</b> deckt 1 seiner Technik-Symbole ab, das BIS schon hat (kein <img class="ic" src="../../assets/icons/customizing.png" alt="🔧">).</span><span class="std"><b>Stunden buchen:</b> ziehe 2 Karten statt 1.</span></span><b class=tag>FREI</b> Einmal pro Quartal darfst du befördern, ohne dafür eine Aktion auszugeben. +1<img class="ic" src="../../assets/icons/victory-point.png" alt="★">, wenn du einen Mitarbeiter mit Einstellungskosten 0 oder 1 beförderst.</p></div>
+  <div class="pic spic withfoot"><img src="../../assets/art_print/training.jpg" alt=""></div>
+  <div class="flavor foot">„Aus Junioren werden Senioren. Spätestens nach der dritten Pflichtschulung.“</div>
+  <div class="id">H2R2</div>
+</div></div></div>
+<p>Jede Rollenkarte ist, wie im Grundspiel, ein Mitarbeiter mit allen vier Technik-Fähigkeiten <img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"> <img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"> <img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"> <img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱">. Die Geschäftsführung zählt als <strong>Vertriebler</strong>, das Training als <strong>Berater</strong>.</p>
+<p><strong>Wie sie sich spielen</strong></p>
+<ul>
+<li><strong>Geschäftsführung</strong> setzt beim Aufbau an: Sie wählt eine Auszeichnung, die zu ihrem Plan passt, und spielt dann darauf hin.</li>
+<li><strong>Training</strong> setzt beim Team an: Wer günstig einstellt und später befördert, spart Aktionen und sammelt <img class="ic" src="../../assets/icons/victory-point.png" alt="★">. Befördern geht wie im Grundspiel (gleiche Art, Einstellungskosten gleich hoch oder höher, zahle die Differenz, mindestens 1). Nur die Aktion fällt einmal pro Quartal weg.</li>
+<li>Den <img class="ic" src="../../assets/icons/victory-point.png" alt="★"> für die Beförderung nimmst du dir sofort als <img class="ic" src="../../assets/icons/victory-point.png" alt="★">-Marker. Er hängt von den Einstellungskosten des <strong>bisherigen</strong> Mitarbeiters ab, nicht von denen des neuen.</li>
+</ul>
+<blockquote>
+<p><strong>Beispiel Geschäftsführung:</strong> Aufgedeckt sind Featurekönig, Ticketheld und Kundenliebling. Lena hat die Geschäftsführung, zieht Reiner Standard und Teamplayer und legt Reiner Standard dazu, weil sie ohnehin ohne <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> verkaufen will. Am Spielende gewinnt sie Kundenliebling allein (3<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> + 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★">) und teilt sich Reiner Standard (1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> + 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★">): zusammen 6<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> aus Auszeichnungen.</p>
+<p><strong>Beispiel Training:</strong> In Bens Team arbeitet ein Junior-Entwickler (Einstellungskosten 1). Ben hat das Training und einen Senior-Entwickler (3) auf der Hand. In seinem Zug befördert er, ohne eine Aktion auszugeben: Er zahlt 3 − 1 = 2 Karten und nimmt sich 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★">. Danach macht er ganz normal seine Aktion. Eine zweite Beförderung im selben Quartal kostet wie üblich die Aktion Einstellen; befördert er dabei einen Berater (Einstellungskosten 2), gibt es keinen <img class="ic" src="../../assets/icons/victory-point.png" alt="★">.</p>
+</blockquote>
+<hr />
+<h2>3. Neue Auszeichnung</h2>
+<table>
+<thead>
+<tr>
+<th>Auszeichnung</th>
+<th>Bedingung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Jahresendspurt</strong></td>
+<td>Die meisten <img class="ic" src="../../assets/icons/victory-point.png" alt="★"> auf deinen aktiven Verträgen, die du in Q4 abgeschlossen hast.</td>
+</tr>
+</tbody>
+</table><div class="demo row3"><div class="demo-cards">
+<div class="card simple" style="--c:#b08a1e">
+  <div class="chead">AUSZEICHNUNG · MITARBEITER DES JAHRES</div>
+  <div class="name" style="font-size:11.0pt">Jahresendspurt</div>
+  <div class="body"><p>Die meisten <img class="ic" src="../../assets/icons/victory-point.png" alt="★"> auf deinen aktiven Verträgen, die du in Q4 abgeschlossen hast.</p><p class=small>Sieg 3<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> · Gleichstand je 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> · ein Wert von 0 gewinnt nie (außer Ticketheld).</p></div>
+  <div class="pic spic"><img src="../../assets/art_print/year-end-closer.jpg" alt=""></div>
+  
+  <div class="id">H2A1</div>
+</div></div></div>
+<p>Wie bei allen Auszeichnungen: Sieg 3<img class="ic" src="../../assets/icons/victory-point.png" alt="★">, Gleichstand je 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★">, ein Wert von 0 gewinnt nie. Ein Presale aus Q4 zählt nur, wenn er bei Spielende aktiv ist. <em>„Das Jahr wird im Dezember entschieden.“</em></p>
+<h2>4. Neue Mitarbeiter</h2>
+<p>Die neuen Mitarbeiter sind normale Mitarbeiter ihrer Art: Sie beherrschen die Standardaktionen (oben auf der Karte) und haben zusätzlich die Fähigkeit darunter. Vertriebler mit „Beim Verkaufen“ erschöpfst du wie gewohnt beim Verkauf, um ihren Bonus zu nutzen.</p>
+<p>Alle anderen Fähigkeiten wirken, solange der Mitarbeiter in deinem Team ist (auch erschöpft), außer es steht etwas anderes darauf.</p>
+<table>
+<thead>
+<tr>
+<th>Mitarbeiter</th>
+<th>Art</th>
+<th>Kosten</th>
+<th>Technik</th>
+<th>Fähigkeit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Product-Ownerin</strong></td>
+<td>Standardentwickler</td>
+<td>2</td>
+<td><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"></td>
+<td>Entwickelt sie eine Karte für die Roadmap (ein Vertrag im Markt verlangt eines der Symbole der Karte öfter, als BIS es hat): +1 Karte.</td>
+</tr>
+<tr>
+<td><strong>Software-Architektin</strong></td>
+<td>Standardentwickler</td>
+<td>3</td>
+<td><img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"></td>
+<td>Entwickelt sie eine <img class="ic" src="../../assets/icons/data-model-change.png" alt="🧬">-Karte, nimmst du bei deren Release kein <img class="ic" src="../../assets/icons/ticket.png" alt="🎫"> für Migrationsskripte.</td>
+</tr>
+<tr>
+<td><strong>Entwicklungsleiter</strong></td>
+<td>Standardentwickler</td>
+<td>3</td>
+<td><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"></td>
+<td>Darf auch Features mit einem Symbol entwickeln, das ein anderer deiner Standardentwickler beherrscht.</td>
+</tr>
+<tr>
+<td><strong>UX-Designerin</strong></td>
+<td>Standardentwickler</td>
+<td>2</td>
+<td><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"></td>
+<td>Entwickelt sie ein Feature mit <img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱">: +1 Karte.</td>
+</tr>
+<tr>
+<td><strong>DevOps-Engineer</strong></td>
+<td>Standardentwickler</td>
+<td>2</td>
+<td><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"></td>
+<td>„Merge-Konflikt“ und „Update während der Kundendemo“ betreffen dich nicht.</td>
+</tr>
+<tr>
+<td><strong>Technischer Projektleiter</strong> (4×)</td>
+<td>Projektentwickler</td>
+<td>3</td>
+<td><img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"> · <img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"> · <img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"> · <img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"></td>
+<td>Legt er beim Verkauf ein <img class="ic" src="../../assets/icons/customizing.png" alt="🔧">: +1 Karte.</td>
+</tr>
+<tr>
+<td><strong>Erfahrener Trainer</strong></td>
+<td>Berater</td>
+<td>2</td>
+<td><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"></td>
+<td>Abrechenbare Stunden mit ihm: ziehe 3 statt 2 Karten.</td>
+</tr>
+<tr>
+<td><strong>Webinar-Moderatorin</strong></td>
+<td>Berater</td>
+<td>2</td>
+<td><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"></td>
+<td>Abrechenbare Stunden mit ihr: ziehe 3 statt 2 Karten; alle anderen ziehen 1.</td>
+</tr>
+<tr>
+<td><strong>Change-Managerin</strong></td>
+<td>Berater</td>
+<td>3</td>
+<td><img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"></td>
+<td>Deckt sie beim Verkauf ein Symbol ab: Entferne außerdem 1 <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> von einem deiner Verträge.</td>
+</tr>
+<tr>
+<td><strong>E-Learning-Autor</strong></td>
+<td>Berater</td>
+<td>1</td>
+<td><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"></td>
+<td><strong><b class=tag>FREI</b></strong> Erschöpfen: ziehe 1 Karte. Kann keine abrechenbaren Stunden buchen.</td>
+</tr>
+<tr>
+<td><strong>Prokurist</strong></td>
+<td>Vertriebler</td>
+<td>3</td>
+<td>–</td>
+<td>Beim Verkaufen: +1 Karte. Spielende: +2<img class="ic" src="../../assets/icons/victory-point.png" alt="★">, wenn du mindestens 1 Auszeichnung gewinnst (auch bei Gleichstand).</td>
+</tr>
+<tr>
+<td><strong>Hausjuristin</strong></td>
+<td>Vertriebler</td>
+<td>2</td>
+<td>–</td>
+<td>„Ausschreibung“, „Gremium“ und „Partnerbetrieb“ gelten für dich nicht.</td>
+</tr>
+<tr>
+<td><strong>Bid-Managerin</strong></td>
+<td>Vertriebler</td>
+<td>3</td>
+<td>–</td>
+<td>Beim Verkaufen: +1 Karte; bei einem Vertrag mit „Ausschreibung“ stattdessen +2 Karten und +1<img class="ic" src="../../assets/icons/victory-point.png" alt="★">.</td>
+</tr>
+<tr>
+<td><strong>Partnermanager</strong></td>
+<td>Vertriebler</td>
+<td>2</td>
+<td>–</td>
+<td>Beim Verkaufen: +1 Karte. Deine Verträge mit „Partnerbetrieb“ zahlen +1 Wartung.</td>
+</tr>
+<tr>
+<td><strong>Testmanagerin</strong></td>
+<td>Supportler</td>
+<td>1</td>
+<td>–</td>
+<td>Du nimmst bei Datenmodell-Upgrades kein <img class="ic" src="../../assets/icons/ticket.png" alt="🎫">.</td>
+</tr>
+<tr>
+<td><strong>Datenschutzbeauftragte</strong></td>
+<td>Supportler</td>
+<td>2</td>
+<td>–</td>
+<td>„Neue Verordnung“ und „Pentest“ betreffen dich nicht.</td>
+</tr>
+<tr>
+<td><strong>Release-Managerin</strong></td>
+<td>Supportler</td>
+<td>1</td>
+<td>–</td>
+<td>„Falsches Koordinatensystem“ und „Praktikant löscht die Testdatenbank“ treffen deine Karten nicht.</td>
+</tr>
+<tr>
+<td><strong>Testautomatisierer</strong></td>
+<td>Supportler</td>
+<td>1</td>
+<td>–</td>
+<td>Schließt er Tickets: +1<img class="ic" src="../../assets/icons/victory-point.png" alt="★">, wenn du in diesem Quartal entwickelt hast.</td>
+</tr>
+<tr>
+<td><strong>Personalreferentin</strong></td>
+<td>Projektleiter</td>
+<td>2</td>
+<td>–</td>
+<td>Einstellen und Befördern kosten dich 1 weniger (min. 0).</td>
+</tr>
+<tr>
+<td><strong>Kaufmännischer Leiter</strong></td>
+<td>Projektleiter</td>
+<td>3</td>
+<td>–</td>
+<td>In Q4 darfst du die Migration auch mit Karten bezahlen.</td>
+</tr>
+<tr>
+<td><strong>Controllerin</strong></td>
+<td>Projektleiter</td>
+<td>2</td>
+<td>–</td>
+<td>Spielende: 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> je 2 Handkarten (statt je 3).</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Beispiel Change-Managerin:</strong> Du verkaufst einen Vertrag und lässt die Change-Managerin ein <img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"> abdecken (kein <img class="ic" src="../../assets/icons/customizing.png" alt="🔧">, wie bei jedem Berater). Danach entfernst du 1 <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> von deinem bundesweiten Vertrag. Bei der nächsten Migration sparst du dir damit 2 Einheiten.</p>
+<p><strong>Beispiel Entwicklungsleiter:</strong> Dein Entwicklungsleiter beherrscht nur <img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊">, deine UX-Designerin <img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱">. Der Entwicklungsleiter darf deshalb auch ein Feature mit <img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"> entwickeln. Die UX-Designerin bleibt dabei bereit.</p>
+</blockquote>
+<ul>
+<li>Ereignisse aus „Change Request“ („Pentest“, „Praktikant löscht die Testdatenbank“) und das Stichwort „Partnerbetrieb“ gibt es nur mit der Erweiterung. Ohne sie haben die betroffenen Fähigkeiten nur ihren anderen Teil.</li>
+<li>Gleiche Effekte wirken nicht doppelt: Controllerin und Rolle Verwaltung zusammen bleiben bei 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> je 2 Handkarten. Personalreferentin und Rolle Verwaltung senken Einstellen und Befördern dagegen zusammen um 2.</li>
+</ul>
+<h2>5. Neue Features und Module</h2>
+<table>
+<thead>
+<tr>
+<th>Feature / Modul</th>
+<th>Art</th>
+<th>Symbole</th>
+<th>Entwicklungskosten</th>
+<th><img class="ic" src="../../assets/icons/victory-point.png" alt="★"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fachmodul Gas (H2-ready)</strong></td>
+<td>Modul</td>
+<td><img class="ic" src="../../assets/icons/sector-gas.png" alt="🔥"></td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>Kalte Nahwärme</strong></td>
+<td>Modul</td>
+<td><img class="ic" src="../../assets/icons/sector-heat.png" alt="♨"></td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>Fachmodul Glasfaser (FTTH)</strong></td>
+<td>Modul</td>
+<td><img class="ic" src="../../assets/icons/sector-telecom.png" alt="📡"></td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>Digitaler Zwilling</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"></td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Netzberechnung</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"></td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Zählerlösung</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"></td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Mobiles Aufmaß</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"><img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"></td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Neues Koordinatenreferenzsystem</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"> <img class="ic" src="../../assets/icons/data-model-change.png" alt="🧬"></td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>Luftbild-Hintergrund</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"></td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Skizzenfunktion</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"></td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Neue Netzgebietsstruktur</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"> <img class="ic" src="../../assets/icons/data-model-change.png" alt="🧬"></td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>PDF-Export</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"></td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>Zeiterfassung</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"></td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Audit-Log</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"></td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Mängelerfassung</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"></td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Hydrantenprüfung</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"></td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Sprachnotizen</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"></td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Bereitschafts-App</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"></td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Mandantenfähigkeit</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"> <img class="ic" src="../../assets/icons/data-model-change.png" alt="🧬"></td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>Lizenzserver</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"></td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Schnittstellen-Monitoring</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"></td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Smart-Meter-Gateway</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"></td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Rechteverwaltung</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"></td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>API-Gateway</strong></td>
+<td>Feature</td>
+<td><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"></td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>Neue Fachmodule zählen wie die des Grundspiels: „Fachmodul Gas (H2-ready)“ ist ein Fachmodul Gas <img class="ic" src="../../assets/icons/sector-gas.png" alt="🔥">, „Kalte Nahwärme“ eines für Fernwärme <img class="ic" src="../../assets/icons/sector-heat.png" alt="♨">, „Fachmodul Glasfaser (FTTH)“ eines für Glasfaser <img class="ic" src="../../assets/icons/sector-telecom.png" alt="📡">. Wer ein zweites Modul derselben Sparte veröffentlicht, bekommt wie gewohnt nur 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★">.</p>
+<hr />
+<h2>6. Hinweise</h2>
+<ul>
+<li>Die zusätzliche Auszeichnung gilt für <strong>alle</strong>. Wer gegen die Geschäftsführung spielt, kann ihr die eigene Kennzahl wegschnappen.</li>
+<li>Mit dem Jahresmotto „Neue Geschäftsführung“ (4 Auszeichnungen) liegen 5 Auszeichnungen aus. Ja, dann hat die Firma zwei Geschäftsführungen. Das kommt vor.</li>
+<li>Ohne „Change Request“ zieht die Geschäftsführung aus den 9 Auszeichnungen des Grundspiels (mit „Hotfix“ aus 11, jeweils plus Jahresendspurt).</li>
+<li>Mitarbeiter mit Einstellungskosten 0 oder 1 im Hauptstapel: Junior-Entwickler, Werkstudent, Azubi Geoinformatik, Messestand-Held, Support-Mitarbeiter, 2nd-Level-Support, Hotline-Heldin und Scrum Master.</li>
+<li>Ereignisse, die das Befördern teurer machen (z. B. „Fachkräftemangel“ aus „Change Request“), gelten auch für die freie Beförderung.</li>
+</ul><p class="lic">© 2026 skriewel · <a href="https://github.com/skriewel/firm-boardgame">github.com/skriewel/firm-boardgame</a> · Spielinhalte unter <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>: spielen, ausdrucken, verändern und weitergeben mit Namensnennung, nicht kommerziell, unter gleicher Lizenz. Illustrationen und Icons mit KI (ChatGPT) erzeugt. FIRMA und BIS sind fiktiv.</p></body></html>

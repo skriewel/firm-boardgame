@@ -1,7 +1,7 @@
 # Raus damit! — Bild-Prompts für alle Karten
 
 Erzeugt von `make_prompts.py` aus den Kartendaten (nicht von Hand bearbeiten, sondern dort ändern und neu erzeugen).
-156 Illustrationen. Stil: flache, weich schattierte Vektor-Illustration (siehe `illustrationen_probelauf.md`).
+177 Illustrationen. Stil: flache, weich schattierte Vektor-Illustration (siehe `illustrationen_probelauf.md`).
 
 ## Anleitung
 
@@ -31,6 +31,7 @@ Erzeugt von `make_prompts.py` aus den Kartendaten (nicht von Hand bearbeiten, so
 - [Jahresmottos (Hotfix)](#jahresmottos-hotfix) — 4
 - [Rollen (Hotfix 2)](#rollen-hotfix-2) — 2
 - [Auszeichnungen (Hotfix 2)](#auszeichnungen-hotfix-2) — 1
+- [Mitarbeiter (Hotfix 2)](#mitarbeiter-hotfix-2) — 21
 
 ## Mitarbeiter
 
@@ -1175,4 +1176,154 @@ Datei: `year-end-closer.png` · Format 19:10
 
 ```
 A breathless salesperson in a gold tie sprints through a finish-line tape stretched across an office corridor, waving a signed contract scroll above his head; a giant wall calendar behind him shows the last page of the year, and colleagues cheer with confetti and party hats. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light gold with gentle rays (#f6ebc8); accent colour gold (#b08a1e). Wide banner format 19:10.
+```
+
+
+## Mitarbeiter (Hotfix 2)
+
+### Product-Ownerin / Product Owner
+Datei: `product-owner.png` · Format 13:5 · Standardentwickler
+
+```
+A cheerful product owner woman with short curly hair holds up a sticky note like a winning lottery ticket in front of a wall-sized board of colourful sticky notes in neat columns; one column of notes curls up and almost falls off, and she does not notice. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light blue (#cfe0f5); main character wears blue (#2f6fb5). Wide banner format 13:5.
+```
+
+### Software-Architektin / Software Architect
+Datei: `software-architect.png` · Format 13:5 · Standardentwickler
+
+```
+A thoughtful software architect woman in her fifties with grey bob hair and reading glasses stands at a large whiteboard, pointing at a diagram of neat boxes and arrows; behind her a colleague's sticky-tape bridge connects two of the boxes in a wobbly way, and she raises one eyebrow. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light blue (#cfe0f5); main character wears blue (#2f6fb5). Wide banner format 13:5.
+```
+
+### Entwicklungsleiter / Head of Development
+Datei: `head-of-development.png` · Format 13:5 · Standardentwickler
+
+```
+A smiling head of development with a neat beard and a lanyard walks briskly past a row of desks, handing a single glowing task card over his shoulder to a surprised developer without looking back, a coffee cup in his other hand. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light blue (#cfe0f5); main character wears blue (#2f6fb5). Wide banner format 13:5.
+```
+
+### UX-Designerin / UX Designer
+Datei: `ux-designer.png` · Format 13:5 · Standardentwickler
+
+```
+A young UX designer woman with a colourful hair clip holds a large smartphone mock-up and nudges one button on its screen a tiny bit to the left with a fingertip, squinting with total concentration; colour swatches and wireframe sketches are pinned on a board behind her. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light blue (#cfe0f5); main character wears blue (#2f6fb5). Wide banner format 13:5.
+```
+
+### DevOps-Engineer / DevOps Engineer
+Datei: `devops-engineer.png` · Format 13:5 · Standardentwickler
+
+```
+A calm DevOps engineer with a hoodie and a headset sits cross-legged on top of a humming server rack, balancing a laptop on the knees, while small cartoon flames on a cable behind are casually put out with a tiny fire extinguisher held in the other hand; a pipeline of conveyor-belt boxes runs past below. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light blue (#cfe0f5); main character wears blue (#2f6fb5). Wide banner format 13:5.
+```
+
+### Technischer Projektleiter / Tech Lead
+Datei: `tech-lead.png` · Format 13:5 · Projektentwickler
+
+```
+A confident tech lead in his thirties with rolled-up sleeves stands between a customer and two developers, holding a large network diagram scroll with one hand and an orange wrench in the other, giving a thumbs-up to the customer while glancing sideways at a big wall clock. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light peach-orange (#f7dccd); main character wears burnt orange (#c0562b). Wide banner format 13:5.
+```
+
+### Erfahrener Trainer / Experienced Trainer
+Datei: `experienced-trainer.png` · Format 13:5 · Berater
+
+```
+A seasoned trainer in his sixties with a grey moustache and a green cardigan stands in a customer's meeting room in front of a projected screen with a simple map, holding a laser pointer like a conductor's baton; in front of him a row of utility staff in high-visibility vests sit at laptops, one hiding a phone under the table. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light mint green (#d3ecdf); main character wears green (#2c8a5a). Wide banner format 13:5.
+```
+
+### Webinar-Moderatorin / Webinar Host
+Datei: `webinar-host.png` · Format 13:5 · Berater
+
+```
+A friendly webinar host woman with a headset sits in front of a laptop and a ring light, waving enthusiastically at a screen that shows a grid of small video tiles, most of them dark or showing only a nameless grey silhouette; a cup of tea steams next to her. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light mint green (#d3ecdf); main character wears green (#2c8a5a). Wide banner format 13:5.
+```
+
+### Change-Managerin / Change Manager
+Datei: `change-manager.png` · Format 13:5 · Berater
+
+```
+A patient change manager woman with braided hair gently leads a small group of office workers by the hand across a narrow wooden bridge from an old grey office with a typewriter to a bright new office with a big screen showing a simple map; one worker still clutches a stack of paper forms. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light mint green (#d3ecdf); main character wears green (#2c8a5a). Wide banner format 13:5.
+```
+
+### E-Learning-Autor / E-Learning Author
+Datei: `e-learning-author.png` · Format 13:5 · Berater
+
+```
+A cheerful young e-learning author with a beanie sits at a desk with a microphone on a stand and a big monitor showing a long row of identical video thumbnails stretching far off the edge of the screen; he records with great enthusiasm while a progress bar crawls along. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light mint green (#d3ecdf); main character wears green (#2c8a5a). Wide banner format 13:5.
+```
+
+### Prokurist / Authorized Signatory
+Datei: `authorized-signatory.png` · Format 13:5 · Vertriebler
+
+```
+A well-dressed authorized signatory in his fifties in a mustard-gold suit signs a tall stack of contracts with a big fountain pen without looking, eyes closed and smiling contentedly, while an assistant keeps sliding more sheets under the pen from the side. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light warm gold (#f3e6c4); main character wears mustard gold (#b5892f). Wide banner format 13:5.
+```
+
+### Hausjuristin / In-House Counsel
+Datei: `in-house-counsel.png` · Format 13:5 · Vertriebler
+
+```
+A sharp in-house counsel woman with a neat bun and rectangular glasses holds up a contract scroll so long it unrolls across the floor of the office, pointing with a magnifying glass at one tiny line of fine print while a salesperson behind her sweats nervously. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light warm gold (#f3e6c4); main character wears mustard gold (#b5892f). Wide banner format 13:5.
+```
+
+### Bid-Managerin / Bid Manager
+Datei: `bid-manager.png` · Format 13:5 · Vertriebler
+
+```
+A breathless bid manager woman in a mustard-gold blazer slams her finger on a laptop's enter key at the last second, a large wall clock behind her with both hands pointing straight up to midnight, papers flying around her and an empty coffee pot on the desk. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light warm gold (#f3e6c4); main character wears mustard gold (#b5892f). Wide banner format 13:5.
+```
+
+### Partnermanager / Partner Manager
+Datei: `partner-manager.png` · Format 13:5 · Vertriebler
+
+```
+A beaming partner manager with slicked-back hair shakes hands with a smiling partner across a desk, both holding a giant blank cardboard cheque with only a big star symbol on it; the partner holds a much bigger piece of it, and the partner manager doesn't notice. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light warm gold (#f3e6c4); main character wears mustard gold (#b5892f). Wide banner format 13:5.
+```
+
+### Testmanagerin / Test Manager
+Datei: `test-manager.png` · Format 13:5 · Supportler
+
+```
+A meticulous test manager woman with a purple cardigan and a clipboard ticks off a very long checklist that unrolls down to the floor; a tiny robot next to her runs in circles holding a green flag, and a magnifying glass hangs from her belt. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light lavender (#e3d8f0); main character wears purple (#7b4fa8). Wide banner format 13:5.
+```
+
+### Datenschutzbeauftragte / Data Protection Officer
+Datei: `data-protection-officer.png` · Format 13:5 · Supportler
+
+```
+A serious data protection officer woman with a purple scarf stands in front of a filing cabinet, holding up one hand in a firm stop gesture to a colleague who is carrying a big box of papers; a large padlock hangs on the cabinet, and a small shield badge is pinned to her jacket. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light lavender (#e3d8f0); main character wears purple (#7b4fa8). Wide banner format 13:5.
+```
+
+### Release-Managerin / Release Manager
+Datei: `release-manager.png` · Format 13:5 · Supportler
+
+```
+A determined release manager woman with a purple headset stands like a crossing guard in front of a big red release button, holding up a round stop sign without text, while a developer behind her tries to sneak past with a box labelled only with a rocket symbol; an office window behind them shows a late-afternoon sunset before the weekend. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light lavender (#e3d8f0); main character wears purple (#7b4fa8). Wide banner format 13:5.
+```
+
+### Testautomatisierer / Test Automation Engineer
+Datei: `test-automation-engineer.png` · Format 13:5 · Supportler
+
+```
+A proud test automation engineer with a purple t-shirt and big headphones points at a monitor showing exactly two large green check marks and a lot of empty space; a small toy robot on the desk gives a thumbs-up. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light lavender (#e3d8f0); main character wears purple (#7b4fa8). Wide banner format 13:5.
+```
+
+### Personalreferentin / HR Officer
+Datei: `hr-officer.png` · Format 13:5 · Projektleiter
+
+```
+A friendly HR officer woman with a slate-grey blazer sits behind a desk with a tall stack of job applications and a small potted plant, holding up a welcome mug with a heart symbol towards an empty chair, waiting hopefully. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light grey-blue (#dde1e6); main character wears slate grey (#5b6470). Wide banner format 13:5.
+```
+
+### Kaufmännischer Leiter / Head of Finance
+Datei: `head-of-finance.png` · Format 13:5 · Projektleiter
+
+```
+A calm head of finance in his fifties with a slate-grey waistcoat and half-moon glasses carefully pushes a heavy box labelled only with a coin symbol across a line on the floor marked by a calendar page into the next year, a large calculator tucked under his arm. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light grey-blue (#dde1e6); main character wears slate grey (#5b6470). Wide banner format 13:5.
+```
+
+### Controllerin / Controller
+Datei: `controller.png` · Format 13:5 · Projektleiter
+
+```
+A precise controller woman with a slate-grey suit and a sleek bob holds a single receipt up to the light with tweezers, a huge spreadsheet of coloured cells glowing on the monitor behind her and a row of neatly labelled folders without text on the shelf. Flat vector illustration with soft gradients and gentle cel shading, clean rounded shapes, thin dark outlines on characters only, friendly cartoon characters with large expressive eyes and simple faces, slightly exaggerated poses and gestures. One clear main subject, generous empty space, plain softly lit background with a subtle vignette. Bold readable silhouettes that still work at a very small size. Humorous, good-natured office satire about a German utility-software company. Absolutely no text, no letters, no numbers, no logos, no watermark; screens and papers show only coloured bars, lines, dots or simple map shapes. Background: soft light grey-blue (#dde1e6); main character wears slate grey (#5b6470). Wide banner format 13:5.
 ```

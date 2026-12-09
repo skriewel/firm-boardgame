@@ -30,13 +30,18 @@ class Obj:
 
 
 # ------------------------------------------------------------------ card setup
-def build_main():
+def build_main(hotfix2=False):
     tops = [dict(name=en, role=role, cost=cost, skills=set(icons(s)), ability=ab)
             for en, de, role, cost, skills, ab in B.EMPLOYEES for s in skills]
     bots = B.BOTTOMS[:]
     random.Random(B.SEED).shuffle(bots)  # same pairing as the spreadsheet
-    return [Obj(id=f"M{i:02d}", **t, btype=b[0], bname=b[1], bicons=icons(b[3]), ship=b[4], stars=b[5], dm=b[6])
+    deck = [Obj(id=f"M{i:02d}", **t, btype=b[0], bname=b[1], bicons=icons(b[3]), ship=b[4], stars=b[5], dm=b[6])
             for i, (t, b) in enumerate(zip(tops, bots), 1)]
+    if hotfix2:  # Hotfix 2 H0.3: 24 more main-deck cards (booster2.py)
+        deck += [Obj(id=c["id"], name=c["name"], role=c["role"], cost=c["cost"], skills=set(icons(c["skills"])), ability=c["ability"],
+                     btype=c["btype"], bname=c["bname"], bicons=icons(c["bicons"]), ship=c["ship"], stars=c["stars"], dm=c["dm"])
+                 for c in B2.main_cards()]
+    return deck
 
 
 def build_customers(exp=False):
@@ -109,6 +114,11 @@ VARIANT.update(ceo_mode="kpi", ceo_b_bonus=0, ceo_samples=3)
 # Role "Training" (Hotfix 2 H0.2, counts as Consultant; switched on by --hotfix2, training=False leaves it out).
 # [Free] once per quarter: promote without an action. +train_star★ per promotion of an employee with hire cost <= train_star_maxold.
 VARIANT.update(training=True, train_free=True, train_star=1, train_star_maxold=1)
+# Hotfix 2 H0.3: 24 main-deck cards (booster2.py) with --hotfix2; h2_cards=False leaves them out.
+VARIANT.update(h2_cards=True)
+# events an employee shields its owner from (Hotfix 2 main-deck cards)
+EVENT_SHIELD = {"Merge Conflict": "DevOps Engineer", "Update During the Customer Demo": "DevOps Engineer",
+                "New Regulation": "Data Protection Officer", "Penetration Test": "Data Protection Officer"}
 ROLE_TYPE[B2.ROLES[1][0]], ROLE_KEYS[B2.ROLES[1][0]] = B2.ROLES[1][2], B2.ROLES[1][3]
 
 
@@ -155,7 +165,7 @@ class Game:
         self.log_lines = []
         self.n = n_players
         self.actions_base = 4 if n_players == 2 else 3
-        self.deck = build_main()
+        self.deck = build_main(hotfix2 and VARIANT["h2_cards"])
         self.rng.shuffle(self.deck)
         self.discard = []
         self.cdeck = build_customers(exp)
@@ -279,7 +289,7 @@ class Game:
         return (5 if self.motto == "hand5" else 7) + (2 if p.role_key == "Admin" else 0)
 
     def hire_cost(self, p, c):
-        cost = c.cost - (1 if p.role_key == "Admin" else 0) - (1 if self.motto == "hirecut" else 0) \
+        cost = c.cost - (1 if p.role_key == "Admin" else 0) - (1 if self.motto == "hirecut" else 0) - (1 if self.has(p, "HR Officer") else 0) \
             - (1 if self.event and self.event.name == "Back from Parental Leave" else 0)
         return max(0, cost) + (1 if self.event and self.event.name == "Skills Shortage" else 0)
 
@@ -297,6 +307,31 @@ class Game:
     def card_desc(self, c):
         dm = " 🧬" if c.dm else ""
         return f"{c.name} [{c.role}, {''.join(sorted(c.skills)) or '–'}, cost {c.cost}] / {c.bname} [{''.join(c.bicons)}{dm}, ship {c.ship}, ★{c.stars}]"
+
+    @staticmethod
+    def has(p, name):
+        return any(e.name == name for e in p.team)
+
+    def ev_hits(self, p, name):
+        """The current event is `name` and affects p (Hotfix 2: DevOps Engineer / Data Protection Officer shield some)."""
+        return bool(self.event) and self.event.name == name and not (name in EVENT_SHIELD and self.has(p, EVENT_SHIELD[name]))
+
+    def sales_bonus(self, p, e, con):
+        """(cards, ★) a ready Sales employee adds when you sell `con`."""
+        if e.name == "Sales Rep":
+            return 2, 0
+        if e.is_role and e.role == "Sales":
+            return VARIANT["sales_role_bonus"], 0
+        if e.name == "Key Account Manager":
+            return 1, (1 if con.stars >= 4 else 0)
+        if e.name in ("Authorized Signatory", "Partner Manager"):
+            return 1, 0
+        if e.name == "Bid Manager":
+            return (2, 1) if "Public tender" in con.kw else (1, 0)
+        return 0, 0
+
+    def tender_cost(self, p, con):
+        return self.n if "Public tender" in con.kw and not self.has(p, "In-House Counsel") else 0
 
     def ready(self, p, role=None):
         return [e for e in p.team if not e.exhausted and (role is None or e.role == role)]
@@ -361,11 +396,11 @@ class Game:
 
     # ---------------- selling
     def plan_sale(self, p, con, sector_by_pd=False):
-        if self.q + (1 if getattr(self, "final_sale", False) else 0) < (con.avail_from or 0):
+        if self.q + (1 if getattr(self, "final_sale", False) else 0) < (con.avail_from or 0) and not self.has(p, "In-House Counsel"):
             return None
         presales = [e for e in self.ready(p) if e.name == "Pre-Sales Demo Magician"]
         prod = self.product(with_pending=bool(presales) or "Pilot customer" in con.kw)
-        req = list(con.tech) + (["📊"] if self.event and self.event.name == "New Regulation" else [])
+        req = list(con.tech) + (["📊"] if self.ev_hits(p, "New Regulation") else [])
         missing = list((Counter(req) - prod).elements())
         miss_sect = [s for s in set(con.sectors) if prod[s] == 0]
         avail = self.ready(p)
@@ -469,14 +504,16 @@ class Game:
 
     def sale_value(self, p, con, plan):
         reviews_left = 0 if getattr(self, "final_sale", False) else 5 - self.q
-        tender = self.n if "Public tender" in con.kw else 0
+        tender = self.tender_cost(p, con)
         if len(p.hand) < tender:
             return None
         cards = con.fee + self.paid_tools(plan) * self.payout_rate(con) + (con.maint + (p.role_key == "Support")) * reviews_left
         if p.role_key == "Project Dev":
             cards += self.paid_tools(plan) * VARIANT["projdev_payout_bonus"]
-        sales_bonus = sum(2 if e.name == "Sales Rep" else VARIANT["sales_role_bonus"] if (e.is_role and e.role == "Sales") else 1 if e.name == "Key Account Manager" else 0
-                          for e in self.ready(p, "Sales"))
+        sales_bonus = sum(self.sales_bonus(p, e, con)[0] + 2 * self.sales_bonus(p, e, con)[1] for e in self.ready(p, "Sales"))
+        if plan.tools:  # Hotfix 2: Tech Lead +1 card; Change Manager removes a 🔧 again
+            sales_bonus += min(plan.tools, sum(e.name == "Tech Lead" for e in plan.used))
+        cm = any(e.name == "Change Manager" for e in plan.used) and (plan.tools or any(c.tools for c in p.contracts))
         mig = 0 if getattr(self, "final_sale", False) else plan.tools * (2 if "National" in con.kw else 1) * max(0, 4 - self.q) * 0.6
         q4_tix = plan.tools if self.q == 4 else 0
         extra_tool = 1 if "Can't you just quickly" in con.kw else 0
@@ -486,8 +523,12 @@ class Game:
             v += VARIANT["consult_clean_star"]
         if p.role_key == "Consultant" and any(e.role == "Consultant" for e in plan.used):
             v += VARIANT["consult_sale_star"] + 0.45 * (VARIANT["consult_sale_card"] + VARIANT["consult_review_card"] * reviews_left)
-        if "Partner" in con.kw:
+        if "Partner" in con.kw and not self.has(p, "In-House Counsel"):
             v -= 0.8 * max(0, reviews_left - 1)
+        if "Partner" in con.kw and self.has(p, "Partner Manager"):
+            v += 0.45 * reviews_left
+        if cm:
+            v += 1 + 0.6 * max(0, 4 - self.q)
         if p.role_key == "TPL":
             v += 0.6 * mig  # migration cost is capped
         if plan.presale:
@@ -522,7 +563,7 @@ class Game:
         self.log(f"- **{p.name} sells** {con.name} ({''.join(con.sectors)} + {''.join(con.tech)}, ★{con.stars}) as **{kind}**; uses: {names}.")
         for e in plan.used:
             self.exhaust(p, e)
-        if "Public tender" in con.kw:
+        if self.tender_cost(p, con):
             self.pay(p, self.n, why="public tender")
         if c.tools:
             self.log(f"  - places {c.tools} 🔧.")
@@ -537,14 +578,23 @@ class Game:
         if self.q == 4 and plan.tools:
             self.take_tickets(p, plan.tools, "Q4 go-live on Dec 23")
         for e in self.ready(p, "Sales"):
-            if e.name == "Sales Rep" or e.is_role:
-                self.exhaust(p, e); self.give(p, VARIANT["sales_role_bonus"] if e.is_role else 2, f"{e.name}")
-            elif e.name == "Key Account Manager":
-                self.exhaust(p, e); self.give(p, 1, "Key Account Manager")
-                if con.stars >= 4:
-                    p.stars += 1
-                    self.log("  - Key Account Manager: +1★.")
-        if self.event and self.event.name == "Update During the Customer Demo" and not self.first_sale_done:
+            k, st = self.sales_bonus(p, e, con)
+            if e.is_role or k or st:
+                self.exhaust(p, e); self.give(p, k, f"{e.name}")
+                if st:
+                    p.stars += st
+                    self.log(f"  - {e.name}: +{st}★.")
+        tl = min(c.tools, sum(e.name == "Tech Lead" for e in plan.used)) if plan.tools else 0
+        if tl:
+            self.give(p, tl, "Tech Lead")
+        if any(e.name == "Change Manager" for e in plan.used):
+            own = [x for x in p.contracts if x.tools]
+            if own:
+                x = max(own, key=lambda x: "National" in x.c.kw)
+                x.tools -= 1
+                self.stats["change_manager"] += 1
+                self.log(f"  - Change Manager: −1 🔧 on {x.c.name}.")
+        if self.ev_hits(p, "Update During the Customer Demo") and not self.first_sale_done:
             self.take_tickets(p, 1, "update during the customer demo")
         self.first_sale_done = True
 
@@ -569,7 +619,7 @@ class Game:
         dm_pending = any(r.pending and r.card.dm for o in self.players for r in o.repo)
         for c in p.hand:
             for e in devs:
-                if c.btype == "Feature" and not (set(c.bicons) & e.skills):
+                if c.btype == "Feature" and not (set(c.bicons) & self.ship_skills(p, e)):
                     continue
                 cost = c.ship
                 if p.role_key == "Standard Dev":
@@ -594,8 +644,18 @@ class Game:
                         - (0.7 if p.contracts and not old else 0)
                 if p.role_key == "ProdMgmt" and self.roadmap_hit(c):
                     v += VARIANT["pm_star"] + 0.45 * VARIANT.get("pm_draw", 0)
+                if self.ship_draw(c, e):
+                    v += 0.45
+                if e.name == "Software Architect" and c.dm and p.contracts:
+                    v += 0.7
                 opts.append((v, c, e, cost))
         return opts
+
+    def ship_skills(self, p, e):
+        """Hotfix 2: the Head of Development may also ship with the skills of your other Standard Devs."""
+        if e.name != "Head of Development":
+            return e.skills
+        return set(e.skills).union(*(x.skills for x in p.team if x is not e and x.role == "Standard Dev"))
 
     def feature_redundant(self, p, c, prod):
         """Release-time variant: a feature whose tech icons BIS already has >= feat_dup times each scores only 1★."""
@@ -626,7 +686,15 @@ class Game:
         need = {i for con in self.market for i in con.sectors + con.tech}
         return any(prod[i] == 0 and i in need for i in c.bicons)
 
+    def ship_draw(self, c, e):
+        """Hotfix 2: Product Owner (roadmap card) and UX Designer (feature with 📱) draw 1 card when shipping."""
+        return (e.name == "Product Owner" and self.roadmap_hit(c)) or (e.name == "UX Designer" and c.btype == "Feature" and "📱" in c.bicons)
+
     def do_ship(self, p, c, e, cost):
+        if self.ship_draw(c, e):
+            self.give(p, 1, e.name)
+        if e.name == "Software Architect" and c.dm:
+            p.arch_safe = True
         if p.role_key == "ProdMgmt" and self.roadmap_hit(c):
             p.stars += VARIANT["pm_star"]
             if VARIANT.get("pm_draw"):
@@ -649,6 +717,10 @@ class Game:
 
     # ---------------- AI turn
     def free_abilities(self, p):
+        for e in self.ready(p):  # Hotfix 2: E-Learning Author, [Free] exhaust: draw 1 card (AI: with its last action)
+            if e.name == "E-Learning Author" and getattr(p, "left", 0) <= 1:
+                self.exhaust(p, e)
+                self.give(p, 1, "E-Learning Author")
         tired = [e for e in p.team if e.exhausted and e.role in ("Standard Dev", "Project Dev", "Consultant")]
         if not tired:
             return
@@ -719,14 +791,16 @@ class Game:
                     self.log("  - free promotion (Training role, once per quarter):")
                     self.act_upgrade(p, barg)
                     return self.take_action(p)
-        billable = [e for e in self.ready(p) if e.role in ("Project Dev", "Consultant")]
-        nb = ((3 if self.motto == "billable3" else 2) if billable else 1) + (VARIANT["consult_book_bonus"] if p.role_key == "Consultant" else 0)
+        billable = sorted((e for e in self.ready(p) if e.role in ("Project Dev", "Consultant") and e.name != "E-Learning Author"),
+                          key=lambda e: -self.book_extra(e)[0] + (0.3 * (self.n - 1) if self.book_extra(e)[1] else 0))
+        nb = ((3 if self.motto == "billable3" else 2) if billable else 1) + (VARIANT["consult_book_bonus"] if p.role_key == "Consultant" else 0) \
+            + (self.book_extra(billable[0])[0] if billable else 0)
         opts.append(((0.6 if p.role_key == "Admin" else 0.45) * nb + max(0, 4 - len(p.hand)) * 0.25 + noise(), "book", billable[:1]))
         sup = self.ready(p, "Support")
         if p.tickets and sup:
             e = max(sup, key=self.close_amount(p))
             n = min(p.tickets, self.close_amount(p)(e))
-            opts.append(((1.9 if p.role_key == "Support" else 0.9) * n + noise(), "close", e))
+            opts.append(((1.9 if p.role_key == "Support" else 0.9) * n + (1 if e.name == "Test Automation Engineer" and p.shipped else 0) + noise(), "close", e))
         devs = self.ready(p, "Standard Dev")
         if devs and p.hand and self.tools(p):
             opts.append((1 + max(0, 4 - self.q) * 0.6 - 0.45 + noise(), "standardize", devs[0]))
@@ -761,7 +835,8 @@ class Game:
 
     def upgrade_cost(self, p, e, c):
         diff = c.cost - e.card.cost
-        cost = max(0, diff - 1) if p.role_key == "Admin" else max(VARIANT["upgrade_min"], diff)
+        red = (p.role_key == "Admin") + self.has(p, "HR Officer")
+        cost = max(0, diff - red) if red else max(VARIANT["upgrade_min"], diff)
         return cost + (1 if self.event and self.event.name == "Skills Shortage" else 0)
 
     def training_star(self, p, e):
@@ -805,11 +880,21 @@ class Game:
             self.give(p, VARIANT["qa_draw"], "QA test report")
         self.stats["qa_bugs"] += 1
 
+    @staticmethod
+    def book_extra(e):
+        """Hotfix 2: (extra cards, others draw 1) for billable hours with this employee."""
+        return {"Experienced Trainer": (1, False), "Webinar Host": (1, True)}.get(e.name, (0, False))
+
     def act_book(self, p, billable):
         self.log(f"- **{p.name} books hours**" + (f" (billable: {billable[0].name})." if billable else "."))
+        extra, webinar = self.book_extra(billable[0]) if billable else (0, False)
         if billable:
             self.exhaust(p, billable[0])
-        self.give(p, ((3 if self.motto == "billable3" else 2) if billable else 1) + (VARIANT["consult_book_bonus"] if p.role_key == "Consultant" else 0), "booked hours")
+        self.give(p, ((3 if self.motto == "billable3" else 2) if billable else 1) + (VARIANT["consult_book_bonus"] if p.role_key == "Consultant" else 0)
+                  + extra, "booked hours")
+        if webinar:
+            for o in self.other(p):
+                self.give(o, 1, "webinar")
 
     def act_close(self, p, e, free=False):
         role_mode = VARIANT["free_close_role"] if free else "full"
@@ -822,6 +907,9 @@ class Game:
         if p.role_key == "Support" and role_mode == "full":
             p.stars += n
             self.log(f"  - Support role: +{n}★.")
+        if e.name == "Test Automation Engineer" and n and p.shipped:
+            p.stars += 1
+            self.log("  - Test Automation Engineer: +1★ (shipped this quarter).")
 
     def act_standardize(self, p, e):
         con = max((c for c in p.contracts if c.tools), key=lambda c: "National" in c.c.kw)
@@ -977,7 +1065,7 @@ class Game:
                 self.log(f"  - {p.name}: 1 🎫 lost in migration → {p.tickets}.")
             elif ev == "Month-End Close":
                 self.give(p, self.tools(p), "month-end close")
-            elif ev == "Penetration Test" and any("🔌" in c.c.tech for c in p.contracts) and not self.released("Single Sign-On"):
+            elif self.ev_hits(p, "Penetration Test") and any("🔌" in c.c.tech for c in p.contracts) and not self.released("Single Sign-On"):
                 self.take_tickets(p, 1, "penetration test")
             elif ev == "Christmas Party" and p.tickets:
                 p.tickets -= 1
@@ -1000,7 +1088,7 @@ class Game:
                 if m and len(p.contracts) == m:
                     self.pay(p, min(2, len(p.hand)), why="license audit")
         if ev == "Intern Deletes the Test Database":
-            rel = [r for o in self.players for r in o.repo if not r.pending and not r.facedown]
+            rel = [r for o in self.players for r in o.repo if not r.pending and not r.facedown and not self.has(o, "Release Manager")]
             if rel:
                 r = max(rel, key=lambda r: r.order)
                 r.pending = True
@@ -1016,7 +1104,8 @@ class Game:
                         self.discard.append(e.card)
                         self.log(f"  - Headhunter: {p.name} loses {e.name}.")
         if ev == "Wrong Coordinate System":
-            rel = [r for o in self.players for r in o.repo if not r.pending and not r.facedown and "🗺" in r.card.bicons]
+            rel = [r for o in self.players for r in o.repo if not r.pending and not r.facedown and "🗺" in r.card.bicons
+                   and not self.has(o, "Release Manager")]
             if rel:
                 r = max(rel, key=lambda r: r.order)
                 r.facedown = True
@@ -1070,8 +1159,8 @@ class Game:
                 if p.role_key == "TPL":
                     units = min(units, VARIANT.get("tpl_mig_cap", 3))
                 if units:
-                    if self.q == 4:  # v0.2: Q4 only tickets (test switch: cards allowed)
-                        pay_n = min(units, len(p.hand)) if VARIANT["q4_mig_cards"] else 0
+                    if self.q == 4:  # v0.2: Q4 only tickets (test switch: cards allowed; Hotfix 2: Head of Finance)
+                        pay_n = min(units, len(p.hand)) if VARIANT["q4_mig_cards"] or self.has(p, "Head of Finance") else 0
                     else:
                         pay_n = max(0, min(units, len(p.hand) - 3))
                     pay_n = min(pay_n, len(p.hand))
@@ -1079,9 +1168,12 @@ class Game:
                     self.pay(p, pay_n, why="migration")
                     self.take_tickets(p, units - pay_n, "migration")
                     self.stats["migration_units"] += units
-                if dm and p.contracts and not any(e.name.startswith("The Colleague") for e in p.team) and not (p.role_key == "QA" and VARIANT["qa_dm_immune"]):
+                if dm and p.contracts and not any(e.name.startswith("The Colleague") or e.name == "Test Manager" for e in p.team) \
+                        and not (p.role_key == "QA" and VARIANT["qa_dm_immune"]) and not getattr(p, "arch_safe", False):
                     self.take_tickets(p, 1, "data-model migration scripts")
-                self.take_tickets(p, sum("Partner" in c.c.kw for c in p.contracts if c.active), "partner's customers call anyway")
+                if not self.has(p, "In-House Counsel"):
+                    self.take_tickets(p, sum("Partner" in c.c.kw for c in p.contracts if c.active), "partner's customers call anyway")
+                p.arch_safe = False
             for qa in (p for p in self.players if p.role_key == "QA" and VARIANT["qa_mode"].startswith("review")):
                 targets = {o.name: o for o, _ in pending if o is not qa}
                 if targets:
@@ -1096,7 +1188,8 @@ class Game:
                 shippers = [p for p in self.players if p.shipped]
                 if len(shippers) >= 2:
                     for p in shippers:
-                        self.take_tickets(p, 1, "merge conflict")
+                        if self.ev_hits(p, "Merge Conflict"):
+                            self.take_tickets(p, 1, "merge conflict")
         else:
             self.log("- No release this quarter.")
         prod = self.product()
@@ -1114,7 +1207,7 @@ class Game:
                     else:
                         self.give(p, c.c.fee + c.tools * c.c.payout, "presale activated")
         for p in self.players:
-            inc = sum(c.c.maint + (1 if p.role_key == "Support" else 0)
+            inc = sum(c.c.maint + (1 if p.role_key == "Support" else 0) + (1 if "Partner" in c.c.kw and self.has(p, "Partner Manager") else 0)
                       + (VARIANT["consult_review_card"] if p.role_key == "Consultant" and c.consulted else 0)
                       for c in p.contracts if c.active)
             if inc:
@@ -1275,7 +1368,7 @@ class Game:
                 self.stats[f"obj_met_{p.objective[5]}"] += met
             res[p.name] = dict(contracts=con, repo=rep, tokens=p.stars + (VARIANT["ceo_b_bonus"] if p.role_key == "CEO" and VARIANT["ceo_mode"] == "events" else 0), awards=0,
                                tickets=-p.tickets * (2 if self.motto == "tix2" else 1),
-                               hand=len(p.hand) // (2 if p.role_key == "Admin" else 3), objective=obj,
+                               hand=len(p.hand) // (2 if p.role_key == "Admin" or self.has(p, "Controller") else 3), objective=obj,
                                employees=sum(self.emp_points(e.card) for e in p.team if not e.is_role))
         def winners(a):
             vals = {p.name: self.award_metric(a[0], p) for p in self.players}
@@ -1286,6 +1379,7 @@ class Game:
         if self.ceo_cands and ceo:  # oracle: the CEO picked the candidate that turns out best for them
             self.awards.append(max(self.ceo_cands, key=lambda a: (ceo.name in winners(a)[1]) * (3 if len(winners(a)[1]) == 1 else 1)))
             self.ceo_cands = []
+        signatory = {p.name for p in self.players if self.has(p, "Authorized Signatory")}
         for a in self.awards:
             vals, win = winners(a)
             for k in win:
@@ -1294,6 +1388,10 @@ class Game:
                     res[k]["awards"] += VARIANT["ceo_bonus"]
                     self.stats["ceo_awards_won"] += 1
             self.log(f"- Award **{a[0]}** ({a[2]}): {vals} → {', '.join(win) or 'nobody (value 0)'}")
+        for k in signatory:  # Hotfix 2: Authorized Signatory, +2★ if you win at least 1 award
+            if res[k]["awards"] > 0:
+                res[k]["awards"] += 2
+                self.stats["signatory_bonus"] += 1
         self.log("\n| Player | Role | Contracts | Repo features | ★ tokens | Awards | 🎫 | Hand (1★ per 3 cards) | **Total** |")
         self.log("|---|---|---|---|---|---|---|---|---|")
         for p in self.players:

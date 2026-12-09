@@ -7,7 +7,7 @@ Ihr arbeitet alle bei **FIRMA**, dem Hersteller von **BIS**, einem Betriebsinfor
 
 > *English:* Play online at <https://skriewel.github.io/firm-boardgame/>. A satirical competitive card game about a software company and its product BIS. Hire colleagues, ship features into the shared product, win utility customers – and pay for every customizing when the quarterly service release breaks it. Most ★ after Q4 wins. All rules, cards and the browser game are available in English.
 
-**Stand:** Grundspiel v0.11, Erweiterung „Change Request“ E0.5, Mini-Erweiterung „Hotfix“ H0.1, Mini-Erweiterung „Hotfix 2“ H0.2 (Entwurf). Balanciert mit tausenden simulierten Partien, noch nicht ausgiebig am Tisch getestet.
+**Stand:** Grundspiel v0.11, Erweiterung „Change Request“ E0.5, Mini-Erweiterung „Hotfix“ H0.1, Mini-Erweiterung „Hotfix 2“ H0.3 (Entwurf). Balanciert mit tausenden simulierten Partien, noch nicht ausgiebig am Tisch getestet.
 
 ---
 
@@ -29,14 +29,14 @@ Alle Karten als A4-PDF zum Ausdrucken und Ausschneiden, jeweils einseitig oder m
 | **Karten Grundspiel** | [pnp_v0.11_de.pdf](print/base/pnp_v0.11_de.pdf) · [Duplex](print/base/pnp_v0.11_de_duplex.pdf) | [pnp_v0.11.pdf](print/base/pnp_v0.11.pdf) · [Duplex](print/base/pnp_v0.11_duplex.pdf) |
 | **Erweiterung „Change Request“** | [Regeln](print/change-request/rules_change-request_E0.5_de.pdf) · [Karten](print/change-request/pnp_change-request_E0.5_de.pdf) · [Duplex](print/change-request/pnp_change-request_E0.5_de_duplex.pdf) | [Rules](print/change-request/rules_change-request_E0.5_en.pdf) · [Cards](print/change-request/pnp_change-request_E0.5_en.pdf) · [Duplex](print/change-request/pnp_change-request_E0.5_en_duplex.pdf) |
 | **Mini-Erweiterung „Hotfix“** | [Regeln](print/hotfix/rules_hotfix_H0.1_de.pdf) · [Karten](print/hotfix/pnp_hotfix_H0.1_de.pdf) | [Rules](print/hotfix/rules_hotfix_H0.1_en.pdf) · [Cards](print/hotfix/pnp_hotfix_H0.1_en.pdf) |
-| **Mini-Erweiterung „Hotfix 2“** | [Regeln](print/hotfix-2/rules_hotfix-2_H0.2_de.pdf) · [Karten](print/hotfix-2/pnp_hotfix-2_H0.2_de.pdf) | [Rules](print/hotfix-2/rules_hotfix-2_H0.2_en.pdf) · [Cards](print/hotfix-2/pnp_hotfix-2_H0.2_en.pdf) |
+| **Mini-Erweiterung „Hotfix 2“** | [Regeln](print/hotfix-2/rules_hotfix-2_H0.3_de.pdf) · [Karten](print/hotfix-2/pnp_hotfix-2_H0.3_de.pdf) | [Rules](print/hotfix-2/rules_hotfix-2_H0.3_en.pdf) · [Cards](print/hotfix-2/pnp_hotfix-2_H0.3_en.pdf) |
 
 Regelvideo (Deutsch): <https://youtu.be/ms6wZx6yW2o>
 
 ### Erweiterungen
 - **Change Request** – 4 neue Rollen, 10 Kunden (Ingenieurbüros, IT-Dienstleister …), Ereignisse und Auszeichnungen, dazu die Module *Zielvereinbarungen* (geheime Ziele) und *Jahresmotto* (eine Regeländerung pro Partie). Erlaubt 5 Personen.
 - **Hotfix** – 14 Zusatzkarten: Auszeichnungen, Ereignisse, Zielvereinbarungen und Jahresmottos. Funktioniert mit und ohne Change Request.
-- **Hotfix 2** – die Rollen Geschäftsführung (legt eine zusätzliche Auszeichnung aus, +1★ für jede gewonnene) und Training (einmal pro Quartal befördern ohne Aktion, +1★ für beförderte Junioren) sowie die Auszeichnung Jahresendspurt (die meisten ★ aus Verträgen in Q4). Funktioniert mit und ohne die anderen Erweiterungen.
+- **Hotfix 2** – die Rollen Geschäftsführung (legt eine zusätzliche Auszeichnung aus, +1★ für jede gewonnene) und Training (einmal pro Quartal befördern ohne Aktion, +1★ für beförderte Junioren) die Auszeichnung Jahresendspurt (die meisten ★ aus Verträgen in Q4) sowie 24 neue Hauptkarten mit 21 neuen Mitarbeitern (von der Product-Ownerin bis zur Controllerin) und neuen Features und Modulen. Funktioniert mit und ohne die anderen Erweiterungen.
 
 ---
 

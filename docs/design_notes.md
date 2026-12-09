@@ -481,3 +481,38 @@ Umgesetzt im Simulator (`--hotfix2`, Schalter `training`, `train_free`, `train_s
 - KI (Simulator und Browserspiel): nutzt die freie Beförderung, sobald sich eine lohnt, und bewertet beförderte Junioren +0,9 höher.
 - Illustration vom Projektinhaber (`art_print/training.jpg`), Prompt im Prompt-Dokument.
 - **Offen:** Playtest, ob Menschen gezielt Junioren einstellen, um sie zu befördern (dann eher stärker als in der Simulation). Cover für Hotfix 2 weiterhin offen. PDFs von H0.2 wurden unter Linux mit Chromium gebaut (Schrift Liberation Sans statt Segoe UI); bei Gelegenheit unter Windows mit `python src/make_booster2.py` neu bauen.
+
+## Hotfix 2: neue Hauptdeck-Karten (H0.2 → H0.3)
+
+**Ziel:** Mehr Abwechslung im Hauptstapel, ohne neue Regeln. Grundlage: Ideenlisten des Projektinhabers (Mitarbeiter und Features, jeweils ★-Favoriten) und 21 gelieferte Illustrationen. Ins Spiel kommen genau die Mitarbeiter mit Bild.
+
+**Umfang:** 24 Hauptkarten (IDs H2M01–H2M24, `booster2.py`), Paarung oben/unten per Zufall mit `SEED = 2`. Mit Hotfix 2 hat der Hauptstapel 90 statt 66 Karten.
+
+- **Mitarbeiter (oben):** 21 Mitarbeiter, der Technische Projektleiter 4× mit verschiedenen Skills (🗺🔌, 🔌📱, 📊🔌, 🗺📱). Verteilung 5 Standardentwickler / 4 Projektentwickler / 4 Berater / 4 Vertriebler / 4 Supportler / 3 Projektleiter, nah an den Anteilen des Grundspiels (15/13/10/11/11/6 von 66, auf 24 umgerechnet 5,5/4,7/3,6/4,0/4,0/2,2). Ohne Flavortexte (Vorgabe).
+- **Features und Module (unten):** 3 Module (🔥 ♨ 📡), 17 Features mit 1 Symbol, 4 mit 2 Symbolen; Technik 🔌7 📊6 📱6 🗺6; Ø Entwicklungskosten 1,42 (Grundspiel 1,38), Ø ★ 1,83 (1,80); 3× 🧬 (auf 24 Karten umgerechnet 2,9); 1× 0/0. Alle ★-Favoriten außer „Automatisierte Tests“, „Druckvorlagen-Designer“, „Baumkataster“, „Höhenprofil“, „Genehmigungsverfahren“, „Anlagenbuchhaltung“, „Marktkommunikation“, „Schichtplan-App“ (zu viel 🗺/📊, ★-Schnitt). Zwei Nicht-Favoriten kamen dazu, weil unter den Favoriten nur ein 🧬 war: „Neues Koordinatenreferenzsystem“ und „Neue Netzgebietsstruktur“.
+- **Flavortexte Features:** übernommen, wo sie eine klare Pointe haben. Gestrichen: „Kalte Nahwärme“ (sachlich schief: kalte Nahwärme ist kalt und nah), „Netzberechnung“ (Pointe unklar), „Neues Koordinatenreferenzsystem“ (doppelt zu „Koordinatentransformation: Jetzt nur noch 0 km daneben“), „Audit-Log“ (keine Pointe).
+
+**Anpassungen gegenüber den Ideenlisten (Einfachheit, keine Buchführung, Thema):**
+- Datenschutzbeauftragte: statt „einmal pro Partie ein Ereignis ignorieren“ (müsste man sich merken) „Neue Verordnung“ und „Pentest“ betreffen dich nicht.
+- Release-Managerin: „Merge-Konflikt“ hatte schon der DevOps-Engineer; stattdessen schützt sie deine Karten vor „Falsches Koordinatensystem“ und „Praktikant löscht die Testdatenbank“.
+- Bid-Managerin und Partnermanager: zusätzlich „Beim Verkaufen: +1 Karte“, sonst wären sie fast ohne Wirkung (Ausschreibung: 3 Kunden; Partnerbetrieb nur mit Change Request).
+- E-Learning-Autor: „[Frei] Erschöpfen: ziehe 1 Karte“ statt „einmal pro Quartal“ (das Erschöpfen ersetzt die Strichliste).
+- Hausjuristin wirkt ohne Erschöpfen; „Gremium gilt für dich nicht“ heißt: sie darf Gremium-Verträge sofort nehmen.
+- Entwicklungsleiter: „delegiert“ ohne den anderen Standardentwickler zu erschöpfen.
+
+**Simulation** (`--hotfix2`, 2000 Partien je Zeile, Vergleich mit `--set h2_cards=False`):
+
+| Aufbau | Ø Punkte mit / ohne | Sitzplätze mit H2-Karten | Rollen (Spanne) mit / ohne |
+|---|---|---|---|
+| 2 P | 27,4 / 27,6 | 51/49 % | 46–56 % / 46–58 % |
+| 3 P | 23,2 / 23,4 | 35/32/33 % | 29–41 % / 29–39 % |
+| 4 P | 23,5 / 23,9 | 26/22/25/28 % | 21–33 % / 21–32 % |
+| 3 P + CR | 23,5 / 23,5 | 34/31/35 % | 27–42 % / 27–39 % |
+| 5 P + CR | 23,2 / 23,2 | 22/16/19/21/22 % | 15–29 % / 16–28 % |
+| 3 P + Hotfix | 23,3 / 23,8 | 34/32/34 % | 28–41 % / 29–39 % |
+
+- Die Karten verschieben Ø-Punkte um höchstens 0,4 (etwas weniger Verträge, etwas weniger 🎫) und Siegquoten nur im Rauschen (±2–3 Prozentpunkte bei 2000 Partien). Projektentwicklung liegt mit und ohne die Karten oben (bekannter Punkt).
+- **Grenze der Simulation:** Die gierige KI stellt Vertriebler und Projektleiter fast nie ein (auch keine Vertriebler des Grundspiels). Prokurist, Hausjuristin, Bid-Managerin, Partnermanager, Personalreferentin, Kaufmännischer Leiter und Controllerin sind daher praktisch ungetestet; ihre Stärke muss der Playtest zeigen. Gut abgedeckt sind Standardentwickler, Technischer Projektleiter, Berater und Supportler.
+- Browserspiel: Option „Hotfix-2-Karten“ mischt die 24 Karten ein; der E-Learning-Autor hat einen eigenen Knopf (frei), die Webinar-Moderatorin einen eigenen Knopf beim Stundenbuchen; Kartenliste mit Schalter „+ Hotfix 2“.
+- **Beobachten:** Mit Change Request steigt die Rolle Projektentwicklung zu zweit und zu dritt um etwa 6 Prozentpunkte (2 P 63 % statt 56 %, 3 P 42 % statt 36 %; ohne Change Request und ab 4 Personen keine Änderung). Wahrscheinlich die vier Technischen Projektleiter (+1 Karte je 🔧, zusammen mit dem Rollenbonus). Falls sich das bestätigt: einen Technischen Projektleiter durch eine zweite Kopie eines anderen Mitarbeiters ersetzen oder seinen Bonus auf „+1 Karte, wenn der Vertrag nur 1 🔧 bekommt“ begrenzen.
+- **Offen:** Playtest der Vertriebler- und Projektleiter-Karten; ggf. Kosten senken, falls niemand sie einstellt. Die Kartenliste (`web/cards.html`) zeigt in der deutschen Ansicht noch englische Namen unter den deutschen (CLAUDE.md, Abschnitt 6, „Eine Sprache pro Ausgabe“). PDFs von H0.3 hier mit Chromium gebaut; unter Windows mit Edge neu bauen.
