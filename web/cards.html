@@ -72,7 +72,7 @@
   try { if (!lang) lang = localStorage.getItem("shipit-lang"); } catch (e) { /* private mode */ }
   if (lang !== "en") lang = "de";
   let mode = "emp", sortKey = null, sortDir = 1;
-  let withH2 = params.get("h2") === "1"; // Hotfix 2: 24 more main-deck cards (IDs H2M…)
+  let withH2 = params.get("h2") === "1"; // Testfall / Test Case: 24 more main-deck cards (IDs TM…)
   const allCards = () => D.main.concat(withH2 && D.booster2 && D.booster2.main ? D.booster2.main : []);
   const T = (en, de) => (lang === "de" ? de : en);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -123,8 +123,8 @@
     document.querySelector('[data-mode="emp"]').textContent = T("by employee", "nach Mitarbeiter");
     document.querySelector('[data-mode="feat"]').textContent = T("by feature", "nach Feature");
     const h2 = document.getElementById("h2");
-    h2.textContent = T("+ Hotfix 2", "+ Hotfix 2");
-    h2.title = T("Also show the 24 main cards of the mini expansion Hotfix 2", "Auch die 24 Hauptkarten der Mini-Erweiterung Hotfix 2 zeigen");
+    h2.textContent = T("+ Test Case", "+ Testfall");
+    h2.title = T("Also show the 24 main cards of the mini expansion Test Case", "Auch die 24 Hauptkarten der Mini-Erweiterung Testfall zeigen");
     h2.classList.toggle("on", withH2);
     q.placeholder = T("Search…", "Suchen…");
     document.getElementById("g-emp").textContent = T("Employee (top)", "Mitarbeiter (oben)");

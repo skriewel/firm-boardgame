@@ -1,4 +1,4 @@
-# Ship It! — Hotfix 2 (mini expansion, draft H0.3)
+# Ship It! — Test Case (mini expansion, draft T0.3)
 
 *Two new roles, one new award and 24 new colleagues. Right at the top, right at the bottom of the deck, and a mandatory training in between.*
 
@@ -6,7 +6,7 @@
 
 ## Idea
 
-"Hotfix 2" adds two new role cards, **Management** and **Training**, a new award, **Year-End Closer**, and **24 new main cards** with new employees and features. There are **no new rules**. Everything a card does is printed on it and uses terms from the base game. The card IDs start with **H2**, so you can sort the pack out again.
+"Test Case" adds two new role cards, **Management** and **Training**, a new award, **Year-End Closer**, and **24 new main cards** with new employees and features. There are **no new rules**. Everything a card does is printed on it and uses terms from the base game. The card IDs start with **T**, so you can sort the pack out again.
 
 | Card type | Count | Shuffle into |
 |---|---|---|
@@ -19,7 +19,7 @@
 ## 1. Changes to setup
 
 - Shuffle Management and Training into the other role cards before you deal the roles. Now there are enough roles in the base game, too: **at every player count, everyone is dealt 2 roles and keeps 1.** The special rule for 4 players (1 role + 2 face up to swap) no longer applies, as in "Change Request".
-- Shuffle the 24 main cards (IDs **H2M01–H2M24**) into the main deck. Like every main card, each is an employee, a feature or module, and money at the same time.
+- Shuffle the 24 main cards (IDs **TM01–TM24**) into the main deck. Like every main card, each is an employee, a feature or module, and money at the same time.
 - Shuffle Year-End Closer into the awards. You still reveal **3 awards**.
 - **Contracts from Q4:** if Year-End Closer is in play, place contracts you take in Q4 slightly offset, so you can tell at game end which ones count.
 - Whoever keeps Management acts when the awards are revealed (setup, step 5): reveal the awards as usual. Then Management draws **2 more**, adds **1** of them face up and shuffles the other back. So this game has one more award.

@@ -98,14 +98,14 @@ def export_booster():
 
 
 def export_booster2():
-    """Second mini expansion 'Hotfix 2' (booster2.py): the roles Management (counts as Sales, ability key CEO) and
+    """Second mini expansion 'Test Case' / 'Testfall' (booster2.py, formerly 'Hotfix 2'): the roles Management (counts as Sales, ability key CEO) and
     Training (counts as Consultant, ability key Training) and the award Year-End Closer."""
     return dict(
         version=B2.VERSION,
         roles=[dict(art=art(r[0]), name=r[0], nameDe=r[1], key=r[2], keyDe=T.ROLE_LABEL[r[2]], abil=r[3], ability=r[4], abilityDe=r[5],
                     flavor=r[6], flavorDe=r[7], hotfix2=True) for r in B2.ROLES],
         awards=[dict(art=art(a[0]), name=a[0], nameDe=a[1], cond=a[2], condDe=a[3], hotfix2=True) for a in B2.AWARDS],
-        # H0.3: 24 main-deck cards, same fields as the base game's main cards
+        # T0.3: 24 main-deck cards, same fields as the base game's main cards
         main=[dict(c, art=art(c["name"]), roleDe=T.ROLE_LABEL[c["role"]], hotfix2=True) for c in B2.main_cards()],
     )
 
@@ -126,8 +126,8 @@ def copy_rules():
                      (f"rules_change-request_E{exp}_en.html", "rules_change-request_en.html"),
                      (f"rules_hotfix_H{BO.VERSION}_de.html", "rules_hotfix_de.html"),
                      (f"rules_hotfix_H{BO.VERSION}_en.html", "rules_hotfix_en.html"),
-                     (f"rules_hotfix-2_H{B2.VERSION}_de.html", "rules_hotfix-2_de.html"),
-                     (f"rules_hotfix-2_H{B2.VERSION}_en.html", "rules_hotfix-2_en.html")):
+                     (f"rules_test-case_T{B2.VERSION}_de.html", "rules_test-case_de.html"),
+                     (f"rules_test-case_T{B2.VERSION}_en.html", "rules_test-case_en.html")):
         if not out_path(src).exists():
             print(f"warning: {src} missing (run make_rules_pdf.py / make_expansion.py first)")
             continue

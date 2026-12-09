@@ -1,4 +1,4 @@
-"""Placeholder illustrations for the mini expansion "Hotfix 2" (booster2.py): roles Management and Training, award Year-End Closer.
+"""Placeholder illustrations for the mini expansion "Testfall" / "Test Case" (booster2.py): roles Management and Training, award Year-End Closer.
 
 python src/gen_booster2.py   -> art/<slug of the English card name>.svg (190x100, same style as gen_booster.py)
 Replaced by a raster image as soon as art_print/<slug>.jpg exists (prompt: docs/illustration_prompts.md).

@@ -488,7 +488,7 @@
     const badge = () => {
       const o = readOptions();
       const on = [o.exp && T("New cards", "Neue Karten"), o.objectives && T("Target agreements", "Zielvereinbarungen"),
-        o.motto && T("Motto", "Jahresmotto"), o.booster && "Hotfix", o.hotfix2 && "Hotfix 2", o.insolvency && T("Insolvency", "Insolvenz")].filter(Boolean);
+        o.motto && T("Motto", "Jahresmotto"), o.booster && "Hotfix", o.hotfix2 && T("Test Case", "Testfall"), o.insolvency && T("Insolvency", "Insolvenz")].filter(Boolean);
       $("#optbadge").textContent = on.length ? on.join(" · ") : T("base game only", "nur Grundspiel");
       $("#optbadge").classList.toggle("on", on.length > 0);
     };
@@ -531,11 +531,11 @@
     // browser and, during a game, its settings and seed. Built on click, so it shows the current quarter.
     const bugUrl = () => {
       const g = UI.game, o = g ? g.opt : null;
-      const env = [`${T("Version", "Version")}: v${D.version}${o && o.booster && D.booster ? `, Hotfix H${D.booster.version}` : ""}${o && o.hotfix2 && D.booster2 ? `, Hotfix 2 H${D.booster2.version}` : ""}`,
+      const env = [`${T("Version", "Version")}: v${D.version}${o && o.booster && D.booster ? `, Hotfix H${D.booster.version}` : ""}${o && o.hotfix2 && D.booster2 ? `, ${T("Test Case", "Testfall")} T${D.booster2.version}` : ""}`,
         `${T("Language", "Sprache")}: ${window.LANG}`, `${T("Browser", "Browser")}: ${navigator.userAgent}`];
       if (g) {
         const on = [o.exp && T("New cards", "Neue Karten"), o.objectives && T("Target agreements", "Zielvereinbarungen"),
-          o.motto && `${T("Motto", "Jahresmotto")}: ${o.motto}`, o.booster && "Hotfix", o.hotfix2 && "Hotfix 2", o.insolvency && T("Insolvency", "Insolvenz"),
+          o.motto && `${T("Motto", "Jahresmotto")}: ${o.motto}`, o.booster && "Hotfix", o.hotfix2 && T("Test Case", "Testfall"), o.insolvency && T("Insolvency", "Insolvenz"),
           g.tut && "Tutorial"].filter(Boolean);
         env.push(`${T("Players", "Personen")}: ${g.n}`, `${T("Options", "Optionen")}: ${on.join(", ") || "–"}`,
           `${T("Quarter", "Quartal")}: ${g.q ? `Q${g.q}` : T("setup", "Aufbau")}`, `Seed: ${g.seed}`);

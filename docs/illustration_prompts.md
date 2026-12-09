@@ -29,9 +29,9 @@ Erzeugt von `make_prompts.py` aus den Kartendaten (nicht von Hand bearbeiten, so
 - [Ereignisse (Hotfix)](#ereignisse-hotfix) — 4
 - [Zielvereinbarungen (Hotfix)](#zielvereinbarungen-hotfix) — 4
 - [Jahresmottos (Hotfix)](#jahresmottos-hotfix) — 4
-- [Rollen (Hotfix 2)](#rollen-hotfix-2) — 2
-- [Auszeichnungen (Hotfix 2)](#auszeichnungen-hotfix-2) — 1
-- [Mitarbeiter (Hotfix 2)](#mitarbeiter-hotfix-2) — 21
+- [Rollen (Testfall)](#rollen-testfall) — 2
+- [Auszeichnungen (Testfall)](#auszeichnungen-testfall) — 1
+- [Mitarbeiter (Testfall)](#mitarbeiter-testfall) — 21
 
 ## Mitarbeiter
 
@@ -1152,7 +1152,7 @@ A central blue product box with many colourful cables and plugs fanning out to s
 ```
 
 
-## Rollen (Hotfix 2)
+## Rollen (Testfall)
 
 ### Geschäftsführung / Management
 Datei: `management.png` · Format 19:10 · Vertriebler
@@ -1169,7 +1169,7 @@ A cheerful trainer in a green cardigan stands at a flip chart showing a simple s
 ```
 
 
-## Auszeichnungen (Hotfix 2)
+## Auszeichnungen (Testfall)
 
 ### Jahresendspurt / Year-End Closer
 Datei: `year-end-closer.png` · Format 19:10
@@ -1179,7 +1179,7 @@ A breathless salesperson in a gold tie sprints through a finish-line tape stretc
 ```
 
 
-## Mitarbeiter (Hotfix 2)
+## Mitarbeiter (Testfall)
 
 ### Product-Ownerin / Product Owner
 Datei: `product-owner.png` · Format 13:5 · Standardentwickler

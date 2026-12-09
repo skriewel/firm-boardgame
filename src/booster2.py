@@ -1,16 +1,17 @@
-"""Card data for the second mini expansion "Hotfix 2" — two role cards, an award and 24 main-deck cards, German + English.
+"""Card data for the second mini expansion "Test Case" / "Testfall" (formerly "Hotfix 2") — two role cards, an award and 24 main-deck cards, German + English.
 
 Used by make_booster2.py (print & play + rules), simulate.py (--hotfix2) and export_web_data.py (browser game).
 The roles are shuffled into the role cards (base game, and Change Request if used). Like the expansion roles, each counts
 as an existing employee type (Management = Sales, Training = Consultant), so the main deck stays untouched.
 The 24 main-deck cards (employee on top, feature or module at the bottom) are shuffled into the main deck; the
 employee types keep the base game's proportions (Standard Dev, Project Dev, Consultant, Sales, Support, Project Manager).
-Balance: docs/design_notes.md, sections "Rolle Geschäftsführung", "Rolle Training" and "Hotfix 2: neue Hauptdeck-Karten".
+Balance: docs/design_notes.md, sections "Rolle Geschäftsführung", "Rolle Training" and "Hotfix 2: neue Hauptdeck-Karten" (Hotfix 2 = Testfall).
 """
 
-NAME = "hotfix-2"
-VERSION = "0.3"          # H2-0.3 (for base game v0.11, Change Request E0.5, Hotfix H0.1)
-TITLE = ("Ship It! — Hotfix 2", "Raus damit! — Hotfix 2")
+NAME = "test-case"
+VERSION = "0.3"          # T0.3 (for base game v0.11, Change Request E0.5, Hotfix H0.1)
+TITLE = ("Ship It! — Test Case", "Raus damit! — Testfall")
+PREFIX = "T"  # version prefix (T0.3) and card IDs (TR1, TA1, TM01 …)
 
 # (EN, DE, counts as (employee type), sim/engine key, ability EN, ability DE, flavor EN, flavor DE)
 ROLES = [
@@ -39,7 +40,7 @@ AWARDS = [
 
 CARD_COUNT = len(ROLES) + len(AWARDS)
 
-# ---------------------------------------------------------------- main deck (24 cards, IDs H2M01–H2M24)
+# ---------------------------------------------------------------- main deck (24 cards, IDs TM01–TM24)
 # Employee tops: (EN, DE, type, hire cost, [skill set per copy], ability EN, ability DE). No flavor on employees.
 # Abilities are matched by the English name in simulate.py and web/engine.js.
 EMPLOYEES = [
@@ -162,7 +163,7 @@ def main_cards():
     bots = BOTTOMS[:]
     random.Random(SEED).shuffle(bots)
     assert len(tops) == len(bots) == 24
-    return [dict(id=f"H2M{i:02d}", name=t[0], nameDe=t[1], role=t[2], cost=t[3], skills=t[4], ability=t[5], abilityDe=t[6],
+    return [dict(id=f"TM{i:02d}", name=t[0], nameDe=t[1], role=t[2], cost=t[3], skills=t[4], ability=t[5], abilityDe=t[6],
                  btype=b[0], bname=b[1], bnameDe=b[2], bicons=b[3], ship=b[4], stars=b[5], dm=b[6], flavor=b[7], flavorDe=b[8])
             for i, (t, b) in enumerate(zip(tops, bots), 1)]
 

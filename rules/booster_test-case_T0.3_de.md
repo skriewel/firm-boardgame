@@ -1,4 +1,4 @@
-# Raus damit! — Hotfix 2 (Mini-Erweiterung, Entwurf H0.3)
+# Raus damit! — Testfall (Mini-Erweiterung, Entwurf T0.3)
 
 *Zwei neue Rollen, eine neue Auszeichnung und 24 neue Kolleginnen und Kollegen. Ganz oben angesiedelt, ganz unten im Stapel, und dazwischen eine Pflichtschulung.*
 
@@ -6,7 +6,7 @@
 
 ## Idee
 
-„Hotfix 2“ bringt zwei neue Rollenkarten, die **Geschäftsführung** und das **Training**, eine neue Auszeichnung, den **Jahresendspurt**, und **24 neue Hauptkarten** mit neuen Mitarbeitern und Features. Es gibt **keine neuen Regeln**. Alles, was eine Karte tut, steht auf ihr und nutzt Begriffe aus dem Grundspiel. Die Karten-IDs beginnen mit **H2**, damit ihr das Paket wieder aussortieren könnt.
+„Testfall“ bringt zwei neue Rollenkarten, die **Geschäftsführung** und das **Training**, eine neue Auszeichnung, den **Jahresendspurt**, und **24 neue Hauptkarten** mit neuen Mitarbeitern und Features. Es gibt **keine neuen Regeln**. Alles, was eine Karte tut, steht auf ihr und nutzt Begriffe aus dem Grundspiel. Die Karten-IDs beginnen mit **T**, damit ihr das Paket wieder aussortieren könnt.
 
 | Kartenart | Anzahl | Einmischen |
 |---|---|---|
@@ -19,7 +19,7 @@
 ## 1. Änderungen am Aufbau
 
 - Mischt Geschäftsführung und Training zu den übrigen Rollenkarten, bevor ihr die Rollen verteilt. Jetzt gibt es auch im Grundspiel genug Rollen: **Bei jeder Personenzahl erhalten alle 2 Rollen und behalten 1.** Die Sonderregel für 4 Personen (1 Rolle + 2 offene zum Tauschen) entfällt, wie in „Change Request“.
-- Mischt die 24 Hauptkarten (IDs **H2M01–H2M24**) in den Hauptstapel. Wie alle Hauptkarten sind sie Mitarbeiter, Feature oder Modul und Geld zugleich.
+- Mischt die 24 Hauptkarten (IDs **TM01–TM24**) in den Hauptstapel. Wie alle Hauptkarten sind sie Mitarbeiter, Feature oder Modul und Geld zugleich.
 - Mischt den Jahresendspurt in die Auszeichnungen. Es werden weiterhin **3 Auszeichnungen** aufgedeckt.
 - **Verträge aus Q4:** Liegt der Jahresendspurt aus, legt Verträge, die ihr in Q4 abschließt, etwas versetzt ab. So seht ihr bei Spielende, welche zählen.
 - Wer die Geschäftsführung behält, handelt beim Aufdecken der Auszeichnungen (Aufbau, Schritt 5): Deckt wie üblich die Auszeichnungen auf. Danach zieht die Geschäftsführung **2 weitere**, legt **1** davon offen dazu und mischt die andere zurück. In dieser Partie gibt es also eine Auszeichnung mehr.

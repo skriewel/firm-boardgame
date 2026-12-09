@@ -397,6 +397,8 @@ Je 3.000 Partien mit Kernpaket, ohne optionale Module. Fair wären 50 / 33 / 25 
 
 Kernpaket-Kunden ohne Sparte: Zusammen mit dem Ereignis „Anwendertreffen“ steigt die Zahl der Verkäufe in Q1 in der Simulation um 30–65 %.
 
+> **Hinweis (9.12.2026):** Die Mini-Erweiterung „Hotfix 2“ heißt seit T0.3 **„Testfall“ / „Test Case“** (Versionen `T0.x`, Karten-IDs `TR`, `TA`, `TM`). Die folgenden Abschnitte verwenden noch den alten Namen.
+
 ## Rolle „Geschäftsführung“ (Mini-Erweiterung „Hotfix 2“, H0.1)
 
 **Fähigkeit (Variante A „KPIs festlegen“):** Spielbeginn: Ziehe 2 zusätzliche Auszeichnungen, lege 1 davon offen dazu. Spielende: +1★ für jede Auszeichnung, die du gewinnst. Flavor: „Die Geschäftsführung legt die Kennzahlen fest – und erfüllt sie rein zufällig selbst.“

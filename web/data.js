@@ -2942,7 +2942,7 @@ window.GAME_DATA = {
   ],
   "main": [
    {
-    "id": "H2M01",
+    "id": "TM01",
     "name": "Product Owner",
     "nameDe": "Product-Ownerin",
     "role": "Standard Dev",
@@ -2964,7 +2964,7 @@ window.GAME_DATA = {
     "hotfix2": true
    },
    {
-    "id": "H2M02",
+    "id": "TM02",
     "name": "Software Architect",
     "nameDe": "Software-Architektin",
     "role": "Standard Dev",
@@ -2986,7 +2986,7 @@ window.GAME_DATA = {
     "hotfix2": true
    },
    {
-    "id": "H2M03",
+    "id": "TM03",
     "name": "Head of Development",
     "nameDe": "Entwicklungsleiter",
     "role": "Standard Dev",
@@ -3008,7 +3008,7 @@ window.GAME_DATA = {
     "hotfix2": true
    },
    {
-    "id": "H2M04",
+    "id": "TM04",
     "name": "UX Designer",
     "nameDe": "UX-Designerin",
     "role": "Standard Dev",
@@ -3030,7 +3030,7 @@ window.GAME_DATA = {
     "hotfix2": true
    },
    {
-    "id": "H2M05",
+    "id": "TM05",
     "name": "DevOps Engineer",
     "nameDe": "DevOps-Engineer",
     "role": "Standard Dev",
@@ -3052,7 +3052,7 @@ window.GAME_DATA = {
     "hotfix2": true
    },
    {
-    "id": "H2M06",
+    "id": "TM06",
     "name": "Tech Lead",
     "nameDe": "Technischer Projektleiter",
     "role": "Project Dev",
@@ -3074,7 +3074,7 @@ window.GAME_DATA = {
     "hotfix2": true
    },
    {
-    "id": "H2M07",
+    "id": "TM07",
     "name": "Tech Lead",
     "nameDe": "Technischer Projektleiter",
     "role": "Project Dev",
@@ -3096,7 +3096,7 @@ window.GAME_DATA = {
     "hotfix2": true
    },
    {
-    "id": "H2M08",
+    "id": "TM08",
     "name": "Tech Lead",
     "nameDe": "Technischer Projektleiter",
     "role": "Project Dev",
@@ -3118,7 +3118,7 @@ window.GAME_DATA = {
     "hotfix2": true
    },
    {
-    "id": "H2M09",
+    "id": "TM09",
     "name": "Tech Lead",
     "nameDe": "Technischer Projektleiter",
     "role": "Project Dev",
@@ -3140,7 +3140,7 @@ window.GAME_DATA = {
     "hotfix2": true
    },
    {
-    "id": "H2M10",
+    "id": "TM10",
     "name": "Experienced Trainer",
     "nameDe": "Erfahrener Trainer",
     "role": "Consultant",
@@ -3162,7 +3162,7 @@ window.GAME_DATA = {
     "hotfix2": true
    },
    {
-    "id": "H2M11",
+    "id": "TM11",
     "name": "Webinar Host",
     "nameDe": "Webinar-Moderatorin",
     "role": "Consultant",
@@ -3184,7 +3184,7 @@ window.GAME_DATA = {
     "hotfix2": true
    },
    {
-    "id": "H2M12",
+    "id": "TM12",
     "name": "Change Manager",
     "nameDe": "Change-Managerin",
     "role": "Consultant",
@@ -3206,7 +3206,7 @@ window.GAME_DATA = {
     "hotfix2": true
    },
    {
-    "id": "H2M13",
+    "id": "TM13",
     "name": "E-Learning Author",
     "nameDe": "E-Learning-Autor",
     "role": "Consultant",
@@ -3228,7 +3228,7 @@ window.GAME_DATA = {
     "hotfix2": true
    },
    {
-    "id": "H2M14",
+    "id": "TM14",
     "name": "Authorized Signatory",
     "nameDe": "Prokurist",
     "role": "Sales",
@@ -3250,7 +3250,7 @@ window.GAME_DATA = {
     "hotfix2": true
    },
    {
-    "id": "H2M15",
+    "id": "TM15",
     "name": "In-House Counsel",
     "nameDe": "Hausjuristin",
     "role": "Sales",
@@ -3272,7 +3272,7 @@ window.GAME_DATA = {
     "hotfix2": true
    },
    {
-    "id": "H2M16",
+    "id": "TM16",
     "name": "Bid Manager",
     "nameDe": "Bid-Managerin",
     "role": "Sales",
@@ -3294,7 +3294,7 @@ window.GAME_DATA = {
     "hotfix2": true
    },
    {
-    "id": "H2M17",
+    "id": "TM17",
     "name": "Partner Manager",
     "nameDe": "Partnermanager",
     "role": "Sales",
@@ -3316,7 +3316,7 @@ window.GAME_DATA = {
     "hotfix2": true
    },
    {
-    "id": "H2M18",
+    "id": "TM18",
     "name": "Test Manager",
     "nameDe": "Testmanagerin",
     "role": "Support",
@@ -3338,7 +3338,7 @@ window.GAME_DATA = {
     "hotfix2": true
    },
    {
-    "id": "H2M19",
+    "id": "TM19",
     "name": "Data Protection Officer",
     "nameDe": "Datenschutzbeauftragte",
     "role": "Support",
@@ -3360,7 +3360,7 @@ window.GAME_DATA = {
     "hotfix2": true
    },
    {
-    "id": "H2M20",
+    "id": "TM20",
     "name": "Release Manager",
     "nameDe": "Release-Managerin",
     "role": "Support",
@@ -3382,7 +3382,7 @@ window.GAME_DATA = {
     "hotfix2": true
    },
    {
-    "id": "H2M21",
+    "id": "TM21",
     "name": "Test Automation Engineer",
     "nameDe": "Testautomatisierer",
     "role": "Support",
@@ -3404,7 +3404,7 @@ window.GAME_DATA = {
     "hotfix2": true
    },
    {
-    "id": "H2M22",
+    "id": "TM22",
     "name": "HR Officer",
     "nameDe": "Personalreferentin",
     "role": "Project Manager",
@@ -3426,7 +3426,7 @@ window.GAME_DATA = {
     "hotfix2": true
    },
    {
-    "id": "H2M23",
+    "id": "TM23",
     "name": "Head of Finance",
     "nameDe": "Kaufmännischer Leiter",
     "role": "Project Manager",
@@ -3448,7 +3448,7 @@ window.GAME_DATA = {
     "hotfix2": true
    },
    {
-    "id": "H2M24",
+    "id": "TM24",
     "name": "Controller",
     "nameDe": "Controllerin",
     "role": "Project Manager",

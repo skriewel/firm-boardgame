@@ -41,7 +41,7 @@ def build_main(hotfix2=False):
         rnd = random.Random(7)
         deck += [Obj(**{**vars(rnd.choice(deck[:66])), "id": f"X{i:02d}"}) for i in range(VARIANT["h2_basecopies"])]
         return deck
-    if hotfix2:  # Hotfix 2 H0.3: 24 more main-deck cards (booster2.py)
+    if hotfix2:  # Testfall T0.3: 24 more main-deck cards (booster2.py)
         deck += [Obj(id=c["id"], name=c["name"], role=c["role"], cost=c["cost"], skills=set(icons(c["skills"])), ability=c["ability"],
                      btype=c["btype"], bname=c["bname"], bicons=icons(c["bicons"]), ship=c["ship"], stars=c["stars"], dm=c["dm"])
                  for c in B2.main_cards() if c["id"] not in VARIANT["h2_drop"]]
@@ -54,11 +54,11 @@ def build_main(hotfix2=False):
                 c.cost = VARIANT["h2_cost"][c.name]
             if c.id in VARIANT["h2_skills"]:
                 c.skills = set(icons(VARIANT["h2_skills"][c.id]))
-            if c.id.startswith("H2") and (VARIANT["h2_plain"] or c.name in VARIANT["h2_off"]):
+            if c.id.startswith("TM") and (VARIANT["h2_plain"] or c.name in VARIANT["h2_off"]):
                 c.name += " (plain)"
             if c.id in VARIANT["h2_mods"]:
                 c.btype, c.bname, c.bicons, c.ship, c.stars, c.dm = "Module", "Test module", [VARIANT["h2_mods"][c.id]], 2, 3, False
-            if c.id.startswith("H2") and VARIANT["h2_basebots"]:
+            if c.id.startswith("TM") and VARIANT["h2_basebots"]:
                 b = rnd.choice(base_bots)
                 c.btype, c.bname, c.bicons, c.ship, c.stars, c.dm = b[0], b[1], icons(b[3]), b[4], b[5], b[6]
     return deck
@@ -124,35 +124,35 @@ CORE_TECH = Counter(c for c in B.CORE[2] if c in "🗺📊🔌📱")
 ROLE_TYPE = {r[0]: r[2] for r in B.ROLES} | {r[0]: r[2] for r in X.EXP_ROLES}
 ROLE_KEYS = {r[0]: r[2] for r in B.ROLES} | {r[0]: r[3] for r in X.EXP_ROLES}
 EXP_ROLE_TUPLES = [(r[0], r[1], r[2], r[4], r[6]) for r in X.EXP_ROLES]
-# Role "Management" (Geschäftsführung, mini expansion "Hotfix 2", booster2.py; switched on by --hotfix2). Setup: draw 2 extra
+# Role "Management" (Geschäftsführung, mini expansion "Testfall" (formerly "Hotfix 2"), booster2.py; switched on by --hotfix2). Setup: draw 2 extra
 # awards, add 1 to the display. Game end: +ceo_bonus★ per award won. Tests: ceo_role = another employee type the role card
 # counts as; ceo_pick = random | oracle (upper bound: picks the award it ends up winning).
 VARIANT.update(ceo_role=None, ceo_pick="random", ceo_bonus=1)
 # test: variant B "Prioritäten setzen" instead: each standup the CEO draws 2 events, plays 1, puts the other under the deck;
 # + ceo_b_bonus★ at game end. ceo_pick random | oracle (plays both events out to game end, keeps the better one for the CEO).
 VARIANT.update(ceo_mode="kpi", ceo_b_bonus=0, ceo_samples=3)
-# Role "Training" (Hotfix 2 H0.2, counts as Consultant; switched on by --hotfix2, training=False leaves it out).
+# Role "Training" (Testfall, formerly Hotfix 2 H0.2, counts as Consultant; switched on by --hotfix2, training=False leaves it out).
 # [Free] once per quarter: promote without an action. +train_star★ per promotion of an employee with hire cost <= train_star_maxold.
 VARIANT.update(training=True, train_free=True, train_star=1, train_star_maxold=1)
-# Hotfix 2 H0.3: 24 main-deck cards (booster2.py) with --hotfix2; h2_cards=False leaves them out.
+# Testfall T0.3: 24 main-deck cards (booster2.py) with --hotfix2; h2_cards=False leaves them out.
 VARIANT.update(h2_cards=True)
 # Tests (Project Development too strong with the 4 Tech Leads?): tl_bonus = cards per 🔧 a Tech Lead places; tl_max_tools = bonus only
 # if the contract gets at most this many 🔧 (None = always); h2_drop = card IDs left out; tl_cost = his hire cost.
 VARIANT.update(tl_bonus=1, tl_max_tools=None, h2_drop=(), tl_cost=2)
-# Tests: h2_plain = Hotfix 2 employees without their abilities; h2_basebots = Hotfix 2 bottoms replaced by copies of base bottoms;
-# h2_off = names of Hotfix 2 employees whose ability is switched off.
+# Tests: h2_plain = Testfall employees without their abilities; h2_basebots = Testfall bottoms replaced by copies of base bottoms;
+# h2_off = names of Testfall employees whose ability is switched off.
 VARIANT.update(h2_plain=False, h2_basebots=False, h2_off=())
-# Test: h2_basecopies = instead of the Hotfix 2 cards, add this many random copies of base-game main cards (deck-size effect).
+# Test: h2_basecopies = instead of the Testfall cards, add this many random copies of base-game main cards (deck-size effect).
 VARIANT.update(h2_basecopies=0)
-# Test: h2_mods = {card id: sector} turns these Hotfix 2 bottoms into modules (2/3★) of that sector.
+# Test: h2_mods = {card id: sector} turns these Testfall bottoms into modules (2/3★) of that sector.
 VARIANT.update(h2_mods={})
 # Test: seed_offset shifts the seeds of a batch (replicate a result with other random games).
 VARIANT.update(seed_offset=0)
-# Test: h2_cost = {employee name: hire cost}, h2_skills = {card id: skills} for Hotfix 2 cards.
+# Test: h2_cost = {employee name: hire cost}, h2_skills = {card id: skills} for Testfall cards.
 VARIANT.update(h2_cost={}, h2_skills={})
-# events an employee shields its owner from (Hotfix 2 main-deck cards)
+# events an employee shields its owner from (Testfall main-deck cards)
 EVENT_SHIELD = {"Merge Conflict": "DevOps Engineer", "Update During the Customer Demo": "DevOps Engineer"}
-# Data Protection Officer (Hotfix 2): once per game an event doesn't affect you (events that change the shared product,
+# Data Protection Officer (Testfall): once per game an event doesn't affect you (events that change the shared product,
 # such as Release Postponed, Wrong Coordinate System or Intern Deletes the Test Database, still apply to everyone).
 ROLE_TYPE[B2.ROLES[1][0]], ROLE_KEYS[B2.ROLES[1][0]] = B2.ROLES[1][2], B2.ROLES[1][3]
 
@@ -171,7 +171,7 @@ def emp_from_role(role_name):
 # Booster-pack candidates (test only; see VARIANT booster_*). Mottos: market3, iface, hirecut, billable3 (via --motto).
 BOOSTER_AWARDS = {
     "Treasurer": ("Kassenwart", "Most cards in hand at game end."),
-    "Year-End Closer": ("Jahresendspurt", "Most ★ on your active contracts taken in Q4."),  # Hotfix 2 (booster2.py); was: most contracts in Q4 (too many ties)
+    "Year-End Closer": ("Jahresendspurt", "Most ★ on your active contracts taken in Q4."),  # Testfall (booster2.py); was: most contracts in Q4 (too many ties)
     "Firefighter": ("Ticket-Feuerwehr", "Most 🎫 closed during the game."),
     "Fibre Pioneer": ("Glasfaser-Pionier", "Most contracts with 📡."),
 }
@@ -214,7 +214,7 @@ class Game:
         awards += [(k, BOOSTER_AWARDS[k][0], BOOSTER_AWARDS[k][1]) for k in VARIANT["booster_awards"]]
         if booster:
             awards += [a[:3] for a in BO.AWARDS]
-        if hotfix2:  # mini expansion "Hotfix 2" (booster2.py): its award joins the pool
+        if hotfix2:  # mini expansion "Testfall" (formerly "Hotfix 2") (booster2.py): its award joins the pool
             awards += [a[:3] for a in B2.AWARDS]
         if VARIANT["team_award_extra"]:
             awards.append(("Most Valuable Team", "Wertvollstes Team", "Highest total hire cost of your employees."))
@@ -348,7 +348,7 @@ class Game:
         return any(e.name == name for e in p.team)
 
     def ev_hits(self, p, name):
-        """The current event is `name` and affects p (Hotfix 2: DevOps Engineer shields some; Data Protection Officer once per game)."""
+        """The current event is `name` and affects p (Testfall: DevOps Engineer shields some; Data Protection Officer once per game)."""
         return bool(self.event) and self.event.name == name and not (name in EVENT_SHIELD and self.has(p, EVENT_SHIELD[name])) \
             and getattr(p, "ev_immune_q", None) != self.q
 
@@ -571,7 +571,7 @@ class Game:
         if p.role_key == "Project Dev":
             cards += self.paid_tools(plan) * VARIANT["projdev_payout_bonus"]
         sales_bonus = sum(self.sales_bonus(p, e, con)[0] + 2 * self.sales_bonus(p, e, con)[1] for e in self.ready(p, "Sales"))
-        if plan.tools:  # Hotfix 2: Tech Lead +1 card; Change Manager removes a 🔧 again
+        if plan.tools:  # Testfall: Tech Lead +1 card; Change Manager removes a 🔧 again
             sales_bonus += self.tech_lead_cards(plan)
         cm = any(e.name == "Change Manager" for e in plan.used) and (plan.tools or any(c.tools for c in p.contracts))
         mig = 0 if getattr(self, "final_sale", False) else plan.tools * (2 if "National" in con.kw else 1) * max(0, 4 - self.q) * 0.6
@@ -712,7 +712,7 @@ class Game:
         return opts
 
     def ship_skills(self, p, e):
-        """Hotfix 2: the Head of Development may also ship with the skills of your other Standard Devs."""
+        """Testfall: the Head of Development may also ship with the skills of your other Standard Devs."""
         if e.name != "Head of Development":
             return e.skills
         return set(e.skills).union(*(x.skills for x in p.team if x is not e and x.role == "Standard Dev"))
@@ -747,7 +747,7 @@ class Game:
         return any(prod[i] == 0 and i in need for i in c.bicons)
 
     def ship_draw(self, c, e):
-        """Hotfix 2: Product Owner (roadmap card) and UX Designer (feature with 📱) draw 1 card when shipping."""
+        """Testfall: Product Owner (roadmap card) and UX Designer (feature with 📱) draw 1 card when shipping."""
         return (e.name == "Product Owner" and self.roadmap_hit(c)) or (e.name == "UX Designer" and c.btype == "Feature" and "📱" in c.bicons)
 
     def do_ship(self, p, c, e, cost):
@@ -777,7 +777,7 @@ class Game:
 
     # ---------------- AI turn
     def free_abilities(self, p):
-        for e in self.ready(p):  # Hotfix 2: E-Learning Author, [Free] exhaust: draw 1 card (AI: with its last action)
+        for e in self.ready(p):  # Testfall: E-Learning Author, [Free] exhaust: draw 1 card (AI: with its last action)
             if e.name == "E-Learning Author" and getattr(p, "left", 0) <= 1:
                 self.exhaust(p, e)
                 self.give(p, 1, "E-Learning Author")
@@ -942,7 +942,7 @@ class Game:
 
     @staticmethod
     def book_extra(e):
-        """Hotfix 2: (extra cards, others draw 1) for billable hours with this employee."""
+        """Testfall: (extra cards, others draw 1) for billable hours with this employee."""
         return {"Experienced Trainer": (1, False), "Webinar Host": (1, True)}.get(e.name, (0, False))
 
     def act_book(self, p, billable):
@@ -1225,7 +1225,7 @@ class Game:
                 if p.role_key == "TPL":
                     units = min(units, VARIANT.get("tpl_mig_cap", 3))
                 if units:
-                    if self.q == 4:  # v0.2: Q4 only tickets (test switch: cards allowed; Hotfix 2: Head of Finance)
+                    if self.q == 4:  # v0.2: Q4 only tickets (test switch: cards allowed; Testfall: Head of Finance)
                         pay_n = min(units, len(p.hand)) if VARIANT["q4_mig_cards"] or self.has(p, "Head of Finance") else 0
                     else:
                         pay_n = max(0, min(units, len(p.hand) - 3))
@@ -1256,7 +1256,7 @@ class Game:
                     for p in shippers:
                         if self.ev_hits(p, "Merge Conflict"):
                             self.take_tickets(p, 1, "merge conflict")
-            for p in {id(o): o for o, _ in pending}.values():  # Hotfix 2: Release Manager, one of your cards released: −1 🎫
+            for p in {id(o): o for o, _ in pending}.values():  # Testfall: Release Manager, one of your cards released: −1 🎫
                 if self.has(p, "Release Manager") and p.tickets:
                     p.tickets -= 1
                     self.stats["release_manager"] += 1
@@ -1459,7 +1459,7 @@ class Game:
                     res[k]["awards"] += VARIANT["ceo_bonus"]
                     self.stats["ceo_awards_won"] += 1
             self.log(f"- Award **{a[0]}** ({a[2]}): {vals} → {', '.join(win) or 'nobody (value 0)'}")
-        for k in signatory:  # Hotfix 2: Authorized Signatory, +2★ if you win at least 1 award
+        for k in signatory:  # Testfall: Authorized Signatory, +2★ if you win at least 1 award
             if res[k]["awards"] > 0:
                 res[k]["awards"] += 2
                 self.stats["signatory_bonus"] += 1
@@ -1536,7 +1536,7 @@ def main():
     ap.add_argument("--exp", action="store_true")
     ap.add_argument("--objectives", action="store_true")
     ap.add_argument("--booster", action="store_true", help="mini expansion 'Hotfix' (booster.py): awards, events; objectives/mottos with --objectives/--motto")
-    ap.add_argument("--hotfix2", action="store_true", help="mini expansion 'Hotfix 2' (booster2.py): roles Management and Training, award Year-End Closer")
+    ap.add_argument("--hotfix2", action="store_true", help="mini expansion 'Test Case' / 'Testfall' (booster2.py, formerly 'Hotfix 2'): roles Management and Training, award Year-End Closer")
     ap.add_argument("--motto", default=None)
     ap.add_argument("--no-final-retro", action="store_true", help="no hand limit after the Q4 review (all hand cards score)")
     ap.add_argument("--projdev-sector", action="store_true", help="test: Project Devs cover missing sectors for 2 🔧 each")

@@ -1,4 +1,4 @@
-"""Build everything in the right order: card table, print & play and rules (base game, Change Request, Hotfix, Hotfix 2;
+"""Build everything in the right order: card table, print & play and rules (base game, Change Request, Hotfix, Testfall;
 DE + EN), BIS tracker draft, browser-game data.
 
 python src/build_all.py            -> everything

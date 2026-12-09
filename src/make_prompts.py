@@ -211,11 +211,11 @@ M = {
     "staffing-year": "A long, happy queue of new hires walks into an office building through a revolving door, each carrying a cardboard box; a recruiter at the door hands out welcome mugs.",
     "billing-year": "An office worker proudly holds up a clipboard with a fully ticked time sheet while a happy accountant behind him catches a shower of invoices falling from the ceiling.",
     "customer-year": "A busy marketplace stall where many customers from utilities queue to hand over contract scrolls to a delighted salesperson; the queue stretches far into the background.",
-    # --- Mini expansion "Hotfix 2" (booster2.py)
+    # --- Mini expansion "Testfall" / "Test Case" (booster2.py, formerly "Hotfix 2")
     "management": "A beaming managing director in a mustard-gold suit stands at a lectern and points proudly at a large KPI chart on an easel; only one bar rises steeply and a small trophy with a ribbon sits right on top of it, while two employees in the background exchange knowing glances.",
     "training": "A cheerful trainer in a green cardigan stands at a flip chart showing a simple staircase of coloured bars, while a small junior developer climbs real stairs out of the chart and arrives at the top wearing a slightly bigger, more confident outfit; two colleagues in the audience take notes.",
     "year-end-closer": "A breathless salesperson in a gold tie sprints through a finish-line tape stretched across an office corridor, waving a signed contract scroll above his head; a giant wall calendar behind him shows the last page of the year, and colleagues cheer with confetti and party hats.",
-    # --- Hotfix 2 H0.3: main-deck employees (images delivered 9.12.2026)
+    # --- Testfall T0.3: main-deck employees (images delivered 9.12.2026)
     "product-owner": 'A cheerful product owner woman with short curly hair holds up a sticky note like a winning lottery ticket in front of a wall-sized board of colourful sticky notes in neat columns; one column of notes curls up and almost falls off, and she does not notice.',
     "software-architect": "A thoughtful software architect woman in her fifties with grey bob hair and reading glasses stands at a large whiteboard, pointing at a diagram of neat boxes and arrows; behind her a colleague's sticky-tape bridge connects two of the boxes in a wobbly way, and she raises one eyebrow.",
     "head-of-development": 'A smiling head of development with a neat beard and a lanyard walks briskly past a row of desks, handing a single glowing task card over his shoulder to a surprised developer without looking back, a coffee cup in his other hand.',
@@ -248,8 +248,8 @@ KIND_LABEL = {
     "obj": "Zielvereinbarungen (Erweiterung)", "motto": "Jahresmottos (Erweiterung)",
     # mini expansion "Hotfix": always last, so new prompts are easy to copy out
     "haward": "Auszeichnungen (Hotfix)", "hevent": "Ereignisse (Hotfix)", "hobj": "Zielvereinbarungen (Hotfix)",
-    "hmotto": "Jahresmottos (Hotfix)", "h2role": "Rollen (Hotfix 2)", "h2award": "Auszeichnungen (Hotfix 2)",
-    "h2emp": "Mitarbeiter (Hotfix 2)",
+    "hmotto": "Jahresmottos (Hotfix)", "h2role": "Rollen (Testfall)", "h2award": "Auszeichnungen (Testfall)",
+    "h2emp": "Mitarbeiter (Testfall)",
 }
 
 JS = r"""

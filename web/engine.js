@@ -55,7 +55,7 @@ class Game {
     }
     this.mk = this.motto ? this.motto.key : null;
     this.actionsBase = nPlayers === 2 ? 4 : 3;
-    const mainCards = D.main.concat(this.opt.hotfix2 && D.booster2.main ? D.booster2.main : []); // Hotfix 2 H0.3: +24 cards
+    const mainCards = D.main.concat(this.opt.hotfix2 && D.booster2.main ? D.booster2.main : []); // Testfall T0.3: +24 cards
     this.deck = this.shuffle(mainCards.map((c) => ({ ...c, skillsArr: icons(c.skills), biconsArr: icons(c.bicons) })));
     this.discardPile = [];
     this.cdeck = this.shuffle(D.customers.concat(this.opt.exp ? X.customers : []).map((c) => ({
@@ -64,7 +64,7 @@ class Game {
     this.events = this.shuffle(D.events.concat(this.opt.exp ? X.events : [], HB.events));
     const awardPool = this.shuffle(D.awards.concat(this.opt.exp ? X.awards : [], HB.awards, this.opt.hotfix2 ? D.booster2.awards : []));
     this.awards = awardPool.slice(0, this.mk === "awards4" ? 4 : 3);
-    this.awardPool = awardPool.slice(this.awards.length); // Management (Hotfix 2) draws 2 more from here
+    this.awardPool = awardPool.slice(this.awards.length); // Management (Testfall) draws 2 more from here
     this.market = [];
     this.q = 0;
     this.quarter = null;
@@ -157,10 +157,10 @@ class Game {
   // Pay the difference, min. 1; Administration: its −1 applies, min. 0. Skills Shortage: +1.
   upgradeCost(p, old, c) {
     const diff = c.cost - old.card.cost;
-    const red = (p.roleKey === "Admin" ? 1 : 0) + (this.has(p, "HR Officer") ? 1 : 0); // Administration role, HR Officer (Hotfix 2)
+    const red = (p.roleKey === "Admin" ? 1 : 0) + (this.has(p, "HR Officer") ? 1 : 0); // Administration role, HR Officer (Testfall)
     return (red ? Math.max(0, diff - red) : Math.max(1, diff)) + (this.evHits(p, "Skills Shortage") ? 1 : 0);
   }
-  // Hotfix 2, role Training: once per quarter a promotion costs no action; promoting an employee with hire cost 0 or 1 gives +1★.
+  // Testfall, role Training: once per quarter a promotion costs no action; promoting an employee with hire cost 0 or 1 gives +1★.
   canFreeUpgrade(p) { return p.roleKey === "Training" && p.roleOnce; }
   trainingStar(p, old) { return p.roleKey === "Training" && old.card.cost <= 1; }
   upgradeOptions(p, c) {
@@ -180,7 +180,7 @@ class Game {
     return sum(p.contracts.filter((c) => c.active), (c) => c.c.stars) + sum(p.repo, (r) => r.card.stars);
   }
   hasOldColleague(p) { return p.team.some((e) => e.name.startsWith("The Colleague Who Understands")); }
-  // ---------------------------------------------------------------- Hotfix 2 H0.3: main-deck employees
+  // ---------------------------------------------------------------- Testfall T0.3: main-deck employees
   has(p, name) { return p.team.some((e) => e.name === name); }
   // The current event is `name` and affects p. DevOps Engineer shields two events; the Data Protection Officer once per game any
   // event (except those that change the shared product: Release Postponed, Wrong Coordinate System, Intern Deletes the Test Database).
@@ -356,7 +356,7 @@ class Game {
     this.refill(1);
     this.log(`${T("This year's awards", "Auszeichnungen dieses Jahres")}: <b>${this.awards.map((a) => N(a)).join("</b>, <b>")}</b>.`);
   }
-  // Hotfix 2, role Management: draw 2 more awards, add 1 face up, put the other back.
+  // Testfall, role Management: draw 2 more awards, add 1 face up, put the other back.
   async managementAward() {
     const p = this.players.find((q) => q.roleKey === "CEO");
     if (!p || this.awardPool.length < 2) return;
@@ -866,7 +866,7 @@ class Game {
     this.firstSaleDone = true;
   }
 
-  // Change Manager (Hotfix 2): after a sale she worked on, remove 1 🔧 from one of your contracts
+  // Change Manager (Testfall): after a sale she worked on, remove 1 🔧 from one of your contracts
   async changeManager(p) {
     const own = p.contracts.filter((c) => c.tools);
     if (!own.length) return;
@@ -885,7 +885,7 @@ class Game {
     this.give(p, (emp ? (this.mk === "billable3" ? 3 : 2) : 1) + extra, T("booked hours", "gebuchte Stunden"));
     if (webinar) for (const o of this.others(p)) this.give(o, 1, emp.label);
   }
-  // E-Learning Author (Hotfix 2): [Free] exhaust, draw 1 card. Draws a card, so it can't be taken back.
+  // E-Learning Author (Testfall): [Free] exhaust, draw 1 card. Draws a card, so it can't be taken back.
   freeDrawOptions(p) { return this.ready(p).filter((e) => e.name === "E-Learning Author"); }
   useFreeDraw(p, e) {
     this.exhaust(p, e);
@@ -1030,7 +1030,7 @@ class Game {
         if (p.roleKey === "TPL") units = Math.min(units, 4); // E0.2: was 3
         if (units) {
           let payN;
-          const q4Tix = this.q === 4 && !this.has(p, "Head of Finance"); // Head of Finance (Hotfix 2): cards allowed in Q4
+          const q4Tix = this.q === 4 && !this.has(p, "Head of Finance"); // Head of Finance (Testfall): cards allowed in Q4
           if (q4Tix) payN = 0;
           else if (p.isHuman) {
             const max = Math.min(units, p.hand.length);
@@ -1048,7 +1048,7 @@ class Game {
         const shippers = this.players.filter((p) => p.shipped);
         if (shippers.length >= 2) for (const p of shippers) if (this.evHits(p, "Merge Conflict")) this.takeTickets(p, 1, N(this.event));
       }
-      // Release Manager (Hotfix 2): one of your cards is in the release → remove 1 🎫
+      // Release Manager (Testfall): one of your cards is in the release → remove 1 🎫
       for (const p of new Set(pending.map(([o]) => o))) {
         if (!this.has(p, "Release Manager") || !p.tickets) continue;
         p.tickets -= 1;
@@ -1127,7 +1127,7 @@ class Game {
       case "Lean Organisation": return cs.length ? -(p.team.length - 1) : -99;
       case "Most Valuable Team": return this.teamValue(p);
       case "Fibre Pioneer": return cs.filter((c) => c.active && c.c.sectorsArr.includes("📡")).length;
-      case "Year-End Closer": return sum(cs.filter((c) => c.active && c.q === 4), (c) => c.c.stars); // Hotfix 2
+      case "Year-End Closer": return sum(cs.filter((c) => c.active && c.q === 4), (c) => c.c.stars); // Testfall
       default: return 0;
     }
   }
@@ -1166,7 +1166,7 @@ class Game {
       }
       return { award: a, vals, winners };
     });
-    for (const r of res) if (r.awards > 0 && this.has(r.p, "Authorized Signatory")) { // Hotfix 2: +2★ with at least 1 award
+    for (const r of res) if (r.awards > 0 && this.has(r.p, "Authorized Signatory")) { // Testfall: +2★ with at least 1 award
       r.awards += 2;
       this.log(T(`${this.pname(r.p)}: ${NM("Authorized Signatory")} — award won, +2★.`, `${this.pname(r.p)}: ${NM("Authorized Signatory")} — Auszeichnung gewonnen, +2★.`), "good");
     }
