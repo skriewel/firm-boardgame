@@ -50,6 +50,10 @@ def build_main(hotfix2=False):
         for c in deck:
             if c.name == "Tech Lead":
                 c.cost = VARIANT["tl_cost"]
+            if c.name in VARIANT["h2_cost"]:
+                c.cost = VARIANT["h2_cost"][c.name]
+            if c.id in VARIANT["h2_skills"]:
+                c.skills = set(icons(VARIANT["h2_skills"][c.id]))
             if c.id.startswith("H2") and (VARIANT["h2_plain"] or c.name in VARIANT["h2_off"]):
                 c.name += " (plain)"
             if c.id in VARIANT["h2_mods"]:
@@ -134,7 +138,7 @@ VARIANT.update(training=True, train_free=True, train_star=1, train_star_maxold=1
 VARIANT.update(h2_cards=True)
 # Tests (Project Development too strong with the 4 Tech Leads?): tl_bonus = cards per 🔧 a Tech Lead places; tl_max_tools = bonus only
 # if the contract gets at most this many 🔧 (None = always); h2_drop = card IDs left out; tl_cost = his hire cost.
-VARIANT.update(tl_bonus=1, tl_max_tools=None, h2_drop=(), tl_cost=3)
+VARIANT.update(tl_bonus=1, tl_max_tools=None, h2_drop=(), tl_cost=2)
 # Tests: h2_plain = Hotfix 2 employees without their abilities; h2_basebots = Hotfix 2 bottoms replaced by copies of base bottoms;
 # h2_off = names of Hotfix 2 employees whose ability is switched off.
 VARIANT.update(h2_plain=False, h2_basebots=False, h2_off=())
@@ -144,6 +148,8 @@ VARIANT.update(h2_basecopies=0)
 VARIANT.update(h2_mods={})
 # Test: seed_offset shifts the seeds of a batch (replicate a result with other random games).
 VARIANT.update(seed_offset=0)
+# Test: h2_cost = {employee name: hire cost}, h2_skills = {card id: skills} for Hotfix 2 cards.
+VARIANT.update(h2_cost={}, h2_skills={})
 # events an employee shields its owner from (Hotfix 2 main-deck cards)
 EVENT_SHIELD = {"Merge Conflict": "DevOps Engineer", "Update During the Customer Demo": "DevOps Engineer"}
 # Data Protection Officer (Hotfix 2): once per game an event doesn't affect you (events that change the shared product,

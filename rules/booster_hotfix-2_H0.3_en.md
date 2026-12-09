@@ -67,10 +67,10 @@ All other abilities work as long as the employee is in your team (even exhausted
 | **Head of Development** | Standard Dev | 3 | 📊 | May also ship features with an icon that another of your Standard Devs has. |
 | **UX Designer** | Standard Dev | 2 | 📱 | When she ships a feature with 📱: +1 card. |
 | **DevOps Engineer** | Standard Dev | 2 | 🔌 | 'Merge Conflict' and 'Update During the Customer Demo' don't affect you. |
-| **Tech Lead** (4×) | Project Dev | 3 | 🗺🔌 · 🔌📱 · 📊🔌 · 🗺📱 | When he places a 🔧 in a sale: +1 card. |
+| **Tech Lead** (4×) | Project Dev | 2 | 🗺🔌 · 🔌📱 · 📊🔌 · 🗺📱 | When he places a 🔧 in a sale: +1 card. |
 | **Experienced Trainer** | Consultant | 2 | 📱 | Billable hours with him: draw 3 cards instead of 2. |
 | **Webinar Host** | Consultant | 2 | 📊 | Billable hours with her: draw 3 cards instead of 2; every other player draws 1. |
-| **Change Manager** | Consultant | 3 | 🗺📊 | When she covers an icon in a sale: also remove 1 🔧 from one of your contracts. |
+| **Change Manager** | Consultant | 2 | 🗺📊 | When she covers an icon in a sale: also remove 1 🔧 from one of your contracts. |
 | **E-Learning Author** | Consultant | 1 | 📱 | **[Free]** Exhaust: draw 1 card. Can't book billable hours. |
 | **Authorized Signatory** | Sales | 3 | – | When selling: +1 card. Game end: +2★ if you win at least 1 award (ties count). |
 | **In-House Counsel** | Sales | 2 | – | 'Public tender', 'Committee' and 'Partner' don't apply to you. |
@@ -137,13 +137,13 @@ New industry modules count like those of the base game: "Gas Module (H2-ready)" 
 
 ## 8. Balance
 
-Simulation with a greedy AI, 2000 games per row (see `docs/design_notes.md`). The AI does not aim for awards on purpose.
+Simulation with a greedy AI, 4000 games per row (see `docs/design_notes.md`). The AI does not aim for awards on purpose.
 
 | Players (fair) | Management | Training |
 |---|---|---|
-| 2 (50%) | 49% | 50% |
-| 3 (33%) | 30% | 29% |
-| 4 (25%) | 21% | 24% |
+| 2 (50%) | 50% | 51% |
+| 3 (33%) | 33% | 30% |
+| 4 (25%) | 21% | 23% |
 | 5 with Change Request (20%) | 17% | 19% |
 
-The 24 main cards change the average score (±0.4), seats and role win rates only within noise.
+The 24 main cards barely change the average score (at most −0.4) and the seats. With them, the Project Development role gains 0–5 percentage points (see design_notes).

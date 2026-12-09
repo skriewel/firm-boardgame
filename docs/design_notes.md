@@ -545,5 +545,20 @@ Umgesetzt im Simulator (`--hotfix2`, Schalter `training`, `train_free`, `train_s
   | 3 P ohne CR: ohne H2 / mit H2, Technischer Projektleiter kostet 2 | 38–39 % / 39 % |
 
   Befund: Der Effekt (+5 Punkte mit CR zu dritt) ist echt. Er kommt weder vom größeren Stapel noch von den Fähigkeiten oder Unterseiten, sondern von der Zusammensetzung der neuen Mitarbeiter. Die Projektentwicklung selbst punktet nicht mehr (Ø 25,4 mit und ohne H2, 3000 Partien), die anderen Rollen punkten weniger (Ø 23,5 → 23,3, Verträge 3,20 → 3,10 je Person) und stellen weniger Projektentwickler ein (0,59 → 0,53). Erklärung: Die anderen Rollen brauchen günstige Projektentwickler und Berater, um Technik-Symbole beim Verkauf abzudecken. Unter den H2-Karten sind kaum günstige Abdecker (alle vier Technischen Projektleiter kosten 3, die Berater haben nur ein Symbol oder können nicht abrechnen), ihr Anteil im Stapel sinkt (günstige Abdecker mit Kosten ≤ 2: Grundspiel 15 von 66 = 23 %, mit H2 18 von 90 = 20 %). Die Projektentwicklung hängt weniger davon ab (Rollenkarte mit allen Symbolen, Sparten-Abdeckung). Ein günstigerer Technischer Projektleiter (Kosten 2) beseitigt den Effekt ohne CR und halbiert ihn mit CR. Die Rolle lag schon ohne H2-Karten über dem fairen Wert (3 P 38 %, 2 P mit CR 57 %).
-- **Offen:** Gegenmaßnahme Projektentwicklung (siehe oben) entscheiden; danach vollständige Simulation nach Checkliste.
+- **Umgesetzt (Entscheidung Projektinhaber 9.12.2026):** Technischer Projektleiter und Change-Managerin kosten 2 statt 3. Die zweite Lesart („Erfahrener Trainer mit 📊📱“) wirkte gleich (3 P mit CR, je 3 × 8000 Partien: 40/42/41 % gegenüber 41/42/41 %). Vollständige Simulation (4000 Partien je Zeile, `--hotfix2`, Vergleich `--set h2_cards=False`):
+
+  | Aufbau | Projektentwicklung mit / ohne H2-Karten | Ø Punkte mit / ohne | Rollen mit H2 (Spanne) | Sitzplätze mit H2 |
+  |---|---|---|---|---|
+  | 2 P | 55 / 55 % | 27,5 / 27,6 | 45–55 % | 52/48 % |
+  | 3 P | 40 / 38 % | 23,3 / 23,4 | 30–40 % | 34/32/34 % |
+  | 4 P | 35 / 32 % | 23,5 / 23,9 | 20–35 % | 26/23/25/27 % |
+  | 2 P + CR | 58 / 57 % | 28,1 / 28,2 | 42–60 % | 51/49 % |
+  | 3 P + CR | 42 / 37 % | 23,6 / 23,7 | 29–42 % | 35/32/34 % |
+  | 4 P + CR | 33 / 34 % | 23,5 / 23,7 | 21–33 % | 27/23/23/27 % |
+  | 5 P + CR | 30 / 27 % | 23,1 / 23,3 | 16–30 % | 23/17/19/20/21 % |
+  | 3 P + Hotfix | 38 / 38 % | 23,4 / 23,7 | 29–38 % | 35/31/34 % |
+  | 4 P + CR + Hotfix | 33 / 30 % | 23,3 / 23,7 | 21–33 % | 26/23/25/27 % |
+
+  Geschäftsführung / Training mit H2-Karten: 50/51 % (2 P), 33/30 % (3 P), 21/23 % (4 P), 17/19 % (5 P mit CR).
+- **Offen:** Die Projektentwicklung gewinnt mit den H2-Karten im Mittel noch etwa 2 Prozentpunkte, zu dritt mit Change Request 4–5. Sie ist aber schon ohne Hotfix 2 die stärkste Rolle (2 P 55–57 %, 3 P 37–38 %). Eine Anpassung der Rolle im Grundspiel (v0.12) würde beides angehen; danach vollständige Simulation nach Checkliste.
 - **Offen:** Playtest der Vertriebler- und Projektleiter-Karten; ggf. Kosten senken, falls niemand sie einstellt. PDFs von H0.3 hier mit Chromium gebaut; unter Windows mit Edge neu bauen.

@@ -67,10 +67,10 @@ Alle anderen Fähigkeiten wirken, solange der Mitarbeiter in deinem Team ist (au
 | **Entwicklungsleiter** | Standardentwickler | 3 | 📊 | Darf auch Features mit einem Symbol entwickeln, das ein anderer deiner Standardentwickler beherrscht. |
 | **UX-Designerin** | Standardentwickler | 2 | 📱 | Entwickelt sie ein Feature mit 📱: +1 Karte. |
 | **DevOps-Engineer** | Standardentwickler | 2 | 🔌 | „Merge-Konflikt“ und „Update während der Kundendemo“ betreffen dich nicht. |
-| **Technischer Projektleiter** (4×) | Projektentwickler | 3 | 🗺🔌 · 🔌📱 · 📊🔌 · 🗺📱 | Legt er beim Verkauf ein 🔧: +1 Karte. |
+| **Technischer Projektleiter** (4×) | Projektentwickler | 2 | 🗺🔌 · 🔌📱 · 📊🔌 · 🗺📱 | Legt er beim Verkauf ein 🔧: +1 Karte. |
 | **Erfahrener Trainer** | Berater | 2 | 📱 | Abrechenbare Stunden mit ihm: ziehe 3 statt 2 Karten. |
 | **Webinar-Moderatorin** | Berater | 2 | 📊 | Abrechenbare Stunden mit ihr: ziehe 3 statt 2 Karten; alle anderen ziehen 1. |
-| **Change-Managerin** | Berater | 3 | 🗺📊 | Deckt sie beim Verkauf ein Symbol ab: Entferne außerdem 1 🔧 von einem deiner Verträge. |
+| **Change-Managerin** | Berater | 2 | 🗺📊 | Deckt sie beim Verkauf ein Symbol ab: Entferne außerdem 1 🔧 von einem deiner Verträge. |
 | **E-Learning-Autor** | Berater | 1 | 📱 | **[Frei]** Erschöpfen: ziehe 1 Karte. Kann keine abrechenbaren Stunden buchen. |
 | **Prokurist** | Vertriebler | 3 | – | Beim Verkaufen: +1 Karte. Spielende: +2★, wenn du mindestens 1 Auszeichnung gewinnst (auch bei Gleichstand). |
 | **Hausjuristin** | Vertriebler | 2 | – | „Ausschreibung“, „Gremium“ und „Partnerbetrieb“ gelten für dich nicht. |
@@ -137,13 +137,13 @@ Neue Fachmodule zählen wie die des Grundspiels: „Fachmodul Gas (H2-ready)“ 
 
 ## 8. Balance
 
-Simulation mit gieriger KI, 2000 Partien je Zeile (siehe `docs/design_notes.md`). Die KI spielt nicht gezielt auf Auszeichnungen hin.
+Simulation mit gieriger KI, 4000 Partien je Zeile (siehe `docs/design_notes.md`). Die KI spielt nicht gezielt auf Auszeichnungen hin.
 
 | Personen (fair) | Geschäftsführung | Training |
 |---|---|---|
-| 2 (50 %) | 49 % | 50 % |
-| 3 (33 %) | 30 % | 29 % |
-| 4 (25 %) | 21 % | 24 % |
+| 2 (50 %) | 50 % | 51 % |
+| 3 (33 %) | 33 % | 30 % |
+| 4 (25 %) | 21 % | 23 % |
 | 5 mit Change Request (20 %) | 17 % | 19 % |
 
-Die 24 Hauptkarten ändern Ø-Punkte (±0,4), Sitzplätze und Rollen-Siegquoten nur im Rahmen des Rauschens.
+Die 24 Hauptkarten ändern Ø-Punkte (höchstens −0,4) und Sitzplätze nicht nennenswert. Die Rolle Projektentwicklung gewinnt mit ihnen 0–5 Prozentpunkte (siehe design_notes).

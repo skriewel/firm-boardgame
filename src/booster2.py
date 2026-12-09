@@ -60,7 +60,7 @@ EMPLOYEES = [
      "'Merge Conflict' and 'Update During the Customer Demo' don't affect you.",
      "„Merge-Konflikt“ und „Update während der Kundendemo“ betreffen dich nicht."),
     # Project Dev (4 copies, different skills)
-    ("Tech Lead", "Technischer Projektleiter", "Project Dev", 3, ["🗺🔌", "🔌📱", "📊🔌", "🗺📱"],
+    ("Tech Lead", "Technischer Projektleiter", "Project Dev", 2, ["🗺🔌", "🔌📱", "📊🔌", "🗺📱"],
      "When he places a 🔧 in a sale: +1 card.",
      "Legt er beim Verkauf ein 🔧: +1 Karte."),
     # Consultant (4)
@@ -70,7 +70,7 @@ EMPLOYEES = [
     ("Webinar Host", "Webinar-Moderatorin", "Consultant", 2, ["📊"],
      "Billable hours with her: draw 3 cards instead of 2; every other player draws 1.",
      "Abrechenbare Stunden mit ihr: ziehe 3 statt 2 Karten; alle anderen ziehen 1."),
-    ("Change Manager", "Change-Managerin", "Consultant", 3, ["🗺📊"],
+    ("Change Manager", "Change-Managerin", "Consultant", 2, ["🗺📊"],
      "When she covers an icon in a sale: also remove 1 🔧 from one of your contracts.",
      "Deckt sie beim Verkauf ein Symbol ab: Entferne außerdem 1 🔧 von einem deiner Verträge."),
     ("E-Learning Author", "E-Learning-Autor", "Consultant", 1, ["📱"],
