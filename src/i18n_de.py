@@ -76,8 +76,8 @@ TEXT = {
     "Shipping costs you 1 less (min. 0). +1★ for every 2nd card you ship.":
         "Entwickeln kostet dich 1 weniger (min. 0). +1★ für jede 2. Karte, die du entwickelst.",
     "Not in the standard. Never will be.": "Nicht im Standard. Wird es auch nie.",
-    "Your Project Devs may also cover a missing sector: 2 🔧 per sector. In data-model upgrades, your 🔧 count only once.":
-        "Deine Projektentwickler dürfen auch eine fehlende Sparte abdecken: je Sparte 2 🔧. Bei Datenmodell-Upgrades zählen deine 🔧 nur einfach.",
+    "Your Project Devs may also cover a missing sector: 2 🔧 and 1 🎫 per sector. In data-model upgrades, your 🔧 count only once.":
+        "Deine Projektentwickler dürfen auch eine fehlende Sparte abdecken: je Sparte 2 🔧 und 1 🎫. Bei Datenmodell-Upgrades zählen deine 🔧 nur einfach.",
     "Just a small script…": "Nur ein kleines Skript…",
     "May take contracts missing 1 sector (max. 1 at a time): put them sideways; they pay and score only once the module is released. Still missing at game end: −3★. Your role card gives +1 card when selling.":
         "Darf Verträge nehmen, denen 1 Sparte fehlt (max. 1 gleichzeitig): quer hinlegen; sie zahlen und zählen erst, wenn das Modul veröffentlicht ist. Fehlt es bei Spielende noch: −3★. Deine Rollenkarte gibt beim Verkauf +1 Karte.",

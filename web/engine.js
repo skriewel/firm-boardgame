@@ -322,7 +322,10 @@ class Game {
   async setup() {
     if (this.tut) return this.tut.setup(this);
     if (this.motto) this.log(`${T("Year motto", "Jahresmotto")}: <b>${N(this.motto)}</b> — ${N(this.motto, "rule")}`, "event");
-    const roles = this.shuffle(D.roles.concat(this.opt.exp ? D.exp.roles : [], this.opt.hotfix2 ? D.booster2.roles : []));
+    // Testfall: its replacement card takes the place of the base game's Project Development
+    const repl = this.opt.hotfix2 && D.booster2.replaceRoles ? D.booster2.replaceRoles : [];
+    const baseRoles = D.roles.map((r) => repl.find((x) => x.name === r.name) || r);
+    const roles = this.shuffle(baseRoles.concat(this.opt.exp ? D.exp.roles : [], this.opt.hotfix2 ? D.booster2.roles : []));
     if (2 * this.n <= roles.length) {
       for (const p of this.players) {
         const offer = roles.splice(0, 2);
@@ -642,9 +645,10 @@ class Game {
     }
     const tplFree = new Set(); // Technical Project Lead: each Project Dev covers 1 extra icon without an extra 🔧
     const mark = (e, uses = 0) => { if (!used.includes(e)) used.push(e); useCount.set(e, (useCount.get(e) || 0) + uses); };
-    let tools = 0, tix = 0, presale = null, fieldBonus = 0, consulted = false, expert = null, sectCov = 0, leadTools = 0, changeMgr = false;
+    let tools = 0, tix = 0, presale = null, fieldBonus = 0, consulted = false, expert = null, sectCov = 0, leadTools = 0, changeMgr = false, sectTix = 0;
     if (sectorPD) {
-      // v0.7 Project Development role: each missing sector = 1 Project Dev use (not the Interface Specialist) + 2 🔧
+      // Project Development role: each missing sector = 1 Project Dev use (not the Interface Specialist) + 2 🔧 + 1 🎫 (v0.12);
+      // Testfall replacement card: 3 🔧, no 🎫 (role.sectorTools / role.sectorTix)
       if (p.roleKey !== "Project Dev" || !missSect.length) return null;
       for (const s of missSect) {
         const pd = avail.filter((e) => e.role === "Project Dev" && e.name !== "Interface Specialist" && (cap.get(e) || 0) > 0)
@@ -652,7 +656,8 @@ class Game {
         if (!pd) return null;
         cap.set(pd, cap.get(pd) - 1);
         mark(pd, 1);
-        tools += 2;
+        tools += this.sectorTools(p)[0];
+        sectTix += this.sectorTools(p)[1];
         if (pd.name === "Script Wizard") tix++;
         sectCov++;
       }
@@ -703,8 +708,10 @@ class Game {
       tools++;
     }
     if (expert && (useCount.get(expert) || 0) === 0) useCount.set(expert, 1);
-    return { con, used, useCount, tools, tix, presale, fieldBonus, consulted, pref, sectCov, leadTools, changeMgr };
+    return { con, used, useCount, tools, tix, presale, fieldBonus, consulted, pref, sectCov, leadTools, changeMgr, sectTix };
   }
+  // 🔧 and 🎫 per sector the Project Development role covers: base game v0.12 2 + 1, Testfall replacement card 3 + 0
+  sectorTools(p) { return p.role && p.role.sectorTools !== undefined ? [p.role.sectorTools, p.role.sectorTix] : [2, 1]; }
   saleOptions(p) {
     const out = [];
     for (const con of this.market) {
@@ -843,7 +850,7 @@ class Game {
     this.log(T(`${this.pname(p)} <b>sells</b> ${con.name} (★${con.stars}) as <b>${kind}</b> — ${users}.`, `${this.pname(p)} <b>verkauft</b> ${con.nameDe} (★${con.stars}) als <b>${kind}</b> — ${users}.`), "sale");
     for (const [e, n] of plan.useCount) if (n > 0) this.exhaust(p, e, n);
     this.commitPayment(p, tender, tenderWhy);
-    if (plan.sectCov) this.log(T(`Project Development role: Project Devs cover ${plan.sectCov} missing ${plan.sectCov === 1 ? "sector" : "sectors"} (${2 * plan.sectCov} 🔧).`, `Rolle Projektentwicklung: Projektentwickler decken ${plan.sectCov} fehlende ${plan.sectCov === 1 ? "Sparte" : "Sparten"} ab (${2 * plan.sectCov} 🔧).`));
+    if (plan.sectCov) this.log(T(`Project Development role: Project Devs cover ${plan.sectCov} missing ${plan.sectCov === 1 ? "sector" : "sectors"} (${this.sectorTools(p)[0] * plan.sectCov} 🔧).`, `Rolle Projektentwicklung: Projektentwickler decken ${plan.sectCov} fehlende ${plan.sectCov === 1 ? "Sparte" : "Sparten"} ab (${this.sectorTools(p)[0] * plan.sectCov} 🔧).`));
     if (c.tools) this.log(T(`Places ${c.tools} 🔧 on ${con.name}.`, `Legt ${c.tools} 🔧 auf ${con.nameDe}.`), "dim");
     if (active) this.give(p, con.fee + c.tools * this.payoutRate(con), T("license fee + project payout", "Lizenzgebühr + Projekterlös"));
     if (plan.fieldBonus) this.give(p, plan.fieldBonus, NM("Field Service Consultant"));
@@ -852,6 +859,7 @@ class Game {
       this.log(T(`“Can't you just quickly…?” — +1 🔧 without payout.`, `„Kann man nicht mal eben…?“ — +1 🔧 ohne Erlös.`), "bad");
     }
     this.takeTickets(p, plan.tix, NM("Script Wizard"));
+    this.takeTickets(p, plan.sectTix || 0, T("Project Development role (sector covered)", "Rolle Projektentwicklung (Sparte überbrückt)"));
     if (this.q === 4 && plan.tools) this.takeTickets(p, plan.tools, T("Q4 go-live on Dec 23", "Q4-Go-live am 23.12."));
     for (const e of this.ready(p, "Sales")) {
       const [k, st] = this.salesBonus(p, e, con);
@@ -1208,7 +1216,7 @@ class Game {
     const mig = plan.tools * (con.kw.includes("National") ? 2 : 1) * Math.max(0, 4 - this.q) * 0.6;
     const q4tix = this.q === 4 ? plan.tools : 0;
     const extra = con.kw.includes("Can't you just quickly") ? 1 : 0;
-    let v = con.stars + 0.45 * (cards + salesBonus) - 0.6 * mig - 0.35 * plan.used.length - plan.tix - q4tix
+    let v = con.stars + 0.45 * (cards + salesBonus) - 0.6 * mig - 0.35 * plan.used.length - plan.tix - (plan.sectTix || 0) - q4tix
       - 0.45 * tender - 0.6 * extra * Math.max(0, 4 - this.q);
     if (p.roleKey === "Consultant" && plan.tools === 0 && !plan.presale) v += 0.5;
     if (con.kw.includes("Partner") && !this.has(p, "In-House Counsel")) v -= 0.8 * (reviewsLeft - 1);

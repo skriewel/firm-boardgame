@@ -1,4 +1,4 @@
-<!doctype html><html lang='de'><head><meta charset='utf-8'><title>Raus damit! Testfall Regeln T0.3</title><style>
+<!doctype html><html lang='de'><head><meta charset='utf-8'><title>Raus damit! Testfall Regeln T0.4</title><style>
 
 * { box-sizing: border-box; }
 body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1d1d1d; }
@@ -163,9 +163,9 @@ em { color: #444; }
 
 img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline-block; object-fit: contain; }
 </style></head><body><div class="cover"><h1>Raus damit! — Testfall</h1>
-<div class="sub">Die zweite Erweiterung · neue Rollen, Mitarbeiter und Features · Regeln T0.3 · Testprototyp · für Grundspiel v0.11</div></div><p><em>Zwei neue Rollen, eine neue Auszeichnung und 24 neue Kolleginnen und Kollegen. Ganz oben angesiedelt, ganz unten im Stapel, und dazwischen eine Pflichtschulung.</em></p>
+<div class="sub">Die zweite Erweiterung · neue Rollen, Mitarbeiter und Features · Regeln T0.4 · Testprototyp · für Grundspiel v0.12</div></div><p><em>Zwei neue Rollen, eine neue Auszeichnung und 24 neue Kolleginnen und Kollegen. Ganz oben angesiedelt, ganz unten im Stapel, und dazwischen eine Pflichtschulung.</em></p>
 <h2>Idee</h2>
-<p>„Testfall“ bringt zwei neue Rollenkarten, die <strong>Geschäftsführung</strong> und das <strong>Training</strong>, eine neue Auszeichnung, den <strong>Jahresendspurt</strong>, und <strong>24 neue Hauptkarten</strong> mit neuen Mitarbeitern und Features. Es gibt <strong>keine neuen Regeln</strong>. Alles, was eine Karte tut, steht auf ihr und nutzt Begriffe aus dem Grundspiel. Die Karten-IDs beginnen mit <strong>T</strong>, damit ihr das Paket wieder aussortieren könnt.</p>
+<p>„Testfall“ bringt zwei neue Rollenkarten, die <strong>Geschäftsführung</strong> und das <strong>Training</strong>, eine Ersatzkarte für die <strong>Projektentwicklung</strong>, eine neue Auszeichnung, den <strong>Jahresendspurt</strong>, und <strong>24 neue Hauptkarten</strong> mit neuen Mitarbeitern und Features. Es gibt <strong>keine neuen Regeln</strong>. Alles, was eine Karte tut, steht auf ihr und nutzt Begriffe aus dem Grundspiel. Die Karten-IDs beginnen mit <strong>T</strong>, damit ihr das Paket wieder aussortieren könnt.</p>
 <table>
 <thead>
 <tr>
@@ -179,6 +179,11 @@ img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline
 <td>Rollen</td>
 <td>2</td>
 <td>zu den Rollenkarten</td>
+</tr>
+<tr>
+<td>Ersatzkarte Projektentwicklung</td>
+<td>1</td>
+<td>ersetzt die Rollenkarte Projektentwicklung des Grundspiels</td>
 </tr>
 <tr>
 <td>Auszeichnung</td>
@@ -195,6 +200,7 @@ img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline
 <hr />
 <h2>1. Änderungen am Aufbau</h2>
 <ul>
+<li>Legt die Rollenkarte <strong>Projektentwicklung</strong> des Grundspiels zurück in die Schachtel und nehmt stattdessen die Projektentwicklung aus „Testfall“ (ID <strong>TR3</strong>).</li>
 <li>Mischt Geschäftsführung und Training zu den übrigen Rollenkarten, bevor ihr die Rollen verteilt. Jetzt gibt es auch im Grundspiel genug Rollen: <strong>Bei jeder Personenzahl erhalten alle 2 Rollen und behalten 1.</strong> Die Sonderregel für 4 Personen (1 Rolle + 2 offene zum Tauschen) entfällt, wie in „Change Request“.</li>
 <li>Mischt die 24 Hauptkarten (IDs <strong>TM01–TM24</strong>) in den Hauptstapel. Wie alle Hauptkarten sind sie Mitarbeiter, Feature oder Modul und Geld zugleich.</li>
 <li>Mischt den Jahresendspurt in die Auszeichnungen. Es werden weiterhin <strong>3 Auszeichnungen</strong> aufgedeckt.</li>
@@ -225,6 +231,12 @@ img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline
 <td><strong><b class=tag>FREI</b></strong> Einmal pro Quartal darfst du befördern, ohne dafür eine Aktion auszugeben. <strong>+1<img class="ic" src="../icons/victory-point.png" alt="★"></strong>, wenn du einen Mitarbeiter mit Einstellungskosten 0 oder 1 beförderst.</td>
 <td>Aus Junioren werden Senioren. Spätestens nach der dritten Pflichtschulung.</td>
 </tr>
+<tr>
+<td><strong>Projektentwicklung</strong> (Ersatzkarte)</td>
+<td>Projektentwickler</td>
+<td>Ersetzt die Projektentwicklung des Grundspiels. Deine Projektentwickler dürfen auch eine fehlende Sparte abdecken: je Sparte <strong>3 <img class="ic" src="../icons/customizing.png" alt="🔧"></strong> (kein <img class="ic" src="../icons/ticket.png" alt="🎫">). Bei Datenmodell-Upgrades zählen deine <img class="ic" src="../icons/customizing.png" alt="🔧"> nur einfach.</td>
+<td>Nur ein kleines Skript … oder drei.</td>
+</tr>
 </tbody>
 </table><div class="demo row3"><div class="demo-cards">
 <div class="card simple" style="--c:#b5892f">
@@ -242,8 +254,16 @@ img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline
   <div class="pic spic withfoot"><img src="../art/training.webp" alt=""></div>
   <div class="flavor foot">„Aus Junioren werden Senioren. Spätestens nach der dritten Pflichtschulung.“</div>
   <div class="id">TR2</div>
+</div>
+<div class="card simple" style="--c:#c0562b">
+  <div class="chead">ROLLE · PROJEKTENTWICKLER</div>
+  <div class="name" style="font-size:11.0pt">Projektentwicklung</div>
+  <div class="body"><p>Zählt als <b>Projektentwickler</b> mit den Fähigkeiten <img class="ic" src="../icons/tech-gis.png" alt="🗺"><img class="ic" src="../icons/tech-business-app.png" alt="📊"><img class="ic" src="../icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../icons/tech-mobile.png" alt="📱">.</p><p><span class="stdblock withab"><span class="std"><b>Verkaufen:</b> deckt 1 seiner Technik-Symbole ab, +1 <img class="ic" src="../icons/customizing.png" alt="🔧"> auf den Vertrag.</span><span class="std"><b>Stunden buchen:</b> ziehe 2 Karten statt 1.</span></span>Ersetzt die Projektentwicklung des Grundspiels. Deine Projektentwickler dürfen auch eine fehlende Sparte abdecken: je Sparte 3 <img class="ic" src="../icons/customizing.png" alt="🔧">. Bei Datenmodell-Upgrades zählen deine <img class="ic" src="../icons/customizing.png" alt="🔧"> nur einfach.</p></div>
+  <div class="pic spic withfoot"><img src="../art/project-development.webp" alt=""></div>
+  <div class="flavor foot">„Nur ein kleines Skript … oder drei.“</div>
+  <div class="id">TR3</div>
 </div></div></div>
-<p>Jede Rollenkarte ist, wie im Grundspiel, ein Mitarbeiter mit allen vier Technik-Fähigkeiten <img class="ic" src="../icons/tech-gis.png" alt="🗺"> <img class="ic" src="../icons/tech-business-app.png" alt="📊"> <img class="ic" src="../icons/tech-interfaces.png" alt="🔌"> <img class="ic" src="../icons/tech-mobile.png" alt="📱">. Die Geschäftsführung zählt als <strong>Vertriebler</strong>, das Training als <strong>Berater</strong>.</p>
+<p>Jede Rollenkarte ist, wie im Grundspiel, ein Mitarbeiter mit allen vier Technik-Fähigkeiten <img class="ic" src="../icons/tech-gis.png" alt="🗺"> <img class="ic" src="../icons/tech-business-app.png" alt="📊"> <img class="ic" src="../icons/tech-interfaces.png" alt="🔌"> <img class="ic" src="../icons/tech-mobile.png" alt="📱">. Die Geschäftsführung zählt als <strong>Vertriebler</strong>, das Training als <strong>Berater</strong>, die Projektentwicklung wie im Grundspiel als <strong>Projektentwickler</strong>.</p>
 <p><strong>Wie sie sich spielen</strong></p>
 <ul>
 <li><strong>Geschäftsführung</strong> setzt beim Aufbau an: Sie wählt eine Auszeichnung, die zu ihrem Plan passt, und spielt dann darauf hin.</li>
@@ -331,7 +351,7 @@ img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline
 <tr>
 <td><strong>Technischer Projektleiter</strong> (4×)</td>
 <td>Projektentwickler</td>
-<td>2</td>
+<td>3</td>
 <td><img class="ic" src="../icons/tech-gis.png" alt="🗺"><img class="ic" src="../icons/tech-interfaces.png" alt="🔌"> · <img class="ic" src="../icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../icons/tech-mobile.png" alt="📱"> · <img class="ic" src="../icons/tech-business-app.png" alt="📊"><img class="ic" src="../icons/tech-interfaces.png" alt="🔌"> · <img class="ic" src="../icons/tech-gis.png" alt="🗺"><img class="ic" src="../icons/tech-mobile.png" alt="📱"></td>
 <td>Legt er beim Verkauf ein <img class="ic" src="../icons/customizing.png" alt="🔧">: +1 Karte.</td>
 </tr>

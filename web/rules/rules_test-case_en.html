@@ -1,4 +1,4 @@
-<!doctype html><html lang='en'><head><meta charset='utf-8'><title>Ship It! Test Case rules T0.3</title><style>
+<!doctype html><html lang='en'><head><meta charset='utf-8'><title>Ship It! Test Case rules T0.4</title><style>
 
 * { box-sizing: border-box; }
 body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1d1d1d; }
@@ -163,9 +163,9 @@ em { color: #444; }
 
 img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline-block; object-fit: contain; }
 </style></head><body><div class="cover"><h1>Ship It! — Test Case</h1>
-<div class="sub">The second expansion · new roles, employees and features · Rules T0.3 · playtest prototype · for base game v0.11</div></div><p><em>Two new roles, one new award and 24 new colleagues. Right at the top, right at the bottom of the deck, and a mandatory training in between.</em></p>
+<div class="sub">The second expansion · new roles, employees and features · Rules T0.4 · playtest prototype · for base game v0.12</div></div><p><em>Two new roles, one new award and 24 new colleagues. Right at the top, right at the bottom of the deck, and a mandatory training in between.</em></p>
 <h2>Idea</h2>
-<p>"Test Case" adds two new role cards, <strong>Management</strong> and <strong>Training</strong>, a new award, <strong>Year-End Closer</strong>, and <strong>24 new main cards</strong> with new employees and features. There are <strong>no new rules</strong>. Everything a card does is printed on it and uses terms from the base game. The card IDs start with <strong>T</strong>, so you can sort the pack out again.</p>
+<p>"Test Case" adds two new role cards, <strong>Management</strong> and <strong>Training</strong>, a replacement card for <strong>Project Development</strong>, a new award, <strong>Year-End Closer</strong>, and <strong>24 new main cards</strong> with new employees and features. There are <strong>no new rules</strong>. Everything a card does is printed on it and uses terms from the base game. The card IDs start with <strong>T</strong>, so you can sort the pack out again.</p>
 <table>
 <thead>
 <tr>
@@ -179,6 +179,11 @@ img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline
 <td>Roles</td>
 <td>2</td>
 <td>the role cards</td>
+</tr>
+<tr>
+<td>Replacement card Project Development</td>
+<td>1</td>
+<td>replaces the base game's Project Development role card</td>
 </tr>
 <tr>
 <td>Award</td>
@@ -195,6 +200,7 @@ img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline
 <hr />
 <h2>1. Changes to setup</h2>
 <ul>
+<li>Put the base game's <strong>Project Development</strong> role card back in the box and use the Project Development from "Test Case" instead (ID <strong>TR3</strong>).</li>
 <li>Shuffle Management and Training into the other role cards before you deal the roles. Now there are enough roles in the base game, too: <strong>at every player count, everyone is dealt 2 roles and keeps 1.</strong> The special rule for 4 players (1 role + 2 face up to swap) no longer applies, as in "Change Request".</li>
 <li>Shuffle the 24 main cards (IDs <strong>TM01–TM24</strong>) into the main deck. Like every main card, each is an employee, a feature or module, and money at the same time.</li>
 <li>Shuffle Year-End Closer into the awards. You still reveal <strong>3 awards</strong>.</li>
@@ -225,6 +231,12 @@ img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline
 <td><strong><b class=tag>FREE</b></strong> Once per quarter you may promote without spending an action. <strong>+1<img class="ic" src="../icons/victory-point.png" alt="★"></strong> when you promote an employee with hire cost 0 or 1.</td>
 <td>Juniors become seniors. By the third mandatory training at the latest.</td>
 </tr>
+<tr>
+<td><strong>Project Development</strong> (replacement card)</td>
+<td>Project Dev</td>
+<td>Replaces the base game's Project Development. Your Project Devs may also cover a missing sector: <strong>3 <img class="ic" src="../icons/customizing.png" alt="🔧"></strong> per sector (no <img class="ic" src="../icons/ticket.png" alt="🎫">). In data-model upgrades, your <img class="ic" src="../icons/customizing.png" alt="🔧"> count only once.</td>
+<td>Just a small script… or three.</td>
+</tr>
 </tbody>
 </table><div class="demo row3"><div class="demo-cards">
 <div class="card simple" style="--c:#b5892f">
@@ -242,8 +254,16 @@ img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline
   <div class="pic spic withfoot"><img src="../art/training.webp" alt=""></div>
   <div class="flavor foot">“Juniors become seniors. By the third mandatory training at the latest.”</div>
   <div class="id">TR2</div>
+</div>
+<div class="card simple" style="--c:#c0562b">
+  <div class="chead">ROLE · PROJECT DEV</div>
+  <div class="name" style="font-size:11.0pt">Project Development</div>
+  <div class="body"><p>Counts as <b>Project Dev</b> with the skills <img class="ic" src="../icons/tech-gis.png" alt="🗺"><img class="ic" src="../icons/tech-business-app.png" alt="📊"><img class="ic" src="../icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../icons/tech-mobile.png" alt="📱">.</p><p><span class="stdblock withab"><span class="std"><b>Sell:</b> covers 1 of its tech icons, +1 <img class="ic" src="../icons/customizing.png" alt="🔧"> on the contract.</span><span class="std"><b>Book hours:</b> draw 2 cards instead of 1.</span></span>Replaces the base game&#x27;s Project Development. Your Project Devs may also cover a missing sector: 3 <img class="ic" src="../icons/customizing.png" alt="🔧"> per sector. In data-model upgrades, your <img class="ic" src="../icons/customizing.png" alt="🔧"> count only once.</p></div>
+  <div class="pic spic withfoot"><img src="../art/project-development.webp" alt=""></div>
+  <div class="flavor foot">“Just a small script… or three.”</div>
+  <div class="id">TR3</div>
 </div></div></div>
-<p>As in the base game, each role card is an employee with all four tech skills <img class="ic" src="../icons/tech-gis.png" alt="🗺"> <img class="ic" src="../icons/tech-business-app.png" alt="📊"> <img class="ic" src="../icons/tech-interfaces.png" alt="🔌"> <img class="ic" src="../icons/tech-mobile.png" alt="📱">. Management counts as <strong>Sales</strong>, Training as <strong>Consultant</strong>.</p>
+<p>As in the base game, each role card is an employee with all four tech skills <img class="ic" src="../icons/tech-gis.png" alt="🗺"> <img class="ic" src="../icons/tech-business-app.png" alt="📊"> <img class="ic" src="../icons/tech-interfaces.png" alt="🔌"> <img class="ic" src="../icons/tech-mobile.png" alt="📱">. Management counts as <strong>Sales</strong>, Training as <strong>Consultant</strong>, Project Development as <strong>Project Dev</strong>, as in the base game.</p>
 <p><strong>How they play</strong></p>
 <ul>
 <li><strong>Management</strong> starts at setup: it picks an award that fits its plan and then plays towards it.</li>
@@ -331,7 +351,7 @@ img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline
 <tr>
 <td><strong>Tech Lead</strong> (4×)</td>
 <td>Project Dev</td>
-<td>2</td>
+<td>3</td>
 <td><img class="ic" src="../icons/tech-gis.png" alt="🗺"><img class="ic" src="../icons/tech-interfaces.png" alt="🔌"> · <img class="ic" src="../icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../icons/tech-mobile.png" alt="📱"> · <img class="ic" src="../icons/tech-business-app.png" alt="📊"><img class="ic" src="../icons/tech-interfaces.png" alt="🔌"> · <img class="ic" src="../icons/tech-gis.png" alt="🗺"><img class="ic" src="../icons/tech-mobile.png" alt="📱"></td>
 <td>When he places a <img class="ic" src="../icons/customizing.png" alt="🔧"> in a sale: +1 card.</td>
 </tr>

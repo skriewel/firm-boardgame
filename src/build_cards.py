@@ -7,7 +7,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
-VERSION = "0.11"
+VERSION = "0.12"
 from paths import DOCS
 
 OUT = str(DOCS / f"cards_v{VERSION}.xlsx")
@@ -195,7 +195,7 @@ CUSTOMERS = [
 ROLES = [
     ("Standard Development", "Standardentwicklung", "Standard Dev", "Shipping costs you 1 less (min. 0). +1★ for every 2nd card you ship.",
      "Not in the standard. Never will be."),
-    ("Project Development", "Projektentwicklung", "Project Dev", "Your Project Devs may also cover a missing sector: 2 🔧 per sector. In data-model upgrades, your 🔧 count only once.",
+    ("Project Development", "Projektentwicklung", "Project Dev", "Your Project Devs may also cover a missing sector: 2 🔧 and 1 🎫 per sector. In data-model upgrades, your 🔧 count only once.",
      "Just a small script…"),
     ("Sales", "Vertrieb", "Sales",
      "May take contracts missing 1 sector (max. 1 at a time): put them sideways; they pay and score only once the module is released. Still missing at game end: −3★. Your role card gives +1 card when selling.",

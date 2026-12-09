@@ -1,0 +1,548 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><title>Ship It! Test Case PnP T0.4</title><style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1d1d1d; }
+.page { width: 210mm; height: 297mm; page-break-after: always; position: relative; overflow: hidden; }
+.sheet { display: grid; grid-template-columns: repeat(3, 63mm); grid-template-rows: repeat(3, 88mm);
+         width: 189mm; margin: 16.5mm auto 0; }
+.card { width: 63mm; height: 88mm; border: 0.2mm dashed #999; position: relative; overflow: hidden;
+        padding: 2.6mm 3mm; background: #fff; }
+.card::before { content: ""; position: absolute; inset: 1.2mm; border: 0.6mm solid var(--c); border-radius: 2.5mm; pointer-events: none; }
+.id { position: absolute; right: 3mm; bottom: 1.7mm; font-size: 5pt; color: #999; }
+.name { font-weight: 700; line-height: 1.1; margin-top: 0.6mm; }
+.de { font-style: italic; color: #555; line-height: 1.1; font-size: 8.5pt; }
+.tag { background: #1d1d1d; color: #fff; font-size: 5.5pt; padding: 0 0.8mm; border-radius: 0.6mm; }
+/* main */
+.main .top { display: flex; align-items: center; gap: 1.5mm; }
+.main .cost { width: 7mm; height: 7mm; border-radius: 50%; background: var(--c); color: #fff; font-weight: 700;
+              display: flex; align-items: center; justify-content: center; font-size: 11pt; flex: none; }
+.main .role { font-size: 6.5pt; font-weight: 700; color: var(--c); letter-spacing: .3px; flex: 1; }
+.main .skills { font-size: 11pt; white-space: nowrap; }
+.main .art { height: 13mm; margin: 1mm 0; border-radius: 1.5mm; background: repeating-linear-gradient(45deg,#f1f1f1,#f1f1f1 2mm,#e8e8e8 2mm,#e8e8e8 4mm);
+             color: #bbb; font-size: 6pt; display: flex; align-items: center; justify-content: center; }
+.main .art.pic { height: 22mm; background: none; padding: 0; }
+.pic svg { width: 100%; height: 100%; display: block; border-radius: 1.5mm; }
+.pic img { width: 100%; height: 100%; display: block; border-radius: 1.5mm; object-fit: cover; object-position: 50% 30%; }
+/* customer: art grows into the free space; payouts, keywords and ★ sit in a tinted footer on the bottom edge */
+.card.cust { display: flex; flex-direction: column; }
+.cpic { flex: 1 1 0; min-height: 10mm; margin-top: 1.2mm; }
+.cfoot { margin: auto -1.8mm -1.4mm; padding: 1mm 2mm 1.2mm; background: #f3f5f8; border-top: 0.5mm dashed #888;
+         border-radius: 0 0 2mm 2mm; }
+.frow { display: flex; align-items: flex-end; gap: 2mm; margin-top: 0.8mm; }
+.cfoot .kw { margin: 0; flex: 1; padding-bottom: 1.6mm; }
+.spic.withfoot { bottom: 12.5mm; height: 24mm; }
+.spic { position: absolute; left: 3.2mm; right: 3.2mm; bottom: 9mm; height: 30mm; }
+.main .ability { font-size: 7pt; line-height: 1.2; min-height: 8mm; }
+.main .bottom { position: absolute; left: 1.2mm; right: 1.2mm; bottom: 1.2mm; height: 30mm; background: #f3f5f8;
+                border-top: 0.5mm dashed #888; padding: 1.5mm 2mm 0; border-radius: 0 0 2mm 2mm; }
+.main .bottom.module { background: #eaf4ec; }
+.brow { display: flex; align-items: center; gap: 1.5mm; }
+.btype { font-size: 6pt; font-weight: 700; color: #666; flex: 1; }
+.bicons { font-size: 12pt; }
+/* sector vs tech plates (v0.10 playtest feedback) */
+.chip { display: inline-flex; align-items: center; justify-content: center; width: 1.32em; height: 1.32em;
+        margin: 0 0.06em; line-height: 1; vertical-align: middle; }
+/* the emoji glyph is scaled down inside its plate: wide glyphs (🗺, 📡) stuck out of the circle and sat off-centre */
+.chip .gl { font-size: 0.74em; line-height: 1; display: block; text-align: center; letter-spacing: 0; }  /* the rows' letter-spacing added space after the glyph and pushed it left */
+.chip.sec .gl { font-size: 0.86em; }  /* square plates have room for a bigger glyph */
+.chip.sec { background: #fde3bf; border: 0.35mm solid #c47a1c; border-radius: 0.22em; }
+.chip.tec { background: #e2edfb; border: 0.35mm solid #4f7fbf; border-radius: 50%; }
+.cust .sect .chip, .coreicons .chip { margin: 0 0.12em; }
+.ship { font-size: 8pt; font-weight: 700; background: #fff; border: 0.3mm solid #888; border-radius: 1mm; padding: 0 1mm; }
+.stars { font-size: 10pt; font-weight: 700; color: #b08a1e; }
+.bname { font-weight: 700; line-height: 1.1; margin-top: 0.8mm; }
+.bde { font-style: italic; font-size: 7pt; color: #555; }
+.flavor { font-size: 6.3pt; font-style: italic; color: #666; margin-top: 0.8mm; line-height: 1.15; }
+/* customer */
+.chead { font-size: 6pt; font-weight: 700; color: #fff; background: var(--c); margin: -0.4mm -0.6mm 0; padding: 0.8mm 1.5mm; border-radius: 1.5mm; }
+.cust .req { margin: 1.2mm 0 1.2mm; text-align: center; }
+.cust .sect { font-size: 14pt; letter-spacing: 1mm; margin-bottom: 0.8mm; }  /* same plate height as the tech circles */
+.cust .tech { font-size: 14pt; letter-spacing: 0.6mm; }
+.stats { width: 100%; font-size: 7.5pt; border-collapse: collapse; }
+.stats td { padding: 0.4mm 0; border-bottom: 0.2mm solid #ddd; }
+.stats td:last-child { text-align: right; font-weight: 700; }
+.kw { font-size: 6.5pt; margin-top: 1.5mm; line-height: 1.25; color: #333; }
+.bigstar { font-size: 18pt; font-weight: 800; color: #b08a1e; line-height: 1; flex: none; }
+.std { display: block; font-size: 6pt; line-height: 1.15; color: #333; padding-left: 2mm; text-indent: -2mm; }
+.std b { color: var(--c); }
+.stdblock { display: block; }
+.stdblock.withab { border-bottom: 0.2mm solid #ccc; padding-bottom: 0.5mm; margin-bottom: 0.6mm; }
+/* simple */
+.simple .body { font-size: 8pt; line-height: 1.3; margin-top: 2mm; }
+.simple .body p { margin: 0 0 1.5mm; }
+.simple .foot { position: absolute; left: 3.5mm; right: 3.5mm; bottom: 4mm; }
+.small { font-size: 6.5pt; color: #555; }
+.coreicons { font-size: 22pt; text-align: center; margin: 3mm 0; letter-spacing: 1.5mm; }
+.aid { font-size: 6.6pt; padding-left: 4mm; margin: 0; line-height: 1.3; }
+.aid li { margin-bottom: 1.2mm; }
+/* tokens / score */
+.tokens h2, .score h1 { font-size: 12pt; text-align: center; margin: 10mm 0 4mm; }
+.tokgrid { display: grid; grid-template-columns: repeat(10, 17mm); gap: 1.5mm; justify-content: center; }
+.tok { width: 17mm; height: 17mm; border-radius: 50%; border: 0.4mm dashed #888; display: flex; align-items: center;
+       justify-content: center; font-size: 15pt; font-weight: 800; }
+.tok.tk { background: #fff3c4; } .tok.wr { background: #dbe8f7; font-size: 20pt; }
+.tok.s1 { background: #fbf1d3; color: #8a6a10; } .tok.s3 { background: #f2d98c; color: #6b5009; }
+.pad { width: 180mm; margin: 0 auto 6mm; border-collapse: collapse; font-size: 9pt; }
+.pad th, .pad td { border: 0.3mm solid #555; height: 8.5mm; padding: 0 2mm; }
+.pad th { text-align: left; width: 72mm; background: #f1f1f1; }
+.score p { text-align: center; }
+.cover { padding: 25mm 22mm; }
+.cover h1 { font-size: 26pt; margin: 0; } .cover h2 { font-weight: 400; margin-top: 2mm; }
+.cover li { margin-bottom: 2mm; }
+
+.nosect { font-size: 7.5pt; color: #777; letter-spacing: 0; font-style: italic; }
+.objstars { font-size: 20pt; font-weight: 800; color: #b08a1e; text-align: center; margin: 2mm 0; }
+.score .pad th, .score .pad td { height: 7.4mm; }
+.score .pad th { width: 66mm; }
+.cover h3 { margin-top: 8mm; font-size: 11pt; }
+
+.tally th { width: 40mm; } .tally td { height: 14mm; }
+
+img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline-block; object-fit: contain; }
+</style></head><body><section class="page cover"><h1>Ship It! — Test Case</h1><h2>The second expansion · new roles, employees and features · Print &amp; Play T0.4 (playtest prototype)</h2>
+<ul><li>2 role cards: Management, Training</li>
+<li>1 replacement card: Project Development (replaces the base game's role card)</li><li>1 award: Year-End Closer</li>
+<li>24 main cards: new employees (top) with new features and modules (bottom)</li></ul>
+<p>Print on A4 at <b>100% / actual size</b>. Cards are 63 × 88 mm, as in the base game. Card IDs start with
+<b>T</b>, so you can sort the pack out again.</p>
+<p>Requires the base game (rules v0.12); "Change Request" and "Hotfix" are optional. Rules: <code>rules_test-case_T0.4_en.pdf</code>.</p></section><section class="page"><div class="sheet">
+<div class="card simple" style="--c:#b5892f">
+  <div class="chead">ROLE · SALES</div>
+  <div class="name" style="font-size:11.0pt">Management</div>
+  <div class="body"><p>Counts as <b>Sales</b> with the skills <img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱">.</p><p>Setup: draw 2 more awards and add 1 of them face up to this year&#x27;s awards; put the other back. Game end: +1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> for each award you win (also when tied).</p></div>
+  <div class="pic spic withfoot"><img src="../../assets/art_print/management.jpg" alt=""></div>
+  <div class="flavor foot">“Management sets the KPIs. And happens to meet them.”</div>
+  <div class="id">TR1</div>
+</div>
+<div class="card simple" style="--c:#2c8a5a">
+  <div class="chead">ROLE · CONSULTANT</div>
+  <div class="name" style="font-size:11.0pt">Training</div>
+  <div class="body"><p>Counts as <b>Consultant</b> with the skills <img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱">.</p><p><span class="stdblock withab"><span class="std"><b>Sell:</b> covers 1 of its tech icons BIS already has (no <img class="ic" src="../../assets/icons/customizing.png" alt="🔧">).</span><span class="std"><b>Book hours:</b> draw 2 cards instead of 1.</span></span><b class=tag>FREE</b> Once per quarter you may promote without spending an action. +1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> when you promote an employee with hire cost 0 or 1.</p></div>
+  <div class="pic spic withfoot"><img src="../../assets/art_print/training.jpg" alt=""></div>
+  <div class="flavor foot">“Juniors become seniors. By the third mandatory training at the latest.”</div>
+  <div class="id">TR2</div>
+</div>
+<div class="card simple" style="--c:#c0562b">
+  <div class="chead">ROLE · PROJECT DEV</div>
+  <div class="name" style="font-size:11.0pt">Project Development</div>
+  <div class="body"><p>Counts as <b>Project Dev</b> with the skills <img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱">.</p><p><span class="stdblock withab"><span class="std"><b>Sell:</b> covers 1 of its tech icons, +1 <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> on the contract.</span><span class="std"><b>Book hours:</b> draw 2 cards instead of 1.</span></span>Replaces the base game&#x27;s Project Development. Your Project Devs may also cover a missing sector: 3 <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> per sector. In data-model upgrades, your <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> count only once.</p></div>
+  <div class="pic spic withfoot"><img src="../../assets/art_print/project-development.jpg" alt=""></div>
+  <div class="flavor foot">“Just a small script… or three.”</div>
+  <div class="id">TR3</div>
+</div>
+<div class="card simple" style="--c:#b08a1e">
+  <div class="chead">AWARD · EMPLOYEE OF THE YEAR</div>
+  <div class="name" style="font-size:11.0pt">Year-End Closer</div>
+  <div class="body"><p>Most <img class="ic" src="../../assets/icons/victory-point.png" alt="★"> on your active contracts taken in Q4.</p><p class=small>Winner 3<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> · ties 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> each · a value of 0 never wins (except Ticket Hero).</p></div>
+  <div class="pic spic"><img src="../../assets/art_print/year-end-closer.jpg" alt=""></div>
+  
+  <div class="id">TA1</div>
+</div>
+<div class="card main" style="--c:#2f6fb5">
+  <div class="top">
+    <div class="cost" title="Hire cost">2</div>
+    <div class="role">STANDARD DEV</div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"></span></span></div>
+  </div>
+  <div class="name" style="font-size:10.5pt">Product Owner</div>
+  <div class="art pic"><img src="../../assets/art_print/product-owner.jpg" alt=""></div>
+  <div class="ability"><span class="stdblock withab"><span class="std"><b>Ship:</b> modules; features with a matching tech icon.</span><span class="std"><b>Standardize:</b> pay 1 card, −1 <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> anywhere, +1<img class="ic" src="../../assets/icons/victory-point.png" alt="★">.</span></span>When she ships a card for the roadmap (a market contract needs one of the card&#x27;s icons more often than BIS has it): +1 card.</div>
+  <div class="bottom ">
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="../../assets/icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="../../assets/icons/victory-point.png" alt="★">2</span></div>
+    <div class="bname" style="font-size:8.5pt">Hydrant Inspection</div>
+    <div class="flavor">Hydrant found. Under the car park.</div>
+  </div>
+  <div class="id">TM01</div>
+</div>
+<div class="card main" style="--c:#2f6fb5">
+  <div class="top">
+    <div class="cost" title="Hire cost">3</div>
+    <div class="role">STANDARD DEV</div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"></span></span></div>
+  </div>
+  <div class="name" style="font-size:10.5pt">Software Architect</div>
+  <div class="art pic"><img src="../../assets/art_print/software-architect.jpg" alt=""></div>
+  <div class="ability"><span class="stdblock withab"><span class="std"><b>Ship:</b> modules; features with a matching tech icon.</span><span class="std"><b>Standardize:</b> pay 1 card, −1 <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> anywhere, +1<img class="ic" src="../../assets/icons/victory-point.png" alt="★">.</span></span>If she ships a <img class="ic" src="../../assets/icons/data-model-change.png" alt="🧬"> card, you take no <img class="ic" src="../../assets/icons/ticket.png" alt="🎫"> for migration scripts when it is released.</div>
+  <div class="bottom ">
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"></span></span> <img class="ic" src="../../assets/icons/data-model-change.png" alt="🧬"></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="../../assets/icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="../../assets/icons/victory-point.png" alt="★">2</span></div>
+    <div class="bname" style="font-size:8.5pt">Tree Register</div>
+    <div class="flavor">Now with 3 trees. The rest are still in the shapefile.</div>
+  </div>
+  <div class="id">TM02</div>
+</div>
+<div class="card main" style="--c:#2f6fb5">
+  <div class="top">
+    <div class="cost" title="Hire cost">3</div>
+    <div class="role">STANDARD DEV</div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"></span></span></div>
+  </div>
+  <div class="name" style="font-size:10.5pt">Head of Development</div>
+  <div class="art pic"><img src="../../assets/art_print/head-of-development.jpg" alt=""></div>
+  <div class="ability"><span class="stdblock withab"><span class="std"><b>Ship:</b> modules; features with a matching tech icon.</span><span class="std"><b>Standardize:</b> pay 1 card, −1 <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> anywhere, +1<img class="ic" src="../../assets/icons/victory-point.png" alt="★">.</span></span>May also ship features with an icon that another of your Standard Devs has.</div>
+  <div class="bottom module">
+    <div class="brow"><span class="btype">MODULE</span><span class="bicons"><span class="chip sec"><span class="gl"><img class="ic" src="../../assets/icons/sector-gas.png" alt="🔥"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="../../assets/icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="../../assets/icons/victory-point.png" alt="★">3</span></div>
+    <div class="bname" style="font-size:8.5pt">Gas Module (H2-ready)</div>
+    <div class="flavor">Hydrogen is coming. Says slide 3.</div>
+  </div>
+  <div class="id">TM03</div>
+</div>
+<div class="card main" style="--c:#2f6fb5">
+  <div class="top">
+    <div class="cost" title="Hire cost">2</div>
+    <div class="role">STANDARD DEV</div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"></span></span></div>
+  </div>
+  <div class="name" style="font-size:10.5pt">UX Designer</div>
+  <div class="art pic"><img src="../../assets/art_print/ux-designer.jpg" alt=""></div>
+  <div class="ability"><span class="stdblock withab"><span class="std"><b>Ship:</b> modules; features with a matching tech icon.</span><span class="std"><b>Standardize:</b> pay 1 card, −1 <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> anywhere, +1<img class="ic" src="../../assets/icons/victory-point.png" alt="★">.</span></span>When she ships a feature with <img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱">: +1 card.</div>
+  <div class="bottom ">
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="../../assets/icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="../../assets/icons/victory-point.png" alt="★">1</span></div>
+    <div class="bname" style="font-size:8.5pt">Time Tracking</div>
+    <div class="flavor">Hours to the minute, please. Rounded to half days.</div>
+  </div>
+  <div class="id">TM04</div>
+</div>
+<div class="card main" style="--c:#2f6fb5">
+  <div class="top">
+    <div class="cost" title="Hire cost">2</div>
+    <div class="role">STANDARD DEV</div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"></span></span></div>
+  </div>
+  <div class="name" style="font-size:10.5pt">DevOps Engineer</div>
+  <div class="art pic"><img src="../../assets/art_print/devops-engineer.jpg" alt=""></div>
+  <div class="ability"><span class="stdblock withab"><span class="std"><b>Ship:</b> modules; features with a matching tech icon.</span><span class="std"><b>Standardize:</b> pay 1 card, −1 <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> anywhere, +1<img class="ic" src="../../assets/icons/victory-point.png" alt="★">.</span></span>&#x27;Merge Conflict&#x27; and &#x27;Update During the Customer Demo&#x27; don&#x27;t affect you.</div>
+  <div class="bottom ">
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="../../assets/icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="../../assets/icons/victory-point.png" alt="★">1</span></div>
+    <div class="bname" style="font-size:8.5pt">Defect Capture</div>
+    <div class="flavor">First defect recorded: the app.</div>
+  </div>
+  <div class="id">TM05</div>
+</div></div></section><section class="page"><div class="sheet">
+<div class="card main" style="--c:#c0562b">
+  <div class="top">
+    <div class="cost" title="Hire cost">3</div>
+    <div class="role">PROJECT DEV</div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"></span></span></div>
+  </div>
+  <div class="name" style="font-size:10.5pt">Tech Lead</div>
+  <div class="art pic"><img src="../../assets/art_print/tech-lead.jpg" alt=""></div>
+  <div class="ability"><span class="stdblock withab"><span class="std"><b>Sell:</b> covers 1 of its tech icons, +1 <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> on the contract.</span><span class="std"><b>Book hours:</b> draw 2 cards instead of 1.</span></span>When he places a <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> in a sale: +1 card.</div>
+  <div class="bottom ">
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="../../assets/icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="../../assets/icons/victory-point.png" alt="★">2</span></div>
+    <div class="bname" style="font-size:8.5pt">Digital Twin</div>
+    <div class="flavor">Twin of what, exactly?</div>
+  </div>
+  <div class="id">TM06</div>
+</div>
+<div class="card main" style="--c:#c0562b">
+  <div class="top">
+    <div class="cost" title="Hire cost">3</div>
+    <div class="role">PROJECT DEV</div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"></span></span></div>
+  </div>
+  <div class="name" style="font-size:10.5pt">Tech Lead</div>
+  <div class="art pic"><img src="../../assets/art_print/tech-lead.jpg" alt=""></div>
+  <div class="ability"><span class="stdblock withab"><span class="std"><b>Sell:</b> covers 1 of its tech icons, +1 <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> on the contract.</span><span class="std"><b>Book hours:</b> draw 2 cards instead of 1.</span></span>When he places a <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> in a sale: +1 card.</div>
+  <div class="bottom ">
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="../../assets/icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="../../assets/icons/victory-point.png" alt="★">2</span></div>
+    <div class="bname" style="font-size:8.5pt">Network Calculation</div>
+    
+  </div>
+  <div class="id">TM07</div>
+</div>
+<div class="card main" style="--c:#c0562b">
+  <div class="top">
+    <div class="cost" title="Hire cost">3</div>
+    <div class="role">PROJECT DEV</div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"></span></span></div>
+  </div>
+  <div class="name" style="font-size:10.5pt">Tech Lead</div>
+  <div class="art pic"><img src="../../assets/art_print/tech-lead.jpg" alt=""></div>
+  <div class="ability"><span class="stdblock withab"><span class="std"><b>Sell:</b> covers 1 of its tech icons, +1 <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> on the contract.</span><span class="std"><b>Book hours:</b> draw 2 cards instead of 1.</span></span>When he places a <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> in a sale: +1 card.</div>
+  <div class="bottom ">
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="../../assets/icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="../../assets/icons/victory-point.png" alt="★">2</span></div>
+    <div class="bname" style="font-size:8.5pt">License Server</div>
+    <div class="flavor">Licence expired. The licence server&#x27;s.</div>
+  </div>
+  <div class="id">TM08</div>
+</div>
+<div class="card main" style="--c:#c0562b">
+  <div class="top">
+    <div class="cost" title="Hire cost">3</div>
+    <div class="role">PROJECT DEV</div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"></span></span></div>
+  </div>
+  <div class="name" style="font-size:10.5pt">Tech Lead</div>
+  <div class="art pic"><img src="../../assets/art_print/tech-lead.jpg" alt=""></div>
+  <div class="ability"><span class="stdblock withab"><span class="std"><b>Sell:</b> covers 1 of its tech icons, +1 <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> on the contract.</span><span class="std"><b>Book hours:</b> draw 2 cards instead of 1.</span></span>When he places a <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> in a sale: +1 card.</div>
+  <div class="bottom ">
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="../../assets/icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="../../assets/icons/victory-point.png" alt="★">2</span></div>
+    <div class="bname" style="font-size:8.5pt">On-Call App</div>
+    <div class="flavor">Rings reliably. At night.</div>
+  </div>
+  <div class="id">TM09</div>
+</div>
+<div class="card main" style="--c:#2c8a5a">
+  <div class="top">
+    <div class="cost" title="Hire cost">2</div>
+    <div class="role">CONSULTANT</div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"></span></span></div>
+  </div>
+  <div class="name" style="font-size:10.5pt">Experienced Trainer</div>
+  <div class="art pic"><img src="../../assets/art_print/experienced-trainer.jpg" alt=""></div>
+  <div class="ability"><span class="stdblock withab"><span class="std"><b>Sell:</b> covers 1 of its tech icons BIS already has (no <img class="ic" src="../../assets/icons/customizing.png" alt="🔧">).</span><span class="std"><b>Book hours:</b> draw 2 cards instead of 1.</span></span>Billable hours with him: draw 3 cards instead of 2.</div>
+  <div class="bottom ">
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="../../assets/icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="../../assets/icons/victory-point.png" alt="★">2</span></div>
+    <div class="bname" style="font-size:8.5pt">Interface Monitoring</div>
+    <div class="flavor">400 alert emails a day. Filtered into &#x27;Later&#x27;.</div>
+  </div>
+  <div class="id">TM10</div>
+</div>
+<div class="card main" style="--c:#2c8a5a">
+  <div class="top">
+    <div class="cost" title="Hire cost">2</div>
+    <div class="role">CONSULTANT</div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"></span></span></div>
+  </div>
+  <div class="name" style="font-size:10.5pt">Webinar Host</div>
+  <div class="art pic"><img src="../../assets/art_print/webinar-host.jpg" alt=""></div>
+  <div class="ability"><span class="stdblock withab"><span class="std"><b>Sell:</b> covers 1 of its tech icons BIS already has (no <img class="ic" src="../../assets/icons/customizing.png" alt="🔧">).</span><span class="std"><b>Book hours:</b> draw 2 cards instead of 1.</span></span>Billable hours with her: draw 3 cards instead of 2; every other player draws 1.</div>
+  <div class="bottom ">
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="../../assets/icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="../../assets/icons/victory-point.png" alt="★">1</span></div>
+    <div class="bname" style="font-size:8.5pt">Audit Log</div>
+    
+  </div>
+  <div class="id">TM11</div>
+</div>
+<div class="card main" style="--c:#2c8a5a">
+  <div class="top">
+    <div class="cost" title="Hire cost">2</div>
+    <div class="role">CONSULTANT</div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"></span></span></div>
+  </div>
+  <div class="name" style="font-size:10.5pt">Change Manager</div>
+  <div class="art pic"><img src="../../assets/art_print/change-manager.jpg" alt=""></div>
+  <div class="ability"><span class="stdblock withab"><span class="std"><b>Sell:</b> covers 1 of its tech icons BIS already has (no <img class="ic" src="../../assets/icons/customizing.png" alt="🔧">).</span><span class="std"><b>Book hours:</b> draw 2 cards instead of 1.</span></span>When she covers an icon in a sale: also remove 1 <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> from one of your contracts.</div>
+  <div class="bottom ">
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="../../assets/icons/ship-cost.png" alt="⚙">0</span><span class="stars"><img class="ic" src="../../assets/icons/victory-point.png" alt="★">1</span></div>
+    <div class="bname" style="font-size:8.5pt">Voice Notes</div>
+    <div class="flavor">Mostly wind noise.</div>
+  </div>
+  <div class="id">TM12</div>
+</div>
+<div class="card main" style="--c:#2c8a5a">
+  <div class="top">
+    <div class="cost" title="Hire cost">1</div>
+    <div class="role">CONSULTANT</div>
+    <div class="skills"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"></span></span></div>
+  </div>
+  <div class="name" style="font-size:10.5pt">E-Learning Author</div>
+  <div class="art pic"><img src="../../assets/art_print/e-learning-author.jpg" alt=""></div>
+  <div class="ability"><span class="stdblock withab"><span class="std"><b>Sell:</b> covers 1 of its tech icons BIS already has (no <img class="ic" src="../../assets/icons/customizing.png" alt="🔧">).</span><span class="std"><b>Book hours:</b> draw 2 cards instead of 1.</span></span><b class=tag>FREE</b> Exhaust: draw 1 card. Can&#x27;t book billable hours.</div>
+  <div class="bottom ">
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="../../assets/icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="../../assets/icons/victory-point.png" alt="★">2</span></div>
+    <div class="bname" style="font-size:8.5pt">Smart Meter Gateway</div>
+    <div class="flavor">Very secure. Mostly against data.</div>
+  </div>
+  <div class="id">TM13</div>
+</div>
+<div class="card main" style="--c:#b5892f">
+  <div class="top">
+    <div class="cost" title="Hire cost">3</div>
+    <div class="role">SALES</div>
+    <div class="skills">&nbsp;</div>
+  </div>
+  <div class="name" style="font-size:10.5pt">Authorized Signatory</div>
+  <div class="art pic"><img src="../../assets/art_print/authorized-signatory.jpg" alt=""></div>
+  <div class="ability">When selling: +1 card. Game end: +2<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> if you win at least 1 award (ties count).</div>
+  <div class="bottom ">
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"></span></span> <img class="ic" src="../../assets/icons/data-model-change.png" alt="🧬"></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="../../assets/icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="../../assets/icons/victory-point.png" alt="★">3</span></div>
+    <div class="bname" style="font-size:8.5pt">Fixed Asset Accounting</div>
+    <div class="flavor">The hydrant is fully depreciated. It&#x27;s still standing.</div>
+  </div>
+  <div class="id">TM14</div>
+</div></div></section><section class="page"><div class="sheet">
+<div class="card main" style="--c:#b5892f">
+  <div class="top">
+    <div class="cost" title="Hire cost">2</div>
+    <div class="role">SALES</div>
+    <div class="skills">&nbsp;</div>
+  </div>
+  <div class="name" style="font-size:10.5pt">In-House Counsel</div>
+  <div class="art pic"><img src="../../assets/art_print/in-house-counsel.jpg" alt=""></div>
+  <div class="ability">&#x27;Public tender&#x27;, &#x27;Committee&#x27; and &#x27;Partner&#x27; don&#x27;t apply to you.</div>
+  <div class="bottom ">
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"></span></span> <img class="ic" src="../../assets/icons/data-model-change.png" alt="🧬"></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="../../assets/icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="../../assets/icons/victory-point.png" alt="★">3</span></div>
+    <div class="bname" style="font-size:8.5pt">Multi-Tenancy</div>
+    <div class="flavor">Now supports up to 1 tenant.</div>
+  </div>
+  <div class="id">TM15</div>
+</div>
+<div class="card main" style="--c:#b5892f">
+  <div class="top">
+    <div class="cost" title="Hire cost">3</div>
+    <div class="role">SALES</div>
+    <div class="skills">&nbsp;</div>
+  </div>
+  <div class="name" style="font-size:10.5pt">Bid Manager</div>
+  <div class="art pic"><img src="../../assets/art_print/bid-manager.jpg" alt=""></div>
+  <div class="ability">When selling: +1 card; for a &#x27;Public tender&#x27; contract +2 cards and +1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> instead.</div>
+  <div class="bottom ">
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="../../assets/icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="../../assets/icons/victory-point.png" alt="★">1</span></div>
+    <div class="bname" style="font-size:8.5pt">API Gateway</div>
+    <div class="flavor">One gate for every interface. Mostly closed.</div>
+  </div>
+  <div class="id">TM16</div>
+</div>
+<div class="card main" style="--c:#b5892f">
+  <div class="top">
+    <div class="cost" title="Hire cost">2</div>
+    <div class="role">SALES</div>
+    <div class="skills">&nbsp;</div>
+  </div>
+  <div class="name" style="font-size:10.5pt">Partner Manager</div>
+  <div class="art pic"><img src="../../assets/art_print/partner-manager.jpg" alt=""></div>
+  <div class="ability">When selling: +1 card. Your &#x27;Partner&#x27; contracts pay +1 maintenance.</div>
+  <div class="bottom ">
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="../../assets/icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="../../assets/icons/victory-point.png" alt="★">2</span></div>
+    <div class="bname" style="font-size:8.5pt">Mobile Measurement</div>
+    <div class="flavor">Accurate to the centimetre. Give or take a metre.</div>
+  </div>
+  <div class="id">TM17</div>
+</div>
+<div class="card main" style="--c:#7b4fa8">
+  <div class="top">
+    <div class="cost" title="Hire cost">1</div>
+    <div class="role">SUPPORT</div>
+    <div class="skills">&nbsp;</div>
+  </div>
+  <div class="name" style="font-size:10.5pt">Test Manager</div>
+  <div class="art pic"><img src="../../assets/art_print/test-manager.jpg" alt=""></div>
+  <div class="ability"><span class="stdblock withab"><span class="std"><b>Close tickets:</b> remove 1 <img class="ic" src="../../assets/icons/ticket.png" alt="🎫">.</span></span>You take no <img class="ic" src="../../assets/icons/ticket.png" alt="🎫"> from data-model upgrades.</div>
+  <div class="bottom ">
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="../../assets/icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="../../assets/icons/victory-point.png" alt="★">1</span></div>
+    <div class="bname" style="font-size:8.5pt">Aerial Imagery</div>
+    <div class="flavor">From 2009. The new housing estate is still a field.</div>
+  </div>
+  <div class="id">TM18</div>
+</div>
+<div class="card main" style="--c:#7b4fa8">
+  <div class="top">
+    <div class="cost" title="Hire cost">2</div>
+    <div class="role">SUPPORT</div>
+    <div class="skills">&nbsp;</div>
+  </div>
+  <div class="name" style="font-size:10.5pt">Data Protection Officer</div>
+  <div class="art pic"><img src="../../assets/art_print/data-protection-officer.jpg" alt=""></div>
+  <div class="ability"><span class="stdblock withab"><span class="std"><b>Close tickets:</b> remove 1 <img class="ic" src="../../assets/icons/ticket.png" alt="🎫">.</span></span>Once per game, when an event is revealed: it doesn&#x27;t affect you this quarter. Then turn her 180°.</div>
+  <div class="bottom ">
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="../../assets/icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="../../assets/icons/victory-point.png" alt="★">1</span></div>
+    <div class="bname" style="font-size:8.5pt">Sketch Tool</div>
+    <div class="flavor">Stick figures, now georeferenced.</div>
+  </div>
+  <div class="id">TM19</div>
+</div>
+<div class="card main" style="--c:#7b4fa8">
+  <div class="top">
+    <div class="cost" title="Hire cost">1</div>
+    <div class="role">SUPPORT</div>
+    <div class="skills">&nbsp;</div>
+  </div>
+  <div class="name" style="font-size:10.5pt">Release Manager</div>
+  <div class="art pic"><img src="../../assets/art_print/release-manager.jpg" alt=""></div>
+  <div class="ability"><span class="stdblock withab"><span class="std"><b>Close tickets:</b> remove 1 <img class="ic" src="../../assets/icons/ticket.png" alt="🎫">.</span></span>At the Service Release: if at least one of your cards is released, remove 1 <img class="ic" src="../../assets/icons/ticket.png" alt="🎫">.</div>
+  <div class="bottom ">
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="../../assets/icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="../../assets/icons/victory-point.png" alt="★">2</span></div>
+    <div class="bname" style="font-size:8.5pt">Meter Solution</div>
+    <div class="flavor">Meter reading by photo. Of the wrong meter.</div>
+  </div>
+  <div class="id">TM20</div>
+</div>
+<div class="card main" style="--c:#7b4fa8">
+  <div class="top">
+    <div class="cost" title="Hire cost">1</div>
+    <div class="role">SUPPORT</div>
+    <div class="skills">&nbsp;</div>
+  </div>
+  <div class="name" style="font-size:10.5pt">Test Automation Engineer</div>
+  <div class="art pic"><img src="../../assets/art_print/test-automation-engineer.jpg" alt=""></div>
+  <div class="ability"><span class="stdblock withab"><span class="std"><b>Close tickets:</b> remove 1 <img class="ic" src="../../assets/icons/ticket.png" alt="🎫">.</span></span>When he closes tickets: +1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> if you shipped this quarter.</div>
+  <div class="bottom ">
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="../../assets/icons/ship-cost.png" alt="⚙">0</span><span class="stars"><img class="ic" src="../../assets/icons/victory-point.png" alt="★">0</span></div>
+    <div class="bname" style="font-size:8.5pt">PDF Export</div>
+    <div class="flavor">Gets printed and scanned back in.</div>
+  </div>
+  <div class="id">TM21</div>
+</div>
+<div class="card main" style="--c:#5b6470">
+  <div class="top">
+    <div class="cost" title="Hire cost">2</div>
+    <div class="role">PROJECT MANAGER</div>
+    <div class="skills">&nbsp;</div>
+  </div>
+  <div class="name" style="font-size:10.5pt">HR Officer</div>
+  <div class="art pic"><img src="../../assets/art_print/hr-officer.jpg" alt=""></div>
+  <div class="ability">Hiring and upgrading cost you 1 less (min. 0).</div>
+  <div class="bottom ">
+    <div class="brow"><span class="btype">FEATURE</span><span class="bicons"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="../../assets/icons/ship-cost.png" alt="⚙">1</span><span class="stars"><img class="ic" src="../../assets/icons/victory-point.png" alt="★">1</span></div>
+    <div class="bname" style="font-size:8.5pt">Permission Management</div>
+    <div class="flavor">Everyone has admin rights. Temporarily.</div>
+  </div>
+  <div class="id">TM22</div>
+</div>
+<div class="card main" style="--c:#5b6470">
+  <div class="top">
+    <div class="cost" title="Hire cost">3</div>
+    <div class="role">PROJECT MANAGER</div>
+    <div class="skills">&nbsp;</div>
+  </div>
+  <div class="name" style="font-size:10.5pt">Head of Finance</div>
+  <div class="art pic"><img src="../../assets/art_print/head-of-finance.jpg" alt=""></div>
+  <div class="ability">In Q4 you may also pay migration with cards.</div>
+  <div class="bottom module">
+    <div class="brow"><span class="btype">MODULE</span><span class="bicons"><span class="chip sec"><span class="gl"><img class="ic" src="../../assets/icons/sector-telecom.png" alt="📡"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="../../assets/icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="../../assets/icons/victory-point.png" alt="★">3</span></div>
+    <div class="bname" style="font-size:8.5pt">Fibre Module (FTTH)</div>
+    <div class="flavor">Fibre to the home. The home isn&#x27;t connected yet.</div>
+  </div>
+  <div class="id">TM23</div>
+</div></div></section><section class="page"><div class="sheet">
+<div class="card main" style="--c:#5b6470">
+  <div class="top">
+    <div class="cost" title="Hire cost">2</div>
+    <div class="role">PROJECT MANAGER</div>
+    <div class="skills">&nbsp;</div>
+  </div>
+  <div class="name" style="font-size:10.5pt">Controller</div>
+  <div class="art pic"><img src="../../assets/art_print/controller.jpg" alt=""></div>
+  <div class="ability">Game end: 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> per 2 cards in hand (instead of per 3).</div>
+  <div class="bottom module">
+    <div class="brow"><span class="btype">MODULE</span><span class="bicons"><span class="chip sec"><span class="gl"><img class="ic" src="../../assets/icons/sector-heat.png" alt="♨"></span></span></span>
+      <span class="ship" title="Ship cost"><img class="ic" src="../../assets/icons/ship-cost.png" alt="⚙">2</span><span class="stars"><img class="ic" src="../../assets/icons/victory-point.png" alt="★">3</span></div>
+    <div class="bname" style="font-size:8.5pt">Cold Local Heating</div>
+    
+  </div>
+  <div class="id">TM24</div>
+</div></div></section></body></html>

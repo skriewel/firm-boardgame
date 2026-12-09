@@ -9,7 +9,7 @@ Balance: docs/design_notes.md, sections "Rolle Geschäftsführung", "Rolle Train
 """
 
 NAME = "test-case"
-VERSION = "0.3"          # T0.3 (for base game v0.11, Change Request E0.5, Hotfix H0.1)
+VERSION = "0.4"          # T0.4 (for base game v0.11, Change Request E0.5, Hotfix H0.1)
 TITLE = ("Ship It! — Test Case", "Raus damit! — Testfall")
 PREFIX = "T"  # version prefix (T0.3) and card IDs (TR1, TA1, TM01 …)
 
@@ -61,7 +61,7 @@ EMPLOYEES = [
      "'Merge Conflict' and 'Update During the Customer Demo' don't affect you.",
      "„Merge-Konflikt“ und „Update während der Kundendemo“ betreffen dich nicht."),
     # Project Dev (4 copies, different skills)
-    ("Tech Lead", "Technischer Projektleiter", "Project Dev", 2, ["🗺🔌", "🔌📱", "📊🔌", "🗺📱"],
+    ("Tech Lead", "Technischer Projektleiter", "Project Dev", 3, ["🗺🔌", "🔌📱", "📊🔌", "🗺📱"],
      "When he places a 🔧 in a sale: +1 card.",
      "Legt er beim Verkauf ein 🔧: +1 Karte."),
     # Consultant (4)
@@ -114,6 +114,18 @@ EMPLOYEES = [
      "Game end: 1★ per 2 cards in hand (instead of per 3).",
      "Spielende: 1★ je 2 Handkarten (statt je 3)."),
 ]
+
+# Replacement role card (T0.4): with Testfall, this card replaces the base game's Project Development role card
+# (base game v0.12: 2 🔧 + 1 🎫 per covered sector; here 3 🔧 and no 🎫). Same tuple as ROLES; key "Project Dev".
+REPLACEMENT_ROLES = [
+    ("Project Development", "Projektentwicklung", "Project Dev", "Project Dev",
+     "Replaces the base game's Project Development. Your Project Devs may also cover a missing sector: 3 🔧 per sector. "
+     "In data-model upgrades, your 🔧 count only once.",
+     "Ersetzt die Projektentwicklung des Grundspiels. Deine Projektentwickler dürfen auch eine fehlende Sparte abdecken: "
+     "je Sparte 3 🔧. Bei Datenmodell-Upgrades zählen deine 🔧 nur einfach.",
+     "Just a small script… or three.", "Nur ein kleines Skript … oder drei."),
+]
+SECTOR_TOOLS = (3, 0)  # replacement role: 🔧 and 🎫 per covered sector (base game v0.12: 2 and 1)
 
 # Bottom strips: (type, EN, DE, icons, ship cost, stars, data-model flag, flavor EN, flavor DE).
 # Distribution close to the base game (66 bottoms: 9 modules, 46 one-icon and 11 two-icon features, 🔌19 📊17 📱17 🗺15,
@@ -168,4 +180,4 @@ def main_cards():
             for i, (t, b) in enumerate(zip(tops, bots), 1)]
 
 
-CARD_COUNT = len(ROLES) + len(AWARDS) + 24
+CARD_COUNT = len(ROLES) + len(REPLACEMENT_ROLES) + len(AWARDS) + 24

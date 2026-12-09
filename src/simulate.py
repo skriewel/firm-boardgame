@@ -138,7 +138,7 @@ VARIANT.update(training=True, train_free=True, train_star=1, train_star_maxold=1
 VARIANT.update(h2_cards=True)
 # Tests (Project Development too strong with the 4 Tech Leads?): tl_bonus = cards per 🔧 a Tech Lead places; tl_max_tools = bonus only
 # if the contract gets at most this many 🔧 (None = always); h2_drop = card IDs left out; tl_cost = his hire cost.
-VARIANT.update(tl_bonus=1, tl_max_tools=None, h2_drop=(), tl_cost=2)
+VARIANT.update(tl_bonus=1, tl_max_tools=None, h2_drop=(), tl_cost=3)
 # Tests: h2_plain = Testfall employees without their abilities; h2_basebots = Testfall bottoms replaced by copies of base bottoms;
 # h2_off = names of Testfall employees whose ability is switched off.
 VARIANT.update(h2_plain=False, h2_basebots=False, h2_off=())
@@ -156,8 +156,9 @@ VARIANT.update(tl_nobill=False)
 # | "noscript" (they count double like everyone's, but you take no 🎫 for migration scripts) | "half" (only every 2nd 🔧 of yours
 # counts double, rounded down); sector_paid = how many of the sector 🔧 earn project payout (None = all).
 VARIANT.update(projdev_dm_mode="single", sector_paid=None)
-# Test: sector_tix = 🎫 the Project Development role takes per sector it covers.
-VARIANT.update(sector_tix=0)
+# sector_tix = 🎫 the Project Development role takes per sector it covers (base game v0.12: 1; before: 0).
+# pd_replace: with Testfall (--hotfix2) the replacement role card is used: 3 🔧, 0 🎫 per sector (booster2.SECTOR_TOOLS).
+VARIANT.update(sector_tix=1, pd_replace=True)
 # events an employee shields its owner from (Testfall main-deck cards)
 EVENT_SHIELD = {"Merge Conflict": "DevOps Engineer", "Update During the Customer Demo": "DevOps Engineer"}
 # Data Protection Officer (Testfall): once per game an event doesn't affect you (events that change the shared product,
@@ -201,6 +202,10 @@ class Game:
     def __init__(self, seed, n_players=2, verbose=True, exp=False, objectives=False, motto=None, booster=False, hotfix2=False):
         self.rng = random.Random(seed)
         self.exp = exp
+        # Project Development role: 🔧 and 🎫 per covered sector (base v0.12: 2 + 1; Testfall replacement card: 3 + 0)
+        tf = hotfix2 and VARIANT["pd_replace"]
+        self.sector_tools = B2.SECTOR_TOOLS[0] if tf else VARIANT["projdev_sector_tools"]
+        self.sector_tix = B2.SECTOR_TOOLS[1] if tf else VARIANT["sector_tix"]
         if motto == "random":
             motto = self.rng.choice(list(X.MOTTOS) + (BO.MOTTOS if booster else []))[4]
         self.motto = motto
@@ -500,8 +505,8 @@ class Game:
                 e = pds[0]
                 cap[id(e)] -= 1
                 mark(e)
-                tools += VARIANT["projdev_sector_tools"]
-                tix += (e.name == "Script Wizard") + VARIANT["sector_tix"]
+                tools += self.sector_tools
+                tix += (e.name == "Script Wizard") + self.sector_tix
                 sect_cov += 1
             miss_sect = []
         elif sector_by_pd:
@@ -559,9 +564,9 @@ class Game:
     def paid_tools(self, plan):
         """🔧 that earn project payout (variant: sector 🔧 may earn none)."""
         if VARIANT["sector_no_payout"]:
-            return plan.tools - getattr(plan, "sect_cov", 0) * VARIANT["projdev_sector_tools"]
+            return plan.tools - getattr(plan, "sect_cov", 0) * self.sector_tools
         if VARIANT["sector_paid"] is not None:
-            return plan.tools - getattr(plan, "sect_cov", 0) * (VARIANT["projdev_sector_tools"] - VARIANT["sector_paid"])
+            return plan.tools - getattr(plan, "sect_cov", 0) * (self.sector_tools - VARIANT["sector_paid"])
         return plan.tools
 
     def payout_rate(self, con):
@@ -627,7 +632,7 @@ class Game:
         if plan.sect_cov:
             p.sector_q = self.q
             self.stats["sector_by_projdev"] += plan.sect_cov
-            self.log(f"  - Project Dev covers {plan.sect_cov} missing sector(s) for {plan.sect_cov * VARIANT['projdev_sector_tools']} 🔧.")
+            self.log(f"  - Project Dev covers {plan.sect_cov} missing sector(s) for {plan.sect_cov * self.sector_tools} 🔧.")
         names = ", ".join(e.name for e in plan.used) or "product only"
         kind = "presale (sideways)" if not active else ("custom deal" if plan.tools else "license deal")
         self.log(f"- **{p.name} sells** {con.name} ({''.join(con.sectors)} + {''.join(con.tech)}, ★{con.stars}) as **{kind}**; uses: {names}.")
