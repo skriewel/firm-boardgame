@@ -494,7 +494,7 @@ Umgesetzt im Simulator (`--hotfix2`, Schalter `training`, `train_free`, `train_s
 
 **Anpassungen gegenüber den Ideenlisten (Einfachheit, keine Buchführung, Thema):**
 - Datenschutzbeauftragte: wie in der Ideenliste einmal pro Partie ein Ereignis ignorieren (Entscheidung beim Aufdecken, gilt für das Quartal); als Erinnerung wird die Karte danach um 180° gedreht. Ausgenommen sind Ereignisse, die das gemeinsame Produkt verändern. Ein Zwischenstand („Neue Verordnung“ und „Pentest“ betreffen dich nicht) wurde auf Rückmeldung verworfen: kein erkennbarer Bezug.
-- Release-Managerin: „Merge-Konflikt“ hatte schon der DevOps-Engineer; stattdessen schützt sie deine Karten vor „Falsches Koordinatensystem“ und „Praktikant löscht die Testdatenbank“.
+- Release-Managerin: „Merge-Konflikt“ hatte schon der DevOps-Engineer. Umgesetzt (Entscheidung Projektinhaber 9.12.2026): „Beim Service Release: Ist mindestens eine deiner Karten dabei, entferne 1 🎫“ (Release sauber abgenommen). Verworfen: Schutz vor „Falsches Koordinatensystem“ und „Praktikant löscht die Testdatenbank“ (kein erkennbarer Bezug), „Release verschoben betrifft dich nicht“ (nur mit Change Request, Migrationsfrage zu kompliziert).
 - Bid-Managerin und Partnermanager: zusätzlich „Beim Verkaufen: +1 Karte“, sonst wären sie fast ohne Wirkung (Ausschreibung: 3 Kunden; Partnerbetrieb nur mit Change Request).
 - E-Learning-Autor: „[Frei] Erschöpfen: ziehe 1 Karte“ statt „einmal pro Quartal“ (das Erschöpfen ersetzt die Strichliste).
 - Hausjuristin wirkt ohne Erschöpfen; „Gremium gilt für dich nicht“ heißt: sie darf Gremium-Verträge sofort nehmen.
@@ -533,6 +533,17 @@ Umgesetzt im Simulator (`--hotfix2`, Schalter `training`, `train_free`, `train_s
   | 3 Features → Module (🔥 ♨ 📡) | 57 % | 39 % | 41 % | – |
   | 2 Module mehr und nur 2 Technische Projektleiter | 54 % | 40 % | 41 % | 33 % |
 
-  Befund: Der Kartenbonus des Technischen Projektleiters ist nicht die Ursache, die Fähigkeiten der neuen Karten insgesamt auch nicht. Ein großer Teil kommt vom größeren Stapel (90 statt 66 Karten): Schon 24 zusätzliche Kopien von Grundspielkarten heben die Rolle mit Change Request zu dritt um 4 Punkte, 12 Kopien nicht. Weniger Technische Projektleiter helfen nur zu zweit, mehr Module nur mit Change Request. Die Rolle Projektentwicklung lag schon ohne H2-Karten über dem fairen Wert (3 P 38 %, 2 P mit CR 57 %).
-- **Offen:** Release-Managerin (Bezug zu den Ereignissen fehlt, Rückmeldung Projektinhaber); Gegenmaßnahme Projektentwicklung (siehe oben) entscheiden; danach vollständige Simulation nach Checkliste.
+  **Korrektur (größere Stichproben):** Die Läufe mit 4000 Partien schwanken untereinander um etwa ±2 Prozentpunkte; der Schluss „der größere Stapel ist die Ursache“ war damit nicht belastbar. Nachmessung mit je 8000 Partien, 3 P mit Change Request, mehrere Startwerte (`seed_offset`):
+
+  | Variante | Projektentwicklung |
+  |---|---|
+  | ohne H2-Karten (4 Läufe) | 39 / 35 / 36 / 39 % |
+  | mit H2-Karten (4 Läufe) | 44 / 43 / 43 / 41 % |
+  | +24 Grundspielkarten statt H2-Karten | 40 % |
+  | H2-Mitarbeiter ohne Fähigkeiten / H2-Unterseiten durch Grundspiel ersetzt / beides | 43 / 44 / 43 % |
+  | Technischer Projektleiter kostet 2 (3 Läufe) | 41 / 41 / 41 % |
+  | 3 P ohne CR: ohne H2 / mit H2, Technischer Projektleiter kostet 2 | 38–39 % / 39 % |
+
+  Befund: Der Effekt (+5 Punkte mit CR zu dritt) ist echt. Er kommt weder vom größeren Stapel noch von den Fähigkeiten oder Unterseiten, sondern von der Zusammensetzung der neuen Mitarbeiter. Die Projektentwicklung selbst punktet nicht mehr (Ø 25,4 mit und ohne H2, 3000 Partien), die anderen Rollen punkten weniger (Ø 23,5 → 23,3, Verträge 3,20 → 3,10 je Person) und stellen weniger Projektentwickler ein (0,59 → 0,53). Erklärung: Die anderen Rollen brauchen günstige Projektentwickler und Berater, um Technik-Symbole beim Verkauf abzudecken. Unter den H2-Karten sind kaum günstige Abdecker (alle vier Technischen Projektleiter kosten 3, die Berater haben nur ein Symbol oder können nicht abrechnen), ihr Anteil im Stapel sinkt (günstige Abdecker mit Kosten ≤ 2: Grundspiel 15 von 66 = 23 %, mit H2 18 von 90 = 20 %). Die Projektentwicklung hängt weniger davon ab (Rollenkarte mit allen Symbolen, Sparten-Abdeckung). Ein günstigerer Technischer Projektleiter (Kosten 2) beseitigt den Effekt ohne CR und halbiert ihn mit CR. Die Rolle lag schon ohne H2-Karten über dem fairen Wert (3 P 38 %, 2 P mit CR 57 %).
+- **Offen:** Gegenmaßnahme Projektentwicklung (siehe oben) entscheiden; danach vollständige Simulation nach Checkliste.
 - **Offen:** Playtest der Vertriebler- und Projektleiter-Karten; ggf. Kosten senken, falls niemand sie einstellt. PDFs von H0.3 hier mit Chromium gebaut; unter Windows mit Edge neu bauen.

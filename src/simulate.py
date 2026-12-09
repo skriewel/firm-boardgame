@@ -142,6 +142,8 @@ VARIANT.update(h2_plain=False, h2_basebots=False, h2_off=())
 VARIANT.update(h2_basecopies=0)
 # Test: h2_mods = {card id: sector} turns these Hotfix 2 bottoms into modules (2/3★) of that sector.
 VARIANT.update(h2_mods={})
+# Test: seed_offset shifts the seeds of a batch (replicate a result with other random games).
+VARIANT.update(seed_offset=0)
 # events an employee shields its owner from (Hotfix 2 main-deck cards)
 EVENT_SHIELD = {"Merge Conflict": "DevOps Engineer", "Update During the Customer Demo": "DevOps Engineer"}
 # Data Protection Officer (Hotfix 2): once per game an event doesn't affect you (events that change the shared product,
@@ -1147,7 +1149,7 @@ class Game:
                 if m and len(p.contracts) == m and self.ev_hits(p, ev):
                     self.pay(p, min(2, len(p.hand)), why="license audit")
         if ev == "Intern Deletes the Test Database":
-            rel = [r for o in self.players for r in o.repo if not r.pending and not r.facedown and not self.has(o, "Release Manager")]
+            rel = [r for o in self.players for r in o.repo if not r.pending and not r.facedown]
             if rel:
                 r = max(rel, key=lambda r: r.order)
                 r.pending = True
@@ -1163,8 +1165,7 @@ class Game:
                         self.discard.append(e.card)
                         self.log(f"  - Headhunter: {p.name} loses {e.name}.")
         if ev == "Wrong Coordinate System":
-            rel = [r for o in self.players for r in o.repo if not r.pending and not r.facedown and "🗺" in r.card.bicons
-                   and not self.has(o, "Release Manager")]
+            rel = [r for o in self.players for r in o.repo if not r.pending and not r.facedown and "🗺" in r.card.bicons]
             if rel:
                 r = max(rel, key=lambda r: r.order)
                 r.facedown = True
@@ -1249,6 +1250,11 @@ class Game:
                     for p in shippers:
                         if self.ev_hits(p, "Merge Conflict"):
                             self.take_tickets(p, 1, "merge conflict")
+            for p in {id(o): o for o, _ in pending}.values():  # Hotfix 2: Release Manager, one of your cards released: −1 🎫
+                if self.has(p, "Release Manager") and p.tickets:
+                    p.tickets -= 1
+                    self.stats["release_manager"] += 1
+                    self.log(f"  - {p.name}: Release Manager — clean release, −1 🎫 → {p.tickets}.")
         else:
             self.log("- No release this quarter.")
         prod = self.product()
@@ -1547,7 +1553,7 @@ def main():
         tot, roles_win, roles_play, seat_win = Counter(), Counter(), Counter(), Counter()
         scores, margins = [], []
         for s in range(args.batch):
-            g = Game(s, n_players=args.players, verbose=False, **gkw)
+            g = Game(s + VARIANT["seed_offset"], n_players=args.players, verbose=False, **gkw)
             if g.motto:
                 tot[f"motto_{g.motto}_games"] += 1
             res, w = g.play()

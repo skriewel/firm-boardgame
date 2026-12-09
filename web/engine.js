@@ -514,7 +514,7 @@ class Game {
       for (const p of this.players) if (m && p.contracts.length === m && this.evHits(p, ev)) await this.pay(p, Math.min(2, p.hand.length), null, T("the license audit", "das Lizenzaudit"));
     }
     if (ev === "Intern Deletes the Test Database") {
-      const rel = this.players.flatMap((o) => (this.has(o, "Release Manager") ? [] : o.repo)).filter((r) => !r.pending && !r.facedown);
+      const rel = this.players.flatMap((o) => o.repo).filter((r) => !r.pending && !r.facedown);
       if (rel.length) {
         const r = rel.reduce((a, b) => (a.order > b.order ? a : b));
         r.pending = true;
@@ -536,7 +536,7 @@ class Game {
       }
     }
     if (ev === "Wrong Coordinate System") {
-      const rel = this.players.flatMap((o) => (this.has(o, "Release Manager") ? [] : o.repo)).filter((r) => !r.pending && !r.facedown && r.card.biconsArr.includes("🗺"));
+      const rel = this.players.flatMap((o) => o.repo).filter((r) => !r.pending && !r.facedown && r.card.biconsArr.includes("🗺"));
       if (rel.length) {
         const r = rel.reduce((a, b) => (a.order > b.order ? a : b));
         r.facedown = true;
@@ -1047,6 +1047,12 @@ class Game {
       if (this.event.name === "Merge Conflict") {
         const shippers = this.players.filter((p) => p.shipped);
         if (shippers.length >= 2) for (const p of shippers) if (this.evHits(p, "Merge Conflict")) this.takeTickets(p, 1, N(this.event));
+      }
+      // Release Manager (Hotfix 2): one of your cards is in the release → remove 1 🎫
+      for (const p of new Set(pending.map(([o]) => o))) {
+        if (!this.has(p, "Release Manager") || !p.tickets) continue;
+        p.tickets -= 1;
+        this.log(T(`${this.pname(p)}: ${NM("Release Manager")} — clean release, −1 🎫 → ${p.tickets}.`, `${this.pname(p)}: ${NM("Release Manager")} — Release sauber abgenommen, −1 🎫 → ${p.tickets}.`), "good");
       }
     } else this.log(T("No release this quarter.", "Kein Release in diesem Quartal."), "dim");
 

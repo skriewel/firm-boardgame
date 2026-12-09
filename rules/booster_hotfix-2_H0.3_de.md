@@ -78,7 +78,7 @@ Alle anderen Fähigkeiten wirken, solange der Mitarbeiter in deinem Team ist (au
 | **Partnermanager** | Vertriebler | 2 | – | Beim Verkaufen: +1 Karte. Deine Verträge mit „Partnerbetrieb“ zahlen +1 Wartung. |
 | **Testmanagerin** | Supportler | 1 | – | Du nimmst bei Datenmodell-Upgrades kein 🎫. |
 | **Datenschutzbeauftragte** | Supportler | 2 | – | Einmal pro Partie, wenn ein Ereignis aufgedeckt wird: Es betrifft dich in diesem Quartal nicht. Dreh sie danach um 180°. |
-| **Release-Managerin** | Supportler | 1 | – | „Falsches Koordinatensystem“ und „Praktikant löscht die Testdatenbank“ treffen deine Karten nicht. |
+| **Release-Managerin** | Supportler | 1 | – | Beim Service Release: Ist mindestens eine deiner Karten dabei, entferne 1 🎫. |
 | **Testautomatisierer** | Supportler | 1 | – | Schließt er Tickets: +1★, wenn du in diesem Quartal entwickelt hast. |
 | **Personalreferentin** | Projektleiter | 2 | – | Einstellen und Befördern kosten dich 1 weniger (min. 0). |
 | **Kaufmännischer Leiter** | Projektleiter | 3 | – | In Q4 darfst du die Migration auch mit Karten bezahlen. |
@@ -89,7 +89,7 @@ Alle anderen Fähigkeiten wirken, solange der Mitarbeiter in deinem Team ist (au
 > **Beispiel Entwicklungsleiter:** Dein Entwicklungsleiter beherrscht nur 📊, deine UX-Designerin 📱. Der Entwicklungsleiter darf deshalb auch ein Feature mit 📱 entwickeln. Die UX-Designerin bleibt dabei bereit.
 
 - **Datenschutzbeauftragte:** Sie wirkt auf alles, was das Ereignis mit dir, deinen Mitarbeitern, Handkarten und Verträgen macht. Ereignisse, die das gemeinsame Produkt verändern („Falsches Koordinatensystem“, „Praktikant löscht die Testdatenbank“, „Release verschoben“), gelten weiter für alle. Die Drehung um 180° erinnert daran, dass sie schon eingesetzt wurde; sie arbeitet ansonsten normal weiter.
-- Das Ereignis „Praktikant löscht die Testdatenbank“ und das Stichwort „Partnerbetrieb“ gibt es nur mit „Change Request“. Ohne die Erweiterung haben die betroffenen Fähigkeiten nur ihren anderen Teil.
+- Das Stichwort „Partnerbetrieb“ gibt es nur mit „Change Request“. Ohne die Erweiterung haben Hausjuristin und Partnermanager nur ihren anderen Teil.
 - Gleiche Effekte wirken nicht doppelt: Controllerin und Rolle Verwaltung zusammen bleiben bei 1★ je 2 Handkarten. Personalreferentin und Rolle Verwaltung senken Einstellen und Befördern dagegen zusammen um 2.
 
 ## 5. Neue Features und Module
