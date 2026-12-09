@@ -1191,7 +1191,28 @@ class Game {
       ? T(`<b>FIRM is bankrupt:</b> ${totalTix} 🎫 combined (limit ${limit}). Only the fewest tickets count.`, `<b>FIRMA ist pleite:</b> zusammen ${totalTix} 🎫 (Grenze ${limit}). Es zählen nur die wenigsten Tickets.`)
       : T(`FIRM survives: ${totalTix} 🎫 combined (limit ${limit}).`, `FIRMA überlebt: zusammen ${totalTix} 🎫 (Grenze ${limit}).`), bankrupt ? "bad" : "good");
     this.log(T(`<b>Employee of the Year: ${ranked[0].p.name}</b> with ${ranked[0].total}★.`, `<b>Mitarbeiter des Jahres: ${ranked[0].p.name}</b> mit ${ranked[0].total}★.`), "q");
-    return { res, ranked, awardRows, bankrupt, totalTix, limit };
+    const tiebreak = this.tiebreak(ranked, bankrupt);
+    if (tiebreak) this.log(this.tiebreakText(tiebreak), "q");
+    return { res, ranked, awardRows, bankrupt, totalTix, limit, tiebreak };
+  }
+  // Which tie-breaker decided the winner? null without a tie at the top. by: "tickets" | "hand" | "none" (still tied after both).
+  tiebreak(ranked, bankrupt) {
+    const w = ranked[0];
+    const tied = ranked.filter((r) => r.total === w.total && (!bankrupt || r.p.tickets === w.p.tickets));
+    if (tied.length < 2) return null;
+    const others = tied.slice(1);
+    let by = "none";
+    if (!bankrupt && others.every((r) => r.p.tickets > w.p.tickets)) by = "tickets";
+    else if (others.filter((r) => r.p.tickets === w.p.tickets).every((r) => r.p.hand.length < w.p.hand.length)) by = "hand";
+    return { by, stars: w.total, bankrupt, tied: tied.map((r) => ({ p: r.p, tickets: r.p.tickets, hand: r.p.hand.length })) };
+  }
+  tiebreakText(tb) {
+    const nm = (p) => String(p.name).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const list = (f) => tb.tied.map((t) => `${nm(t.p)} ${f(t)}`).join(", ");
+    const head = tb.bankrupt ? T(`Tie on 🎫 and ${tb.stars}★`, `Gleichstand bei 🎫 und ${tb.stars}★`) : T(`Tie on ${tb.stars}★`, `Gleichstand bei ${tb.stars}★`);
+    if (tb.by === "tickets") return `${head} — ${T("decided by fewest 🎫", "entschieden durch die wenigsten 🎫")}: ${list((t) => t.tickets)}.`;
+    if (tb.by === "hand") return `${head}${tb.bankrupt ? "" : T(" and 🎫", " und 🎫")} — ${T("decided by most cards in hand", "entschieden durch die meisten Handkarten")}: ${list((t) => t.hand)}.`;
+    return `${head}, ${T("same number of 🎫 and cards in hand — a shared win", "gleich viele 🎫 und Handkarten — geteilter Sieg")}: ${tb.tied.map((t) => nm(t.p)).join(", ")}.`;
   }
 
   // ---------------------------------------------------------------- AI

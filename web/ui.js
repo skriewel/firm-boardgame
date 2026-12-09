@@ -187,6 +187,7 @@
         : `<p class="insolv">${T(`FIRM survives the year: ${totalTix} 🎫 combined (limit ${limit}).`, `FIRMA übersteht das Jahr: zusammen ${totalTix} 🎫 (Grenze ${limit}).`)}</p>`;
       UI.modal(`${insolv}<h2 class="winner">${win.isHuman ? T("🏆 You are Employee of the Year!", "🏆 Du bist Mitarbeiter des Jahres!") : T(`🏆 ${esc(win.name)} is Employee of the Year`, `🏆 ${esc(win.name)} ist Mitarbeiter des Jahres`)}</h2>
         <p>${win.isHuman ? T("Everyone else gets a mug.", "Alle anderen bekommen eine Tasse.") : T("You get a mug. ☕", "Du bekommst eine Tasse. ☕")}</p>
+        ${data.tiebreak ? `<p class="tiebreak">⚖️ ${g.tiebreakText(data.tiebreak)}</p>` : ""}
         <table class="scoretab"><tr><th></th>${head}</tr>${body}<tr class="tot"><td>${T("Total", "Summe")}</td>${res.map((r) => `<td>${r.total}</td>`).join("")}</tr></table>
         <ul class="awards">${aw}</ul><div class="opts"><button class="opt primary" id="again">${T("Play again", "Nochmal spielen")}</button><button class="opt" id="stay">${T("Look at the board", "Spielfeld ansehen")}</button></div>`,
         (box) => { $("#again", box).onclick = UI.newGame; $("#stay", box).onclick = () => { UI.closeModal(); UI.render(); }; });
