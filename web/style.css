@@ -371,3 +371,4 @@ img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline
 @media (max-width: 520px) { .topbar #coach { font-size: 13px; padding: 6px 10px 7px; max-height: 34vh; } }
 html { scroll-padding-top: calc(var(--topbar-h, 44px) + 8px); }  /* scrolled-to elements are not hidden under the pinned bar */
 .mbox p.tiebreak { margin: 0 0 .6em; padding: .4em .6em; border-radius: 6px; background: #fff6d6; }
+.mbox:focus { outline: none; }

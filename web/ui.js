@@ -208,10 +208,39 @@
     modal(html, bind, wide) {
       const m = $("#modal");
       m.innerHTML = `<div class="mbox ${wide ? "wide" : ""}">${html}</div>`;
-      m.classList.add("open");
+      UI.openDialog(m);
       bind(m.firstChild);
+      UI.focusDialog(m);
     },
-    closeModal() { $("#modal").classList.remove("open"); $("#modal").innerHTML = ""; },
+    closeModal() { $("#modal").innerHTML = ""; UI.closeDialog($("#modal")); },
+    // Overlays (#modal, #rulesov) behave as modal dialogs: focus moves in, the page behind is inert, focus returns on close.
+    openDialog(el) {
+      if (!el.classList.contains("open")) el._back = document.activeElement;
+      el.setAttribute("role", "dialog");
+      el.setAttribute("aria-modal", "true");
+      el.classList.add("open");
+      UI.syncInert();
+    },
+    // focus the primary or only button (e.g. "Next"), else the box itself, so a quick Enter never picks the first option by accident
+    focusDialog(el) {
+      const box = el.firstElementChild;
+      if (!box) return;
+      box.tabIndex = -1;
+      const btns = box.querySelectorAll("button:not([disabled])");
+      (box.querySelector(".opt.primary:not([disabled])") || (btns.length === 1 ? btns[0] : box)).focus({ preventScroll: true });
+    },
+    closeDialog(el) {
+      el.classList.remove("open");
+      UI.syncInert();
+      const back = el._back;
+      el._back = null;
+      if (back && back.isConnected && !back.closest("[inert]") && back.offsetParent !== null) back.focus({ preventScroll: true });
+    },
+    syncInert() {
+      const m = $("#modal").classList.contains("open"), r = $("#rulesov").classList.contains("open");
+      ["#setup", "#game"].forEach((sel) => { const e = $(sel); if (e) e.inert = m || r; });
+      $("#modal").inert = r; // the rules overlay sits on top of a pending prompt
+    },
 
     // ------------------------------------------------------------ card renderers
     mainCard(c, cls = "") {
@@ -556,9 +585,12 @@
     const ov = $("#rulesov");
     $("#rulesbtn").onclick = () => {
       ov.innerHTML = `<div class="mbox wide">${$("#rulestpl").innerHTML}<div class="opts"><button class="opt primary" id="rclose">${T("Close", "Schließen")}</button></div></div>`;
-      ov.classList.add("open");
-      $("#rclose", ov).onclick = () => ov.classList.remove("open");
+      UI.openDialog(ov);
+      $("#rclose", ov).onclick = () => UI.closeDialog(ov);
+      ov.firstElementChild.tabIndex = -1;
+      ov.firstElementChild.focus({ preventScroll: true }); // start at the top of the rules; Escape or the close button at the end closes them
     };
+    document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && ov.classList.contains("open")) UI.closeDialog(ov); });
   });
   // One floating tooltip for every [data-tip] (innermost wins, so a symbol's tip beats its card's tip).
   // Hovering a card illustration shows the whole, uncropped picture (with the card's tip text below it, if any).
