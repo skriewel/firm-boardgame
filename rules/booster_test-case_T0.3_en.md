@@ -1,4 +1,4 @@
-# Ship It! — Test Case (mini expansion, draft T0.3)
+# Ship It! — Test Case (expansion, draft T0.3)
 
 *Two new roles, one new award and 24 new colleagues. Right at the top, right at the bottom of the deck, and a mandatory training in between.*
 

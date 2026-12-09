@@ -124,7 +124,7 @@ CORE_TECH = Counter(c for c in B.CORE[2] if c in "🗺📊🔌📱")
 ROLE_TYPE = {r[0]: r[2] for r in B.ROLES} | {r[0]: r[2] for r in X.EXP_ROLES}
 ROLE_KEYS = {r[0]: r[2] for r in B.ROLES} | {r[0]: r[3] for r in X.EXP_ROLES}
 EXP_ROLE_TUPLES = [(r[0], r[1], r[2], r[4], r[6]) for r in X.EXP_ROLES]
-# Role "Management" (Geschäftsführung, mini expansion "Testfall" (formerly "Hotfix 2"), booster2.py; switched on by --hotfix2). Setup: draw 2 extra
+# Role "Management" (Geschäftsführung, expansion "Testfall" (formerly "Hotfix 2"), booster2.py; switched on by --hotfix2). Setup: draw 2 extra
 # awards, add 1 to the display. Game end: +ceo_bonus★ per award won. Tests: ceo_role = another employee type the role card
 # counts as; ceo_pick = random | oracle (upper bound: picks the award it ends up winning).
 VARIANT.update(ceo_role=None, ceo_pick="random", ceo_bonus=1)
@@ -214,7 +214,7 @@ class Game:
         awards += [(k, BOOSTER_AWARDS[k][0], BOOSTER_AWARDS[k][1]) for k in VARIANT["booster_awards"]]
         if booster:
             awards += [a[:3] for a in BO.AWARDS]
-        if hotfix2:  # mini expansion "Testfall" (formerly "Hotfix 2") (booster2.py): its award joins the pool
+        if hotfix2:  # expansion "Testfall" (formerly "Hotfix 2") (booster2.py): its award joins the pool
             awards += [a[:3] for a in B2.AWARDS]
         if VARIANT["team_award_extra"]:
             awards.append(("Most Valuable Team", "Wertvollstes Team", "Highest total hire cost of your employees."))
@@ -1536,7 +1536,7 @@ def main():
     ap.add_argument("--exp", action="store_true")
     ap.add_argument("--objectives", action="store_true")
     ap.add_argument("--booster", action="store_true", help="mini expansion 'Hotfix' (booster.py): awards, events; objectives/mottos with --objectives/--motto")
-    ap.add_argument("--hotfix2", action="store_true", help="mini expansion 'Test Case' / 'Testfall' (booster2.py, formerly 'Hotfix 2'): roles Management and Training, award Year-End Closer")
+    ap.add_argument("--hotfix2", action="store_true", help="expansion 'Test Case' / 'Testfall' (booster2.py, formerly 'Hotfix 2'): roles Management and Training, award Year-End Closer")
     ap.add_argument("--motto", default=None)
     ap.add_argument("--no-final-retro", action="store_true", help="no hand limit after the Q4 review (all hand cards score)")
     ap.add_argument("--projdev-sector", action="store_true", help="test: Project Devs cover missing sectors for 2 🔧 each")

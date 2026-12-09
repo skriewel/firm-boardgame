@@ -1,4 +1,4 @@
-"""Print-and-play sheet and rules for the second mini expansion "Test Case" / "Testfall" (formerly "Hotfix 2"), German + English, in the style of "Hotfix".
+"""Print-and-play sheet and rules for the second expansion "Test Case" / "Testfall" (formerly "Hotfix 2"), German + English, in the style of "Hotfix".
 
 python src/make_booster2.py -> pnp_test-case_T<VERSION>_<lang>.html/.pdf    for lang de and en (role cards, award, main cards)
                             -> rules_test-case_T<VERSION>_<lang>.html/.pdf  for lang de and en
@@ -46,7 +46,7 @@ def build_pnp(lang):
     P.LANG = lang
     cs = cards()
     if lang == "de":
-        cover = f"""<section class="page cover"><h1>Raus damit! — Testfall</h1><h2>Die zweite Mini-Erweiterung · neue Rollen, Mitarbeiter und Features · Print &amp; Play T{V} (Testprototyp)</h2>
+        cover = f"""<section class="page cover"><h1>Raus damit! — Testfall</h1><h2>Die zweite Erweiterung · neue Rollen, Mitarbeiter und Features · Print &amp; Play T{V} (Testprototyp)</h2>
 <ul><li>{len(B2.ROLES)} Rollenkarten: Geschäftsführung, Training</li><li>{len(B2.AWARDS)} Auszeichnung: Jahresendspurt</li>
 <li>{len(B2.main_cards())} Hauptkarten: neue Mitarbeiter (oben) mit neuen Features und Modulen (unten)</li></ul>
 <p>Auf A4 in <b>100 % / tatsächlicher Größe</b> drucken. Die Karten sind 63 × 88 mm, wie im Grundspiel. Die Karten-IDs beginnen mit
@@ -54,7 +54,7 @@ def build_pnp(lang):
 <p>Benötigt das Grundspiel (Regeln v0.11), „Change Request“ und „Hotfix“ sind optional. Regeln: <code>rules_{NAME}_T{V}_de.pdf</code>.</p></section>"""
         title = f"Raus damit! Testfall PnP T{V}"
     else:
-        cover = f"""<section class="page cover"><h1>Ship It! — Test Case</h1><h2>The second mini expansion · new roles, employees and features · Print &amp; Play T{V} (playtest prototype)</h2>
+        cover = f"""<section class="page cover"><h1>Ship It! — Test Case</h1><h2>The second expansion · new roles, employees and features · Print &amp; Play T{V} (playtest prototype)</h2>
 <ul><li>{len(B2.ROLES)} role cards: Management, Training</li><li>{len(B2.AWARDS)} award: Year-End Closer</li>
 <li>{len(B2.main_cards())} main cards: new employees (top) with new features and modules (bottom)</li></ul>
 <p>Print on A4 at <b>100% / actual size</b>. Cards are 63 × 88 mm, as in the base game. Card IDs start with
@@ -73,10 +73,10 @@ def build_pnp(lang):
 
 RULES_TEXT = {
     "de": dict(roles="2. Neue Rollen", awards="3. Neue Auszeichnung", title="Raus damit! — Testfall",
-               sub=f"Die zweite Mini-Erweiterung · neue Rollen, Mitarbeiter und Features · Regeln T{V} · Testprototyp · für Grundspiel v0.11",
+               sub=f"Die zweite Erweiterung · neue Rollen, Mitarbeiter und Features · Regeln T{V} · Testprototyp · für Grundspiel v0.11",
                doc=f"Raus damit! Testfall Regeln T{V}"),
     "en": dict(roles="2. New roles", awards="3. New award", title="Ship It! — Test Case",
-               sub=f"The second mini expansion · new roles, employees and features · Rules T{V} · playtest prototype · for base game v0.11",
+               sub=f"The second expansion · new roles, employees and features · Rules T{V} · playtest prototype · for base game v0.11",
                doc=f"Ship It! Test Case rules T{V}"),
 }
 

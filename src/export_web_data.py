@@ -98,7 +98,7 @@ def export_booster():
 
 
 def export_booster2():
-    """Second mini expansion 'Test Case' / 'Testfall' (booster2.py, formerly 'Hotfix 2'): the roles Management (counts as Sales, ability key CEO) and
+    """Second expansion 'Test Case' / 'Testfall' (booster2.py, formerly 'Hotfix 2'): the roles Management (counts as Sales, ability key CEO) and
     Training (counts as Consultant, ability key Training) and the award Year-End Closer."""
     return dict(
         version=B2.VERSION,

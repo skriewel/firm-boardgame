@@ -1,4 +1,4 @@
-# Raus damit! — Testfall (Mini-Erweiterung, Entwurf T0.3)
+# Raus damit! — Testfall (Erweiterung, Entwurf T0.3)
 
 *Zwei neue Rollen, eine neue Auszeichnung und 24 neue Kolleginnen und Kollegen. Ganz oben angesiedelt, ganz unten im Stapel, und dazwischen eine Pflichtschulung.*
 

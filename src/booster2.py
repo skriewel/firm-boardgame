@@ -1,4 +1,4 @@
-"""Card data for the second mini expansion "Test Case" / "Testfall" (formerly "Hotfix 2") — two role cards, an award and 24 main-deck cards, German + English.
+"""Card data for the second expansion "Test Case" / "Testfall" (formerly "Hotfix 2") — two role cards, an award and 24 main-deck cards, German + English.
 
 Used by make_booster2.py (print & play + rules), simulate.py (--hotfix2) and export_web_data.py (browser game).
 The roles are shuffled into the role cards (base game, and Change Request if used). Like the expansion roles, each counts

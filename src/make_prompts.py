@@ -211,7 +211,7 @@ M = {
     "staffing-year": "A long, happy queue of new hires walks into an office building through a revolving door, each carrying a cardboard box; a recruiter at the door hands out welcome mugs.",
     "billing-year": "An office worker proudly holds up a clipboard with a fully ticked time sheet while a happy accountant behind him catches a shower of invoices falling from the ceiling.",
     "customer-year": "A busy marketplace stall where many customers from utilities queue to hand over contract scrolls to a delighted salesperson; the queue stretches far into the background.",
-    # --- Mini expansion "Testfall" / "Test Case" (booster2.py, formerly "Hotfix 2")
+    # --- Expansion "Testfall" / "Test Case" (booster2.py, formerly "Hotfix 2")
     "management": "A beaming managing director in a mustard-gold suit stands at a lectern and points proudly at a large KPI chart on an easel; only one bar rises steeply and a small trophy with a ribbon sits right on top of it, while two employees in the background exchange knowing glances.",
     "training": "A cheerful trainer in a green cardigan stands at a flip chart showing a simple staircase of coloured bars, while a small junior developer climbs real stairs out of the chart and arrives at the top wearing a slightly bigger, more confident outfit; two colleagues in the audience take notes.",
     "year-end-closer": "A breathless salesperson in a gold tie sprints through a finish-line tape stretched across an office corridor, waving a signed contract scroll above his head; a giant wall calendar behind him shows the last page of the year, and colleagues cheer with confetti and party hats.",
