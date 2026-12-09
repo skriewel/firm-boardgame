@@ -676,3 +676,21 @@ Siegquote der Rolle Projektentwicklung, je 4000 Partien (`--set …`; TF = Testf
   Geschäftsführung / Training (Testfall): 49/52 % (2 P), 31/31 % (3 P), 23/23 % (4 P), 16/19 % (5 P mit CR). Die Projektentwicklung ist jetzt überall nah am fairen Wert.
 - **Offen:** Mit Change Request zu zweit ist jetzt die Rolle **Technische Projektleitung** am stärksten (56 % ohne, 61 % mit Testfall; die vier Technischen Projektleiter sind Projektentwickler, von denen sie profitiert). Vorher lag sie dort ähnlich hoch (56–58 %); beobachten.
 - **Regelvideo:** Der Sprechertext sagt „fehlende Sparten hinprogrammieren, für zwei Customizings“. Das bleibt richtig, das Ticket fehlt aber; beim nächsten Video-Neubau ergänzen (`make_video.py`, Zeile mit „hinprogrammieren“). Kein neues Video nötig (kleine Regeländerung).
+
+## Rolle Technische Projektleitung zu zweit (Analyse 9.12.2026, nur simuliert)
+
+Ausgangslage v0.12 (Change Request, 4000 Partien je Zeile; Technische Projektleitung ohne / mit Testfall): 2 P 56/61 %, 3 P 37/38 %, 4 P 26/30 %, 5 P 17/22 % (fair 50/33/25/20). Zu zweit hat jede Person 4 Aktionen, verkauft mehr und sammelt mehr 🔧; davon profitiert die Obergrenze bei der Migration.
+
+| Variante (ohne Testfall) | 2 P | 3 P | 4 P | 5 P |
+|---|---|---|---|---|
+| aktuell (Migration höchstens 4) | 56 % | 37 % | 26 % | 17 % |
+| Migration höchstens 5 (`tpl_mig_cap=5`) | 54 % | 35 % | 23 % | 16 % |
+| Migration höchstens 6 | 53 % | 32 % | 21 % | 15 % |
+| Obergrenze 1 je aktivem Vertrag (`tpl_mig_per_contract`) | 57 % | 41 % | 30 % | 21 % |
+| Gratis-Symbol höchstens 1× pro Verkauf / 1× / 2× pro Quartal | 55–56 % | 36–37 % | 26 % | 17 % |
+| nur zu zweit: Obergrenze 6 / 8 / keine (`tpl_mig_cap_2p`) | 53 / 51 / 49 % | 37 % | 26 % | 17 % |
+| dasselbe mit Testfall | 58 / 57 / 55 % | 38 % | 30 % | 22 % |
+
+- Das Gratis-Symbol spielt kaum eine Rolle; die Stärke ist die Obergrenze bei der Migration. Eine allgemein höhere Obergrenze trifft alle Personenzahlen (zu viert/fünft dann zu schwach).
+- Nur zu zweit wirkt eine eigene Obergrenze: „(zu zweit: keine Obergrenze)“ bringt 49 %, „(zu zweit: 8)“ 51 %. Mit Testfall bleibt die Rolle zu zweit trotzdem bei 55–57 %: Die vier Technischen Projektleiter (Projektentwickler) stärken sie zusätzlich.
+- **Offen:** Entscheidung Projektinhaber; ggf. zusätzlich ein Testfall-Hebel (z. B. Ersatzkarte wie bei der Projektentwicklung), noch nicht simuliert.

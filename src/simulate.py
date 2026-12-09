@@ -159,6 +159,12 @@ VARIANT.update(projdev_dm_mode="single", sector_paid=None)
 # sector_tix = 🎫 the Project Development role takes per sector it covers (base game v0.12: 1; before: 0).
 # pd_replace: with Testfall (--hotfix2) the replacement role card is used: 3 🔧, 0 🎫 per sector (booster2.SECTOR_TOOLS).
 VARIANT.update(sector_tix=1, pd_replace=True)
+# Test (Technical Project Lead role): tpl_mig_per_contract = migration cap is 1 per active contract instead of tpl_mig_cap.
+VARIANT.update(tpl_mig_per_contract=False)
+# Tests: tpl_free_per_sale = at most this many free extra icons per sale; tpl_free_per_q = per quarter (None = unlimited).
+VARIANT.update(tpl_free_per_sale=None, tpl_free_per_q=None)
+# Test: tpl_mig_cap_2p = migration cap of the Technical Project Lead role with 2 players only (None = tpl_mig_cap; 99 = no cap).
+VARIANT.update(tpl_mig_cap_2p=None)
 # events an employee shields its owner from (Testfall main-deck cards)
 EVENT_SHIELD = {"Merge Conflict": "DevOps Engineer", "Update During the Customer Demo": "DevOps Engineer"}
 # Data Protection Officer (Testfall): once per game an event doesn't affect you (events that change the shared product,
@@ -486,7 +492,7 @@ class Game:
                 cap[id(e)] = 2
             elif e.role == "Project Dev":
                 cap[id(e)] = e.uses
-            if p.role_key == "TPL" and e.role == "Project Dev":
+            if p.role_key == "TPL" and e.role == "Project Dev" and self.tpl_frees_left(p) > 0:
                 cap[id(e)] += 1  # TPL: each Project Dev covers 1 extra icon without an extra 🔧
 
         def mark(e):
@@ -534,7 +540,8 @@ class Game:
             return e.is_role or icon in e.skills
 
         missing.sort(key=lambda i: i != "🔌")  # hardest first
-        tpl_free = VARIANT.get("tpl_free_per_sale") or 99  # TPL: free extra icons per sale (99 = one per Project Dev)
+        tpl_free = min(VARIANT.get("tpl_free_per_sale") or 99, self.tpl_frees_left(p))  # TPL: free extra icons (99 = one per Project Dev)
+        tpl_free0 = tpl_free
         for icon in missing:
             cons = [e for e in avail if e.role == "Consultant" and can(e, icon)]
             devs = sorted((e for e in avail if e.role == "Project Dev" and can(e, icon)),
@@ -559,7 +566,12 @@ class Game:
                 return None
             mark(pd[0])
             tools += 1
-        return Obj(used=used, tools=tools, tix=tix, presale=presale, sect_cov=sect_cov)
+        return Obj(used=used, tools=tools, tix=tix, presale=presale, sect_cov=sect_cov, tpl_frees=tpl_free0 - tpl_free)
+
+    def tpl_frees_left(self, p):
+        if VARIANT["tpl_free_per_q"] is None:
+            return 99
+        return VARIANT["tpl_free_per_q"] - (getattr(p, "tpl_used", 0) if getattr(p, "tpl_q", None) == self.q else 0)
 
     def paid_tools(self, plan):
         """🔧 that earn project payout (variant: sector 🔧 may earn none)."""
@@ -660,6 +672,9 @@ class Game:
                     p.stars += st
                     self.log(f"  - {e.name}: +{st}★.")
         tl = self.tech_lead_cards(plan)
+        if getattr(plan, "tpl_frees", 0):
+            p.tpl_used = (p.tpl_used if getattr(p, "tpl_q", None) == self.q else 0) + plan.tpl_frees
+            p.tpl_q = self.q
         if tl:
             self.give(p, tl, "Tech Lead")
         if any(e.name == "Change Manager" for e in plan.used):
@@ -1243,7 +1258,10 @@ class Game:
                     ignore += VARIANT["projdev_ignore"]
                 units = max(0, units - ignore * (2 if dm else 1))
                 if p.role_key == "TPL":
-                    units = min(units, VARIANT.get("tpl_mig_cap", 3))
+                    cap = sum(1 for c in p.contracts if c.active) if VARIANT["tpl_mig_per_contract"] else VARIANT.get("tpl_mig_cap", 3)
+                    if self.n == 2 and VARIANT["tpl_mig_cap_2p"] is not None:
+                        cap = VARIANT["tpl_mig_cap_2p"]
+                    units = min(units, cap)
                 if units:
                     if self.q == 4:  # v0.2: Q4 only tickets (test switch: cards allowed; Testfall: Head of Finance)
                         pay_n = min(units, len(p.hand)) if VARIANT["q4_mig_cards"] or self.has(p, "Head of Finance") else 0
