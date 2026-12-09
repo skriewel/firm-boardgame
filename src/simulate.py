@@ -164,7 +164,7 @@ VARIANT.update(tpl_mig_per_contract=False)
 # Tests: tpl_free_per_sale = at most this many free extra icons per sale; tpl_free_per_q = per quarter (None = unlimited).
 VARIANT.update(tpl_free_per_sale=None, tpl_free_per_q=None)
 # Test: tpl_mig_cap_2p = migration cap of the Technical Project Lead role with 2 players only (None = tpl_mig_cap; 99 = no cap).
-VARIANT.update(tpl_mig_cap_2p=None)
+VARIANT.update(tpl_mig_cap_2p=6)  # E0.6: "at most 4 (2 players: 6)"
 # Test: tpl_ignore = instead of the cap, the Technical Project Lead role ignores up to this many of its 🔧 at migration (like Gantt Artist).
 VARIANT.update(tpl_ignore=None)
 # events an employee shields its owner from (Testfall main-deck cards)

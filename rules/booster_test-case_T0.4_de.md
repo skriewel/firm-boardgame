@@ -2,7 +2,7 @@
 
 *Zwei neue Rollen, eine neue Auszeichnung und 24 neue Kolleginnen und Kollegen. Ganz oben angesiedelt, ganz unten im Stapel, und dazwischen eine Pflichtschulung.*
 
-*Für das Grundspiel ab Regeln v0.12, mit oder ohne „Change Request“ (E0.5) und „Hotfix“. Kartendaten: `booster2.py`, Balance-Test: `python simulate.py --batch 4000 --players 3 --hotfix2 [--exp]`.*
+*Für das Grundspiel ab Regeln v0.12, mit oder ohne „Change Request“ (E0.6) und „Hotfix“. Kartendaten: `booster2.py`, Balance-Test: `python simulate.py --batch 4000 --players 3 --hotfix2 [--exp]`.*
 
 ## Idee
 

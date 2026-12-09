@@ -4,7 +4,7 @@ Arbeitsanweisungen für Claude-Instanzen (und Menschen), die an diesem Repo arbe
 
 Satirisches, kompetitives Kartenspiel über die fiktive Softwarefirma **FIRMA** und ihr Produkt **BIS** (Betriebsinformationssystem mit GIS und Fachmodulen für Versorger). Grundspiel, Erweiterungen „Change Request“ und „Testfall“ / „Test Case“ (Entwurf, früher Mini-Erweiterung „Hotfix 2“), Mini-Erweiterung „Hotfix“, jeweils Deutsch und Englisch, als Print & Play, Regel-PDF, Browserspiel und Regelvideo. Überblick und Build-Befehle: [README.md](README.md). Balance-Historie und offene Punkte: [docs/design_notes.md](docs/design_notes.md).
 
-**Aktueller Stand:** Grundspiel v0.12 · Change Request E0.5 · Hotfix H0.1 · Testfall T0.4. Die Versionsnummern stehen in `src/build_cards.py` (`VERSION`), `src/make_expansion.py` (`EXP`), `src/booster.py` und `src/booster2.py` (`VERSION`). Im Code heißt der Testfall weiter `booster2` bzw. `hotfix2` (Datei `booster2.py`, Simulator-Schalter `--hotfix2`, Browser-Option `hotfix2`), damit gespeicherte Einstellungen gültig bleiben; Dateien, Druck und alles Sichtbare heißen `test-case` bzw. Testfall / Test Case.
+**Aktueller Stand:** Grundspiel v0.12 · Change Request E0.6 · Hotfix H0.1 · Testfall T0.4. Die Versionsnummern stehen in `src/build_cards.py` (`VERSION`), `src/make_expansion.py` (`EXP`), `src/booster.py` und `src/booster2.py` (`VERSION`). Im Code heißt der Testfall weiter `booster2` bzw. `hotfix2` (Datei `booster2.py`, Simulator-Schalter `--hotfix2`, Browser-Option `hotfix2`), damit gespeicherte Einstellungen gültig bleiben; Dateien, Druck und alles Sichtbare heißen `test-case` bzw. Testfall / Test Case.
 
 ---
 

@@ -1,0 +1,598 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><title>Ship It! Change Request PnP E0.6</title><style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1d1d1d; }
+.page { width: 210mm; height: 297mm; page-break-after: always; position: relative; overflow: hidden; }
+.sheet { display: grid; grid-template-columns: repeat(3, 63mm); grid-template-rows: repeat(3, 88mm);
+         width: 189mm; margin: 16.5mm auto 0; }
+.card { width: 63mm; height: 88mm; border: 0.2mm dashed #999; position: relative; overflow: hidden;
+        padding: 2.6mm 3mm; background: #fff; }
+.card::before { content: ""; position: absolute; inset: 1.2mm; border: 0.6mm solid var(--c); border-radius: 2.5mm; pointer-events: none; }
+.id { position: absolute; right: 3mm; bottom: 1.7mm; font-size: 5pt; color: #999; }
+.name { font-weight: 700; line-height: 1.1; margin-top: 0.6mm; }
+.de { font-style: italic; color: #555; line-height: 1.1; font-size: 8.5pt; }
+.tag { background: #1d1d1d; color: #fff; font-size: 5.5pt; padding: 0 0.8mm; border-radius: 0.6mm; }
+/* main */
+.main .top { display: flex; align-items: center; gap: 1.5mm; }
+.main .cost { width: 7mm; height: 7mm; border-radius: 50%; background: var(--c); color: #fff; font-weight: 700;
+              display: flex; align-items: center; justify-content: center; font-size: 11pt; flex: none; }
+.main .role { font-size: 6.5pt; font-weight: 700; color: var(--c); letter-spacing: .3px; flex: 1; }
+.main .skills { font-size: 11pt; white-space: nowrap; }
+.main .art { height: 13mm; margin: 1mm 0; border-radius: 1.5mm; background: repeating-linear-gradient(45deg,#f1f1f1,#f1f1f1 2mm,#e8e8e8 2mm,#e8e8e8 4mm);
+             color: #bbb; font-size: 6pt; display: flex; align-items: center; justify-content: center; }
+.main .art.pic { height: 22mm; background: none; padding: 0; }
+.pic svg { width: 100%; height: 100%; display: block; border-radius: 1.5mm; }
+.pic img { width: 100%; height: 100%; display: block; border-radius: 1.5mm; object-fit: cover; object-position: 50% 30%; }
+/* customer: art grows into the free space; payouts, keywords and ★ sit in a tinted footer on the bottom edge */
+.card.cust { display: flex; flex-direction: column; }
+.cpic { flex: 1 1 0; min-height: 10mm; margin-top: 1.2mm; }
+.cfoot { margin: auto -1.8mm -1.4mm; padding: 1mm 2mm 1.2mm; background: #f3f5f8; border-top: 0.5mm dashed #888;
+         border-radius: 0 0 2mm 2mm; }
+.frow { display: flex; align-items: flex-end; gap: 2mm; margin-top: 0.8mm; }
+.cfoot .kw { margin: 0; flex: 1; padding-bottom: 1.6mm; }
+.spic.withfoot { bottom: 12.5mm; height: 24mm; }
+.spic { position: absolute; left: 3.2mm; right: 3.2mm; bottom: 9mm; height: 30mm; }
+.main .ability { font-size: 7pt; line-height: 1.2; min-height: 8mm; }
+.main .bottom { position: absolute; left: 1.2mm; right: 1.2mm; bottom: 1.2mm; height: 30mm; background: #f3f5f8;
+                border-top: 0.5mm dashed #888; padding: 1.5mm 2mm 0; border-radius: 0 0 2mm 2mm; }
+.main .bottom.module { background: #eaf4ec; }
+.brow { display: flex; align-items: center; gap: 1.5mm; }
+.btype { font-size: 6pt; font-weight: 700; color: #666; flex: 1; }
+.bicons { font-size: 12pt; }
+/* sector vs tech plates (v0.10 playtest feedback) */
+.chip { display: inline-flex; align-items: center; justify-content: center; width: 1.32em; height: 1.32em;
+        margin: 0 0.06em; line-height: 1; vertical-align: middle; }
+/* the emoji glyph is scaled down inside its plate: wide glyphs (🗺, 📡) stuck out of the circle and sat off-centre */
+.chip .gl { font-size: 0.74em; line-height: 1; display: block; text-align: center; letter-spacing: 0; }  /* the rows' letter-spacing added space after the glyph and pushed it left */
+.chip.sec .gl { font-size: 0.86em; }  /* square plates have room for a bigger glyph */
+.chip.sec { background: #fde3bf; border: 0.35mm solid #c47a1c; border-radius: 0.22em; }
+.chip.tec { background: #e2edfb; border: 0.35mm solid #4f7fbf; border-radius: 50%; }
+.cust .sect .chip, .coreicons .chip { margin: 0 0.12em; }
+.ship { font-size: 8pt; font-weight: 700; background: #fff; border: 0.3mm solid #888; border-radius: 1mm; padding: 0 1mm; }
+.stars { font-size: 10pt; font-weight: 700; color: #b08a1e; }
+.bname { font-weight: 700; line-height: 1.1; margin-top: 0.8mm; }
+.bde { font-style: italic; font-size: 7pt; color: #555; }
+.flavor { font-size: 6.3pt; font-style: italic; color: #666; margin-top: 0.8mm; line-height: 1.15; }
+/* customer */
+.chead { font-size: 6pt; font-weight: 700; color: #fff; background: var(--c); margin: -0.4mm -0.6mm 0; padding: 0.8mm 1.5mm; border-radius: 1.5mm; }
+.cust .req { margin: 1.2mm 0 1.2mm; text-align: center; }
+.cust .sect { font-size: 14pt; letter-spacing: 1mm; margin-bottom: 0.8mm; }  /* same plate height as the tech circles */
+.cust .tech { font-size: 14pt; letter-spacing: 0.6mm; }
+.stats { width: 100%; font-size: 7.5pt; border-collapse: collapse; }
+.stats td { padding: 0.4mm 0; border-bottom: 0.2mm solid #ddd; }
+.stats td:last-child { text-align: right; font-weight: 700; }
+.kw { font-size: 6.5pt; margin-top: 1.5mm; line-height: 1.25; color: #333; }
+.bigstar { font-size: 18pt; font-weight: 800; color: #b08a1e; line-height: 1; flex: none; }
+.std { display: block; font-size: 6pt; line-height: 1.15; color: #333; padding-left: 2mm; text-indent: -2mm; }
+.std b { color: var(--c); }
+.stdblock { display: block; }
+.stdblock.withab { border-bottom: 0.2mm solid #ccc; padding-bottom: 0.5mm; margin-bottom: 0.6mm; }
+/* simple */
+.simple .body { font-size: 8pt; line-height: 1.3; margin-top: 2mm; }
+.simple .body p { margin: 0 0 1.5mm; }
+.simple .foot { position: absolute; left: 3.5mm; right: 3.5mm; bottom: 4mm; }
+.small { font-size: 6.5pt; color: #555; }
+.coreicons { font-size: 22pt; text-align: center; margin: 3mm 0; letter-spacing: 1.5mm; }
+.aid { font-size: 6.6pt; padding-left: 4mm; margin: 0; line-height: 1.3; }
+.aid li { margin-bottom: 1.2mm; }
+/* tokens / score */
+.tokens h2, .score h1 { font-size: 12pt; text-align: center; margin: 10mm 0 4mm; }
+.tokgrid { display: grid; grid-template-columns: repeat(10, 17mm); gap: 1.5mm; justify-content: center; }
+.tok { width: 17mm; height: 17mm; border-radius: 50%; border: 0.4mm dashed #888; display: flex; align-items: center;
+       justify-content: center; font-size: 15pt; font-weight: 800; }
+.tok.tk { background: #fff3c4; } .tok.wr { background: #dbe8f7; font-size: 20pt; }
+.tok.s1 { background: #fbf1d3; color: #8a6a10; } .tok.s3 { background: #f2d98c; color: #6b5009; }
+.pad { width: 180mm; margin: 0 auto 6mm; border-collapse: collapse; font-size: 9pt; }
+.pad th, .pad td { border: 0.3mm solid #555; height: 8.5mm; padding: 0 2mm; }
+.pad th { text-align: left; width: 72mm; background: #f1f1f1; }
+.score p { text-align: center; }
+.cover { padding: 25mm 22mm; }
+.cover h1 { font-size: 26pt; margin: 0; } .cover h2 { font-weight: 400; margin-top: 2mm; }
+.cover li { margin-bottom: 2mm; }
+
+.nosect { font-size: 7.5pt; color: #777; letter-spacing: 0; font-style: italic; }
+.objstars { font-size: 20pt; font-weight: 800; color: #b08a1e; text-align: center; margin: 2mm 0; }
+.score .pad th, .score .pad td { height: 7.4mm; }
+.score .pad th { width: 66mm; }
+.cover h3 { margin-top: 8mm; font-size: 11pt; }
+
+img.ic { height: 1.15em; width: 1.15em; vertical-align: -0.22em; display: inline-block; object-fit: contain; }
+</style></head><body><section class="page cover"><h1>Ship It! — Change Request</h1><h2>The expansion · New colleagues, new customers · Print &amp; Play E0.6 (playtest prototype)</h2>
+<ul>
+<li>52 cards: 4 roles, 10 customers, 11 events, 7 awards</li>
+<li>Optional modules: 13 target agreements, 7 year mottos</li>
+<li>Score pad with the extra rows and a column for 5 players at the end</li>
+<li>10 extra ticket tokens for 5-player games (at the bottom of this page)</li>
+</ul>
+<p>Print on A4 at <b>100% / actual size</b>. Cards are 63 × 88 mm, as in the base game. Card IDs start with
+<b>X</b>, so you can sort the expansion out again.</p>
+<p>Requires the base game (rules v0.11). Expansion rules: <code>rules_change-request_E0.6_en.pdf</code>. With Change Request, up to <b>5 players</b> can play.</p>
+<h3>Extra ticket tokens (for 5 players)</h3><div class="tokgrid"><div class="tok tk"><img class="ic" src="../../assets/icons/ticket.png" alt="🎫"></div><div class="tok tk"><img class="ic" src="../../assets/icons/ticket.png" alt="🎫"></div><div class="tok tk"><img class="ic" src="../../assets/icons/ticket.png" alt="🎫"></div><div class="tok tk"><img class="ic" src="../../assets/icons/ticket.png" alt="🎫"></div><div class="tok tk"><img class="ic" src="../../assets/icons/ticket.png" alt="🎫"></div><div class="tok tk"><img class="ic" src="../../assets/icons/ticket.png" alt="🎫"></div><div class="tok tk"><img class="ic" src="../../assets/icons/ticket.png" alt="🎫"></div><div class="tok tk"><img class="ic" src="../../assets/icons/ticket.png" alt="🎫"></div><div class="tok tk"><img class="ic" src="../../assets/icons/ticket.png" alt="🎫"></div><div class="tok tk"><img class="ic" src="../../assets/icons/ticket.png" alt="🎫"></div></div></section><section class="page"><div class="sheet">
+<div class="card simple" style="--c:#7b4fa8">
+  <div class="chead">ROLE · SUPPORT</div>
+  <div class="name" style="font-size:11.0pt">QA / Testing</div>
+  <div class="body"><p>Counts as <b>Support</b> with the skills <img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱">.</p><p><span class="stdblock withab"><span class="std"><b>Close tickets:</b> remove 1 <img class="ic" src="../../assets/icons/ticket.png" alt="🎫">.</span></span><b class=tag>ACTION</b> Exhaust your role card: test a pending card or a contract with <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> of another player. They take 1 <img class="ic" src="../../assets/icons/ticket.png" alt="🎫">, you gain 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> (&quot;Bug found&quot;).</p></div>
+  <div class="pic spic withfoot"><img src="../../assets/art_print/qa-testing.jpg" alt=""></div>
+  <div class="flavor foot">“Works on my machine is not a test result.”</div>
+  <div class="id">XR1</div>
+</div>
+<div class="card simple" style="--c:#c0562b">
+  <div class="chead">ROLE · PROJECT DEV</div>
+  <div class="name" style="font-size:11.0pt">Technical Project Lead</div>
+  <div class="body"><p>Counts as <b>Project Dev</b> with the skills <img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱">.</p><p><span class="stdblock withab"><span class="std"><b>Sell:</b> covers 1 of its tech icons, +1 <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> on the contract.</span><span class="std"><b>Book hours:</b> draw 2 cards instead of 1.</span></span>When selling, each Project Dev you use covers 1 additional tech icon without an extra <img class="ic" src="../../assets/icons/customizing.png" alt="🔧">. At migration, your <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> cost at most 4 in total (2 players: 6).</p></div>
+  <div class="pic spic withfoot"><img src="../../assets/art_print/technical-project-lead.jpg" alt=""></div>
+  <div class="flavor foot">“Let me quickly sort that out with the customer.”</div>
+  <div class="id">XR2</div>
+</div>
+<div class="card simple" style="--c:#5b6470">
+  <div class="chead">ROLE · PROJECT MANAGER</div>
+  <div class="name" style="font-size:11.0pt">Administration</div>
+  <div class="body"><p>Counts as <b>Project Manager</b> with the skills <img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱">.</p><p>Hiring and upgrading cost you 1 less (min. 0). Hand limit 9 instead of 7. Game end: 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> per 2 cards in hand (instead of per 3).</p></div>
+  <div class="pic spic withfoot"><img src="../../assets/art_print/administration.jpg" alt=""></div>
+  <div class="flavor foot">“Please book your hours by Friday.”</div>
+  <div class="id">XR3</div>
+</div>
+<div class="card simple" style="--c:#2f6fb5">
+  <div class="chead">ROLE · STANDARD DEV</div>
+  <div class="name" style="font-size:11.0pt">Product Management</div>
+  <div class="body"><p>Counts as <b>Standard Dev</b> with the skills <img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱">.</p><p><span class="stdblock withab"><span class="std"><b>Ship:</b> modules; features with a matching tech icon.</span><span class="std"><b>Standardize:</b> pay 1 card, −1 <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> anywhere, +1<img class="ic" src="../../assets/icons/victory-point.png" alt="★">.</span></span>When you ship a card with an icon that a contract in the market requires more often than the product provides it: +1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> (&quot;Roadmap delivered&quot;).</p></div>
+  <div class="pic spic withfoot"><img src="../../assets/art_print/product-management.jpg" alt=""></div>
+  <div class="flavor foot">“It&#x27;s on the roadmap. Since 2019.”</div>
+  <div class="id">XR4</div>
+</div>
+<div class="card simple" style="--c:#a33b3b">
+  <div class="chead">EVENT</div>
+  <div class="name" style="font-size:11.0pt">Municipal Heat Planning</div>
+  <div class="body"><p><img class="ic" src="../../assets/icons/sector-heat.png" alt="♨"> contracts taken this quarter: project payout +2.</p></div>
+  <div class="pic spic"><img src="../../assets/art_print/municipal-heat-planning.jpg" alt=""></div>
+  
+  <div class="id">XE01</div>
+</div>
+<div class="card simple" style="--c:#a33b3b">
+  <div class="chead">EVENT</div>
+  <div class="name" style="font-size:11.0pt">Skills Shortage</div>
+  <div class="body"><p>This quarter, hiring and upgrading cost +1.</p></div>
+  <div class="pic spic"><img src="../../assets/art_print/skills-shortage.jpg" alt=""></div>
+  
+  <div class="id">XE02</div>
+</div>
+<div class="card simple" style="--c:#a33b3b">
+  <div class="chead">EVENT</div>
+  <div class="name" style="font-size:11.0pt">Release Postponed</div>
+  <div class="body"><p>No Service Release this quarter: pending cards stay pending, no migration.</p></div>
+  <div class="pic spic"><img src="../../assets/art_print/release-postponed.jpg" alt=""></div>
+  
+  <div class="id">XE03</div>
+</div>
+<div class="card simple" style="--c:#a33b3b">
+  <div class="chead">EVENT</div>
+  <div class="name" style="font-size:11.0pt">Penetration Test</div>
+  <div class="body"><p>Each player with a <img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"> contract takes 1 <img class="ic" src="../../assets/icons/ticket.png" alt="🎫">, unless &#x27;Single Sign-On&#x27; is released.</p></div>
+  <div class="pic spic"><img src="../../assets/art_print/penetration-test.jpg" alt=""></div>
+  
+  <div class="id">XE04</div>
+</div>
+<div class="card simple" style="--c:#a33b3b">
+  <div class="chead">EVENT</div>
+  <div class="name" style="font-size:11.0pt">License Audit</div>
+  <div class="body"><p>The player(s) with the most contracts discard 2 cards.</p></div>
+  <div class="pic spic"><img src="../../assets/art_print/license-audit.jpg" alt=""></div>
+  
+  <div class="id">XE05</div>
+</div></div></section><section class="page"><div class="sheet">
+<div class="card simple" style="--c:#a33b3b">
+  <div class="chead">EVENT</div>
+  <div class="name" style="font-size:11.0pt">Christmas Party</div>
+  <div class="body"><p>Each player removes 1 <img class="ic" src="../../assets/icons/ticket.png" alt="🎫">. (Scheduling took until March.)</p></div>
+  <div class="pic spic"><img src="../../assets/art_print/christmas-party.jpg" alt=""></div>
+  
+  <div class="id">XE06</div>
+</div>
+<div class="card simple" style="--c:#a33b3b">
+  <div class="chead">EVENT</div>
+  <div class="name" style="font-size:11.0pt">Autumn Storm</div>
+  <div class="body"><p>The tree is on the overhead line. Each player with a <img class="ic" src="../../assets/icons/sector-electricity.png" alt="⚡"> or <img class="ic" src="../../assets/icons/sector-telecom.png" alt="📡"> contract takes 1 <img class="ic" src="../../assets/icons/ticket.png" alt="🎫"> — unless they have a Tree assessment contract: then they gain 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> instead (&quot;Told you so&quot;).</p></div>
+  <div class="pic spic"><img src="../../assets/art_print/autumn-storm.jpg" alt=""></div>
+  
+  <div class="id">XE07</div>
+</div>
+<div class="card simple" style="--c:#a33b3b">
+  <div class="chead">EVENT</div>
+  <div class="name" style="font-size:11.0pt">New Org Chart</div>
+  <div class="body"><p>Mandatory workshop: each player discards 1 card. Nothing else changes.</p></div>
+  <div class="pic spic"><img src="../../assets/art_print/new-org-chart.jpg" alt=""></div>
+  
+  <div class="id">XE08</div>
+</div>
+<div class="card simple" style="--c:#a33b3b">
+  <div class="chead">EVENT</div>
+  <div class="name" style="font-size:9.3pt">Intern Deletes the Test Database</div>
+  <div class="body"><p>The most recently released card becomes pending again (turn it sideways).</p></div>
+  <div class="pic spic"><img src="../../assets/art_print/intern-deletes-the-test-database.jpg" alt=""></div>
+  
+  <div class="id">XE09</div>
+</div>
+<div class="card simple" style="--c:#a33b3b">
+  <div class="chead">EVENT</div>
+  <div class="name" style="font-size:11.0pt">Hackathon</div>
+  <div class="body"><p>This quarter, everyone may ship one card for free (ship cost 0).</p></div>
+  <div class="pic spic"><img src="../../assets/art_print/hackathon.jpg" alt=""></div>
+  
+  <div class="id">XE10</div>
+</div>
+<div class="card simple" style="--c:#a33b3b">
+  <div class="chead">EVENT</div>
+  <div class="name" style="font-size:11.0pt">User Conference</div>
+  <div class="body"><p>Reveal 2 extra contracts into the market this quarter. (The buffet was great. The roadmap slides less so.)</p></div>
+  <div class="pic spic"><img src="../../assets/art_print/user-conference.jpg" alt=""></div>
+  
+  <div class="id">XE11</div>
+</div>
+<div class="card simple" style="--c:#b08a1e">
+  <div class="chead">AWARD · EMPLOYEE OF THE YEAR</div>
+  <div class="name" style="font-size:11.0pt">Release Hero</div>
+  <div class="body"><p>Most repository cards with ship cost 2+.</p><p class=small>Winner 3<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> · ties 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> each · a value of 0 never wins (except Ticket Hero).</p></div>
+  <div class="pic spic"><img src="../../assets/art_print/release-hero.jpg" alt=""></div>
+  
+  <div class="id">XA1</div>
+</div>
+<div class="card simple" style="--c:#b08a1e">
+  <div class="chead">AWARD · EMPLOYEE OF THE YEAR</div>
+  <div class="name" style="font-size:11.0pt">Field Service Pro</div>
+  <div class="body"><p>Most <img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"> required by your contracts.</p><p class=small>Winner 3<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> · ties 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> each · a value of 0 never wins (except Ticket Hero).</p></div>
+  <div class="pic spic"><img src="../../assets/art_print/field-service-pro.jpg" alt=""></div>
+  
+  <div class="id">XA2</div>
+</div>
+<div class="card simple" style="--c:#b08a1e">
+  <div class="chead">AWARD · EMPLOYEE OF THE YEAR</div>
+  <div class="name" style="font-size:11.0pt">Key Account Hero</div>
+  <div class="body"><p>Most contracts with <img class="ic" src="../../assets/icons/victory-point.png" alt="★">6 or more.</p><p class=small>Winner 3<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> · ties 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> each · a value of 0 never wins (except Ticket Hero).</p></div>
+  <div class="pic spic"><img src="../../assets/art_print/key-account-hero.jpg" alt=""></div>
+  
+  <div class="id">XA3</div>
+</div></div></section><section class="page"><div class="sheet">
+<div class="card simple" style="--c:#b08a1e">
+  <div class="chead">AWARD · EMPLOYEE OF THE YEAR</div>
+  <div class="name" style="font-size:11.0pt">License Champion</div>
+  <div class="body"><p>Highest total license fee of your contracts.</p><p class=small>Winner 3<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> · ties 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> each · a value of 0 never wins (except Ticket Hero).</p></div>
+  <div class="pic spic"><img src="../../assets/art_print/license-champion.jpg" alt=""></div>
+  
+  <div class="id">XA4</div>
+</div>
+<div class="card simple" style="--c:#b08a1e">
+  <div class="chead">AWARD · EMPLOYEE OF THE YEAR</div>
+  <div class="name" style="font-size:11.0pt">Customer Variety</div>
+  <div class="body"><p>Most different customer types.</p><p class=small>Winner 3<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> · ties 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> each · a value of 0 never wins (except Ticket Hero).</p></div>
+  <div class="pic spic"><img src="../../assets/art_print/customer-variety.jpg" alt=""></div>
+  
+  <div class="id">XA5</div>
+</div>
+<div class="card simple" style="--c:#b08a1e">
+  <div class="chead">AWARD · EMPLOYEE OF THE YEAR</div>
+  <div class="name" style="font-size:11.0pt">Maintenance Champion</div>
+  <div class="body"><p>Highest total maintenance of your contracts.</p><p class=small>Winner 3<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> · ties 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> each · a value of 0 never wins (except Ticket Hero).</p></div>
+  <div class="pic spic"><img src="../../assets/art_print/maintenance-champion.jpg" alt=""></div>
+  
+  <div class="id">XA6</div>
+</div>
+<div class="card simple" style="--c:#b08a1e">
+  <div class="chead">AWARD · EMPLOYEE OF THE YEAR</div>
+  <div class="name" style="font-size:11.0pt">Lean Organisation</div>
+  <div class="body"><p>Fewest employees (you need at least 1 contract).</p><p class=small>Winner 3<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> · ties 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> each · a value of 0 never wins (except Ticket Hero).</p></div>
+  <div class="pic spic"><img src="../../assets/art_print/lean-organisation.jpg" alt=""></div>
+  
+  <div class="id">XA7</div>
+</div>
+<div class="card cust" style="--c:#6b7f2a">
+  <div class="chead">CUSTOMER · ENGINEERING FIRM</div>
+  <div class="name" style="font-size:8.9pt">Engineering Firm Oak &amp; Partners</div>
+  <div class="pic cpic"><img src="../../assets/art_print/engineering-firm-oak-partners.jpg" alt=""></div>
+  <div class="req"><div class="sect"><span class="nosect">no sector needed</span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"></span></span></div></div>
+  <div class="cfoot">
+    <table class="stats">
+      <tr><td>License fee</td><td>1 card</td></tr>
+      <tr><td>Project payout</td><td>2 / <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"></td></tr>
+      <tr><td>Maintenance</td><td>1 / quarter</td></tr>
+    </table>
+    <div class="frow"><div class="bigstar"><img class="ic" src="../../assets/icons/victory-point.png" alt="★">3</div><div class="kw"><div>Tree assessment: identifies hazard trees near power lines (see event &#x27;Autumn Storm&#x27;).</div></div></div>
+  </div>
+  <div class="id">XC01</div>
+</div>
+<div class="card cust" style="--c:#6b7f2a">
+  <div class="chead">CUSTOMER · ENGINEERING FIRM</div>
+  <div class="name" style="font-size:10.5pt">Surveyors Plumb &amp; Sons</div>
+  <div class="pic cpic"><img src="../../assets/art_print/surveyors-plumb-sons.jpg" alt=""></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="../../assets/icons/sector-telecom.png" alt="📡"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"></span></span></div></div>
+  <div class="cfoot">
+    <table class="stats">
+      <tr><td>License fee</td><td>2 cards</td></tr>
+      <tr><td>Project payout</td><td>2 / <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"></td></tr>
+      <tr><td>Maintenance</td><td>1 / quarter</td></tr>
+    </table>
+    <div class="frow"><div class="bigstar"><img class="ic" src="../../assets/icons/victory-point.png" alt="★">5</div><div class="kw"></div></div>
+  </div>
+  <div class="id">XC02</div>
+</div>
+<div class="card cust" style="--c:#6b7f2a">
+  <div class="chead">CUSTOMER · ENGINEERING FIRM</div>
+  <div class="name" style="font-size:8.9pt">Planning Office Criss &amp; Cross</div>
+  <div class="pic cpic"><img src="../../assets/art_print/planning-office-criss-cross.jpg" alt=""></div>
+  <div class="req"><div class="sect"><span class="nosect">no sector needed</span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"></span></span></div></div>
+  <div class="cfoot">
+    <table class="stats">
+      <tr><td>License fee</td><td>1 card</td></tr>
+      <tr><td>Project payout</td><td>2 / <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"></td></tr>
+      <tr><td>Maintenance</td><td>1 / quarter</td></tr>
+    </table>
+    <div class="frow"><div class="bigstar"><img class="ic" src="../../assets/icons/victory-point.png" alt="★">2</div><div class="kw"></div></div>
+  </div>
+  <div class="id">XC03</div>
+</div>
+<div class="card cust" style="--c:#3d4f8a">
+  <div class="chead">CUSTOMER · IT SERVICE PROVIDER</div>
+  <div class="name" style="font-size:8.9pt">Municipal IT Service Provider</div>
+  <div class="pic cpic"><img src="../../assets/art_print/municipal-it-service-provider.jpg" alt=""></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="../../assets/icons/sector-electricity.png" alt="⚡"></span></span><span class="chip sec"><span class="gl"><img class="ic" src="../../assets/icons/sector-water.png" alt="💧"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"></span></span></div></div>
+  <div class="cfoot">
+    <table class="stats">
+      <tr><td>License fee</td><td>3 cards</td></tr>
+      <tr><td>Project payout</td><td>2 / <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"></td></tr>
+      <tr><td>Maintenance</td><td>3 / quarter</td></tr>
+    </table>
+    <div class="frow"><div class="bigstar"><img class="ic" src="../../assets/icons/victory-point.png" alt="★">5</div><div class="kw"><div>Partner: runs BIS for its own customers. At every Service Release, take 1 <img class="ic" src="../../assets/icons/ticket.png" alt="🎫">.</div></div></div>
+  </div>
+  <div class="id">XC04</div>
+</div>
+<div class="card cust" style="--c:#3d4f8a">
+  <div class="chead">CUSTOMER · IT SERVICE PROVIDER</div>
+  <div class="name" style="font-size:8.9pt">Systems House Grid &amp; Works</div>
+  <div class="pic cpic"><img src="../../assets/art_print/systems-house-grid-works.jpg" alt=""></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="../../assets/icons/sector-electricity.png" alt="⚡"></span></span><span class="chip sec"><span class="gl"><img class="ic" src="../../assets/icons/sector-telecom.png" alt="📡"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"></span></span></div></div>
+  <div class="cfoot">
+    <table class="stats">
+      <tr><td>License fee</td><td>2 cards</td></tr>
+      <tr><td>Project payout</td><td>2 / <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"></td></tr>
+      <tr><td>Maintenance</td><td>3 / quarter</td></tr>
+    </table>
+    <div class="frow"><div class="bigstar"><img class="ic" src="../../assets/icons/victory-point.png" alt="★">5</div><div class="kw"><div>Partner: runs BIS for its own customers. At every Service Release, take 1 <img class="ic" src="../../assets/icons/ticket.png" alt="🎫">.</div></div></div>
+  </div>
+  <div class="id">XC05</div>
+</div></div></section><section class="page"><div class="sheet">
+<div class="card cust" style="--c:#3a8f6b">
+  <div class="chead">CUSTOMER · SMALL MUNICIPAL UTILITY</div>
+  <div class="name" style="font-size:8.9pt">Municipal Utility Posemuckel</div>
+  <div class="pic cpic"><img src="../../assets/art_print/municipal-utility-posemuckel.jpg" alt=""></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="../../assets/icons/sector-electricity.png" alt="⚡"></span></span><span class="chip sec"><span class="gl"><img class="ic" src="../../assets/icons/sector-water.png" alt="💧"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"></span></span></div></div>
+  <div class="cfoot">
+    <table class="stats">
+      <tr><td>License fee</td><td>2 cards</td></tr>
+      <tr><td>Project payout</td><td>2 / <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"></td></tr>
+      <tr><td>Maintenance</td><td>1 / quarter</td></tr>
+    </table>
+    <div class="frow"><div class="bigstar"><img class="ic" src="../../assets/icons/victory-point.png" alt="★">4</div><div class="kw"><div>Pilot customer: when selling, pending cards count as released.</div></div></div>
+  </div>
+  <div class="id">XC06</div>
+</div>
+<div class="card cust" style="--c:#3a8f6b">
+  <div class="chead">CUSTOMER · SMALL MUNICIPAL UTILITY</div>
+  <div class="name" style="font-size:8.9pt">Municipal Utility Dingenskirchen</div>
+  <div class="pic cpic"><img src="../../assets/art_print/municipal-utility-dingenskirchen.jpg" alt=""></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="../../assets/icons/sector-gas.png" alt="🔥"></span></span><span class="chip sec"><span class="gl"><img class="ic" src="../../assets/icons/sector-heat.png" alt="♨"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"></span></span></div></div>
+  <div class="cfoot">
+    <table class="stats">
+      <tr><td>License fee</td><td>0 cards</td></tr>
+      <tr><td>Project payout</td><td>4 / <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"></td></tr>
+      <tr><td>Maintenance</td><td>1 / quarter</td></tr>
+    </table>
+    <div class="frow"><div class="bigstar"><img class="ic" src="../../assets/icons/victory-point.png" alt="★">5</div><div class="kw"><div>Customer since 1998: no license fee, but projects pay double.</div></div></div>
+  </div>
+  <div class="id">XC07</div>
+</div>
+<div class="card cust" style="--c:#2f6fb5">
+  <div class="chead">CUSTOMER · REGIONAL SUPPLIER</div>
+  <div class="name" style="font-size:7.6pt">Grid Company Centre (freshly spun off)</div>
+  <div class="pic cpic"><img src="../../assets/art_print/grid-company-centre-freshly-spun-off.jpg" alt=""></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="../../assets/icons/sector-electricity.png" alt="⚡"></span></span><span class="chip sec"><span class="gl"><img class="ic" src="../../assets/icons/sector-gas.png" alt="🔥"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"></span></span></div></div>
+  <div class="cfoot">
+    <table class="stats">
+      <tr><td>License fee</td><td>3 cards</td></tr>
+      <tr><td>Project payout</td><td>3 / <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"></td></tr>
+      <tr><td>Maintenance</td><td>1 / quarter</td></tr>
+    </table>
+    <div class="frow"><div class="bigstar"><img class="ic" src="../../assets/icons/victory-point.png" alt="★">5</div><div class="kw"><div>Like the old system: must take ≥1 <img class="ic" src="../../assets/icons/customizing.png" alt="🔧">.</div></div></div>
+  </div>
+  <div class="id">XC08</div>
+</div>
+<div class="card cust" style="--c:#2f6fb5">
+  <div class="chead">CUSTOMER · REGIONAL SUPPLIER</div>
+  <div class="name" style="font-size:8.9pt">Heat Transition Cooperative</div>
+  <div class="pic cpic"><img src="../../assets/art_print/heat-transition-cooperative.jpg" alt=""></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="../../assets/icons/sector-heat.png" alt="♨"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-gis.png" alt="🗺"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-business-app.png" alt="📊"></span></span></div></div>
+  <div class="cfoot">
+    <table class="stats">
+      <tr><td>License fee</td><td>1 card</td></tr>
+      <tr><td>Project payout</td><td>3 / <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"></td></tr>
+      <tr><td>Maintenance</td><td>1 / quarter</td></tr>
+    </table>
+    <div class="frow"><div class="bigstar"><img class="ic" src="../../assets/icons/victory-point.png" alt="★">4</div><div class="kw"><div>Funding deadline: discarded at the Retro of its quarter.</div></div></div>
+  </div>
+  <div class="id">XC09</div>
+</div>
+<div class="card cust" style="--c:#3d4f8a">
+  <div class="chead">CUSTOMER · IT SERVICE PROVIDER</div>
+  <div class="name" style="font-size:8.9pt">Municipal Data Centre South</div>
+  <div class="pic cpic"><img src="../../assets/art_print/municipal-data-centre-south.jpg" alt=""></div>
+  <div class="req"><div class="sect"><span class="chip sec"><span class="gl"><img class="ic" src="../../assets/icons/sector-water.png" alt="💧"></span></span><span class="chip sec"><span class="gl"><img class="ic" src="../../assets/icons/sector-heat.png" alt="♨"></span></span></div><div class="tech"><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌"></span></span><span class="chip tec"><span class="gl"><img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱"></span></span></div></div>
+  <div class="cfoot">
+    <table class="stats">
+      <tr><td>License fee</td><td>2 cards</td></tr>
+      <tr><td>Project payout</td><td>2 / <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"></td></tr>
+      <tr><td>Maintenance</td><td>3 / quarter</td></tr>
+    </table>
+    <div class="frow"><div class="bigstar"><img class="ic" src="../../assets/icons/victory-point.png" alt="★">5</div><div class="kw"><div>Partner: runs BIS for its own customers. At every Service Release, take 1 <img class="ic" src="../../assets/icons/ticket.png" alt="🎫">.</div></div></div>
+  </div>
+  <div class="id">XC10</div>
+</div>
+<div class="card simple" style="--c:#1f7a8c">
+  <div class="chead">TARGET AGREEMENT · SECRET</div>
+  <div class="name" style="font-size:11.0pt">Municipal Caretaker</div>
+  <div class="body"><p>At least 2 small municipal utility contracts.</p><div class=objstars>+3<img class="ic" src="../../assets/icons/victory-point.png" alt="★"></div><p class=small>Reveal only at game end.</p></div>
+  <div class="pic spic withfoot"><img src="../../assets/art_print/municipal-caretaker.jpg" alt=""></div>
+  <div class="flavor foot">“Agreed in February. Nobody remembers in December.”</div>
+  <div class="id">XZ01</div>
+</div>
+<div class="card simple" style="--c:#1f7a8c">
+  <div class="chead">TARGET AGREEMENT · SECRET</div>
+  <div class="name" style="font-size:11.0pt">Release Cadence</div>
+  <div class="body"><p>At least 4 cards in your repository.</p><div class=objstars>+3<img class="ic" src="../../assets/icons/victory-point.png" alt="★"></div><p class=small>Reveal only at game end.</p></div>
+  <div class="pic spic withfoot"><img src="../../assets/art_print/release-cadence.jpg" alt=""></div>
+  <div class="flavor foot">“Agreed in February. Nobody remembers in December.”</div>
+  <div class="id">XZ02</div>
+</div>
+<div class="card simple" style="--c:#1f7a8c">
+  <div class="chead">TARGET AGREEMENT · SECRET</div>
+  <div class="name" style="font-size:11.0pt">Ticket Discipline</div>
+  <div class="body"><p>At most 1 <img class="ic" src="../../assets/icons/ticket.png" alt="🎫">.</p><div class=objstars>+4<img class="ic" src="../../assets/icons/victory-point.png" alt="★"></div><p class=small>Reveal only at game end.</p></div>
+  <div class="pic spic withfoot"><img src="../../assets/art_print/ticket-discipline.jpg" alt=""></div>
+  <div class="flavor foot">“Agreed in February. Nobody remembers in December.”</div>
+  <div class="id">XZ03</div>
+</div>
+<div class="card simple" style="--c:#1f7a8c">
+  <div class="chead">TARGET AGREEMENT · SECRET</div>
+  <div class="name" style="font-size:11.0pt">Sector Spread</div>
+  <div class="body"><p>Contracts in at least 4 different sectors.</p><div class=objstars>+4<img class="ic" src="../../assets/icons/victory-point.png" alt="★"></div><p class=small>Reveal only at game end.</p></div>
+  <div class="pic spic withfoot"><img src="../../assets/art_print/sector-spread.jpg" alt=""></div>
+  <div class="flavor foot">“Agreed in February. Nobody remembers in December.”</div>
+  <div class="id">XZ04</div>
+</div></div></section><section class="page"><div class="sheet">
+<div class="card simple" style="--c:#1f7a8c">
+  <div class="chead">TARGET AGREEMENT · SECRET</div>
+  <div class="name" style="font-size:11.0pt">Innovation Driver</div>
+  <div class="body"><p>At least 2 <img class="ic" src="../../assets/icons/data-model-change.png" alt="🧬"> cards in your repository.</p><div class=objstars>+4<img class="ic" src="../../assets/icons/victory-point.png" alt="★"></div><p class=small>Reveal only at game end.</p></div>
+  <div class="pic spic withfoot"><img src="../../assets/art_print/innovation-driver.jpg" alt=""></div>
+  <div class="flavor foot">“Agreed in February. Nobody remembers in December.”</div>
+  <div class="id">XZ05</div>
+</div>
+<div class="card simple" style="--c:#1f7a8c">
+  <div class="chead">TARGET AGREEMENT · SECRET</div>
+  <div class="name" style="font-size:11.0pt">Full Team</div>
+  <div class="body"><p>At least 3 employees in your team.</p><div class=objstars>+3<img class="ic" src="../../assets/icons/victory-point.png" alt="★"></div><p class=small>Reveal only at game end.</p></div>
+  <div class="pic spic withfoot"><img src="../../assets/art_print/full-team.jpg" alt=""></div>
+  <div class="flavor foot">“Agreed in February. Nobody remembers in December.”</div>
+  <div class="id">XZ06</div>
+</div>
+<div class="card simple" style="--c:#1f7a8c">
+  <div class="chead">TARGET AGREEMENT · SECRET</div>
+  <div class="name" style="font-size:11.0pt">Big Fish</div>
+  <div class="body"><p>At least 1 contract with <img class="ic" src="../../assets/icons/victory-point.png" alt="★">7 or more.</p><div class=objstars>+3<img class="ic" src="../../assets/icons/victory-point.png" alt="★"></div><p class=small>Reveal only at game end.</p></div>
+  <div class="pic spic withfoot"><img src="../../assets/art_print/big-fish.jpg" alt=""></div>
+  <div class="flavor foot">“Agreed in February. Nobody remembers in December.”</div>
+  <div class="id">XZ07</div>
+</div>
+<div class="card simple" style="--c:#1f7a8c">
+  <div class="chead">TARGET AGREEMENT · SECRET</div>
+  <div class="name" style="font-size:11.0pt">Interface Champion</div>
+  <div class="body"><p>Your contracts require at least 4 <img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌">.</p><div class=objstars>+4<img class="ic" src="../../assets/icons/victory-point.png" alt="★"></div><p class=small>Reveal only at game end.</p></div>
+  <div class="pic spic withfoot"><img src="../../assets/art_print/interface-champion.jpg" alt=""></div>
+  <div class="flavor foot">“Agreed in February. Nobody remembers in December.”</div>
+  <div class="id">XZ08</div>
+</div>
+<div class="card simple" style="--c:#1f7a8c">
+  <div class="chead">TARGET AGREEMENT · SECRET</div>
+  <div class="name" style="font-size:11.0pt">Field Force</div>
+  <div class="body"><p>Your contracts require at least 3 <img class="ic" src="../../assets/icons/tech-mobile.png" alt="📱">.</p><div class=objstars>+4<img class="ic" src="../../assets/icons/victory-point.png" alt="★"></div><p class=small>Reveal only at game end.</p></div>
+  <div class="pic spic withfoot"><img src="../../assets/art_print/field-force.jpg" alt=""></div>
+  <div class="flavor foot">“Agreed in February. Nobody remembers in December.”</div>
+  <div class="id">XZ09</div>
+</div>
+<div class="card simple" style="--c:#1f7a8c">
+  <div class="chead">TARGET AGREEMENT · SECRET</div>
+  <div class="name" style="font-size:11.0pt">Module Owner</div>
+  <div class="body"><p>At least 2 modules in your repository.</p><div class=objstars>+3<img class="ic" src="../../assets/icons/victory-point.png" alt="★"></div><p class=small>Reveal only at game end.</p></div>
+  <div class="pic spic withfoot"><img src="../../assets/art_print/module-owner.jpg" alt=""></div>
+  <div class="flavor foot">“Agreed in February. Nobody remembers in December.”</div>
+  <div class="id">XZ10</div>
+</div>
+<div class="card simple" style="--c:#1f7a8c">
+  <div class="chead">TARGET AGREEMENT · SECRET</div>
+  <div class="name" style="font-size:11.0pt">Broad Customer Base</div>
+  <div class="body"><p>Contracts with at least 4 different customer types.</p><div class=objstars>+4<img class="ic" src="../../assets/icons/victory-point.png" alt="★"></div><p class=small>Reveal only at game end.</p></div>
+  <div class="pic spic withfoot"><img src="../../assets/art_print/broad-customer-base.jpg" alt=""></div>
+  <div class="flavor foot">“Agreed in February. Nobody remembers in December.”</div>
+  <div class="id">XZ11</div>
+</div>
+<div class="card simple" style="--c:#1f7a8c">
+  <div class="chead">TARGET AGREEMENT · SECRET</div>
+  <div class="name" style="font-size:11.0pt">Project Business</div>
+  <div class="body"><p>At least 3 <img class="ic" src="../../assets/icons/customizing.png" alt="🔧"> on your contracts.</p><div class=objstars>+4<img class="ic" src="../../assets/icons/victory-point.png" alt="★"></div><p class=small>Reveal only at game end.</p></div>
+  <div class="pic spic withfoot"><img src="../../assets/art_print/project-business.jpg" alt=""></div>
+  <div class="flavor foot">“Agreed in February. Nobody remembers in December.”</div>
+  <div class="id">XZ12</div>
+</div>
+<div class="card simple" style="--c:#1f7a8c">
+  <div class="chead">TARGET AGREEMENT · SECRET</div>
+  <div class="name" style="font-size:11.0pt">Recurring Revenue</div>
+  <div class="body"><p>Your contracts pay at least 6 maintenance in total.</p><div class=objstars>+3<img class="ic" src="../../assets/icons/victory-point.png" alt="★"></div><p class=small>Reveal only at game end.</p></div>
+  <div class="pic spic withfoot"><img src="../../assets/art_print/recurring-revenue.jpg" alt=""></div>
+  <div class="flavor foot">“Agreed in February. Nobody remembers in December.”</div>
+  <div class="id">XZ13</div>
+</div></div></section><section class="page"><div class="sheet">
+<div class="card simple" style="--c:#6a3d9a">
+  <div class="chead">YEAR MOTTO</div>
+  <div class="name" style="font-size:11.0pt">Year of the Cloud</div>
+  <div class="body"><p>BIS Core also provides <img class="ic" src="../../assets/icons/tech-interfaces.png" alt="🔌">.</p><p class=small>Applies for the whole game.</p></div>
+  <div class="pic spic"><img src="../../assets/art_print/year-of-the-cloud.jpg" alt=""></div>
+  
+  <div class="id">XJ1</div>
+</div>
+<div class="card simple" style="--c:#6a3d9a">
+  <div class="chead">YEAR MOTTO</div>
+  <div class="name" style="font-size:11.0pt">New Management</div>
+  <div class="body"><p>Reveal 4 awards instead of 3.</p><p class=small>Applies for the whole game.</p></div>
+  <div class="pic spic"><img src="../../assets/art_print/new-management.jpg" alt=""></div>
+  
+  <div class="id">XJ2</div>
+</div>
+<div class="card simple" style="--c:#6a3d9a">
+  <div class="chead">YEAR MOTTO</div>
+  <div class="name" style="font-size:11.0pt">Austerity Year</div>
+  <div class="body"><p>Hand limit 5 instead of 7.</p><p class=small>Applies for the whole game.</p></div>
+  <div class="pic spic"><img src="../../assets/art_print/austerity-year.jpg" alt=""></div>
+  
+  <div class="id">XJ3</div>
+</div>
+<div class="card simple" style="--c:#6a3d9a">
+  <div class="chead">YEAR MOTTO</div>
+  <div class="name" style="font-size:11.0pt">Growth Year</div>
+  <div class="body"><p>Everyone starts with 7 cards instead of 5.</p><p class=small>Applies for the whole game.</p></div>
+  <div class="pic spic"><img src="../../assets/art_print/growth-year.jpg" alt=""></div>
+  
+  <div class="id">XJ4</div>
+</div>
+<div class="card simple" style="--c:#6a3d9a">
+  <div class="chead">YEAR MOTTO</div>
+  <div class="name" style="font-size:11.0pt">Agile Transformation</div>
+  <div class="body"><p>In Q1, everyone has 1 extra action.</p><p class=small>Applies for the whole game.</p></div>
+  <div class="pic spic"><img src="../../assets/art_print/agile-transformation.jpg" alt=""></div>
+  
+  <div class="id">XJ5</div>
+</div>
+<div class="card simple" style="--c:#6a3d9a">
+  <div class="chead">YEAR MOTTO</div>
+  <div class="name" style="font-size:11.0pt">Certification Year</div>
+  <div class="body"><p>At game end, each <img class="ic" src="../../assets/icons/ticket.png" alt="🎫"> costs 2<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> instead of 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★">.</p><p class=small>Applies for the whole game.</p></div>
+  <div class="pic spic"><img src="../../assets/art_print/certification-year.jpg" alt=""></div>
+  
+  <div class="id">XJ6</div>
+</div>
+<div class="card simple" style="--c:#6a3d9a">
+  <div class="chead">YEAR MOTTO</div>
+  <div class="name" style="font-size:9.3pt">Year of the Heat Transition</div>
+  <div class="body"><p>At game end, each <img class="ic" src="../../assets/icons/sector-heat.png" alt="♨"> contract scores +1<img class="ic" src="../../assets/icons/victory-point.png" alt="★">.</p><p class=small>Applies for the whole game.</p></div>
+  <div class="pic spic"><img src="../../assets/art_print/year-of-the-heat-transition.jpg" alt=""></div>
+  
+  <div class="id">XJ7</div>
+</div></div></section><section class="page score"><h1>Ship It! — Year-end close (with Change Request)</h1>
+<table class=pad><tr><th>Player / Role</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th>Contracts (active <img class="ic" src="../../assets/icons/victory-point.png" alt="★">)</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th>Presales still sideways (−3 each)</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th>Repository (<img class="ic" src="../../assets/icons/victory-point.png" alt="★">; duplicate modules and features 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★">)</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th><img class="ic" src="../../assets/icons/victory-point.png" alt="★"> tokens</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th>Award 1</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th>Award 2</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th>Award 3</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th>Award 4 (New Management only)</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th>Hand: 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> per 3 cards (Administration: per 2)</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th>Role bonus (Consulting)</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th>Target agreement</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th><img class="ic" src="../../assets/icons/ticket.png" alt="🎫"> (−1 each; Certification Year −2 each)</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th>TOTAL</th><td></td><td></td><td></td><td></td><td></td></tr></table><table class=pad><tr><th>Player / Role</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th>Contracts (active <img class="ic" src="../../assets/icons/victory-point.png" alt="★">)</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th>Presales still sideways (−3 each)</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th>Repository (<img class="ic" src="../../assets/icons/victory-point.png" alt="★">; duplicate modules and features 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★">)</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th><img class="ic" src="../../assets/icons/victory-point.png" alt="★"> tokens</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th>Award 1</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th>Award 2</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th>Award 3</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th>Award 4 (New Management only)</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th>Hand: 1<img class="ic" src="../../assets/icons/victory-point.png" alt="★"> per 3 cards (Administration: per 2)</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th>Role bonus (Consulting)</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th>Target agreement</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th><img class="ic" src="../../assets/icons/ticket.png" alt="🎫"> (−1 each; Certification Year −2 each)</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th>TOTAL</th><td></td><td></td><td></td><td></td><td></td></tr></table>
+<p class=small>Tie-breakers: fewest <img class="ic" src="../../assets/icons/ticket.png" alt="🎫">, then most cards in hand. Insolvency variant: 2p 16+ / 3p 22+ / 4p 30+ / 5p 36+ <img class="ic" src="../../assets/icons/ticket.png" alt="🎫"> combined.</p></section></body></html>

@@ -7,7 +7,7 @@ Ihr arbeitet alle bei **FIRMA**, dem Hersteller von **BIS**, einem Betriebsinfor
 
 > *English:* Play online at <https://skriewel.github.io/firm-boardgame/>. A satirical competitive card game about a software company and its product BIS. Hire colleagues, ship features into the shared product, win utility customers – and pay for every customizing when the quarterly service release breaks it. Most ★ after Q4 wins. All rules, cards and the browser game are available in English.
 
-**Stand:** Grundspiel v0.12, Erweiterung „Change Request“ E0.5, Mini-Erweiterung „Hotfix“ H0.1, Erweiterung „Testfall“ T0.4 (Entwurf). Balanciert mit tausenden simulierten Partien, noch nicht ausgiebig am Tisch getestet.
+**Stand:** Grundspiel v0.12, Erweiterung „Change Request“ E0.6, Mini-Erweiterung „Hotfix“ H0.1, Erweiterung „Testfall“ T0.4 (Entwurf). Balanciert mit tausenden simulierten Partien, noch nicht ausgiebig am Tisch getestet.
 
 ---
 
@@ -27,7 +27,7 @@ Alle Karten als A4-PDF zum Ausdrucken und Ausschneiden, jeweils einseitig oder m
 |---|---|---|
 | **Regeln Grundspiel** | [rules_v0.12_de.pdf](print/base/rules_v0.12_de.pdf) | [rules_v0.12.pdf](print/base/rules_v0.12.pdf) |
 | **Karten Grundspiel** | [pnp_v0.12_de.pdf](print/base/pnp_v0.12_de.pdf) · [Duplex](print/base/pnp_v0.12_de_duplex.pdf) | [pnp_v0.12.pdf](print/base/pnp_v0.12.pdf) · [Duplex](print/base/pnp_v0.12_duplex.pdf) |
-| **Erweiterung „Change Request“** | [Regeln](print/change-request/rules_change-request_E0.5_de.pdf) · [Karten](print/change-request/pnp_change-request_E0.5_de.pdf) · [Duplex](print/change-request/pnp_change-request_E0.5_de_duplex.pdf) | [Rules](print/change-request/rules_change-request_E0.5_en.pdf) · [Cards](print/change-request/pnp_change-request_E0.5_en.pdf) · [Duplex](print/change-request/pnp_change-request_E0.5_en_duplex.pdf) |
+| **Erweiterung „Change Request“** | [Regeln](print/change-request/rules_change-request_E0.6_de.pdf) · [Karten](print/change-request/pnp_change-request_E0.6_de.pdf) · [Duplex](print/change-request/pnp_change-request_E0.6_de_duplex.pdf) | [Rules](print/change-request/rules_change-request_E0.6_en.pdf) · [Cards](print/change-request/pnp_change-request_E0.6_en.pdf) · [Duplex](print/change-request/pnp_change-request_E0.6_en_duplex.pdf) |
 | **Mini-Erweiterung „Hotfix“** | [Regeln](print/hotfix/rules_hotfix_H0.1_de.pdf) · [Karten](print/hotfix/pnp_hotfix_H0.1_de.pdf) | [Rules](print/hotfix/rules_hotfix_H0.1_en.pdf) · [Cards](print/hotfix/pnp_hotfix_H0.1_en.pdf) |
 | **Erweiterung „Testfall“ / “Test Case”** | [Regeln](print/test-case/rules_test-case_T0.4_de.pdf) · [Karten](print/test-case/pnp_test-case_T0.4_de.pdf) | [Rules](print/test-case/rules_test-case_T0.4_en.pdf) · [Cards](print/test-case/pnp_test-case_T0.4_en.pdf) |
 

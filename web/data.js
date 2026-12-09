@@ -2212,8 +2212,8 @@ window.GAME_DATA = {
     "key": "Project Dev",
     "keyDe": "Projektentwickler",
     "abil": "TPL",
-    "ability": "When selling, each Project Dev you use covers 1 additional tech icon without an extra 🔧. At migration, your 🔧 cost at most 4 in total.",
-    "abilityDe": "Beim Verkauf deckt jeder Projektentwickler, den du einsetzt, 1 zusätzliches Technik-Symbol ab, ohne zusätzliches 🔧. Bei der Migration kosten dich deine 🔧 insgesamt höchstens 4.",
+    "ability": "When selling, each Project Dev you use covers 1 additional tech icon without an extra 🔧. At migration, your 🔧 cost at most 4 in total (2 players: 6).",
+    "abilityDe": "Beim Verkauf deckt jeder Projektentwickler, den du einsetzt, 1 zusätzliches Technik-Symbol ab, ohne zusätzliches 🔧. Bei der Migration kosten dich deine 🔧 insgesamt höchstens 4 (zu zweit: 6).",
     "flavor": "Let me quickly sort that out with the customer.",
     "flavorDe": "Das kläre ich kurz mit dem Kunden.",
     "exp": true

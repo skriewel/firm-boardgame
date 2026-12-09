@@ -16,7 +16,7 @@ import i18n_de as D
 import make_pnp as P
 import make_rules_pdf as R
 
-EXP = "0.5"
+EXP = "0.6"
 NAME = "change-request"   # file-name part
 from paths import RULES, fix_assets, out_path
 E = html.escape

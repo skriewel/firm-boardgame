@@ -2,7 +2,7 @@
 
 *Two new roles, one new award and 24 new colleagues. Right at the top, right at the bottom of the deck, and a mandatory training in between.*
 
-*For the base game from rules v0.12, with or without "Change Request" (E0.5) and "Hotfix". Card data: `booster2.py`, balance test: `python simulate.py --batch 4000 --players 3 --hotfix2 [--exp]`.*
+*For the base game from rules v0.12, with or without "Change Request" (E0.6) and "Hotfix". Card data: `booster2.py`, balance test: `python simulate.py --batch 4000 --players 3 --hotfix2 [--exp]`.*
 
 ## Idea
 

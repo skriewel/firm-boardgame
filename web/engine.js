@@ -1035,7 +1035,7 @@ class Game {
         if (p.team.some((e) => e.name === "Gantt Artist")) ignore += 2;
         if (p.roleKey === "Project Manager") ignore += 2;
         units = Math.max(0, units - ignore * dmMult);
-        if (p.roleKey === "TPL") units = Math.min(units, 4); // E0.2: was 3
+        if (p.roleKey === "TPL") units = Math.min(units, this.n === 2 ? 6 : 4); // E0.2: was 3; E0.6: 6 with 2 players
         if (units) {
           let payN;
           const q4Tix = this.q === 4 && !this.has(p, "Head of Finance"); // Head of Finance (Testfall): cards allowed in Q4
