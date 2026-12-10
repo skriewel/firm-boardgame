@@ -8,6 +8,16 @@
   lang = lang === "de" ? "de" : "en";
   window.LANG = lang;
   document.documentElement.lang = lang;
+  // installable web app: one manifest per language (name and start page), plus offline support via the service worker
+  const mf = document.createElement("link");
+  mf.rel = "manifest";
+  mf.href = `manifest-${lang}.webmanifest`;
+  document.head.appendChild(mf);
+  if ("serviceWorker" in navigator && location.protocol !== "file:")
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").catch(() => { /* still playable online */ });
+      navigator.serviceWorker.ready.then((r) => r.active && r.active.postMessage("precache")); // all card pictures for offline play
+    });
   window.setLang = (l) => {
     try { localStorage.setItem("shipit-lang", l); } catch (e) { /* ignore */ }
     const u = new URL(location.href);

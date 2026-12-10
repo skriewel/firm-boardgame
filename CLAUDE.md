@@ -29,7 +29,8 @@ Nur die Quellen bearbeiten, dann neu bauen. Generierte Dateien nie von Hand änd
 | `rules/*.md` (Regeln, DE + EN) | `print/*/rules_*.html/.pdf`, `web/rules/` |
 | Kartendaten | `docs/illustration_prompts.md` (`make_prompts.py`), `docs/icon_prompts.md` (`make_icon_prompts.py`) |
 | `assets/art_raster/` (Originalbilder) | `assets/art_print/*.jpg` (`make_art.py`), `web/art/*.webp` (`export_web_data.py`) |
-| `assets/cover/cover_v*_{de,en}.png` | `web/img/rocket_*.webp` (Rakete der Startseite, Ausschnitt `HERO_BOX` in `export_web_data.py`) |
+| `assets/cover/cover_v*_{de,en}.png` | `web/img/rocket_*.webp` (Rakete der Startseite, Ausschnitt `HERO_BOX` in `export_web_data.py`), `web/img/icon-*.png`, `apple-touch-icon.png`, `favicon-48.png` (App-Icons aus dem englischen Cover, Ausschnitt `APP_ICON_BOX`) |
+| Bilder in `web/art`, `web/icons`, `web/img` | `web/precache.json` (Liste, die der Service Worker für offline vorab lädt) |
 
 - Alles neu bauen: `python src/build_all.py`. Die Skripte laufen von jedem Verzeichnis aus; Pfade stehen zentral in `src/paths.py`.
 - Bei Ausgaben mit Umlauten und Emoji unter Windows `PYTHONIOENCODING=utf-8` bzw. `python -X utf8` verwenden.
@@ -84,6 +85,7 @@ Nur die Quellen bearbeiten, dann neu bauen. Generierte Dateien nie von Hand änd
 - **Bedienkonventionen:** Knöpfe kurz beschriften („Abbrechen“ statt Satz), Erklärungen in Tooltips. Links zu den vollständigen Regeln immer sichtbar, als **HTML** (nicht PDF) und **nur in der aktiven Sprache**; daneben der Link zum Regelvideo und „💬 Feedback“ (neues GitHub-Issue für Fehler, Regelfragen und Ideen, im Spiel vorausgefüllt mit Version, Optionen, Quartal und Seed). Hovern über ein Kartenbild zeigt es groß. Optionen (Change Request: Neue Karten, Zielvereinbarungen; Testfall: Neue Karten; Hotfix-Karten; Jahresmotto; Variante Insolvenz) sind vor dem Start zuschaltbar; 5 Personen nur mit „Neue Karten (CR)“.
 - **Startseite** (führt neue Personen): Kopfbereich im Cover-Look mit Eckdaten → „Neu hier?“ (Tutorial, Kurzregeln, Regelvideo) → „Direkt losspielen“ (Name, eingeklappte Erweiterungen mit Plakette der aktiven Optionen, Personen-Knöpfe starten sofort) → Regeln/Kartenliste, Feedback als eigener oranger Kasten, Lizenz. Wer schon eine Partie gestartet hat, sieht „Direkt losspielen“ zuerst. Die englische Ansicht enthält keine deutschen Zusätze (und umgekehrt).
 - **Tutorial-Hinweise** stehen als gelber Balken fixiert unter der Kopfzeile (bleiben beim Scrollen und auf schmalen Bildschirmen sichtbar); die Höhe von Kopfzeile + Balken steht in `--topbar-h`.
+- **Installierbar als Web-App (PWA):** `manifest-de.webmanifest` / `manifest-en.webmanifest` (je Sprache Name und Startseite, `i18n.js` hängt das passende ein) und Service Worker `sw.js`. Code und Daten lädt er **zuerst aus dem Netz** (jeder Push ist sofort da, der Cache ist nur Offline-Ersatz), Bilder aus dem Cache mit Auffrischen im Hintergrund; alle Bilder aus `precache.json` lädt er vorab. Deshalb gibt es keine Cache-Version zum Hochzählen. Neue Seiten oder Skripte, die offline gebraucht werden, in `PRECACHE` in `sw.js` eintragen.
 - Nach Änderungen im Browser prüfen (Konsole, Darstellung DE und EN), bevor committet wird.
 
 ## 8. Regelvideo (`src/make_video.py`, nur Deutsch)
