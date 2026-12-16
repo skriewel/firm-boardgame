@@ -16,7 +16,7 @@ Ihr arbeitet alle bei **FIRMA**, dem Hersteller von **BIS**, einem Betriebsinfor
 ### Im Browser
 **Online spielen: <https://skriewel.github.io/firm-boardgame/>**
 
-Oder lokal [`web/index.html`](web/index.html) im Browser öffnen, kein Server und keine Installation nötig. Freie Plätze übernehmen KI-Mitspielende; ein Tutorial führt durch die erste Partie. Erweiterungen, Zielvereinbarungen, Jahresmottos und die Variante Insolvenz lassen sich vor dem Start zuschalten.
+Oder lokal [`web/index.html`](web/index.html) im Browser öffnen, kein Server und keine Installation nötig. Freie Plätze übernehmen KI-Mitspielende; ein Tutorial führt durch die erste Partie. Erweiterungen, Zielvereinbarungen, Jahresmottos und die Varianten Insolvenz und Rollenwahl (eigene Rolle frei wählen) lassen sich vor dem Start zuschalten.
 
 Auf dem Smartphone lässt sich das Spiel als App installieren (Android/Chrome: Menü → „App installieren“, iPhone/Safari: Teilen → „Zum Home-Bildschirm“). Nach dem ersten Start läuft es auch offline.
 

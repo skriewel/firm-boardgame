@@ -493,7 +493,7 @@
   }
   function readOptions() {
     const m = $("#opt-motto").value;
-    return { exp: $("#opt-exp").checked, objectives: $("#opt-obj").checked, motto: m === "off" ? null : m, booster: $("#opt-hotfix").checked, hotfix2: $("#opt-hotfix2").checked, insolvency: $("#opt-insolv").checked };
+    return { exp: $("#opt-exp").checked, objectives: $("#opt-obj").checked, motto: m === "off" ? null : m, booster: $("#opt-hotfix").checked, hotfix2: $("#opt-hotfix2").checked, insolvency: $("#opt-insolv").checked, rolepick: $("#opt-rolepick").checked };
   }
   function initOptions() {
     const X = D.exp;
@@ -508,6 +508,7 @@
     $("#opt-hotfix").checked = !!saved.booster;
     $("#opt-hotfix2").checked = !!saved.hotfix2;
     $("#opt-insolv").checked = !!saved.insolvency;
+    $("#opt-rolepick").checked = !!saved.rolepick;
     sel.value = saved.motto && [...sel.options].some((o) => o.value === saved.motto) ? saved.motto : "off";
     // 5 players only with the expansion's new cards (the base game's 10 roles / 30 customers are not enough)
     // not "disabled": a disabled button gets no hover, and its tooltip explains why it is off
@@ -518,7 +519,7 @@
     const badge = () => {
       const o = readOptions();
       const on = [o.exp && T("New cards", "Neue Karten"), o.objectives && T("Target agreements", "Zielvereinbarungen"),
-        o.motto && T("Motto", "Jahresmotto"), o.booster && "Hotfix", o.hotfix2 && T("Test Case", "Testfall"), o.insolvency && T("Insolvency", "Insolvenz")].filter(Boolean);
+        o.motto && T("Motto", "Jahresmotto"), o.booster && "Hotfix", o.hotfix2 && T("Test Case", "Testfall"), o.insolvency && T("Insolvency", "Insolvenz"), o.rolepick && T("Role choice", "Rollenwahl")].filter(Boolean);
       $("#optbadge").textContent = on.length ? on.join(" · ") : T("base game only", "nur Grundspiel");
       $("#optbadge").classList.toggle("on", on.length > 0);
     };
@@ -565,7 +566,7 @@
         `${T("Language", "Sprache")}: ${window.LANG}`, `${T("Browser", "Browser")}: ${navigator.userAgent}`];
       if (g) {
         const on = [o.exp && T("New cards", "Neue Karten"), o.objectives && T("Target agreements", "Zielvereinbarungen"),
-          o.motto && `${T("Motto", "Jahresmotto")}: ${o.motto}`, o.booster && "Hotfix", o.hotfix2 && T("Test Case", "Testfall"), o.insolvency && T("Insolvency", "Insolvenz"),
+          o.motto && `${T("Motto", "Jahresmotto")}: ${o.motto}`, o.booster && "Hotfix", o.hotfix2 && T("Test Case", "Testfall"), o.insolvency && T("Insolvency", "Insolvenz"), o.rolepick && T("Role choice", "Rollenwahl"),
           g.tut && "Tutorial"].filter(Boolean);
         env.push(`${T("Players", "Personen")}: ${g.n}`, `${T("Options", "Optionen")}: ${on.join(", ") || "–"}`,
           `${T("Quarter", "Quartal")}: ${g.q ? `Q${g.q}` : T("setup", "Aufbau")}`, `Seed: ${g.seed}`);

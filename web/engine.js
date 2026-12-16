@@ -41,7 +41,7 @@ class Game {
     // Guided tutorial (tutorial.js): 2 players, base game only, fixed cards and scripted steps.
     this.tut = options.tutorial && window.ShipItTutorial ? window.ShipItTutorial.create() : null;
     if (this.tut) options = {};
-    this.opt = { exp: !!options.exp, objectives: !!options.objectives, motto: options.motto || null, booster: !!options.booster, hotfix2: !!options.hotfix2 && !!D.booster2, insolvency: !!options.insolvency };
+    this.opt = { exp: !!options.exp, objectives: !!options.objectives, motto: options.motto || null, booster: !!options.booster, hotfix2: !!options.hotfix2 && !!D.booster2, insolvency: !!options.insolvency, rolepick: !!options.rolepick };
     const H = D.booster || {}; // mini expansion "Hotfix": awards + events; objectives/mottos join the two modules
     const HB = this.opt.booster && D.booster ? H : { awards: [], events: [], objectives: [], mottos: [] };
     this.hb = HB;
@@ -325,8 +325,14 @@ class Game {
     // Testfall: its replacement card takes the place of the base game's Project Development
     const repl = this.opt.hotfix2 && D.booster2.replaceRoles ? D.booster2.replaceRoles : [];
     const baseRoles = D.roles.map((r) => repl.find((x) => x.name === r.name) || r);
-    const roles = this.shuffle(baseRoles.concat(this.opt.exp ? D.exp.roles : [], this.opt.hotfix2 ? D.booster2.roles : []));
-    if (2 * this.n <= roles.length) {
+    const all = baseRoles.concat(this.opt.exp ? D.exp.roles : [], this.opt.hotfix2 ? D.booster2.roles : []);
+    const roles = this.shuffle(all.slice());
+    if (this.opt.rolepick) { // variant "Role choice": the human picks any available role, the AIs draw from the rest
+      const me = this.players.find((q) => q.isHuman);
+      const mine = await this.ui.chooseOption({ title: T("Choose your department", "Wähle deine Abteilung"), text: T("Role choice: pick any role. The AI colleagues take theirs from the rest.", "Rollenwahl: Wähle eine beliebige Rolle. Die KI-Kolleginnen und -Kollegen nehmen ihre aus den übrigen."), options: all.map((r) => ({ label: ART(r) + `<b>${N(r)}</b><br><small>${AB(N(r, "ability"))}</small>`, value: r })) });
+      const rest = roles.filter((r) => r !== mine);
+      for (const p of this.players) this.assignRole(p, p === me ? mine : rest.splice(Math.floor(this.rnd() * rest.length), 1)[0]);
+    } else if (2 * this.n <= roles.length) {
       for (const p of this.players) {
         const offer = roles.splice(0, 2);
         const pick = p.isHuman
